@@ -11,6 +11,23 @@ export function formatRp(n) {
   return "Rp " + Math.round(Number(n) || 0).toLocaleString("id-ID");
 }
 
+
+export function normalizeCatalogProduct(item) {
+  const name = String(item.name || "").trim();
+  if (item.code === "SJS-029" && /^nams? shuttlecock$/i.test(name)) {
+    return { ...item, name: "NAMS Shuttlecock", catalogSearchAlias: "Nam Shuttlecock" };
+  }
+  if (item.code === "SJS-036" && /^(catur jumbo|papan catur kayu jumbo xl)$/i.test(name)) {
+    return {
+      ...item,
+      name: "Papan Catur Kayu Jumbo XL",
+      catalogSearchAlias: "Catur Jumbo",
+      catalogSpec: String(item.catalogSpec || "").trim() || "Ukuran papan 50 × 50 cm"
+    };
+  }
+  return item;
+}
+
 export function safeHttpsUrl(url) {
   const raw = String(url || "").trim();
   if (!raw) return "";
@@ -150,6 +167,8 @@ export function buildCatalogCardHtml({ primary: item, variants, totalStock, minP
   const badgeLabel = outOfStock ? "Habis" : totalStock === 1 ? "Stok terbatas · 1" : limited ? `Stok ${totalStock}` : hasVariants ? `${variants.length} Varian` : "Tersedia";
   const badgeStyle = outOfStock ? "is-out" : limited ? "is-limited" : "";
   const skuLabel = item.code ? `SKU: ${escHtml(item.code)}` : `Stok: ${totalStock}`;
+  const details = [item.catalogSpec, item.shortDescription, item.description].map(value => String(value || "").trim()).find(Boolean);
+  const summary = details?.split(/\r?\n/)[0].trim();
   return `
   <article class="catalog-card ${outOfStock ? "opacity-85" : ""}">
     <div class="catalog-card-photo-wrap" data-view-product="${escHtml(item.id)}" role="button" tabindex="0" aria-label="Lihat detail ${escHtml(item.name)}">
@@ -161,9 +180,11 @@ export function buildCatalogCardHtml({ primary: item, variants, totalStock, minP
         <span class="catalog-card-badge ${badgeStyle}">${badgeLabel}</span>
       </div>
       <h3 class="catalog-card-title" data-view-product="${escHtml(item.id)}">${escHtml(item.name)}</h3>
+      ${summary ? `<p class="catalog-card-description">${escHtml(summary)}</p>` : ""}
       ${showSenarNote ? `<p class="senar-service-note"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>${SENAR_SERVICE_NOTE}</span></p>` : ""}
       <div class="catalog-card-facts">
         <p class="catalog-card-price">${priceLabel}</p>
+        <button type="button" class="catalog-detail-link" data-view-product="${escHtml(item.id)}" aria-haspopup="dialog" aria-label="Lihat detail ${escHtml(item.name)}">Lihat detail <span aria-hidden="true">→</span></button>
       </div>
       <div class="catalog-card-actions">
         ${primaryActionBtn}
@@ -530,7 +551,7 @@ export function renderCustomerCatalogState({ publicCatalog, catalogLoadState, on
   const sortMode = document.getElementById("catalogSort")?.value || "default";
   const showOutOfStock = Boolean(document.getElementById("toggleShowOutOfStock")?.checked);
   const filteredRaw = publicCatalog.filter(item => {
-    const hay = [item.name, item.code, item.size, item.color, item.description].filter(Boolean).join(" ").toLocaleLowerCase("id");
+    const hay = [item.name, item.catalogSearchAlias, item.code, item.size, item.color, item.catalogSpec, item.shortDescription, item.description].filter(Boolean).join(" ").toLocaleLowerCase("id");
     return (!q || hay.includes(q)) && matchesCatalogCategory(item, category);
   });
   let grouped = groupCatalogProducts(filteredRaw);
@@ -582,7 +603,7 @@ export function openCustomerProductModal({ publicCatalog, id, onAddCart }) {
             <div class="w-11 h-11 rounded-lg border border-slate-700 bg-white overflow-hidden shrink-0">${productImageMarkup(v, "w-full h-full object-contain", 140, true)}</div>
             <div class="min-w-0 flex-1">
               <span class="block text-xs font-extrabold text-slate-900 truncate">${escHtml(variantShortLabel(v))}</span>
-              <span class="block text-[11px] font-bold ${vOut ? "text-rose-600" : "text-slate-600"}">${vOut ? "Habis" : formatRp(v.price)}</span>
+              <span class="block text-[11px] font-bold ${vOut ? "text-rose-600" : "catalog-variant-price"}">${vOut ? "Habis" : formatRp(v.price)}</span>
             </div>
           </button>`;
         }).join("")}
@@ -592,10 +613,11 @@ export function openCustomerProductModal({ publicCatalog, id, onAddCart }) {
     <div class="rounded-2xl border border-slate-100 bg-white overflow-hidden">${productImageMarkup(item, "aspect-[4/3] w-full", 720, true)}</div>
     <p class="text-xs font-mono font-bold text-blue-700">${escHtml([item.code, item.size, item.color].filter(Boolean).join(" · "))}</p>
     ${variantPickerHtml}
+    ${item.catalogSpec ? `<p class="text-sm font-bold text-slate-700">${escHtml(item.catalogSpec)}</p>` : ""}
     ${item.description ? `<p class="text-sm text-slate-600 leading-relaxed">${escHtml(item.description)}</p>` : ""}
     ${showSenarNote ? `<p class="senar-service-note !text-xs !py-2 !px-3"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>${SENAR_SERVICE_NOTE}</span></p>` : ""}
     <div class="flex items-center justify-between pt-2 border-t border-slate-100">
-      <p class="text-2xl font-extrabold text-slate-900">${inquiry ? "Tanya harga" : formatRp(item.price)}</p>
+      <p class="text-2xl font-extrabold catalog-detail-price">${inquiry ? "Tanya harga" : formatRp(item.price)}</p>
       <span class="catalog-stock${stock > 0 && stock < LOW_STOCK_LIMIT ? " is-limited" : stock === 0 ? " is-out" : ""}">${stock === 1 ? "Stok terbatas · 1" : stock === 0 ? "Habis" : `Stok ${stock} pcs`}</span>
     </div>
     <div class="grid grid-cols-2 gap-2 pt-2">

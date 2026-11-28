@@ -374,6 +374,7 @@
   <style id="sjs-frontpage-charcoal-ice">
     :root {
       color-scheme: dark;
+      --store-price: #F6C453;
       --store-accent: #6FAAF7;
       --store-accent-hover: #7DB5FF;
       --store-accent-ink: #102037;
@@ -503,7 +504,7 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 0.72rem;
       font-weight: 600;
-      color: var(--dark-muted);
+      color: #c2cdda;
       letter-spacing: 0.02em;
     }
     .catalog-card-badge {
@@ -536,7 +537,7 @@
       padding-top: 0.1rem !important;
     }
     .catalog-card-price {
-      color: #F6C453 !important;
+      color: var(--store-price) !important;
       font-size: 1.12rem !important;
       font-weight: 800 !important;
     }
@@ -669,6 +670,34 @@
       background: linear-gradient(100deg, #f6c453, #aa732a);
       clip-path: polygon(28% 10%, 100% 32%, 0 100%);
     }
+
+    .catalog-card-title { min-height: 0; }
+    .catalog-card-description {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--dark-muted);
+      font-size: .78rem;
+      line-height: 1.35;
+    }
+    .catalog-card-facts { flex-wrap: wrap; }
+    .catalog-detail-link {
+      margin-left: auto;
+      min-height: 2rem;
+      padding: .2rem .1rem;
+      color: #a8ccff;
+      font-size: .75rem;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: .17em;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .catalog-detail-link:hover { color: #d5e7ff; }
+    .catalog-detail-link:focus-visible { outline: 2px solid #7db5ff; outline-offset: 2px; border-radius: .2rem; }
+    .catalog-card:focus-within { border-color: #7db5ff !important; }
+    .catalog-detail-price, .catalog-variant-price, .catalog-cart-price { color: var(--store-price); }
   </style>
 </head>
 <body class="antialiased min-h-screen flex flex-col">
@@ -767,7 +796,7 @@
     </div>
     <div id="catalogCartLines" class="space-y-3"></div>
     <div class="mt-4 border-t border-slate-200 pt-3 space-y-2.5">
-      <p id="catalogCartTotal" class="font-extrabold text-slate-900" aria-live="polite"></p>
+      <p id="catalogCartTotal" class="font-extrabold text-slate-900" aria-live="polite" hidden>Perkiraan total: <strong id="catalogCartTotalValue" class="catalog-cart-price"></strong></p>
       <p class="text-xs text-slate-500">Harga dan stok akan dikonfirmasi kembali oleh toko. Pengambilan di toko; bisa DP/transfer lewat WhatsApp untuk pembelian besar maupun kecil.</p>
       <a id="catalogCartWhatsApp" target="_blank" rel="noopener noreferrer" class="hidden shop-button shop-button-primary !w-full">
         <i class="fa-brands fa-whatsapp text-lg" aria-hidden="true"></i>
@@ -790,8 +819,9 @@
       renderCustomerCatalogState,
       openCustomerProductModal,
       isCatalogAssortment,
-      getProductVariants
-    } from "./sjs-storefront.js?v=20261128-10";
+      getProductVariants,
+      normalizeCatalogProduct
+    } from "./sjs-storefront.js?v=20261128-11";
 
     const EMBEDDED_FIREBASE_CONFIG = {
       apiKey: "AIzaSyBFtI_lwLU7cDcioDE1GpgC0AjKPZ1mHag",
@@ -907,7 +937,8 @@
       const lines = cartProducts();
       document.getElementById("catalogCartCount").textContent = lines.length;
       const total = lines.reduce((s, { item, line }) => s + (Number(item?.price) || 0) * line.qty, 0);
-      document.getElementById("catalogCartTotal").textContent = lines.length ? `Perkiraan total: ${rp(total)}` : "";
+      document.getElementById("catalogCartTotal").hidden = lines.length === 0;
+      document.getElementById("catalogCartTotalValue").textContent = lines.length ? rp(total) : "";
       const link = document.getElementById("catalogCartWhatsApp");
       const issues = new Map(lines.map(({ id, item, line }) => [id, cartLineIssue(item, line.qty)]));
       for (const row of document.querySelectorAll("#catalogCartLines [data-cart-line]")) {
@@ -941,7 +972,7 @@
                 <div class="min-w-0">
                   <p class="font-bold leading-snug">${esc(item?.name || "Barang tidak tersedia")}</p>
                   ${spec ? `<p class="text-xs font-bold text-blue-300">${esc(spec)}</p>` : ""}
-                  <p class="text-xs text-slate-600">${esc(item?.code || "")} ${item ? "· " + rp(item.price) : ""}</p>
+                  ${item ? `<p class="text-xs text-slate-600">${item.code ? esc(item.code) + " · " : ""}<strong class="catalog-cart-price">${rp(item.price)}</strong></p>` : ""}
                 </div>
               </div>
               <button type="button" data-remove-cart="${esc(id)}" class="px-2.5 py-1.5 rounded-lg text-sm font-bold text-rose-700 hover:bg-rose-50 shrink-0">Hapus</button>
@@ -1056,7 +1087,7 @@
       });
       el.addEventListener("keydown", e => {
         if (e.key !== "Enter" && e.key !== " ") return;
-        const view = e.target.closest("[data-view-product]");
+        const view = e.target.closest('[data-view-product][role="button"]');
         if (!view) return;
         e.preventDefault();
         openCustomerProductModal({ publicCatalog, id: view.dataset.viewProduct, onAddCart: addToCatalogCart });
@@ -1094,8 +1125,9 @@
     let activeCatalogLoad;
     let lastCatalogAttempt = 0;
     function applyLoadedCatalog(items, fromCache = false) {
-      const changed = catalogLoadState !== "ready" || JSON.stringify(publicCatalog) !== JSON.stringify(items);
-      publicCatalog = items;
+      const catalog = items.filter(item => item && typeof item === "object").map(normalizeCatalogProduct);
+      const changed = catalogLoadState !== "ready" || JSON.stringify(publicCatalog) !== JSON.stringify(catalog);
+      publicCatalog = catalog;
       catalogLoadState = "ready";
       document.getElementById("catalogStockStatus").hidden = !fromCache;
       if (changed) renderProductCatalog();
