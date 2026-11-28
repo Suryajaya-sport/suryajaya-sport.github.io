@@ -816,8 +816,8 @@
     </div>
     <div id="catalogCartLines" class="space-y-3"></div>
     <div class="mt-4 border-t border-slate-200 pt-3 space-y-2.5">
-      <p id="catalogCartTotal" class="font-extrabold text-slate-900" aria-live="polite" hidden>Perkiraan total: <strong id="catalogCartTotalValue" class="catalog-cart-price"></strong></p>
-      <p class="text-xs text-slate-500">Harga dan stok akan dikonfirmasi kembali oleh toko. Pengambilan di toko; bisa DP/transfer lewat WhatsApp untuk pembelian besar maupun kecil.</p>
+      <p id="catalogCartTotal" class="font-extrabold text-slate-900" aria-live="polite" hidden>Perkiraan subtotal barang <strong id="catalogCartTotalValue" class="catalog-cart-price"></strong></p>
+      <p class="text-xs text-slate-500">Pilih ambil di toko atau minta cek pengiriman lewat WhatsApp. Toko akan mengonfirmasi harga, stok, dan ongkir sebelum Anda bayar.</p>
       <a id="catalogCartWhatsApp" target="_blank" rel="noopener noreferrer" class="hidden shop-button shop-button-primary !w-full">
         <i class="fa-brands fa-whatsapp text-lg" aria-hidden="true"></i>
         <span>Kirim daftar ke WhatsApp</span>
@@ -841,7 +841,7 @@
       isCatalogAssortment,
       getProductVariants,
       normalizeCatalogProduct
-    } from "./sjs-storefront.js?v=20261129-1";
+    } from "./sjs-storefront.js?v=20261129-2";
 
     const EMBEDDED_FIREBASE_CONFIG = {
       apiKey: "AIzaSyBFtI_lwLU7cDcioDE1GpgC0AjKPZ1mHag",
@@ -971,12 +971,16 @@
       const canSend = lines.length > 0 && [...issues.values()].every(issue => !issue);
       link.classList.toggle("hidden", !canSend);
       if (!canSend) { link.removeAttribute("href"); return; }
-      const text = ["Halo Surya Jaya Sport, saya mau cek stok / pesan untuk ambil di toko:",
+      const text = ["Halo Surya Jaya Sport, saya ingin memesan barang berikut:",
         ...lines.map(({ item, line }, i) => {
           const spec = [item.size, item.color].filter(Boolean).join(" / ");
           return `${i + 1}. ${item.name}${spec ? ` [${spec}]` : ""}${item.code ? ` (${item.code})` : ""} × ${line.qty}${line.note ? ` — ${line.note}` : ""}`;
         }),
-        `Perkiraan total: ${rp(total)}. Apakah stoknya tersedia?`].join("\n");
+        `Perkiraan subtotal barang: ${rp(total)}`,
+        "Pilihan saya (ambil di toko / kirim): ...",
+        "Jika dikirim, kecamatan, kota/kabupaten, dan kode pos: ...",
+        "Mohon konfirmasi stok, ongkir jika dikirim, dan total pembayaran."
+      ].join("\n");
       link.href = CATALOG_WA + "?" + new URLSearchParams({ text });
     }
     function renderCart() {

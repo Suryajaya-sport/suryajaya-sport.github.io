@@ -150,7 +150,7 @@ function productWhatsAppMessage(item, { soldOut, inquiry, includeVariant = false
   const product = item.name + (details ? ` (${details})` : "");
   if (soldOut) return `Halo Surya Jaya Sport, kapan ${product} tersedia lagi?`;
   if (inquiry) return `Halo Surya Jaya Sport, apa saja pilihan dan harga ${product} yang tersedia?`;
-  return `Halo Surya Jaya Sport, apakah ${product} tersedia?`;
+  return `Halo Surya Jaya Sport, apakah ${product} tersedia?\nPilihan saya (ambil di toko / kirim): ...\nJika dikirim, kecamatan, kota/kabupaten, dan kode pos: ...\nMohon konfirmasi total dan ongkir jika dikirim.`;
 }
 
 export function buildCatalogCardHtml({ primary: item, variants, totalStock, minPrice, maxPrice }, index, { studio = false } = {}) {
@@ -393,23 +393,25 @@ export function renderCustomerViewTemplate(container, { isAdminPreview = false }
     <section id="cara-pesan" class="flex flex-col gap-4" aria-labelledby="howToOrderTitle">
       <div class="catalog-heading">
         <h2 id="howToOrderTitle">Cara Pesan &amp; Pembayaran</h2>
-        <span class="text-xs font-bold text-slate-500">Pengambilan barang di toko · Belum melayani pengiriman atau pembayaran otomatis di website</span>
+        <a class="shop-button shop-button-wa" href="https://wa.me/6282320033333" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Pesan lewat WhatsApp
+        </a>
       </div>
       <div class="howto-grid">
         <article class="howto-card">
-          <div class="howto-icon-row"><span class="howto-step">1</span><span class="howto-icon-badge"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span></div>
-          <h3>Cek produk &amp; masukkan keranjang</h3>
-          <p>Pilih barang yang Anda butuhkan lalu klik <strong>+ Keranjang</strong>, atau klik <strong>Tanya stok</strong> untuk menanyakan langsung 1 produk. Harga dan stok akan dikonfirmasi kembali oleh toko.</p>
+          <div class="howto-icon-row"><span class="howto-step">1</span><span class="howto-icon-badge"><i class="fa-solid fa-basket-shopping" aria-hidden="true"></i></span></div>
+          <h3>Pilih produk dan kirim pesanan</h3>
+          <p>Pilih produk, varian, dan jumlah. Buka keranjang lalu tekan <strong>Kirim daftar ke WhatsApp</strong>. Untuk satu produk, bisa langsung tekan <strong>Tanya WA</strong>.</p>
         </article>
         <article class="howto-card">
-          <div class="howto-icon-row"><span class="howto-step">2</span><span class="howto-icon-badge"><i class="fa-solid fa-basket-shopping" aria-hidden="true"></i></span></div>
-          <h3>Pesan lewat WhatsApp (bisa DP / transfer)</h3>
-          <p>Kirim daftar belanja ke WhatsApp <strong>0823-200-33333</strong>. Anda boleh memesan dengan <strong>DP atau transfer</strong> terlebih dahulu—baik untuk pembelian jumlah besar maupun kecil—agar barang kami siapkan.</p>
+          <div class="howto-icon-row"><span class="howto-step">2</span><span class="howto-icon-badge"><i class="fa-solid fa-truck" aria-hidden="true"></i></span></div>
+          <h3>Pilih ambil di toko atau cek ongkir</h3>
+          <p>Untuk pengiriman, termasuk luar kota, sebutkan <strong>kecamatan, kota/kabupaten, dan kode pos</strong>. Toko akan mengonfirmasi stok, pilihan pengiriman, ongkir, dan total sebelum Anda bayar.</p>
         </article>
         <article class="howto-card">
-          <div class="howto-icon-row"><span class="howto-step">3</span><span class="howto-icon-badge"><i class="fa-solid fa-store" aria-hidden="true"></i></span></div>
-          <h3>Ambil &amp; bayar di toko</h3>
-          <p>Saat ini kami <strong>tidak melayani pengiriman</strong> maupun checkout online. Pengambilan dilakukan langsung di toko kami, dengan pilihan bayar <strong>Tunai, QRIS, Kartu, atau Transfer Bank</strong>.</p>
+          <div class="howto-icon-row"><span class="howto-step">3</span><span class="howto-icon-badge"><i class="fa-solid fa-wallet" aria-hidden="true"></i></span></div>
+          <h3>Bayar setelah total dikonfirmasi</h3>
+          <p>Untuk pengiriman, bayar lewat <strong>transfer bank atau QRIS</strong> sesuai instruksi toko di WhatsApp. Untuk ambil di toko, tersedia tunai, QRIS, kartu, atau transfer bank. Jika ingin DP, konfirmasikan lewat WhatsApp.</p>
         </article>
       </div>
     </section>
@@ -484,7 +486,7 @@ export function renderCustomerViewTemplate(container, { isAdminPreview = false }
                 <div><strong>QRIS</strong><span>Scan Instan</span></div>
               </div>
             </div>
-            <p><i class="fa-brands fa-whatsapp text-emerald-600 mr-1" aria-hidden="true"></i> <strong>Pemesanan WA:</strong> Bisa DP / transfer untuk pembelian besar maupun kecil, lalu ambil langsung di toko.</p>
+            <p><i class="fa-brands fa-whatsapp text-emerald-600 mr-1" aria-hidden="true"></i> <strong>Pemesanan WA:</strong> Konfirmasi stok dan pembayaran lewat WhatsApp. Pilih ambil di toko atau minta cek pengiriman.</p>
           </div>
         </div>
         <div class="flex flex-wrap gap-2.5">
