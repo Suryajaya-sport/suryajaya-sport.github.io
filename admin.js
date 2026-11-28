@@ -2,7 +2,7 @@
       renderCustomerViewTemplate,
       renderCustomerCatalogState,
       openCustomerProductModal
-    } from "./sjs-storefront.js?v=20261128-6";
+    } from "./sjs-storefront.js?v=20261129-1";
 
     // ==================== KONFIGURASI ====================
     const EMBEDDED_FIREBASE_CONFIG = {
@@ -754,7 +754,6 @@
     async function saveInventoryItem() {
       if (!isAdmin) return showToast("Masuk sebagai pemilik terlebih dahulu.");
       if (invSaveInProgress) return;
-      invSaveInProgress = true;
       const editId = document.getElementById("editInvId").value.trim();
       const name = document.getElementById("invName").value.trim();
       let code = document.getElementById("invCode").value.trim();
@@ -797,6 +796,7 @@
         updatedAt: new Date().toISOString()
       };
 
+      invSaveInProgress = true;
       try {
         if (imageFile) {
           showToast("Mengunggah foto produk...");
@@ -946,6 +946,7 @@
       const inp = document.getElementById(inputId);
       const err = document.getElementById(errId);
       if (inp) {
+        inp.setAttribute("aria-invalid", String(isErr));
         inp.classList.toggle("border-red-500", isErr);
         inp.classList.toggle("bg-red-50", isErr);
       }
@@ -1058,7 +1059,7 @@
       const list = document.getElementById("invVariantsList");
       if (!list) return;
       const row = document.createElement("div");
-      row.className = "inv-variant-row rounded-xl border border-slate-200 bg-slate-50/70 p-2.5 space-y-2";
+      row.className = "inv-variant-row";
       row.dataset.varId = data?.id || "";
       row.dataset.existingCode = data?.code || "";
       row.dataset.existingImgUrl = data?.imageUrl || "";
@@ -1066,34 +1067,34 @@
       row.dataset.clearPhoto = "0";
       const hasExistingPhoto = Boolean(data?.imageUrl);
       row.innerHTML = `
-        <div class="flex items-center justify-between gap-2">
-          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-700">
+        <div class="inv-editor-section-header">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold">
             <i class="fa-solid fa-qrcode text-slate-500" aria-hidden="true"></i>
             <span>QR:</span>
-            <strong class="var-code-badge px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-900 font-extrabold tabular-nums"></strong>
+            <strong class="var-code-badge inv-publication-badge"></strong>
           </span>
           <div class="flex items-center gap-1.5">
-            <button type="button" class="btn-var-qr px-2 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-[11px] font-bold text-slate-700"><i class="fa-solid fa-download mr-1" aria-hidden="true"></i>Unduh QR</button>
-            <button type="button" class="btn-rm-var px-2 py-1 rounded-lg bg-red-50 hover:bg-red-100 border border-red-200 text-[11px] font-bold text-red-600" title="Hapus varian">− Hapus</button>
+            <button type="button" class="btn-var-qr inv-editor-button"><i class="fa-solid fa-download mr-1" aria-hidden="true"></i>Unduh QR</button>
+            <button type="button" class="btn-rm-var inv-editor-button inv-editor-button-danger" title="Hapus varian">− Hapus</button>
           </div>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-12 gap-2">
-          <input type="text" list="invSizeOptions" maxlength="40" placeholder="Ukuran" value="${esc(data?.size || "")}" class="var-size sm:col-span-3 px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white text-xs font-semibold">
-          <input type="text" list="invColorOptions" maxlength="60" placeholder="Warna" value="${esc(data?.color || "")}" class="var-color sm:col-span-3 px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white text-xs font-semibold">
-          <input type="number" min="0" step="1" inputmode="numeric" value="${Number(data?.stock ?? 0)}" placeholder="Stok" class="var-stock sm:col-span-2 px-2 py-1.5 border border-slate-300 rounded-lg bg-white text-xs font-bold text-center tabular-nums">
-          <input type="text" inputmode="numeric" autocomplete="off" placeholder="Harga" value="${esc(data?.price ? fmtIdrInput(data.price) : "")}" class="var-price sm:col-span-4 px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white text-xs font-bold tabular-nums">
+        <div class="inv-editor-fields">
+          <label class="inv-editor-label">Ukuran            <input type="text" list="invSizeOptions" maxlength="40" placeholder="Ukuran" value="${esc(data?.size || "")}" class="var-size sm:col-span-3 px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white text-xs font-semibold">          </label>
+          <label class="inv-editor-label">Warna            <input type="text" list="invColorOptions" maxlength="60" placeholder="Warna" value="${esc(data?.color || "")}" class="var-color sm:col-span-3 px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white text-xs font-semibold">          </label>
+          <label class="inv-editor-label">Stok (pcs)            <input type="number" min="0" step="1" inputmode="numeric" value="${Number(data?.stock ?? 0)}" placeholder="Stok" class="var-stock sm:col-span-2 px-2 py-1.5 border border-slate-300 rounded-lg bg-white text-xs font-bold text-center tabular-nums">          </label>
+          <label class="inv-editor-label">Harga jual (Rp)            <input type="text" inputmode="numeric" autocomplete="off" placeholder="Harga" value="${esc(data?.price ? fmtIdrInput(data.price) : "")}" class="var-price sm:col-span-4 px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white text-xs font-bold tabular-nums">          </label>
         </div>
-        <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-200/70">
+        <div class="inv-editor-section-header">
           <div class="flex items-center gap-2 min-w-0">
             <img class="var-photo-thumb ${hasExistingPhoto ? "" : "hidden"} w-9 h-9 object-contain rounded-lg border border-slate-200 bg-white shrink-0" src="${hasExistingPhoto ? esc(data.imageUrl) : ""}" alt="Foto varian">
-            <span class="var-photo-label text-[11px] text-slate-500 truncate">${hasExistingPhoto ? "Foto varian tersimpan" : "Foto varian (opsional, ikut foto utama jika kosong)"}</span>
+            <span class="var-photo-label inv-editor-help">${hasExistingPhoto ? "Foto varian tersimpan" : "Foto varian (opsional, ikut foto utama jika kosong)"}</span>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <label class="cursor-pointer px-2.5 py-1 rounded-lg bg-white hover:bg-slate-900 hover:text-white border border-slate-300 text-[11px] font-bold text-slate-700 transition inline-flex items-center gap-1">
+            <label class="inv-editor-button">
               <i class="fa-solid fa-camera text-[10px]" aria-hidden="true"></i><span class="var-photo-btn-txt">${hasExistingPhoto ? "Ganti" : "Foto Varian"}</span>
               <input type="file" accept="image/jpeg,image/png,image/webp" class="var-photo-input sr-only">
             </label>
-            <button type="button" class="btn-var-photo-clear ${hasExistingPhoto ? "" : "hidden"} px-2 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-[11px] font-bold" title="Hapus foto varian">×</button>
+            <button type="button" class="btn-var-photo-clear ${hasExistingPhoto ? "" : "hidden"} inv-editor-button inv-editor-button-danger" title="Hapus foto varian">×</button>
           </div>
         </div>
       `;
@@ -1171,6 +1172,8 @@
       document.getElementById("btnCancelInvEdit").classList.add("hidden");
       document.getElementById("btnSaveInvText").textContent = "Simpan barang & buat QR";
       document.getElementById("inventoryEntryTitle").textContent = "Tambah barang";
+      document.getElementById("invStockLabel").textContent = "Stok awal (pcs)";
+      document.getElementById("invStockHelp").textContent = "Isi 0 jika belum ada stok.";
       const vSec = document.getElementById("invVariantsSection");
       if (vSec) vSec.hidden = false;
       const vList = document.getElementById("invVariantsList");
@@ -1201,6 +1204,8 @@
       document.getElementById("btnCancelInvEdit").classList.remove("hidden");
       document.getElementById("btnSaveInvText").textContent = "Simpan perubahan";
       document.getElementById("inventoryEntryTitle").textContent = "Ubah barang";
+      document.getElementById("invStockLabel").textContent = "Stok saat ini (pcs)";
+      document.getElementById("invStockHelp").textContent = "Isi 0 jika stok habis.";
       const vSec = document.getElementById("invVariantsSection");
       if (vSec) vSec.hidden = false;
       const siblings = activeInventory().filter(i =>
@@ -3030,26 +3035,25 @@
         const stock = Number(item.stock || 0);
         const cost = Number(item.cost || 0), price = Number(item.price || 0);
         const badge = stock <= 0 ? "is-empty" : stock < LOW_STOCK_LIMIT ? "is-low" : "";
-        const stockBadgeStyle = stock <= 0
-          ? "background:rgba(239,68,68,0.15);color:#EF4444;border:1px solid rgba(239,68,68,0.48);font-weight:700;"
-          : stock < LOW_STOCK_LIMIT
-            ? "background:rgba(245,183,0,0.15);color:#F5B700;border:1px solid rgba(234,179,8,0.48);font-weight:700;"
-            : "background:rgba(23,201,100,0.16);color:#17C964;border:1px solid rgba(34,197,94,0.50);font-weight:700;";
-        const stockLabelText = stock <= 0 ? "0 pcs ⛔ Merah" : stock < LOW_STOCK_LIMIT ? `${stock} pcs ⚠️ Oranye` : `${stock} pcs ✅ Hijau`;
+        const stockLabelText = stock <= 0 ? "Habis · 0 pcs" : stock < LOW_STOCK_LIMIT ? `Menipis · ${stock} pcs` : `${stock} pcs`;
         const profitVal = price - cost;
-        const profitStyle = profitVal < 0 ? "color:#ef4444 !important;font-weight:700 !important;" : "color:#4D8DFF;font-weight:700;";
+        const profitClass = profitVal < 0 ? "inv-profit is-negative" : "inv-profit";
+        const publicationClass = item.archivedAt ? "is-archived" : published.has(item.id) ? "is-published" : "is-draft";
         const status = item.archivedAt ? "Diarsipkan" : published.has(item.id) ? "Terbit" : "Belum terbit";
+        const catalogBadges = `
+          <span class="inv-publication-badge ${publicationClass}">${status}</span>
+          ${productImageUrl(item) ? "" : '<span class="inv-publication-badge is-draft">Belum ada foto</span>'}`;
         const cat = detectProductCategoryLabel(item);
         const id = esc(item.id);
         const quickMove = isAdmin && !item.archivedAt ? `
           <button type="button" data-quick-in="${id}" title="Barang masuk (+)" class="px-2 py-1.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-extrabold text-xs">+ Masuk</button>
           <button type="button" data-quick-out="${id}" title="Barang keluar (-)" class="px-2 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-900 font-extrabold text-xs">− Keluar</button>` : "";
         const editBtns = isAdmin ? `
+          <button type="button" data-edit-item="${id}" class="inv-editor-button" aria-label="Ubah ${esc(item.name)}"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Ubah</button>
           <div class="inv-more-wrap">
-            <button type="button" data-inv-more-btn aria-expanded="false" title="Aksi lainnya" class="inv-more-btn">⋯</button>
+            <button type="button" data-inv-more-btn aria-expanded="false" aria-label="Aksi lainnya untuk ${esc(item.name)}" title="Aksi lainnya" class="inv-more-btn">⋯</button>
             <div class="inv-more-menu" hidden>
               <button type="button" data-share-wa="${id}"><i class="fa-brands fa-whatsapp text-emerald-400 w-4 text-center"></i><span>WhatsApp</span></button>
-              <button type="button" data-edit-item="${id}"><i class="fa-solid fa-pen-to-square text-sky-400 w-4 text-center"></i><span>Edit</span></button>
               <button type="button" data-qr-item="${id}"><i class="fa-solid fa-qrcode text-amber-400 w-4 text-center"></i><span>Cetak QR</span></button>
               ${item.archivedAt
                 ? `<button type="button" data-restore-item="${id}"><i class="fa-solid fa-rotate-left text-blue-400 w-4 text-center"></i><span>Pulihkan</span></button>`
@@ -3066,38 +3070,40 @@
               ${productImageMarkup(item, "w-12 h-12 rounded-xl border border-slate-200 shrink-0", 140)}
               <div class="min-w-0">
                 <p class="font-extrabold text-slate-900 leading-snug">${esc(item.name)}</p>
-                <p class="text-xs text-slate-500 mt-0.5"><span class="font-mono font-bold text-blue-800">${esc(item.code || "-")}</span> · ${status}</p>
+                <p class="inv-list-meta">${esc(item.code || "Tanpa SKU")}</p>
+                <div class="inv-list-badges">${catalogBadges}</div>
               </div>
             </div>
           </td>
           <td class="py-3 px-3 whitespace-nowrap"><span class="${cat.cls}">${esc(cat.label)}</span></td>
           <td class="py-3 px-3 text-right tabular-nums text-slate-600 whitespace-nowrap">${rp(cost)}</td>
-          <td class="py-3 px-3 text-right font-extrabold text-emerald-800 tabular-nums whitespace-nowrap">${rp(price)}</td>
+          <td class="py-3 px-3 text-right font-extrabold inv-list-price tabular-nums whitespace-nowrap">${rp(price)}</td>
           <td class="py-3 px-3 text-center whitespace-nowrap">
-            <button type="button" data-stock-card="${id}" title="Klik untuk lihat Kartu Stok" style="${stockBadgeStyle}" class="stock-indicator ${badge} cursor-pointer hover:ring-2 hover:ring-amber-400 transition">${stockLabelText} <i class="fa-solid fa-clock-rotate-left ml-1 text-[10px] opacity-75"></i></button>
+            <button type="button" data-stock-card="${id}" title="Lihat Kartu Stok" class="inv-stock-badge stock-indicator ${badge} cursor-pointer hover:ring-2 hover:ring-amber-400 transition">${stockLabelText} <i class="fa-solid fa-clock-rotate-left ml-1 text-[10px] opacity-75"></i></button>
           </td>
-          <td style="${profitStyle}" class="py-3 px-3 text-right tabular-nums whitespace-nowrap">${rp(profitVal)}</td>
+          <td class="py-3 px-3 text-right tabular-nums whitespace-nowrap ${profitClass}">${rp(profitVal)}</td>
           <td class="py-3 px-3 text-center whitespace-nowrap">
             <div class="inline-flex items-center gap-1">${quickMove}${editBtns}</div>
           </td>`;
         tbody.appendChild(row);
 
         const card = document.createElement("div");
-        card.className = "workspace-record";
+        card.className = "workspace-record inv-list-card";
         card.innerHTML = `
-          <div class="flex items-center gap-3">
+          <div class="inv-list-card-heading">
             <div class="flex flex-col items-center gap-1 shrink-0"><input type="checkbox" data-qr-select="${id}" ${selectedQrQty.has(item.id) ? "checked" : ""} aria-label="Pilih ${esc(item.name)} untuk cetak QR" class="h-4 w-4 rounded border-slate-300 cursor-pointer">${selectedQrQty.has(item.id) ? `<input type="number" min="1" max="50" value="${selectedQrQty.get(item.id)}" data-qr-qty="${id}" title="Jumlah label QR" class="w-11 px-1 py-0.5 text-[11px] font-extrabold text-center border border-blue-300 rounded-md bg-blue-50">` : ""}</div>
             ${productImageMarkup(item, "w-14 h-14 rounded-2xl border border-slate-200 shrink-0", 140)}
             <div class="min-w-0 flex-1">
               <p class="font-extrabold break-words leading-snug">${esc(item.name)}</p>
-              <p class="text-xs text-slate-500 mt-0.5"><span class="font-mono font-bold text-blue-800">${esc(item.code || "-")}</span> · ${esc(cat.label)} · ${status}</p>
+              <p class="inv-list-meta">${esc(item.code || "Tanpa SKU")} · ${esc(cat.label)}</p>
+              <div class="inv-list-badges">${catalogBadges}</div>
             </div>
-            <button type="button" data-stock-card="${id}" title="Lihat Kartu Stok" style="${stockBadgeStyle}" class="stock-indicator ${badge} shrink-0 cursor-pointer">${stockLabelText}</button>
+            <button type="button" data-stock-card="${id}" title="Lihat Kartu Stok" class="inv-stock-badge stock-indicator ${badge} inv-list-card-stock">${stockLabelText}</button>
           </div>
-          <div style="background:#0f172a;border:1px solid #1f2937" class="grid grid-cols-3 gap-2 p-2.5 rounded-xl text-xs text-center">
+          <div class="inv-list-prices">
             <div>Modal<br><strong class="tabular-nums">${rp(cost)}</strong></div>
-            <div>Jual<br><strong style="color:#10b981" class="tabular-nums">${rp(price)}</strong></div>
-            <div>Untung<br><strong style="${profitStyle}" class="tabular-nums">${rp(profitVal)}</strong></div>
+            <div>Jual<br><strong class="inv-list-price tabular-nums">${rp(price)}</strong></div>
+            <div>Untung<br><strong class="${profitClass} tabular-nums">${rp(profitVal)}</strong></div>
           </div>
           <div class="flex flex-wrap items-center gap-1.5">${quickMove}${editBtns}</div>`;
         cards.appendChild(card);
@@ -6533,7 +6539,7 @@
         showToast(`${item.name} masuk keranjang.`);
       });
       document.addEventListener("keydown", e => {
-        if (!isAdmin || activeWorkspace !== "kasir") return;
+        if (!isAdmin || document.getElementById("cashierWorkspace").hidden) return;
         if (document.querySelector("dialog[open]")) return;
         if (e.key === "F2") {
           e.preventDefault();

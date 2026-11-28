@@ -2371,45 +2371,6 @@
     }
 
 
-    /* === MODAL TAMBAH BARANG LEBAR 2 KOLOM (MUAT 1 LAYAR TANPA SCROLL DI DESKTOP/LAPTOP) === */
-    #invEntryCard {
-      width: min(96vw, 1160px) !important;
-      max-width: 1160px !important;
-      max-height: 94vh !important;
-    }
-    .inv-modal-2col {
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-      gap: 14px;
-      align-items: start;
-    }
-    @media (max-width: 900px) {
-      .inv-modal-2col {
-        grid-template-columns: 1fr;
-      }
-    }
-    #invEntryCard input[type="text"],
-    #invEntryCard input[type="number"],
-    #invEntryCard textarea {
-      font-size: 13.5px !important;
-    }
-
-
-    /* === TOMBOL SIMPAN BARANG & BUAT QR: NAVY + GOLD SERAGAM === */
-    body.sjs-admin #btnSaveInventory {
-      background: linear-gradient(135deg, #0F172A 0%, #142850 100%) !important;
-      border: 1.5px solid #F5B700 !important;
-      color: #FFFFFF !important;
-      font-weight: 800 !important;
-      border-radius: 12px !important;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, .24) !important;
-    }
-    body.sjs-admin #btnSaveInventory i { color: #F5B700 !important; }
-    body.sjs-admin #btnSaveInventory:hover {
-      background: #0F172A !important;
-      border-color: #FFD029 !important;
-    }
-
   </style>
   <style id="sjs-admin-dark-showroom">
     /* === TEMA FULL DARK PRO SHOWROOM UNTUK ADMIN POS & MODE PELANGGAN FULLSCREEN === */
@@ -4255,6 +4216,7 @@
       .sjs-waterfall-label { fill: var(--text); }
       .sjs-book-waterfall + .sjs-bep-summary { border-color: var(--line); }
   </style>
+  <link rel="stylesheet" href="./admin-catalog.css" media="screen">
 </head>
 <body class="antialiased min-h-screen flex flex-col">
 
@@ -5286,10 +5248,14 @@
         </div>
       </header>
 
-      <section id="inventoryCatalogPanel" class="rounded-2xl border border-slate-200 bg-white p-4">
+      <section id="inventoryCatalogPanel" class="rounded-2xl border p-4" aria-labelledby="inventoryCatalogTitle">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <div><h2 class="font-bold">Katalog Publik</h2><p id="inventoryCatalogStatus" class="text-sm text-slate-600" aria-live="polite"></p></div>
+          <div>
+            <h3 id="inventoryCatalogTitle" class="workspace-section-title">Katalog Publik</h3>
+            <p id="inventoryCatalogStatus" class="text-sm" aria-live="polite"></p>
+          </div>
           <div class="flex flex-wrap gap-2">
+            <a href="./" target="_blank" rel="noopener" class="shop-button shop-button-secondary"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Buka katalog</a>
             <button id="btnBatchPrintQr" type="button" class="shop-button shop-button-secondary" disabled><i class="fa-solid fa-qrcode" aria-hidden="true"></i> Cetak QR (<span id="batchQrCount">0</span>)</button>
             <button id="btnPreviewBatchQr" type="button" class="shop-button shop-button-secondary" disabled><i class="fa-solid fa-eye" aria-hidden="true"></i> Pratinjau QR</button>
             <button id="openReorderList" type="button" class="shop-button shop-button-secondary">Daftar belanja stok</button>
@@ -5536,13 +5502,13 @@
         </div>
       </dialog>
 
-      <dialog id="invEntryCard" class="workspace-dialog">
+      <dialog id="invEntryCard" class="workspace-dialog" aria-labelledby="inventoryEntryTitle">
         <div class="workspace-dialog-heading">
           <h2 id="inventoryEntryTitle">Tambah barang</h2>
           <form method="dialog"><button class="workspace-dialog-close" type="submit">Tutup</button></form>
         </div>
-        <p class="workspace-dialog-status" data-dialog-status role="status"></p>
-        <div class="p-3.5 sm:p-4 bg-slate-50/80">
+        <div class="inv-editor-body">
+          <p class="inv-editor-status" data-dialog-status role="status"></p>
           <input type="hidden" id="editInvId" value="">
           <datalist id="invSizeOptions">
             <option value="24 lbs"></option><option value="27 lbs"></option><option value="30 lbs"></option>
@@ -5557,136 +5523,122 @@
             <option value="Oranye"></option><option value="Ungu"></option><option value="Emas"></option>
           </datalist>
 
-          <div class="inv-modal-2col">
-            <div class="space-y-3 min-w-0">
+          <div class="inv-editor-grid">
+            <div class="inv-editor-column">
           <!-- SECTION 1: INFORMASI BARANG -->
-          <section class="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-2xs space-y-2.5">
-            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-2 pb-2 border-b border-slate-100">
-              <span class="w-5 h-5 rounded-md bg-slate-900 text-white inline-flex items-center justify-center text-[10px]">1</span>
-              <span>Informasi Barang</span>
-            </h3>
+          <section class="inv-editor-section">
+            <h3 class="inv-editor-section-title">Informasi barang</h3>
             <div>
-              <label for="invName" class="block text-sm font-bold text-slate-800 mb-1">Nama Barang <span class="text-rose-600">*</span></label>
-              <input type="text" id="invName" maxlength="160" placeholder="Contoh: Sepatu Futsal Ortuseight" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl font-bold placeholder:font-normal placeholder:text-slate-400">
-              <p id="invErrName" class="hidden text-[11px] font-bold text-red-600 mt-1">⚠ Nama barang wajib diisi.</p>
+              <label for="invName" class="inv-editor-label">Nama Barang <span class="inv-editor-error">*</span></label>
+              <input type="text" id="invName" aria-describedby="invErrName" maxlength="160" placeholder="Contoh: Sepatu Futsal Ortuseight" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl font-bold placeholder:font-normal placeholder:text-slate-400">
+              <p id="invErrName" class="hidden inv-editor-error">Nama barang wajib diisi.</p>
             </div>
-            <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3">
-              <div class="flex flex-wrap items-center justify-between gap-3">
-                <div class="flex-1 min-w-[200px]">
-                  <label for="invCode" class="block text-xs font-bold text-slate-700 mb-1">Kode Barang / QR</label>
+            <div class="inv-editor-code">
+              <div>
+                  <label for="invCode" class="inv-editor-label">Kode Barang / QR</label>
                   <input type="text" id="invCode" maxlength="80" placeholder="Otomatis" class="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white font-bold placeholder:font-normal placeholder:text-slate-400">
-                  <p class="text-[11px] text-slate-500 mt-1">Kosongkan untuk otomatis (mis. <strong id="invAutoCodeHint">SJS-001</strong>) — dipakai untuk QR label.</p>
+                  <p class="inv-editor-help">Kosongkan untuk otomatis (mis. <strong id="invAutoCodeHint">SJS-001</strong>) — dipakai untuk QR label.</p>
                 </div>
-                <div class="flex items-center gap-3 bg-white rounded-xl border border-slate-200 p-2 shrink-0">
+                <div class="inv-editor-qr">
                   <div id="invCodeQrPreview" class="w-16 h-16 flex items-center justify-center shrink-0" title="Pratinjau QR label"></div>
                   <div class="flex flex-col gap-1.5">
                     <div>
-                      <span id="invQrCodeText" class="block text-[11px] font-extrabold text-slate-900 tabular-nums leading-tight">SJS-001</span>
-                      <span class="block text-[10px] font-semibold text-slate-500">Label untuk barang utama</span>
+                      <span id="invQrCodeText" class="block font-bold inv-editor-qr-code">SJS-001</span>
+                      <span class="inv-editor-help">Label untuk barang utama</span>
                     </div>
-                    <button type="button" id="btnInvDownloadQr" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold"><i class="fa-solid fa-download mr-1" aria-hidden="true"></i>Unduh QR</button>
-                    <button type="button" id="btnInvPrintQr" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-[11px] font-bold"><i class="fa-solid fa-print mr-1" aria-hidden="true"></i>Cetak Label</button>
+                    <button type="button" id="btnInvDownloadQr" class="inv-editor-button"><i class="fa-solid fa-download mr-1" aria-hidden="true"></i>Unduh QR</button>
+                    <button type="button" id="btnInvPrintQr" class="inv-editor-button"><i class="fa-solid fa-print mr-1" aria-hidden="true"></i>Cetak Label</button>
                   </div>
                 </div>
-              </div>
             </div>
             <div>
-              <label for="invDescription" class="block text-sm font-bold text-slate-800 mb-1">Deskripsi untuk pelanggan</label>
+              <label for="invDescription" class="inv-editor-label">Deskripsi untuk pelanggan</label>
               <textarea id="invDescription" maxlength="400" rows="2" placeholder="Keterangan singkat produk yang tampil di katalog..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 placeholder:text-slate-400"></textarea>
             </div>
           </section>
 
           <!-- SECTION 2: MEDIA RINGKAS (PANEL PRATINJAU MUNCUL SAAT FOTO DIPILIH) -->
-          <section class="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-2xs space-y-2.5">
+          <section class="inv-editor-section">
             <input type="file" id="invImageFile" accept="image/jpeg,image/png,image/webp" class="sr-only">
-            <div class="flex items-center justify-between gap-3">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="w-5 h-5 rounded-md bg-slate-900 text-white inline-flex items-center justify-center text-[10px] font-extrabold shrink-0">2</span>
-                <div class="min-w-0">
-                  <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700 leading-tight">Media (Opsional)</h3>
-                  <p class="text-[11px] text-slate-500 truncate">Foto produk tampil di katalog online</p>
-                </div>
+            <div class="inv-editor-section-header">
+              <div>
+                <h3 class="inv-editor-section-title">Foto katalog</h3>
+                <p class="inv-editor-help">Foto ini tampil di katalog publik.</p>
               </div>
-              <label for="invImageFile" class="shrink-0 cursor-pointer px-3.5 py-2 rounded-xl bg-slate-50 hover:bg-slate-900 hover:text-white border border-slate-300 text-slate-800 text-xs font-bold transition inline-flex items-center gap-1.5">
+              <label for="invImageFile" class="inv-editor-button">
                 <i class="fa-solid fa-camera text-[11px]" aria-hidden="true"></i><span id="invPickPhotoText">Tambah Foto</span>
               </label>
             </div>
-            <div id="invImagePreviewWrap" class="hidden rounded-xl bg-slate-50 border border-slate-200 p-2 flex items-center justify-between gap-3">
+            <div id="invImagePreviewWrap" class="hidden inv-editor-photo">
               <div class="flex items-center gap-2.5 min-w-0">
                 <div id="invImagePreviewEmpty" class="hidden"></div>
                 <img id="invImagePreview" alt="Pratinjau foto produk" class="hidden w-14 h-14 object-contain bg-white rounded-lg border border-slate-200 shrink-0">
-                <span id="invImagePreviewLabel" class="block text-xs font-bold text-slate-800 truncate"></span>
+                <span id="invImagePreviewLabel" class="block text-sm font-bold break-words"></span>
               </div>
-              <button type="button" id="btnClearInvPhoto" class="shrink-0 px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-[11px] font-bold">Hapus</button>
+              <button type="button" id="btnClearInvPhoto" class="inv-editor-button inv-editor-button-danger">Hapus</button>
             </div>
           </section>
 
             </div>
-            <div class="space-y-3 min-w-0">
+            <div class="inv-editor-column">
           <!-- SECTION 3: INVENTORI & HARGA -->
-          <section class="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-2xs space-y-2.5">
-            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-2 pb-2 border-b border-slate-100">
-              <span class="w-5 h-5 rounded-md bg-slate-900 text-white inline-flex items-center justify-center text-[10px]">3</span>
-              <span>Inventori &amp; Harga</span>
-            </h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <section class="inv-editor-section">
+            <h3 class="inv-editor-section-title">Stok dan harga</h3>
+            <div class="inv-editor-fields">
               <div>
-                <label for="invSize" class="block text-xs font-bold text-slate-700 mb-1">Ukuran (jika ada)</label>
+                <label for="invSize" class="inv-editor-label">Ukuran (jika ada)</label>
                 <input type="text" id="invSize" list="invSizeOptions" maxlength="40" placeholder="Mis. 24 lbs, 41, L" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl placeholder:text-slate-400">
               </div>
               <div>
-                <label for="invColor" class="block text-xs font-bold text-slate-700 mb-1">Warna (jika ada)</label>
+                <label for="invColor" class="inv-editor-label">Warna (jika ada)</label>
                 <input type="text" id="invColor" list="invColorOptions" maxlength="60" placeholder="Mis. Hitam, Biru" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl placeholder:text-slate-400">
               </div>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-start">
+            <div class="inv-editor-fields inv-editor-pricing">
               <div>
-                <label for="invStock" class="block text-xs font-bold text-slate-700 mb-1">Stok awal (Pcs) <span class="text-rose-600">*</span></label>
-                <input type="text" inputmode="numeric" autocomplete="off" id="invStock" placeholder="Contoh: 10" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl font-extrabold tabular-nums placeholder:font-normal placeholder:text-slate-400">
-                <p class="text-[11px] text-slate-500 mt-1">Isi 0 jika belum ada stok</p>
-                <p id="invErrStock" class="hidden text-[11px] font-bold text-red-600 mt-1">⚠ Stok awal wajib diisi (minimal 0).</p>
+                <label for="invStock" class="inv-editor-label"><span id="invStockLabel">Stok awal (pcs)</span> <span class="inv-editor-error">*</span></label>
+                <input type="text" inputmode="numeric" autocomplete="off" id="invStock" aria-describedby="invStockHelp invErrStock" placeholder="Contoh: 10" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl font-extrabold tabular-nums placeholder:font-normal placeholder:text-slate-400">
+                <p id="invStockHelp" class="inv-editor-help">Isi 0 jika belum ada stok.</p>
+                <p id="invErrStock" class="hidden inv-editor-error">Stok wajib diisi dengan angka 0 atau lebih.</p>
               </div>
               <div>
-                <label for="invCost" class="block text-xs font-bold text-slate-700 mb-1">Harga modal (Rp)</label>
+                <label for="invCost" class="inv-editor-label">Harga modal (Rp)</label>
                 <input type="text" inputmode="numeric" autocomplete="off" id="invCost" placeholder="Contoh: 180.000" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl font-bold tabular-nums placeholder:font-normal placeholder:text-slate-400">
-                <p class="text-[11px] text-slate-500 mt-1">Hanya untuk pembukuan, tidak tampil ke pelanggan</p>
+                <p class="inv-editor-help">Hanya untuk pembukuan, tidak tampil ke pelanggan</p>
               </div>
               <div>
-                <label for="invPrice" class="block text-xs font-bold text-slate-700 mb-1">Harga jual (Rp) <span class="text-rose-600">*</span></label>
-                <input type="text" inputmode="numeric" autocomplete="off" id="invPrice" placeholder="Contoh: 235.000" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl font-extrabold tabular-nums placeholder:font-normal placeholder:text-slate-400">
-                <p id="invErrPrice" class="hidden text-[11px] font-bold text-red-600 mt-1">⚠ Harga jual wajib diisi.</p>
+                <label for="invPrice" class="inv-editor-label">Harga jual (Rp) <span class="inv-editor-error">*</span></label>
+                <input type="text" inputmode="numeric" autocomplete="off" id="invPrice" aria-describedby="invErrPrice" placeholder="Contoh: 235.000" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl font-extrabold tabular-nums placeholder:font-normal placeholder:text-slate-400">
+                <p id="invErrPrice" class="hidden inv-editor-error">Harga jual wajib diisi.</p>
               </div>
             </div>
-            <div id="invProfitPreview" class="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-600">Laba per unit: — (isi harga modal &amp; harga jual)</div>
+            <div id="invProfitPreview" class="rounded-xl px-3.5 py-2 text-xs font-semibold">Laba per unit: — (isi harga modal &amp; harga jual)</div>
           </section>
 
           <!-- SECTION 4: VARIAN TAMBAHAN -->
-          <section id="invVariantsSection" class="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-2xs space-y-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
-              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-2">
-                <span class="w-5 h-5 rounded-md bg-slate-900 text-white inline-flex items-center justify-center text-[10px]">4</span>
-                <span>Varian Tambahan (Opsional)</span>
-              </h3>
-              <span id="invVariantTotalBadge" class="px-2.5 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-slate-700 text-[11px] font-bold">Utama saja</span>
+          <section id="invVariantsSection" class="inv-editor-section">
+            <div class="inv-editor-section-header">
+              <h3 class="inv-editor-section-title">Varian tambahan</h3>
+              <span id="invVariantTotalBadge" class="inv-publication-badge">Utama saja</span>
             </div>
-            <p class="text-[11px] text-slate-500">Stok awal di atas berlaku khusus untuk barang utama. Tiap varian di bawah punya stok &amp; kode QR otomatis sendiri (mis. <strong id="invVariantExampleCode">SJS-001-A</strong>) tanpa membagi stok utama.</p>
+            <p class="inv-editor-help">Setiap varian punya stok dan kode QR sendiri, misalnya <strong id="invVariantExampleCode">SJS-001-A</strong>.</p>
             <div id="invVariantsList" class="space-y-2.5"></div>
             <div class="pt-0.5">
-              <button type="button" id="btnAddInvVariant" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">+ Tambah Varian</button>
+              <button type="button" id="btnAddInvVariant" class="inv-editor-button">+ Tambah Varian</button>
             </div>
           </section>
             </div>
           </div>
         </div>
-        <div id="invEntryFooter" class="sticky bottom-0 z-10 bg-white border-t border-slate-200 px-5 py-3 flex flex-wrap items-center justify-end gap-3">
+        <div id="invEntryFooter" class="inv-editor-footer">
           <button type="button" id="btnCancelInvEdit" class="hidden shop-button shop-button-secondary">Batal ubah</button>
           <button type="button" id="btnSaveInventory" class="shop-button shop-button-primary"><i class="fa-solid fa-floppy-disk"></i><span id="btnSaveInvText">Simpan barang &amp; buat QR</span></button>
         </div>
       </dialog>
 
-      <section class="bg-white rounded-3xl border border-slate-200 overflow-hidden">
-        <div class="px-5 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
-          <div><h3 class="workspace-section-title">Daftar stok</h3><p id="inventoryResultCount" class="text-xs text-slate-500 mt-1" aria-live="polite"></p></div>
+      <section id="inventoryListPanel" class="bg-white rounded-3xl border border-slate-200">
+        <div class="inv-list-toolbar">
+          <div><h3 class="workspace-section-title">Daftar produk</h3><p id="inventoryResultCount" class="text-xs text-slate-500 mt-1" aria-live="polite"></p></div>
           <div class="flex flex-wrap items-center gap-3">
             <label class="relative w-full sm:w-64">
               <span class="sr-only">Cari stok</span>
@@ -6017,6 +5969,6 @@
     </form>
   </section>
 
-  <script type="module" src="./admin.js?v=20261128-13"></script>
+  <script type="module" src="./admin.js?v=20261129-1"></script>
 </body>
 </html>
