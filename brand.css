@@ -1,9 +1,9 @@
 :root {
-  --paper: #f5f4f0;
-  --ink: #181818;
-  --muted: #57544f;
-  --line: #d9d6cf;
-  --red: #c62828;
+  --paper: var(--sj-light-bg, #F8FAFC);
+  --ink: var(--sj-text-dark, #0F172A);
+  --muted: var(--sj-text-muted, #64748B);
+  --line: var(--sj-light-border, #E2E8F0);
+  --primary: var(--sj-blue, #1D4ED8);
   --sjs-navy: var(--ink);
 }
 html body, html body.sjs-admin { background: var(--paper) !important; color: var(--ink); }
@@ -24,7 +24,7 @@ html body, html body.sjs-admin { background: var(--paper) !important; color: var
 body.sjs-admin .shop-brand p { color: var(--muted) !important; }
 .shop-links { background: transparent; }
 .shop-links a { color: var(--ink); }
-.shop-links a:hover, .shop-links a:focus-visible { background: white; color: var(--red); }
+.shop-links a:hover, .shop-links a:focus-visible { background: white; color: var(--primary); }
 .shop-hero, #viewCatalog .shop-hero {
   display: flex; align-items: center; min-height: clamp(285px, 30vw, 465px);
   padding: clamp(1.5rem, 4vw, 4rem); border: 0; border-radius: 0; box-shadow: none;
@@ -37,12 +37,12 @@ body.sjs-admin .shop-brand p { color: var(--muted) !important; }
 .shop-hero h2 { color: #fff; font: 800 clamp(2.75rem, 5.7vw, 5.75rem)/.98 system-ui,sans-serif; text-transform: none; letter-spacing: -.055em; }
 .shop-button-accent, .shop-button-primary, .btn-cat, .shop-header .shop-owner-button,
 body.sjs-admin #btnSaveInventory, body.sjs-admin #btnSaveTx:not(:disabled):not(.is-disabled) {
-  background: var(--red) !important; border: 1px solid var(--red) !important;
+  background: var(--primary) !important; border: 1px solid var(--primary) !important;
   color: white !important; box-shadow: none !important;
 }
 .shop-hero .shop-button-accent { padding: .85rem 1.4rem; border-radius: .3rem !important; }
 .shop-button-secondary, .back-link, .catalog-card-meta, .meta, .senar-service-note, .senar-note {
-  color: var(--ink); border-color: var(--line); background: #efede8;
+  color: var(--ink); border-color: var(--line); background: var(--paper);
 }
 .shop-button-secondary { border: 1px solid var(--line) !important; }
 .catalog-card, .howto-card, .quick-cat-btn, .catalog-toolbar, .fun-highlight-pill, .shop-location, .product-page .card, .privacy-page .card {
@@ -53,9 +53,10 @@ body.sjs-admin #btnSaveInventory, body.sjs-admin #btnSaveTx:not(:disabled):not(.
   background: var(--ink); color: white; border-color: var(--ink) !important;
 }
 .quick-cat-btn.is-active :is(i,span) { color: white; }
-.quick-cat-btn i, .howto-icon-badge, .fun-highlight-icon.is-blue { color: var(--red); }
+.quick-cat-btn i, .howto-icon-badge, .fun-highlight-icon.is-blue { color: var(--primary); }
 .quick-cat-thumb { border: 0; background: var(--paper); }
-.catalog-card-photo-wrap, .catalog-card-photo, .product-page .photo-box { background: #101010 !important; }
+.catalog-card-photo-wrap, .catalog-card-photo { background: #101010 !important; }
+.product-page .photo-box { background: var(--sj-light-studio) !important; }
 .catalog-card-photo-wrap { padding: 0; }
 .catalog-card-photo { border-radius: 0; }
 .catalog-card-price, .product-page .price {
@@ -64,7 +65,8 @@ body.sjs-admin #btnSaveInventory, body.sjs-admin #btnSaveTx:not(:disabled):not(.
 .catalog-heading h2, .shop-location h2 { color: var(--ink); text-transform: none; }
 .privacy-page .brand { display: inline-flex; align-items: center; gap: .75rem; }
 .privacy-page h1, .privacy-page h2 { color: var(--ink); }
-.privacy-page a, .product-page .back-link { color: #a52323; }
+.privacy-page a, .product-page .back-link { color: var(--primary); }
+.product-page .btn-cat:hover { background: var(--sj-blue-dark) !important; }
 .privacy-page main .meta { background: transparent; }
 body.sjs-admin #mainNavigation:not([hidden]) { background: var(--ink) !important; border-color: var(--line) !important; }
 body.sjs-admin .shop-header :is(.shop-status,.shop-date,.tablet-toggle-btn,#shopHeaderTrigger) {
