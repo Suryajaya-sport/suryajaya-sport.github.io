@@ -4215,6 +4215,70 @@
         outline-offset: 2px;
       }
 
+
+      /* Legenda perbandingan dan grafik harian. */
+      body.sjs-admin .sjs-ratio-legend { color: var(--muted); }
+      body.sjs-admin .sjs-ratio-legend strong { color: var(--text); }
+      body.sjs-admin .sjs-status.is-neutral {
+        background-color: #27354a;
+        border-color: #485975;
+        color: #e2e8f0;
+      }
+      body.sjs-admin .sjs-status.is-danger {
+        background-color: #482330;
+        border-color: #925064;
+        color: #ffc0ce;
+      }
+      body.sjs-admin #booksHealthBadge .sjs-status.is-good { border-color: #317a63; }
+      body.sjs-admin #booksHealthBadge .sjs-status.is-warning { border-color: #90682b; }
+
+      .sjs-daily-chart {
+        min-width: 0;
+        --daily-omzet: #86bcff;
+        --daily-laba: #ffcf58;
+      }
+      .sjs-chart-card:has(> .sjs-daily-chart) { min-width: 0; }
+      .sjs-daily-legend {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: .45rem 1.15rem;
+        color: var(--text);
+        font-size: .8rem;
+        font-weight: 700;
+      }
+      .sjs-daily-legend span {
+        display: inline-flex;
+        align-items: center;
+        gap: .4rem;
+      }
+      .sjs-daily-key { width: 1.1rem; border-top: 3px solid var(--daily-omzet); }
+      .sjs-daily-key.is-profit { border-top: 3px dashed var(--daily-laba); }
+      .sjs-daily-active { color: var(--muted); }
+      .sjs-daily-scroll { overflow-x: auto; }
+      .sjs-daily-scroll:focus-visible, .sjs-daily-details summary:focus-visible {
+        outline: 2px solid var(--daily-omzet);
+        outline-offset: -2px;
+      }
+      .sjs-daily-scroll svg { display: block; max-width: none; }
+      .sjs-daily-scroll text { fill: var(--muted); font-size: 12px; font-weight: 700; }
+      .sjs-daily-grid { stroke: #34445e; stroke-dasharray: 4 5; }
+      .sjs-daily-zero { stroke: #7585a0; }
+      .sjs-daily-line { fill: none; stroke: var(--daily-omzet); stroke-width: 2.5; stroke-linejoin: round; }
+      .sjs-daily-line.is-profit { stroke: var(--daily-laba); stroke-dasharray: 6 4; }
+      .sjs-daily-point { fill: var(--card); stroke: var(--daily-omzet); stroke-width: 1.7; }
+      .sjs-daily-point.is-profit { fill: var(--daily-laba); stroke: var(--card); stroke-width: 1; }
+      .sjs-daily-details { color: var(--text); font-size: .8rem; }
+      .sjs-daily-details summary { cursor: pointer; padding: .45rem .1rem; color: var(--daily-omzet); font-weight: 800; }
+      .sjs-daily-details table { width: 100%; min-width: 16rem; font-variant-numeric: tabular-nums; }
+      .sjs-daily-details th, .sjs-daily-details td {
+        border-bottom: 1px solid var(--line);
+        padding: .5rem;
+        text-align: right;
+        white-space: nowrap;
+      }
+      .sjs-daily-details th:first-child { text-align: left; }
+      .sjs-daily-details tr > :last-child { color: var(--daily-laba); }
   </style>
 </head>
 <body class="antialiased min-h-screen flex flex-col">
@@ -4459,15 +4523,15 @@
         <div class="sjs-chart-card lg:col-span-3">
           <div class="sjs-chart-head">
             <div class="sjs-chart-title-wrap">
-              <span class="sjs-chart-badge-icon is-blue"><i class="fa-solid fa-chart-column" aria-hidden="true"></i></span>
+              <span class="sjs-chart-badge-icon is-blue"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></span>
               <div>
                 <h3 class="workspace-section-title">Omzet &amp; Laba Harian</h3>
-                <p class="sjs-chart-sub">Biru = Omzet harian · Kuning = Laba penjualan</p>
+                <p class="sjs-chart-sub">Omzet dan laba penjualan per tanggal</p>
               </div>
             </div>
             <span id="repBadgeDaily" class="sjs-chart-pill">Bulan ini</span>
           </div>
-          <div id="repDailyBarsWrap" class="w-full min-h-[210px] overflow-x-auto"></div>
+          <div id="repDailyChartWrap" class="sjs-daily-chart w-full"></div>
         </div>
 
         <div class="sjs-chart-card lg:col-span-2">
@@ -4628,15 +4692,15 @@
           <div class="sjs-chart-card lg:col-span-2">
             <div class="sjs-chart-head">
               <div class="sjs-chart-title-wrap">
-                <span class="sjs-chart-badge-icon is-blue"><i class="fa-solid fa-chart-column" aria-hidden="true"></i></span>
+                <span class="sjs-chart-badge-icon is-blue"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></span>
                 <div>
                   <h3 class="workspace-section-title">Omzet &amp; Laba Harian</h3>
-                  <p class="sjs-chart-sub">Biru = Omzet harian · Kuning = Laba penjualan</p>
+                  <p class="sjs-chart-sub">Omzet dan laba penjualan per tanggal</p>
                 </div>
               </div>
               <span id="badgeBookOmzetLaba" class="sjs-chart-pill">Bulan ini</span>
             </div>
-            <div id="svgBookDailyWrap" class="w-full min-h-[210px] overflow-x-auto"></div>
+            <div id="svgBookDailyWrap" class="sjs-daily-chart w-full"></div>
           </div>
 
           <!-- BARIS 3 KANAN (1 KOLOM): Komposisi Metode Pembayaran -->
@@ -5215,7 +5279,7 @@
         <section class="bg-white rounded-3xl border border-slate-200 overflow-hidden">
           <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
             <h2 class="font-extrabold text-base flex items-center gap-2"><i class="fa-solid fa-list-check text-blue-700"></i><span>Catatan Barang Terjual</span></h2>
-            <span id="recordCountBadge" class="text-xs bg-blue-100 text-blue-950 font-extrabold px-3 py-1 rounded-full">0 Transaksi</span>
+            <span id="recordCountBadge" class="text-xs sjs-status font-extrabold px-3 py-1 rounded-full">0 Transaksi</span>
           </div>
           <div id="transactionMobileList" class="xl:hidden grid grid-cols-1 lg:grid-cols-2 gap-3.5 p-3.5 bg-slate-50/70"></div>
           <div class="hidden xl:block overflow-x-auto">
@@ -5997,6 +6061,6 @@
     </form>
   </section>
 
-  <script type="module" src="./admin.js?v=20261128-10"></script>
+  <script type="module" src="./admin.js?v=20261128-11"></script>
 </body>
 </html>

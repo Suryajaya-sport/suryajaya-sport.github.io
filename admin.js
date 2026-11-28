@@ -3394,63 +3394,86 @@
       </svg>`;
     }
 
-    function buildSvgBarPairChart(items, dark = false) {
-      const active = (items || []).filter(i => (Number(i.v1 || 0) > 0 || Number(i.v2 || 0) > 0));
+    function buildDailySalesChart(items) {
+      const days = items.map(({ label, v1, v2 }) => ({
+        label,
+        omzet: Number(v1) || 0,
+        laba: Number(v2) || 0
+      }));
+      const active = days.filter(day => day.omzet !== 0 || day.laba !== 0);
       if (!active.length) {
         return `<p class="text-sm text-center py-10 text-slate-500">Belum ada transaksi penjualan pada bulan ini.</p>`;
       }
-      const maxVal = Math.max(100000, ...active.map(i => Math.max(Number(i.v1 || 0), Number(i.v2 || 0))));
-      const colW = active.length <= 8 ? 78 : active.length <= 15 ? 58 : 48;
-      const padL = 56, padR = 20, padT = 34, padB = 34;
-      const W = Math.max(540, padL + padR + active.length * colW);
-      const H = 236;
-      const plotW = W - padL - padR;
-      const plotH = H - padT - padB;
-      const step = plotW / active.length;
-      const barW = Math.max(12, Math.min(20, step * 0.30));
-      const trackW = barW * 2 + 8;
 
-      let peakIdx = 0;
-      active.forEach((it, idx) => {
-        if ((it.v1 || 0) > (active[peakIdx].v1 || 0)) peakIdx = idx;
-      });
+      const visible = days.slice(days.indexOf(active[0]), days.indexOf(active[active.length - 1]) + 1);
+      const values = visible.flatMap(day => [day.omzet, day.laba]);
+      const low = Math.min(0, ...values);
+      const high = Math.max(0, ...values);
+      const roughStep = (high - low) / 4;
+      const magnitude = 10 ** Math.floor(Math.log10(roughStep));
+      const tickStep = [1, 2, 2.5, 5, 10].find(n => n * magnitude >= roughStep) * magnitude;
+      const firstTick = Math.floor(low / tickStep);
+      const lastTick = Math.ceil(high / tickStep);
+      const min = firstTick * tickStep;
+      const max = lastTick * tickStep;
 
-      const grids = [0, 0.25, 0.5, 0.75, 1].map(f => {
-        const y = (padT + plotH * (1 - f)).toFixed(1);
-        const lbl = shortRpTick(maxVal * f);
-        return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="3 3"/>
-                <text x="${padL - 8}" y="${Number(y) + 3.5}" text-anchor="end" fill="#64748b" font-size="10" font-weight="700">${esc(lbl)}</text>`;
+      const padLeft = 72, padRight = 24, padTop = 16, padBottom = 33;
+      const width = Math.max(540, padLeft + padRight + (visible.length - 1) * 32);
+      const height = 222;
+      const plotWidth = width - padLeft - padRight;
+      const plotHeight = height - padTop - padBottom;
+      const xAt = idx => padLeft + plotWidth * (visible.length === 1 ? 0.5 : idx / (visible.length - 1));
+      const yAt = value => padTop + (max - value) / (max - min) * plotHeight;
+      const formatAxis = value => value < 0 ? `−${shortRpTick(-value)}` : shortRpTick(value);
+
+      const grid = Array.from({ length: lastTick - firstTick + 1 }, (_, idx) => {
+        const value = (firstTick + idx) * tickStep;
+        const y = yAt(value);
+        return `<line class="${value === 0 ? "sjs-daily-zero" : "sjs-daily-grid"}" x1="${padLeft}" x2="${width - padRight}" y1="${y}" y2="${y}"/>
+                <text x="${padLeft - 10}" y="${y + 4}" text-anchor="end">${esc(formatAxis(value))}</text>`;
       }).join("");
 
-      const bars = active.map((it, idx) => {
-        const cx = padL + idx * step + step / 2;
-        const isPeak = idx === peakIdx;
-        const v1 = Math.max(0, Number(it.v1 || 0));
-        const v2 = Math.max(0, Number(it.v2 || 0));
-        const h1 = Math.max(v1 > 0 ? 6 : 0, (v1 / maxVal) * plotH);
-        const h2 = Math.max(v2 > 0 ? 6 : 0, (v2 / maxVal) * plotH);
-        const y1 = padT + plotH - h1;
-        const y2 = padT + plotH - h2;
-        const tip = `Tanggal ${it.label}: Omzet ${rp(v1)} · Laba ${rp(v2)}`;
-        const valBadge = isPeak
-          ? `<rect x="${(cx - 32).toFixed(1)}" y="${Math.max(4, y1 - 24).toFixed(1)}" width="64" height="19" rx="6" fill="#0f2557"/><text x="${cx.toFixed(1)}" y="${Math.max(16.5, y1 - 11.5).toFixed(1)}" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800">${esc(shortRpTick(v1))}</text>`
-          : `<text x="${cx.toFixed(1)}" y="${Math.max(14, y1 - 7).toFixed(1)}" text-anchor="middle" fill="#334155" font-size="9.5" font-weight="800">${esc(shortRpTick(v1))}</text>`;
+      const series = [
+        { key: "omzet", label: "Omzet", style: "is-revenue" },
+        { key: "laba", label: "Laba penjualan", style: "is-profit" }
+      ];
+      const lines = series.map(({ key, style }) => {
+        const points = visible.map((day, idx) => `${xAt(idx)},${yAt(day[key])}`).join(" ");
+        return `<polyline class="sjs-daily-line ${style}" points="${points}"/>`;
+      }).join("");
+      const markers = visible.map((day, idx) => {
+        const x = xAt(idx);
+        const revenueY = yAt(day.omzet);
+        const profitY = yAt(day.laba);
+        const tip = `Tanggal ${day.label} · Omzet ${rp(day.omzet)} · Laba penjualan ${rp(day.laba)}`;
         return `<g>
           <title>${esc(tip)}</title>
-          <rect x="${(cx - trackW / 2).toFixed(1)}" y="${padT}" width="${trackW.toFixed(1)}" height="${plotH}" rx="8" fill="#f1f5f9"/>
-          <rect x="${(cx - barW - 2).toFixed(1)}" y="${y1.toFixed(1)}" width="${barW.toFixed(1)}" height="${h1.toFixed(1)}" rx="5" fill="${isPeak ? "#14264D" : "#2F6BFF"}"/>
-          <rect x="${(cx + 2).toFixed(1)}" y="${y2.toFixed(1)}" width="${barW.toFixed(1)}" height="${h2.toFixed(1)}" rx="5" fill="#F5B700"/>
-          ${valBadge}
-          <text x="${cx.toFixed(1)}" y="${H - 11}" text-anchor="middle" fill="${isPeak ? "#0f2557" : "#475569"}" font-size="10.5" font-weight="${isPeak ? "900" : "700"}">Tgl ${esc(it.label)}</text>
+          <rect x="${x - 14}" y="${padTop}" width="28" height="${plotHeight}" fill="transparent"/>
+          <circle class="sjs-daily-point is-revenue" cx="${x}" cy="${revenueY}" r="6"/>
+          <rect class="sjs-daily-point is-profit" x="${x - 3}" y="${profitY - 3}" width="6" height="6" rx="1"/>
+          <text x="${x}" y="${height - 9}" text-anchor="middle">${esc(day.label)}</text>
         </g>`;
       }).join("");
+      const rows = visible.map(day => `<tr><th scope="row">${esc(day.label)}</th><td>${esc(rp(day.omzet))}</td><td>${esc(rp(day.laba))}</td></tr>`).join("");
 
-      return `<div class="flex flex-wrap items-center gap-4 text-xs font-bold text-slate-600 pb-2">
-        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#1d4ed8] inline-block"></span>Omzet Harian</span>
-        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#eab308] inline-block"></span>Laba Penjualan</span>
-        <span class="text-slate-400 font-semibold">(${active.length} hari aktif)</span>
+      return `<div class="sjs-daily-legend">
+        ${series.map(({ label, style }) => `<span><i class="sjs-daily-key ${style}" aria-hidden="true"></i>${label}</span>`).join("")}
+        <span class="sjs-daily-active">${active.length} hari aktif</span>
       </div>
-      <div class="w-full overflow-x-auto"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="max-w-full h-auto" style="min-width:${Math.min(W, 520)}px">${grids}${bars}</svg></div>`;
+      <div class="sjs-daily-scroll" tabindex="0" role="region" aria-label="Grafik omzet dan laba harian, dapat digulir">
+        <svg viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="Diagram garis omzet dan laba penjualan per tanggal">
+          ${grid}${lines}${markers}
+        </svg>
+      </div>
+      <details class="sjs-daily-details">
+        <summary>Lihat angka per tanggal</summary>
+        <div class="sjs-daily-scroll">
+          <table>
+            <thead><tr><th scope="col">Tanggal</th><th scope="col">Omzet</th><th scope="col">Laba penjualan</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      </details>`;
     }
 
     function buildSvgAreaTrend(points) {
@@ -4487,7 +4510,7 @@
       const badgeOL = document.getElementById("badgeBookOmzetLaba");
       if (badgeOL) badgeOL.textContent = `${month} · ${rp(dailyItems.reduce((a, b) => a + b.v1, 0))}`;
       const dailyWrap = document.getElementById("svgBookDailyWrap");
-      if (dailyWrap) dailyWrap.innerHTML = buildSvgBarPairChart(dailyItems, false);
+      if (dailyWrap) dailyWrap.innerHTML = buildDailySalesChart(dailyItems);
 
       // Baris 4 Kiri: Pengeluaran Operasional (mengurangi laba bersih) terpisah dari Belanja Restok (aset stok)
       const expGroups = new Map();
@@ -4786,8 +4809,8 @@
       });
       const bd = document.getElementById("repBadgeDaily");
       if (bd) bd.textContent = `${month} · ${rp(dailyItems.reduce((a, b) => a + b.v1, 0))}`;
-      const dbW = document.getElementById("repDailyBarsWrap");
-      if (dbW) dbW.innerHTML = buildSvgBarPairChart(dailyItems, false);
+      const dbW = document.getElementById("repDailyChartWrap");
+      if (dbW) dbW.innerHTML = buildDailySalesChart(dailyItems);
 
       // Stock Category & Health
       const active = activeInventory();
@@ -4893,12 +4916,12 @@
       if (healthEl) {
         const grossPct = revenue > 0 ? Math.round((gross / revenue) * 100) : 0;
         const netPct = revenue > 0 ? Math.round((profit / revenue) * 100) : 0;
-        let statusDot = "⚪", statusLabel = "Belum Ada Penjualan", badgeCls = "bg-slate-100 text-slate-700 border-slate-300";
+        let statusDot = "⚪", statusLabel = "Belum Ada Penjualan", badgeCls = "sjs-status is-neutral";
         if (revenue > 0) {
-          if (profit < 0 || netPct < 0) { statusDot = "🔴"; statusLabel = "Rugi"; badgeCls = "bg-rose-100 text-rose-800 border-rose-300"; }
-          else if (netPct > 20) { statusDot = "🟢"; statusLabel = "Sangat Sehat"; badgeCls = "bg-emerald-100 text-emerald-800 border-emerald-300"; }
-          else if (netPct >= 10) { statusDot = "🟡"; statusLabel = "Cukup Sehat"; badgeCls = "bg-amber-100 text-amber-800 border-amber-300"; }
-          else { statusDot = "🟠"; statusLabel = "Perlu Perhatian"; badgeCls = "bg-orange-100 text-orange-800 border-orange-300"; }
+          if (profit < 0 || netPct < 0) { statusDot = "🔴"; statusLabel = "Rugi"; badgeCls = "sjs-status is-danger"; }
+          else if (netPct > 20) { statusDot = "🟢"; statusLabel = "Sangat Sehat"; badgeCls = "sjs-status is-good"; }
+          else if (netPct >= 10) { statusDot = "🟡"; statusLabel = "Cukup Sehat"; badgeCls = "sjs-status is-warning"; }
+          else { statusDot = "🟠"; statusLabel = "Perlu Perhatian"; badgeCls = "sjs-status is-warning"; }
         }
         const zeroExpNote = revenue > 0 && spending === 0
           ? `<span style="background:rgba(251,146,60,0.16);border:1px solid rgba(251,146,60,0.55);color:#FB923C" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-extrabold">⚠ Belum ada pengeluaran operasional tercatat, laba bersih belum akurat</span>`
