@@ -1,0 +1,34 @@
+:root {
+  --sj-navy: #0F172A;
+  --sj-charcoal: #141416;
+  --sj-blue: #1D4ED8;
+  --sj-blue-dark: #1E40AF;
+  --sj-gold: #D4AF37;
+  --sj-gold-bright: #EAB308;
+
+  --sj-light-bg: #F8FAFC;
+  --sj-light-surface: #FFFFFF;
+  --sj-light-studio: #F3F4F6;
+  --sj-light-border: #E2E8F0;
+  --sj-text-dark: #0F172A;
+  --sj-text-muted: #64748B;
+
+  --sj-dark-bg: #0B1120;
+  --sj-dark-card: #1E293B;
+  --sj-dark-border: #334155;
+  --sj-text-light: #F8FAFC;
+  --sj-text-dim: #94A3B8;
+
+  --sj-success: #10B981;
+  --sj-danger: #EF4444;
+  --sj-warning: #F59E0B;
+}
+
+@media screen {
+  :root {
+    /* Teks status di permukaan terang perlu lebih gelap dari warna aksennya. */
+    --sj-success-ink: color-mix(in srgb, var(--sj-success) 50%, var(--sj-navy));
+    --sj-danger-ink: color-mix(in srgb, var(--sj-danger) 60%, var(--sj-navy));
+    --sj-warning-ink: color-mix(in srgb, var(--sj-warning) 55%, var(--sj-navy));
+  }
+}
