@@ -7,6 +7,7 @@
   --sjs-navy: var(--ink);
 }
 html body, html body.sjs-admin { background: var(--paper) !important; color: var(--ink); }
+html body.product-page { background: var(--sj-storefront-bg) !important; }
 .shop-header, body.sjs-admin .shop-header, .product-page .hdr, .privacy-page header {
   background: var(--paper) !important;
   color: var(--ink);
@@ -56,7 +57,7 @@ body.sjs-admin #btnSaveInventory, body.sjs-admin #btnSaveTx:not(:disabled):not(.
 .quick-cat-btn i, .howto-icon-badge, .fun-highlight-icon.is-blue { color: var(--primary); }
 .quick-cat-thumb { border: 0; background: var(--paper); }
 .catalog-card-photo-wrap, .catalog-card-photo { background: #101010 !important; }
-.product-page .photo-box { background: var(--sj-light-studio) !important; }
+.product-page .photo-box { background: var(--sj-dark-card) !important; }
 .catalog-card-photo-wrap { padding: 0; }
 .catalog-card-photo { border-radius: 0; }
 .catalog-card-price, .product-page .price {
