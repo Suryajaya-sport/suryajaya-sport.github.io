@@ -3402,14 +3402,14 @@
       }));
       const active = days.filter(day => day.omzet !== 0 || day.laba !== 0);
       if (!active.length) {
-        return `<p class="text-sm text-center py-10 text-slate-500">Belum ada transaksi penjualan pada bulan ini.</p>`;
+        return { markup: `<p class="text-sm text-center py-10 text-slate-500">Belum ada transaksi penjualan pada bulan ini.</p>` };
       }
 
       const visible = days.slice(days.indexOf(active[0]), days.indexOf(active[active.length - 1]) + 1);
       const values = visible.flatMap(day => [day.omzet, day.laba]);
       const low = Math.min(0, ...values);
       const high = Math.max(0, ...values);
-      const roughStep = (high - low) / 4;
+      const roughStep = Math.max(1, (high - low) / 5);
       const magnitude = 10 ** Math.floor(Math.log10(roughStep));
       const tickStep = [1, 2, 2.5, 5, 10].find(n => n * magnitude >= roughStep) * magnitude;
       const firstTick = Math.floor(low / tickStep);
@@ -3418,52 +3418,56 @@
       const max = lastTick * tickStep;
 
       const padLeft = 72, padRight = 24, padTop = 16, padBottom = 33;
-      const width = Math.max(540, padLeft + padRight + (visible.length - 1) * 32);
-      const height = 222;
-      const plotWidth = width - padLeft - padRight;
-      const plotHeight = height - padTop - padBottom;
-      const xAt = idx => padLeft + plotWidth * (visible.length === 1 ? 0.5 : idx / (visible.length - 1));
-      const yAt = value => padTop + (max - value) / (max - min) * plotHeight;
-      const formatAxis = value => value < 0 ? `−${shortRpTick(-value)}` : shortRpTick(value);
-
-      const grid = Array.from({ length: lastTick - firstTick + 1 }, (_, idx) => {
-        const value = (firstTick + idx) * tickStep;
-        const y = yAt(value);
-        return `<line class="${value === 0 ? "sjs-daily-zero" : "sjs-daily-grid"}" x1="${padLeft}" x2="${width - padRight}" y1="${y}" y2="${y}"/>
-                <text x="${padLeft - 10}" y="${y + 4}" text-anchor="end">${esc(formatAxis(value))}</text>`;
-      }).join("");
-
+      const minWidth = Math.max(340, padLeft + padRight + (visible.length - 1) * 32);
       const series = [
         { key: "omzet", label: "Omzet", style: "is-revenue" },
         { key: "laba", label: "Laba penjualan", style: "is-profit" }
       ];
-      const lines = series.map(({ key, style }) => {
-        const points = visible.map((day, idx) => `${xAt(idx)},${yAt(day[key])}`).join(" ");
-        return `<polyline class="sjs-daily-line ${style}" points="${points}"/>`;
-      }).join("");
-      const markers = visible.map((day, idx) => {
-        const x = xAt(idx);
-        const revenueY = yAt(day.omzet);
-        const profitY = yAt(day.laba);
-        const tip = `Tanggal ${day.label} · Omzet ${rp(day.omzet)} · Laba penjualan ${rp(day.laba)}`;
-        return `<g>
-          <title>${esc(tip)}</title>
-          <rect x="${x - 14}" y="${padTop}" width="28" height="${plotHeight}" fill="transparent"/>
-          <circle class="sjs-daily-point is-revenue" cx="${x}" cy="${revenueY}" r="6"/>
-          <rect class="sjs-daily-point is-profit" x="${x - 3}" y="${profitY - 3}" width="6" height="6" rx="1"/>
-          <text x="${x}" y="${height - 9}" text-anchor="middle">${esc(day.label)}</text>
-        </g>`;
-      }).join("");
+
+      const drawPlot = width => {
+        const height = 246;
+        const plotWidth = width - padLeft - padRight;
+        const plotHeight = height - padTop - padBottom;
+        const xAt = idx => padLeft + plotWidth * (visible.length === 1 ? 0.5 : idx / (visible.length - 1));
+        const yAt = value => padTop + (max - value) / (max - min) * plotHeight;
+        const formatAxis = value => value < 0 ? `−${shortRpTick(-value)}` : shortRpTick(value);
+
+        const grid = Array.from({ length: lastTick - firstTick + 1 }, (_, idx) => {
+          const value = (firstTick + idx) * tickStep;
+          const y = yAt(value);
+          return `<line class="${value === 0 ? "sjs-daily-zero" : "sjs-daily-grid"}" x1="${padLeft}" x2="${width - padRight}" y1="${y}" y2="${y}"/>
+                  <text x="${padLeft - 10}" y="${y + 4}" text-anchor="end">${esc(formatAxis(value))}</text>`;
+        }).join("");
+
+        const lines = series.map(({ key, style }) => {
+          const points = visible.map((day, idx) => `${xAt(idx)},${yAt(day[key])}`).join(" ");
+          return `<polyline class="sjs-daily-line ${style}" points="${points}"/>`;
+        }).join("");
+        const markers = visible.map((day, idx) => {
+          const x = xAt(idx);
+          const revenueY = yAt(day.omzet);
+          const profitY = yAt(day.laba);
+          const tip = `Tanggal ${day.label} · Omzet ${rp(day.omzet)} · Laba penjualan ${rp(day.laba)}`;
+          return `<g>
+            <title>${esc(tip)}</title>
+            <rect x="${x - 14}" y="${padTop}" width="28" height="${plotHeight}" fill="transparent"/>
+            <circle class="sjs-daily-point is-revenue" cx="${x}" cy="${revenueY}" r="6"/>
+            <rect class="sjs-daily-point is-profit" x="${x - 3}" y="${profitY - 3}" width="6" height="6" rx="1"/>
+            <text x="${x}" y="${height - 9}" text-anchor="middle">${esc(day.label)}</text>
+          </g>`;
+        }).join("");
+        return `<svg viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="Diagram garis omzet dan laba penjualan per tanggal">
+          ${grid}${lines}${markers}
+        </svg>`;
+      };
+
       const rows = visible.map(day => `<tr><th scope="row">${esc(day.label)}</th><td>${esc(rp(day.omzet))}</td><td>${esc(rp(day.laba))}</td></tr>`).join("");
 
-      return `<div class="sjs-daily-legend">
+      const markup = `<div class="sjs-daily-legend">
         ${series.map(({ label, style }) => `<span><i class="sjs-daily-key ${style}" aria-hidden="true"></i>${label}</span>`).join("")}
         <span class="sjs-daily-active">${active.length} hari aktif</span>
       </div>
-      <div class="sjs-daily-scroll" tabindex="0" role="region" aria-label="Grafik omzet dan laba harian, dapat digulir">
-        <svg viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="Diagram garis omzet dan laba penjualan per tanggal">
-          ${grid}${lines}${markers}
-        </svg>
+      <div class="sjs-daily-scroll sjs-daily-plot" tabindex="0" role="region" aria-label="Grafik omzet dan laba harian, dapat digulir">
       </div>
       <details class="sjs-daily-details">
         <summary>Lihat angka per tanggal</summary>
@@ -3474,6 +3478,34 @@
           </table>
         </div>
       </details>`;
+      return { markup, minWidth, drawPlot };
+    }
+
+    const dailySalesChartObservers = new WeakMap();
+
+    function renderDailySalesChart(container, items) {
+      if (!container) return;
+      dailySalesChartObservers.get(container)?.disconnect();
+      dailySalesChartObservers.delete(container);
+
+      const chart = buildDailySalesChart(items);
+      container.innerHTML = chart.markup;
+      const plot = container.querySelector(".sjs-daily-plot");
+      if (!plot) return;
+
+      let currentWidth = 0;
+      const draw = () => {
+        const width = Math.max(chart.minWidth, plot.clientWidth);
+        if (width !== currentWidth) {
+          plot.innerHTML = chart.drawPlot(width);
+          currentWidth = width;
+        }
+      };
+      draw();
+      if (typeof ResizeObserver !== "function") return;
+      const observer = new ResizeObserver(draw);
+      observer.observe(plot);
+      dailySalesChartObservers.set(container, observer);
     }
 
     function buildSvgAreaTrend(points) {
@@ -3815,7 +3847,7 @@
           { label: "Tunai", value: pay.Cash, color: "#1d4ed8", display: rp(pay.Cash) },
           { label: "QRIS", value: pay.QRIS, color: "#38bdf8", display: rp(pay.QRIS) },
           { label: "Kartu", value: pay.Kartu, color: "#facc15", display: rp(pay.Kartu) },
-          { label: "Transfer", value: pay.Transfer, color: "#0f2557", display: rp(pay.Transfer) }
+          { label: "Transfer", value: pay.Transfer, color: "#a78bfa", display: rp(pay.Transfer) }
         ], "OMZET", shortRpTick(totalOmzetRows));
       }
 
@@ -4345,42 +4377,45 @@
     }
 
     function buildBookWaterfallSvg(revenue, cost, spending, netProfit) {
-      const mx = Math.max(1000, revenue, cost + spending, Math.abs(netProfit));
-      const W = 440, H = 164, padT = 26, padB = 28, plotH = H - padT - padB;
-      const baseZero = padT + plotH;
-      const hRev = Math.max(8, (revenue / mx) * plotH);
-      const yRev = baseZero - hRev;
-      const hCost = Math.max(cost > 0 ? 6 : 0, (cost / mx) * plotH);
-      const yCost = yRev;
-      const afterCostY = yRev + hCost;
-      const hExp = Math.max(spending > 0 ? 6 : 0, (spending / mx) * plotH);
-      const yExp = afterCostY;
-      const netAbsH = Math.max(8, (Math.abs(netProfit) / mx) * plotH);
-      const isLoss = netProfit < 0;
-      const yNet = isLoss ? baseZero - netAbsH : Math.max(padT, baseZero - netAbsH);
-      const netColor = isLoss ? "#e11d48" : "#16a34a";
+      const gross = revenue - cost;
+      const stages = [
+        { label: "Omzet", start: 0, end: revenue, amount: revenue, style: "is-revenue" },
+        { label: "Modal", start: revenue, end: gross, amount: -cost, style: "is-cost" },
+        { label: "Biaya", start: gross, end: gross - spending, amount: -spending, style: "is-expense" },
+        { label: netProfit < 0 ? "Rugi Bersih" : "Laba Bersih", start: 0, end: netProfit, amount: netProfit, style: netProfit < 0 ? "is-loss" : "is-profit" }
+      ];
+      const range = stages.flatMap(({ start, end }) => [start, end]);
+      const min = Math.min(0, ...range);
+      const max = Math.max(0, ...range);
+      const width = 440, height = 170;
+      const top = 28, bottom = 137;
+      const yAt = value => max === min ? bottom : top + (max - value) * (bottom - top) / (max - min);
+      const yZero = yAt(0);
 
-      return `<svg viewBox="0 0 ${W} ${H}" class="w-full h-44">
-        <line x1="20" y1="${baseZero}" x2="${W - 20}" y2="${baseZero}" stroke="#cbd5e1" stroke-width="1.2"/>
-        <line x1="88" y1="${yRev.toFixed(1)}" x2="128" y2="${yRev.toFixed(1)}" stroke="#94a3b8" stroke-dasharray="3 2"/>
-        <line x1="188" y1="${afterCostY.toFixed(1)}" x2="228" y2="${afterCostY.toFixed(1)}" stroke="#94a3b8" stroke-dasharray="3 2"/>
-        <line x1="288" y1="${Math.min(baseZero, yExp + hExp).toFixed(1)}" x2="328" y2="${Math.min(baseZero, yExp + hExp).toFixed(1)}" stroke="#94a3b8" stroke-dasharray="3 2"/>
+      const nodes = stages.map(({ label, start, end, amount, style }, idx) => {
+        const x = 38 + idx * 100;
+        const startY = yAt(start);
+        const endY = yAt(end);
+        const y = Math.min(startY, endY);
+        const barHeight = Math.abs(startY - endY);
+        const amountLabel = `${amount < 0 ? "−" : idx === 3 && amount > 0 ? "+" : ""}${shortRpTick(Math.abs(amount))}`;
+        const bar = barHeight > 0
+          ? `<rect class="sjs-waterfall-bar" x="${x}" y="${y}" width="56" height="${barHeight}" rx="5"/>`
+          : `<line class="sjs-waterfall-empty" x1="${x}" x2="${x + 56}" y1="${y}" y2="${y}"/>`;
+        const connector = idx < stages.length - 1
+          ? `<line class="sjs-waterfall-link" x1="${x + 56}" x2="${x + 100}" y1="${endY}" y2="${endY}"/>`
+          : "";
+        return `<g class="${style}">
+          <title>${label}: ${esc(rp(amount))}</title>
+          ${bar}${connector}
+          <text class="sjs-waterfall-value" x="${x + 28}" y="${y - 8}">${esc(amountLabel)}</text>
+          <text class="sjs-waterfall-label" x="${x + 28}" y="${height - 7}">${label}</text>
+        </g>`;
+      }).join("");
 
-        <rect x="34" y="${yRev.toFixed(1)}" width="54" height="${hRev.toFixed(1)}" rx="6" fill="#1d4ed8"/>
-        <text x="61" y="${Math.max(14, yRev - 7).toFixed(1)}" text-anchor="middle" fill="#0f2557" font-size="10" font-weight="900">${esc(shortRpTick(revenue))}</text>
-        <text x="61" y="${H - 8}" text-anchor="middle" fill="#475569" font-size="10" font-weight="800">Omzet</text>
-
-        <rect x="134" y="${yCost.toFixed(1)}" width="54" height="${Math.max(4, Math.min(baseZero - yCost, hCost)).toFixed(1)}" rx="6" fill="#64748b"/>
-        <text x="161" y="${Math.max(14, yCost - 7).toFixed(1)}" text-anchor="middle" fill="#475569" font-size="10" font-weight="800">−${esc(shortRpTick(cost))}</text>
-        <text x="161" y="${H - 8}" text-anchor="middle" fill="#475569" font-size="10" font-weight="800">Modal</text>
-
-        <rect x="234" y="${Math.min(baseZero - 4, yExp).toFixed(1)}" width="54" height="${Math.max(4, Math.min(baseZero - Math.min(baseZero - 4, yExp), hExp)).toFixed(1)}" rx="6" fill="#F5B700"/>
-        <text x="261" y="${Math.max(14, Math.min(baseZero - 10, yExp) - 7).toFixed(1)}" text-anchor="middle" fill="#b45309" font-size="10" font-weight="800">−${esc(shortRpTick(spending))}</text>
-        <text x="261" y="${H - 8}" text-anchor="middle" fill="#b45309" font-size="10" font-weight="800">Biaya</text>
-
-        <rect x="334" y="${yNet.toFixed(1)}" width="54" height="${netAbsH.toFixed(1)}" rx="6" fill="${netColor}"/>
-        <text x="361" y="${Math.max(14, yNet - 7).toFixed(1)}" text-anchor="middle" fill="${netColor}" font-size="10" font-weight="900">${isLoss ? "−" : "+"}${esc(shortRpTick(Math.abs(netProfit)))}</text>
-        <text x="361" y="${H - 8}" text-anchor="middle" fill="${netColor}" font-size="10" font-weight="900">${isLoss ? "Rugi" : "Laba Bersih"}</text>
+      return `<svg viewBox="0 0 ${width} ${height}" class="sjs-book-waterfall" role="img" aria-label="Alur omzet, modal, biaya, dan hasil bersih">
+        <line class="sjs-waterfall-zero" x1="20" x2="${width - 20}" y1="${yZero}" y2="${yZero}"/>
+        ${nodes}
       </svg>`;
     }
 
@@ -4410,18 +4445,19 @@
         const bepOmzet = grossMarginFrac > 0 ? Math.round(spending / grossMarginFrac) : 0;
         const bepReached = revenue > 0 && revenue >= bepOmzet && gross > 0;
         const bepDiff = revenue - bepOmzet;
+        const bepLabel = grossMarginFrac > 0 ? rp(bepOmzet) : "—";
         const bepStatus = revenue <= 0
           ? "Belum ada penjualan"
           : grossMarginFrac <= 0
-            ? "Margin kotor 0% (belum bisa hitung BEP)"
+            ? "Margin kotor tidak positif (BEP belum bisa dihitung)"
             : (bepReached ? `Tercapai (+${rp(bepDiff)} di atas BEP)` : `Kurang omzet ${rp(Math.abs(bepDiff))} lagi`);
         gaugeWrap.innerHTML = buildBookWaterfallSvg(revenue, cost, spending, netProfit) + `
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 border-t border-slate-100">
+          <div class="sjs-bep-summary grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 border-t">
             <div class="uikit-row"><div class="uikit-row-head"><span class="uikit-row-label">Margin Kotor</span><span class="uikit-row-val text-blue-800">${grossMargin}%</span></div><span class="text-[10px] text-slate-500 font-semibold">Laba Kotor &divide; Omzet</span></div>
             <div class="uikit-row"><div class="uikit-row-head"><span class="uikit-row-label">Margin Bersih</span><span class="uikit-row-val ${netProfit < 0 ? "text-rose-700" : "text-emerald-700"}">${netMargin}%</span></div><span class="text-[10px] text-slate-500 font-semibold">Laba Bersih &divide; Omzet</span></div>
-            <div class="uikit-row"><div class="uikit-row-head"><span class="uikit-row-label">Titik Impas (BEP)</span><span class="text-xs font-extrabold ${bepReached ? "text-emerald-700" : "text-rose-700"}">${bepOmzet > 0 ? rp(bepOmzet) : "-"}</span></div><span class="text-[10px] font-bold ${bepReached ? "text-emerald-700" : "text-rose-700"}">${esc(bepStatus)}</span></div>
+            <div class="uikit-row"><div class="uikit-row-head"><span class="uikit-row-label">Titik Impas (BEP)</span><span class="text-xs font-extrabold ${bepReached ? "text-emerald-700" : "text-rose-700"}">${bepLabel}</span></div><span class="text-[10px] font-bold ${bepReached ? "text-emerald-700" : "text-rose-700"}">${esc(bepStatus)}</span></div>
           </div>
-          <p class="text-[11px] font-semibold text-slate-500 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">Rumus BEP: <strong>Pengeluaran Operasional (${rp(spending)}) &divide; Margin Kotor (${grossMargin}%) = ${bepOmzet > 0 ? rp(bepOmzet) : "Rp 0"}</strong></p>`;
+          <p class="text-[11px] font-semibold text-slate-500 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">Rumus BEP: <strong>Pengeluaran Operasional (${rp(spending)}) &divide; Margin Kotor (${grossMargin}%) = ${bepLabel}</strong></p>`;
       }
 
       // Baris 3 Kanan: Komposisi Pembayaran (%)
@@ -4437,7 +4473,7 @@
       if (payWrap) {
         payWrap.innerHTML = buildSvgDonut([
           { label: "Tunai", value: pay.Cash, color: "#1d4ed8", display: rp(pay.Cash) },
-          { label: "Transfer", value: pay.Transfer, color: "#0f2557", display: rp(pay.Transfer) },
+          { label: "Transfer", value: pay.Transfer, color: "#a78bfa", display: rp(pay.Transfer) },
           { label: "QRIS", value: pay.QRIS, color: "#38bdf8", display: rp(pay.QRIS) },
           { label: "Kartu", value: pay.Kartu, color: "#facc15", display: rp(pay.Kartu) }
         ], "OMZET", shortRpTick(payTotal));
@@ -4510,7 +4546,7 @@
       const badgeOL = document.getElementById("badgeBookOmzetLaba");
       if (badgeOL) badgeOL.textContent = `${month} · ${rp(dailyItems.reduce((a, b) => a + b.v1, 0))}`;
       const dailyWrap = document.getElementById("svgBookDailyWrap");
-      if (dailyWrap) dailyWrap.innerHTML = buildDailySalesChart(dailyItems);
+      renderDailySalesChart(dailyWrap, dailyItems);
 
       // Baris 4 Kiri: Pengeluaran Operasional (mengurangi laba bersih) terpisah dari Belanja Restok (aset stok)
       const expGroups = new Map();
@@ -4797,7 +4833,7 @@
           { label: "Tunai", value: pay.Cash, color: "#1d4ed8", display: rp(pay.Cash) },
           { label: "QRIS", value: pay.QRIS, color: "#38bdf8", display: rp(pay.QRIS) },
           { label: "Kartu", value: pay.Kartu, color: "#facc15", display: rp(pay.Kartu) },
-          { label: "Transfer", value: pay.Transfer, color: "#0f2557", display: rp(pay.Transfer) }
+          { label: "Transfer", value: pay.Transfer, color: "#a78bfa", display: rp(pay.Transfer) }
         ], "OMZET", shortRpTick(payTotal));
       }
 
@@ -4810,7 +4846,7 @@
       const bd = document.getElementById("repBadgeDaily");
       if (bd) bd.textContent = `${month} · ${rp(dailyItems.reduce((a, b) => a + b.v1, 0))}`;
       const dbW = document.getElementById("repDailyChartWrap");
-      if (dbW) dbW.innerHTML = buildDailySalesChart(dailyItems);
+      renderDailySalesChart(dbW, dailyItems);
 
       // Stock Category & Health
       const active = activeInventory();
