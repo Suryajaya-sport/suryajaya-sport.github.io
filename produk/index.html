@@ -103,6 +103,7 @@
     }
     .btn-wa { background: var(--sj-success-ink); color: var(--sj-light-surface); border-bottom: 4px solid var(--sj-navy); }
     .btn-cat { background: linear-gradient(135deg,#1d4ed8,#2563eb); color: #fff; border-bottom: 4px solid #1e3a8a; }
+    .order-guide-link { color: var(--sj-blue); font-weight: 700; }
     .info-foot { font-size: .78rem; color: #64748b; text-align: center; padding: 1.25rem 1rem; }
   </style>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZS9T9ZJXBK"></script>
@@ -140,7 +141,8 @@
 
   <footer class="info-foot">
     Buka setiap hari (Senin–Minggu) 08.00–21.00 WITA · Telp / WhatsApp: <strong>0823-200-33333</strong><br>
-    Pesan online via WhatsApp · Ongkir dikonfirmasi sebelum bayar lewat Transfer Bank atau QRIS
+    Pesan lewat WhatsApp · Konfirmasi ongkir dan total dulu sebelum bayar lewat transfer bank atau QRIS.<br>
+    <a class="order-guide-link" href="/#cara-pesan">Lihat cara pesan dan pembayaran</a>
   </footer>
 
   <script type="module">
@@ -285,7 +287,7 @@
           const showSenar = isSenarBadminton(item);
           const waText = out
             ? `Halo Surya Jaya Sport, apakah stok ${item.name}${item.code ? ` (${item.code})` : ""} akan tersedia lagi?`
-            : `Halo Surya Jaya Sport, saya mau pesan ${item.name}${item.code ? ` (${item.code})` : ""} (${rp(item.price)}).\nTujuan pengiriman (kecamatan, kota/kabupaten, kode pos): ...\nMohon konfirmasi stok, ongkir, dan total pembayaran.`;
+            : `Halo Surya Jaya Sport, saya mau pesan ${item.name}${item.code ? ` (${item.code})` : ""} (${rp(item.price)}).\nPilihan saya (ambil di toko / kirim): ...\nJika dikirim, kecamatan, kota/kabupaten, dan kode pos: ...\nMohon konfirmasi stok, ongkir jika dikirim, dan total pembayaran.`;
 
           box.innerHTML = `
             <div class="photo-box">

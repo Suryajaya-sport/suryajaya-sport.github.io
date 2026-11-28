@@ -573,23 +573,25 @@
     <section id="cara-pesan" class="flex flex-col gap-4" aria-labelledby="howToOrderTitle">
       <div class="catalog-heading">
         <h2 id="howToOrderTitle">Cara Pesan &amp; Pembayaran</h2>
-        <span class="text-xs font-bold text-slate-500">Pengambilan barang di toko · Belum melayani pengiriman atau pembayaran otomatis di website</span>
+        <a class="shop-button shop-button-wa" href="https://wa.me/6282320033333" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Pesan lewat WhatsApp
+        </a>
       </div>
       <div class="howto-grid">
         <article class="howto-card">
-          <div class="howto-icon-row"><span class="howto-step">1</span><span class="howto-icon-badge"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span></div>
-          <h3>Cek produk &amp; masukkan keranjang</h3>
-          <p>Pilih barang yang Anda butuhkan lalu klik <strong>+ Keranjang</strong>, atau klik <strong>Tanya stok</strong> untuk menanyakan langsung 1 produk. Harga dan stok akan dikonfirmasi kembali oleh toko.</p>
+          <div class="howto-icon-row"><span class="howto-step">1</span><span class="howto-icon-badge"><i class="fa-solid fa-basket-shopping" aria-hidden="true"></i></span></div>
+          <h3>Pilih produk dan kirim pesanan</h3>
+          <p>Pilih produk, varian, dan jumlah. Buka keranjang lalu tekan <strong>Kirim daftar ke WhatsApp</strong>. Untuk satu produk, bisa langsung tekan <strong>Tanya WA</strong>.</p>
         </article>
         <article class="howto-card">
-          <div class="howto-icon-row"><span class="howto-step">2</span><span class="howto-icon-badge"><i class="fa-solid fa-basket-shopping" aria-hidden="true"></i></span></div>
-          <h3>Pesan lewat WhatsApp (bisa DP / transfer)</h3>
-          <p>Kirim daftar belanja ke WhatsApp <strong>0823-200-33333</strong>. Anda boleh memesan dengan <strong>DP atau transfer</strong> terlebih dahulu—baik untuk pembelian jumlah besar maupun kecil—agar barang kami siapkan.</p>
+          <div class="howto-icon-row"><span class="howto-step">2</span><span class="howto-icon-badge"><i class="fa-solid fa-truck" aria-hidden="true"></i></span></div>
+          <h3>Pilih ambil di toko atau cek ongkir</h3>
+          <p>Untuk pengiriman, termasuk luar kota, sebutkan <strong>kecamatan, kota/kabupaten, dan kode pos</strong>. Toko akan mengonfirmasi stok, pilihan pengiriman, ongkir, dan total sebelum Anda bayar.</p>
         </article>
         <article class="howto-card">
-          <div class="howto-icon-row"><span class="howto-step">3</span><span class="howto-icon-badge"><i class="fa-solid fa-store" aria-hidden="true"></i></span></div>
-          <h3>Ambil &amp; bayar di toko</h3>
-          <p>Saat ini kami <strong>tidak melayani pengiriman</strong> maupun checkout online. Pengambilan dilakukan langsung di toko kami, dengan pilihan bayar <strong>Tunai, QRIS, Kartu, atau Transfer Bank</strong>.</p>
+          <div class="howto-icon-row"><span class="howto-step">3</span><span class="howto-icon-badge"><i class="fa-solid fa-wallet" aria-hidden="true"></i></span></div>
+          <h3>Bayar setelah total dikonfirmasi</h3>
+          <p>Untuk pengiriman, bayar lewat <strong>transfer bank atau QRIS</strong> sesuai instruksi toko di WhatsApp. Untuk ambil di toko, tersedia tunai, QRIS, kartu, atau transfer bank. Jika ingin DP, konfirmasikan lewat WhatsApp.</p>
         </article>
       </div>
     </section>
@@ -664,7 +666,7 @@
                 <div><strong>QRIS</strong><span>Scan Instan</span></div>
               </div>
             </div>
-            <p><i class="fa-brands fa-whatsapp text-emerald-600 mr-1" aria-hidden="true"></i> <strong>Pemesanan WA:</strong> Bisa DP / transfer untuk pembelian besar maupun kecil, lalu ambil langsung di toko.</p>
+            <p><i class="fa-brands fa-whatsapp text-emerald-600 mr-1" aria-hidden="true"></i> <strong>Pemesanan WA:</strong> Konfirmasi stok dan pembayaran lewat WhatsApp. Pilih ambil di toko atau minta cek pengiriman.</p>
           </div>
         </div>
         <div class="flex flex-wrap gap-2.5">
@@ -778,7 +780,7 @@
     <div id="catalogCartLines" class="space-y-3"></div>
     <div class="mt-4 border-t border-slate-200 pt-3 space-y-2.5">
       <p id="catalogCartTotal" class="font-extrabold text-slate-900" aria-live="polite"></p>
-      <p class="text-xs text-slate-500">Harga dan stok akan dikonfirmasi kembali oleh toko. Pengambilan di toko; bisa DP/transfer lewat WhatsApp untuk pembelian besar maupun kecil.</p>
+      <p class="text-xs text-slate-500">Pilih ambil di toko atau minta cek pengiriman lewat WhatsApp. Toko akan mengonfirmasi harga, stok, dan ongkir sebelum Anda bayar.</p>
       <a id="catalogCartWhatsApp" target="_blank" rel="noopener noreferrer" class="hidden shop-button shop-button-primary !w-full">
         <i class="fa-brands fa-whatsapp text-lg" aria-hidden="true"></i>
         <span>Kirim daftar ke WhatsApp</span>
@@ -965,17 +967,21 @@
       const lines = cartProducts();
       document.getElementById("catalogCartCount").textContent = lines.length;
       const total = lines.reduce((s, { item, line }) => s + (Number(item?.price) || 0) * line.qty, 0);
-      document.getElementById("catalogCartTotal").textContent = lines.length ? `Perkiraan total: ${rp(total)}` : "";
+      document.getElementById("catalogCartTotal").textContent = lines.length ? `Perkiraan subtotal barang ${rp(total)}` : "";
       const link = document.getElementById("catalogCartWhatsApp");
       const canSend = lines.length > 0 && lines.every(({ item, line }) => item && Number(item.stock) > 0 && line.qty > 0);
       link.classList.toggle("hidden", !canSend);
       if (!canSend) { link.removeAttribute("href"); return; }
-      const text = ["Halo Surya Jaya Sport, saya mau cek stok / pesan untuk ambil di toko:",
+      const text = ["Halo Surya Jaya Sport, saya ingin memesan barang berikut:",
         ...lines.map(({ item, line }, i) => {
           const spec = [item.size, item.color].filter(Boolean).join(" / ");
           return `${i + 1}. ${item.name}${spec ? ` [${spec}]` : ""}${item.code ? ` (${item.code})` : ""} × ${line.qty}${line.note ? ` — ${line.note}` : ""}`;
         }),
-        `Perkiraan total: ${rp(total)}. Apakah stoknya tersedia?`].join("\n");
+        `Perkiraan subtotal barang: ${rp(total)}`,
+        "Pilihan saya (ambil di toko / kirim): ...",
+        "Jika dikirim, kecamatan, kota/kabupaten, dan kode pos: ...",
+        "Mohon konfirmasi stok, ongkir jika dikirim, dan total pembayaran."
+      ].join("\n");
       link.href = CATALOG_WA + "?" + new URLSearchParams({ text });
     }
     function renderCart() {
