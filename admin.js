@@ -167,6 +167,51 @@
       }
     }
 
+    // ---- Watermark merek: teks + logo berulang, miring, transparan ----
+    let sjsMarkImgPromise = null;
+    function loadSjsMark() {
+      if (!sjsMarkImgPromise) sjsMarkImgPromise = loadImageCors("sjs-mark.png").catch(() => null);
+      return sjsMarkImgPromise;
+    }
+    function watermarkEnabled() {
+      return document.getElementById("invWatermark")?.checked !== false;
+    }
+    async function drawSjsWatermark(ctx, w, h) {
+      const mark = await loadSjsMark();
+      const fs = Math.max(13, Math.round(Math.min(w, h) * 0.034));
+      const label = "SURYA JAYA SPORT";
+      ctx.save();
+      ctx.font = `700 ${fs}px Arial, sans-serif`;
+      const textW = ctx.measureText(label).width;
+      const iconH = Math.round(fs * 1.7);
+      const iconW = mark && mark.naturalHeight ? Math.round(iconH * (mark.naturalWidth / mark.naturalHeight)) : 0;
+      const iconGap = iconW ? Math.round(fs * 0.45) : 0;
+      const unitW = iconW + iconGap + textW;
+      const stepX = unitW * 1.55;
+      const stepY = fs * 5.4;
+      const diag = Math.hypot(w, h);
+      ctx.translate(w / 2, h / 2);
+      ctx.rotate(-22 * Math.PI / 180);
+      ctx.textBaseline = "middle";
+      ctx.textAlign = "left";
+      ctx.shadowColor = "rgba(0,0,0,.35)";
+      ctx.shadowBlur = 2;
+      let row = 0;
+      for (let y = -diag / 2; y < diag / 2; y += stepY, row++) {
+        const offset = (row % 2) * (stepX / 2);
+        for (let x = -diag / 2 - offset; x < diag / 2; x += stepX) {
+          if (iconW) {
+            ctx.globalAlpha = 0.22;
+            ctx.drawImage(mark, x, y - iconH / 2, iconW, iconH);
+          }
+          ctx.globalAlpha = 0.17;
+          ctx.fillStyle = "#ffffff";
+          ctx.fillText(label, x + iconW + iconGap, y);
+        }
+      }
+      ctx.restore();
+    }
+
     async function compressImage(file, maxSide = COMPRESS_MAX_SIDE, quality = 0.8) {
       if (isCanvasReadBlocked()) return file;
       const bitmap = await createImageBitmap(file);
@@ -179,6 +224,9 @@
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
       bitmap.close?.();
+      if (watermarkEnabled()) {
+        try { await drawSjsWatermark(ctx, canvas.width, canvas.height); } catch (err) { console.error("Watermark gagal:", err); }
+      }
       const webp = await new Promise(resolve => canvas.toBlob(resolve, "image/webp", quality));
       if (webp && webp.type === "image/webp") return webp;
       return await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", quality));
@@ -615,6 +663,9 @@
       ctx.strokeStyle = "#ffffff";
       ctx.stroke();
 
+      if (opts.watermark !== false && watermarkEnabled() && typeof sourceFileOrUrl !== "string") {
+        try { await drawSjsWatermark(ctx, 800, 800); } catch (err) { console.error("Watermark poster gagal:", err); }
+      }
       return c;
     }
 
@@ -798,9 +849,11 @@
       };
 
       try {
-        if (imageFile) {
+        if (pendingPosterBlob || imageFile) {
           showToast("Mengunggah foto produk...");
-          const uploaded = await uploadProductImage(imageFile, itemId);
+          const uploaded = pendingPosterBlob
+            ? await uploadBlobToCloudinary(pendingPosterBlob, itemId)
+            : await uploadProductImage(imageFile, itemId);
           itemData.imageUrl = uploaded.imageUrl;
           itemData.imagePath = uploaded.imagePath;
         }
@@ -5968,6 +6021,7 @@
       backup: { btn: "tabBtnBackup", panel: "viewBackup" },
       catalog: { btn: "tabBtnCatalog", panel: "viewCatalog" }
     };
+    let activeWorkspace = "catalog";
     let lastAdminWorkspace = "kasir";
     function updateCustomerPreviewStats() {
       const inStockCount = publicCatalog.filter(item => Number(item.stock) > 0).length;
@@ -5981,6 +6035,7 @@
 
     function switchWorkspace(name) {
       const target = isAdmin ? (WORKSPACES[name] ? name : "kasir") : "catalog";
+      activeWorkspace = target;
       if (isAdmin && target !== "catalog") lastAdminWorkspace = target;
       const inCustomerPreview = isAdmin && target === "catalog";
 
@@ -7695,6 +7750,8 @@
         a.click();
         localStorage.setItem(MANUAL_BACKUP_LAST_KEY, new Date().toISOString());
         renderManualBackupReminder();
+        showToast("Cadangan data JSON berhasil diunduh.");
+      });
       let pendingRestorePayload = null;
       const restoreInput = document.getElementById("restoreBackupFile");
       const restoreBox = document.getElementById("restoreBackupPreview");
@@ -7766,8 +7823,6 @@
         } finally {
           btn.disabled = false;
         }
-      });
-        showToast("Cadangan data JSON berhasil diunduh.");
       });
       renderManualBackupReminder();
       document.getElementById("publishCatalog").addEventListener("click", async () => {
