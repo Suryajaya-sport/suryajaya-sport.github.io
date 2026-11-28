@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
-  <meta name="theme-color" content="#0b0e14">
+  <meta name="theme-color" content="#0e1014">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Surya Jaya Sport">
@@ -72,7 +72,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
   </noscript>
   <style>
-    :root { --sjs-navy: #0b1220; --sjs-header-h: 74px; --dark-bg: #0b0e14; --dark-card: #151922; --dark-elev: #1e2433; --dark-border: #262d3d; --dark-text: #f8fafc; --dark-muted: #94a3b8; }
+    :root { --sjs-navy: #0b1220; --sjs-header-h: 74px; --dark-bg: #0e1014; --dark-card: #191d24; --dark-elev: #222832; --dark-border: #303844; --dark-text: #f3f5f8; --dark-muted: #a5b0be; }
     *, ::before, ::after { border-width: 0; border-style: solid; border-color: #262d3d; box-sizing: border-box; }
     h1, h2, h3, h4, p, figure, blockquote, dl, dd { margin: 0; }
     button, input, select, textarea { font-family: inherit; font-size: 100%; color: inherit; }
@@ -87,10 +87,10 @@
     .\!w-full { width:100% !important; }
     .-translate-x-1\/2 { transform:translateX(-50%); }
     .antialiased { -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale; }
-    .bg-slate-100 { background-color:#1e2433; }
-    .bg-slate-50 { background-color:#151922; }
-    .bg-slate-900 { background-color:#0b0e14; }
-    .bg-white { background-color:#151922; }
+    .bg-slate-100 { background-color:var(--dark-elev); }
+    .bg-slate-50 { background-color:var(--dark-card); }
+    .bg-slate-900 { background-color:var(--dark-bg); }
+    .bg-white { background-color:var(--dark-card); }
     .block { display:block; }
     .border { border-width:1px; }
     .border-2 { border-width:2px; }
@@ -369,67 +369,67 @@
     gtag('config', 'G-ZS9T9ZJXBK');
   </script>
 
-  <style id="sjs-frontpage-dark-gold">
+  <style id="sjs-frontpage-charcoal-ice">
     :root {
-      --gold-1: #b88a28;
-      --gold-2: #e8c766;
-      --gold-3: #c89b32;
-      --gold-text: #e5c158;
-      --gold-border: #d4af37;
-      --obsidian-bg: #0b0e14;
-      --obsidian-header: #131822;
-      --obsidian-card: #141923;
-      --obsidian-elev: #1a212e;
-      --obsidian-line: #252d3d;
+      color-scheme: dark;
+      --store-accent: #80b7ff;
+      --store-accent-hover: #a3ccff;
+      --store-accent-ink: #102037;
+      --store-accent-border: #7498c7;
+      --store-wa-bg: #12362d;
+      --store-wa-hover: #194639;
+      --store-wa-border: #36735f;
+      --store-wa-text: #79ddb0;
     }
 
     body {
       background:
-        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.08), transparent 42%),
-        var(--obsidian-bg) !important;
-      color: #f8fafc !important;
+        radial-gradient(circle at 50% 0%, rgba(128, 183, 255, 0.08), transparent 42%),
+        var(--dark-bg) !important;
+      color: var(--dark-text) !important;
     }
 
-    /* Header gelap dengan garis emas tipis di bawah */
+    /* Header hitam arang dengan garis biru es */
     .shop-header {
-      background: rgba(19, 24, 34, 0.96) !important;
-      border-bottom: 1.5px solid var(--gold-border) !important;
+      background: rgba(18, 21, 27, 0.97) !important;
+      border-bottom: 1.5px solid var(--store-accent-border) !important;
       box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55) !important;
     }
     .shop-links {
-      background: #181e29 !important;
-      border: 1px solid #2a3241 !important;
+      background: var(--dark-card) !important;
+      border: 1px solid var(--dark-border) !important;
     }
     .shop-links a:hover {
-      background: #232b3b !important;
-      color: var(--gold-text) !important;
+      background: var(--dark-elev) !important;
+      color: var(--store-accent) !important;
     }
 
-    /* Hero gelap elegan dengan aksen emas (menggantikan biru terang) */
+    /* Bagian pembuka dengan aksen biru es */
     .shop-hero {
       background:
-        radial-gradient(circle at 80% 35%, rgba(212, 175, 55, 0.18), transparent 45%),
-        linear-gradient(115deg, #0b0e14 0%, #141a26 55%, #1c2434 100%) !important;
-      border: 1px solid #2a3345 !important;
+        radial-gradient(circle at 80% 35%, rgba(128, 183, 255, 0.18), transparent 45%),
+        linear-gradient(115deg, var(--dark-bg) 0%, #141922 55%, #1c2635 100%) !important;
+      border: 1px solid var(--dark-border) !important;
     }
-    .shop-hero-accent { color: var(--gold-text) !important; }
+    .shop-hero-accent { color: var(--store-accent) !important; }
     .shop-button-accent,
     .shop-button-gold-cart {
-      background: linear-gradient(135deg, var(--gold-1) 0%, var(--gold-2) 50%, var(--gold-3) 100%) !important;
-      color: #0b0e14 !important;
-      border: 1px solid #f0d06b !important;
+      background: var(--store-accent) !important;
+      color: var(--store-accent-ink) !important;
+      border: 1px solid #9bc5fc !important;
       font-weight: 800 !important;
-      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.22) !important;
+      box-shadow: 0 4px 14px rgba(128, 183, 255, 0.22) !important;
     }
     .shop-button-accent:hover:not(:disabled),
-    .shop-button-gold-cart:hover:not(:disabled) {
-      filter: brightness(1.07);
-      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.34) !important;
+    .shop-button-gold-cart:hover:not(:disabled),
+    .shop-button-primary:hover:not(:disabled) {
+      background: var(--store-accent-hover) !important;
+      box-shadow: 0 6px 18px rgba(128, 183, 255, 0.34) !important;
     }
     .shop-button-primary {
-      background: linear-gradient(135deg, var(--gold-1) 0%, var(--gold-2) 50%, var(--gold-3) 100%) !important;
-      color: #0b0e14 !important;
-      border: 1px solid #f0d06b !important;
+      background: var(--store-accent) !important;
+      color: var(--store-accent-ink) !important;
+      border: 1px solid #9bc5fc !important;
       font-weight: 800 !important;
     }
 
@@ -441,8 +441,8 @@
       gap: 0.6rem !important;
     }
     .quick-cat-btn {
-      background: #161c28 !important;
-      border: 1px solid #2a3345 !important;
+      background: var(--dark-card) !important;
+      border: 1px solid var(--dark-border) !important;
       border-radius: 9999px !important;
       min-height: 40px !important;
       max-height: 44px !important;
@@ -450,57 +450,57 @@
       color: #e2e8f0 !important;
     }
     .quick-cat-btn:hover {
-      border-color: var(--gold-border) !important;
+      border-color: var(--store-accent-border) !important;
       color: #ffffff !important;
     }
     .quick-cat-btn.is-active {
-      background: #1a212e !important;
-      border: 1.5px solid var(--gold-border) !important;
-      color: var(--gold-text) !important;
-      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.16) !important;
+      background: var(--dark-elev) !important;
+      border: 1.5px solid var(--store-accent-border) !important;
+      color: var(--store-accent) !important;
+      box-shadow: 0 0 0 2px rgba(128, 183, 255, 0.16) !important;
     }
-    .quick-cat-btn.is-active strong { color: var(--gold-text) !important; }
+    .quick-cat-btn.is-active strong { color: var(--store-accent) !important; }
     .quick-cat-emoji { font-size: 1rem !important; }
 
     /* Highlight strip & toolbar */
     .fun-highlight-pill {
-      background: var(--obsidian-card) !important;
-      border: 1px solid var(--obsidian-line) !important;
+      background: var(--dark-card) !important;
+      border: 1px solid var(--dark-border) !important;
     }
     .catalog-toolbar {
-      background: var(--obsidian-card) !important;
-      border: 1px solid var(--obsidian-line) !important;
+      background: var(--dark-card) !important;
+      border: 1px solid var(--dark-border) !important;
     }
     .catalog-search-form input {
-      background: #1b2230 !important;
-      border: 1px solid #2e384b !important;
-      color: #f8fafc !important;
+      background: var(--dark-elev) !important;
+      border: 1px solid var(--dark-border) !important;
+      color: var(--dark-text) !important;
     }
     .catalog-search-form input:focus {
-      border-color: var(--gold-border) !important;
-      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18) !important;
+      border-color: var(--store-accent-border) !important;
+      box-shadow: 0 0 0 3px rgba(128, 183, 255, 0.18) !important;
     }
 
-    /* Kartu Produk Dark-Gold Luxury */
+    /* Kartu produk */
     .catalog-card {
-      background: var(--obsidian-card) !important;
-      border: 1px solid var(--obsidian-line) !important;
+      background: var(--dark-card) !important;
+      border: 1px solid var(--dark-border) !important;
       border-radius: 1.15rem !important;
     }
     .catalog-card:hover {
-      border-color: rgba(212, 175, 55, 0.65) !important;
+      border-color: rgba(128, 183, 255, 0.65) !important;
       box-shadow: 0 14px 28px rgba(0, 0, 0, 0.52) !important;
     }
     .catalog-card-photo-wrap,
     .catalog-card-photo,
     .catalog-card-photo img {
-      background: #0c0f15 !important;
+      background: var(--dark-bg) !important;
     }
     .catalog-card-sku {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 0.72rem;
       font-weight: 600;
-      color: #8a96ab;
+      color: var(--dark-muted);
       letter-spacing: 0.02em;
     }
     .catalog-card-badge {
@@ -524,7 +524,7 @@
       border-color: rgba(239, 68, 68, 0.35) !important;
     }
     .catalog-card-title {
-      color: #f8fafc !important;
+      color: var(--dark-text) !important;
       font-size: 0.98rem !important;
       font-weight: 800 !important;
     }
@@ -533,7 +533,7 @@
       padding-top: 0.1rem !important;
     }
     .catalog-card-price {
-      color: var(--gold-text) !important;
+      color: var(--dark-text) !important;
       font-size: 1.12rem !important;
       font-weight: 800 !important;
     }
@@ -553,31 +553,57 @@
       min-height: 2.5rem !important;
       padding: 0 !important;
       border-radius: 0.65rem !important;
-      background: #1a212e !important;
-      border: 1px solid #2e384b !important;
-      color: #cbd5e1 !important;
       font-size: 1.05rem !important;
     }
-    .shop-button-wa-icon:hover {
-      border-color: #22c55e !important;
-      color: #4ade80 !important;
-      background: #1f2937 !important;
+    .shop-button-wa,
+    .shop-button-wa-icon,
+    #catalogCartWhatsApp,
+    .shop-button-secondary[href^="https://wa.me/"] {
+      background: var(--store-wa-bg) !important;
+      border: 1px solid var(--store-wa-border) !important;
+      color: var(--store-wa-text) !important;
     }
+    .shop-button-wa:hover,
+    .shop-button-wa-icon:hover,
+    #catalogCartWhatsApp:hover,
+    .shop-button-secondary[href^="https://wa.me/"]:hover {
+      background: var(--store-wa-hover) !important;
+      border-color: var(--store-wa-text) !important;
+    }
+    .shop-button:focus-visible,
+    .shop-links a:focus-visible {
+      outline: 2px solid var(--store-accent-hover);
+      outline-offset: 3px;
+    }
+    .shop-brand p { color: var(--dark-muted); }
+    .shop-eyebrow, #featuredProductsTitle, #testimonialsTitle { color: var(--store-accent) !important; }
+    .hero-trust-stat, .hero-visual-card { border-color: rgba(128, 183, 255, .4); }
+    .hero-visual-caption > span:last-child {
+      background: var(--store-accent);
+      color: var(--store-accent-ink);
+    }
+    .catalog-categories label input:checked + span {
+      background: #22364f;
+      border-color: var(--store-accent-border);
+      color: var(--store-accent-hover);
+    }
+    .pay-method-tile:hover { border-color: var(--store-accent-border); }
+    footer#tentang-kami a { color: var(--store-accent); }
 
     /* Footer & Lokasi konsisten */
     .howto-card,
     .shop-location,
     .testimonial-card {
-      background: var(--obsidian-card) !important;
-      border-color: var(--obsidian-line) !important;
+      background: var(--dark-card) !important;
+      border-color: var(--dark-border) !important;
     }
     .howto-step {
-      background: linear-gradient(135deg, var(--gold-1), var(--gold-2)) !important;
-      color: #0b0e14 !important;
+      background: var(--store-accent) !important;
+      color: var(--store-accent-ink) !important;
     }
     footer#tentang-kami {
-      background: #0c1018 !important;
-      border-top: 1px solid var(--obsidian-line) !important;
+      background: #11141a !important;
+      border-top: 1px solid var(--dark-border) !important;
     }
   </style>
 </head>
