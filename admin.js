@@ -2714,11 +2714,11 @@
     }
 
     function detectProductCategoryLabel(item) {
-      if (matchesCatalogCategory(item, "badminton")) return { key: "badminton", label: "Badminton", cls: "bg-sky-50 text-sky-800 border-sky-200" };
-      if (matchesCatalogCategory(item, "ball")) return { key: "ball", label: "Futsal & Bola", cls: "bg-emerald-50 text-emerald-800 border-emerald-200" };
-      if (matchesCatalogCategory(item, "chess")) return { key: "chess", label: "Catur", cls: "bg-amber-50 text-amber-900 border-amber-200" };
-      if (matchesCatalogCategory(item, "music")) return { key: "music", label: "Musik", cls: "bg-purple-50 text-purple-800 border-purple-200" };
-      return { key: "sport", label: "Olahraga", cls: "bg-slate-100 text-slate-700 border-slate-200" };
+      if (matchesCatalogCategory(item, "badminton")) return { key: "badminton", label: "Badminton", cls: "sjs-cat-badge is-badminton" };
+      if (matchesCatalogCategory(item, "ball")) return { key: "ball", label: "Futsal & Bola", cls: "sjs-cat-badge is-ball" };
+      if (matchesCatalogCategory(item, "chess")) return { key: "chess", label: "Catur", cls: "sjs-cat-badge is-chess" };
+      if (matchesCatalogCategory(item, "music")) return { key: "music", label: "Musik", cls: "sjs-cat-badge is-music" };
+      return { key: "sport", label: "Olahraga", cls: "sjs-cat-badge is-sport" };
     }
 
     function populateStockSelect(selectId, searchQuery = "", preferId = "") {
@@ -3050,12 +3050,17 @@
           <button type="button" data-quick-in="${id}" title="Barang masuk (+)" class="px-2 py-1.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-extrabold text-xs">+ Masuk</button>
           <button type="button" data-quick-out="${id}" title="Barang keluar (-)" class="px-2 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-900 font-extrabold text-xs">− Keluar</button>` : "";
         const editBtns = isAdmin ? `
-          <button type="button" data-share-wa="${id}" title="Salin teks promo WA" class="w-8 h-8 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-800 inline-flex items-center justify-center"><i class="fa-brands fa-whatsapp text-xs"></i></button>
-          <button type="button" data-edit-item="${id}" title="Ubah produk" class="w-8 h-8 rounded-lg bg-blue-100 hover:bg-blue-200 text-blue-800 inline-flex items-center justify-center"><i class="fa-solid fa-pen-to-square text-xs"></i></button>
-          <button type="button" data-qr-item="${id}" title="Stiker QR" class="w-8 h-8 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 inline-flex items-center justify-center"><i class="fa-solid fa-qrcode text-xs"></i></button>
-          ${item.archivedAt
-            ? `<button type="button" data-restore-item="${id}" class="px-2.5 py-1.5 rounded-lg bg-blue-100 text-blue-950 font-bold text-xs">Pulihkan</button>`
-            : `<button type="button" data-archive-item="${id}" title="Arsipkan" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 inline-flex items-center justify-center"><i class="fa-solid fa-box-archive text-xs"></i></button>`}` : "";
+          <div class="inv-more-wrap">
+            <button type="button" data-inv-more-btn aria-expanded="false" title="Aksi lainnya" class="inv-more-btn">⋯</button>
+            <div class="inv-more-menu" hidden>
+              <button type="button" data-share-wa="${id}"><i class="fa-brands fa-whatsapp text-emerald-400 w-4 text-center"></i><span>WhatsApp</span></button>
+              <button type="button" data-edit-item="${id}"><i class="fa-solid fa-pen-to-square text-sky-400 w-4 text-center"></i><span>Edit</span></button>
+              <button type="button" data-qr-item="${id}"><i class="fa-solid fa-qrcode text-amber-400 w-4 text-center"></i><span>Cetak QR</span></button>
+              ${item.archivedAt
+                ? `<button type="button" data-restore-item="${id}"><i class="fa-solid fa-rotate-left text-blue-400 w-4 text-center"></i><span>Pulihkan</span></button>`
+                : `<button type="button" data-archive-item="${id}" class="is-danger"><i class="fa-solid fa-box-archive w-4 text-center"></i><span>Hapus / Arsip</span></button>`}
+            </div>
+          </div>` : "";
 
         const row = document.createElement("tr");
         row.className = "hover:bg-blue-50/50 transition-colors";
@@ -3070,7 +3075,7 @@
               </div>
             </div>
           </td>
-          <td class="py-3 px-3 whitespace-nowrap"><span class="inline-block px-2.5 py-0.5 rounded-full border text-xs font-bold ${cat.cls}">${esc(cat.label)}</span></td>
+          <td class="py-3 px-3 whitespace-nowrap"><span class="${cat.cls}">${esc(cat.label)}</span></td>
           <td class="py-3 px-3 text-right tabular-nums text-slate-600 whitespace-nowrap">${rp(cost)}</td>
           <td class="py-3 px-3 text-right font-extrabold text-emerald-800 tabular-nums whitespace-nowrap">${rp(price)}</td>
           <td class="py-3 px-3 text-center whitespace-nowrap">
@@ -3176,29 +3181,42 @@
           custParts.push(`<span class="inline-block text-[11px] font-semibold text-blue-700"><i class="fa-regular fa-note-sticky mr-1"></i>${esc(tx.note)}</span>`);
         }
         const custBadge = custParts.length ? `<div class="mt-1 flex flex-wrap items-center gap-1.5">${custParts.join("")}</div>` : "";
-        items.forEach((it, idx) => {
-          const tr = document.createElement("tr");
-          tr.className = "hover:bg-blue-50/60 border-b border-slate-100 transition-colors";
-          tr.innerHTML = `
-            ${idx === 0 ? `<td${rs} class="py-3 px-3 align-top whitespace-nowrap">
-              <span class="inline-block px-2 py-0.5 rounded-md bg-slate-900 text-white font-mono text-[11px] font-bold">${esc(receiptNumber(tx))}</span>
-              <div class="text-xs font-bold text-slate-700 mt-1">${esc(tx.date)}${timeStr ? ` <span class="text-slate-400 font-semibold">· ${esc(timeStr)}</span>` : ""}</div>
-              ${custBadge}
-            </td>` : ""}
-            <td class="py-3 px-3 font-bold text-slate-900">${esc(cleanDisplayItemName(it.name))} <span class="inline-block ml-1 px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-xs font-extrabold">${Number(it.qty || 0)}×</span>${(it.isCustom || !it.inventoryId) ? `<span class="inline-block ml-1 px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-extrabold">Luar Stok</span>` : ""}</td>
-            <td class="py-3 px-3 text-right tabular-nums text-slate-600">${rp(it.price)}</td>
-            <td class="py-3 px-3 text-right font-extrabold text-slate-900 tabular-nums">${rp(it.subtotal ?? it.price * it.qty)}</td>
-            ${idx === 0 ? `<td${rs} class="py-3 px-3 text-center align-middle"><span class="inline-block px-2.5 py-1 rounded-full text-xs font-extrabold ${pmClass}">${pm}</span></td>
-            <td${rs} class="py-3 px-3 text-right align-middle tabular-nums text-slate-600">${rp(tx.totalModal)}</td>
-            <td${rs} class="py-3 px-3 text-right align-middle font-extrabold text-emerald-700 tabular-nums">${rp(tx.totalProfit)}</td>
-            <td${rs} class="py-3 px-3 text-center align-middle no-print">
-              <div class="inline-flex items-center gap-1.5">
-                <button type="button" data-receipt-tx="${id}" title="Lihat & cetak nota" class="px-2.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs inline-flex items-center gap-1"><i class="fa-solid fa-print"></i><span>Nota</span></button>
-                ${isAdmin ? `<span class="h-5 w-px bg-slate-200 mx-0.5" aria-hidden="true"></span><button type="button" data-cancel-tx="${id}" title="Batalkan transaksi (butuh konfirmasi & alasan)" class="w-8 h-8 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 inline-flex items-center justify-center"><i class="fa-solid fa-ban"></i></button>` : ""}
-              </div>
-            </td>` : ""}`;
-          tbody.appendChild(tr);
-        });
+        const firstIt = items[0];
+        const extraItems = items.slice(1);
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-blue-50/60 border-b border-slate-100 transition-colors";
+        const extraHtml = extraItems.length ? `
+          <div>
+            <button type="button" data-tx-expand class="tx-expand-btn">+${extraItems.length} barang lain <i class="fa-solid fa-chevron-down text-[9px]"></i></button>
+            <div class="tx-extra-items" hidden>
+              ${extraItems.map(ex => `<div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-semibold text-slate-200">${esc(cleanDisplayItemName(ex.name))} <span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-bold">${Number(ex.qty || 0)}×</span></span>
+                <span class="tabular-nums text-slate-300">${rp(ex.subtotal ?? ex.price * ex.qty)}</span>
+              </div>`).join("")}
+            </div>
+          </div>` : "";
+        tr.innerHTML = `
+          <td class="py-3 px-3 align-top whitespace-nowrap">
+            <span class="inline-block px-2 py-0.5 rounded-md bg-slate-900 text-white font-mono text-[11px] font-bold">${esc(receiptNumber(tx))}</span>
+            <div class="text-xs font-bold text-slate-700 mt-1">${esc(tx.date)}${timeStr ? ` <span class="text-slate-400 font-semibold">· ${esc(timeStr)}</span>` : ""}</div>
+            ${custBadge}
+          </td>
+          <td class="py-3 px-3 align-top font-bold text-slate-900">
+            <div>${esc(cleanDisplayItemName(firstIt.name))} <span class="inline-block ml-1 px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-xs font-extrabold">${Number(firstIt.qty || 0)}×</span>${(firstIt.isCustom || !firstIt.inventoryId) ? `<span class="inline-block ml-1 px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-extrabold">Luar Stok</span>` : ""}</div>
+            ${extraHtml}
+          </td>
+          <td class="py-3 px-3 align-top text-right tabular-nums text-slate-600">${rp(firstIt.price)}</td>
+          <td class="py-3 px-3 align-top text-right font-extrabold text-slate-900 tabular-nums">${rp(tx.totalOmset)}</td>
+          <td class="py-3 px-3 text-center align-middle"><span class="inline-block px-2.5 py-1 rounded-full text-xs font-extrabold ${pmClass}">${pm}</span></td>
+          <td class="py-3 px-3 text-right align-middle tabular-nums text-slate-600">${rp(tx.totalModal)}</td>
+          <td class="py-3 px-3 text-right align-middle tabular-nums tx-profit-highlight">${rp(tx.totalProfit)}</td>
+          <td class="py-3 px-3 text-center align-middle no-print">
+            <div class="inline-flex items-center gap-1.5">
+              <button type="button" data-receipt-tx="${id}" title="Lihat & cetak nota" class="px-2.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs inline-flex items-center gap-1"><i class="fa-solid fa-print"></i><span>Nota</span></button>
+              ${isAdmin ? `<span class="h-5 w-px bg-slate-200 mx-0.5" aria-hidden="true"></span><button type="button" data-cancel-tx="${id}" title="Batalkan transaksi (butuh konfirmasi & alasan)" class="w-8 h-8 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 inline-flex items-center justify-center"><i class="fa-solid fa-ban"></i></button>` : ""}
+            </div>
+          </td>`;
+        tbody.appendChild(tr);
         const card = document.createElement("div");
         card.className = "workspace-record";
         card.innerHTML = `
@@ -3210,13 +3228,14 @@
             <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${pmClass}">${pm}</span>
           </div>
           ${custBadge}
-          <div class="space-y-1.5">
-            ${items.map(it => `<div class="flex justify-between gap-2 text-sm"><span class="font-bold text-slate-800">${esc(cleanDisplayItemName(it.name))} <span class="text-slate-500 font-semibold">${Number(it.qty || 0)}×</span></span><span class="font-extrabold tabular-nums">${rp(it.subtotal ?? it.price * it.qty)}</span></div>`).join("")}
+          <div class="space-y-1">
+            <div class="flex justify-between gap-2 text-sm"><span class="font-bold text-slate-800">${esc(cleanDisplayItemName(firstIt.name))} <span class="text-slate-500 font-semibold">${Number(firstIt.qty || 0)}×</span></span><span class="font-extrabold tabular-nums">${rp(firstIt.subtotal ?? firstIt.price * firstIt.qty)}</span></div>
+            ${extraHtml}
           </div>
           <div class="grid grid-cols-3 gap-2 rounded-xl bg-slate-50 border border-slate-100 p-2.5 text-center text-xs">
             <div><span class="text-slate-500">Total</span><strong class="block text-slate-900 font-extrabold mt-0.5 tabular-nums">${rp(tx.totalOmset)}</strong></div>
             <div><span class="text-slate-500">Modal</span><strong class="block text-slate-700 font-bold mt-0.5 tabular-nums">${rp(tx.totalModal)}</strong></div>
-            <div><span class="text-slate-500">Untung</span><strong class="block text-emerald-700 font-extrabold mt-0.5 tabular-nums">${rp(tx.totalProfit)}</strong></div>
+            <div><span class="text-slate-500">Untung</span><strong class="block mt-0.5 tabular-nums tx-profit-highlight">${rp(tx.totalProfit)}</strong></div>
           </div>
           <div class="flex gap-2 pt-1">
             <button type="button" data-receipt-tx="${id}" class="flex-1 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs"><i class="fa-solid fa-print mr-1"></i>Lihat &amp; Cetak Nota</button>
@@ -4507,8 +4526,180 @@
       }
     }
 
+
+    // ==================== ANALITIK BISNIS PREMIUM (TOP 10, SLOW MOVING 30/60/90, FORECAST RESTOCK, KATEGORI) ====================
+    let bizTopPeriod = "day";
+    let bizSlowDays = 30;
+
+    function renderBusinessAnalytics() {
+      if (!isAdmin) return;
+      const today = todayStr();
+      const thisMonth = today.slice(0, 7);
+      const thisYear = today.slice(0, 4);
+      const active = activeInventory();
+
+      // 1. Ranking Produk Terlaris (Top 10: Hari Ini / Bulan Ini / Tahun Ini)
+      const topListEl = document.getElementById("bizTopRankList");
+      if (topListEl) {
+        const filteredTx = transactions.filter(tx => {
+          const d = String(tx.date || "");
+          if (bizTopPeriod === "day") return d === today;
+          if (bizTopPeriod === "month") return d.startsWith(thisMonth + "-");
+          return d.startsWith(thisYear + "-");
+        });
+        const map = new Map();
+        for (const tx of filteredTx) {
+          for (const it of (tx.items || [])) {
+            const nm = cleanDisplayItemName(it.name);
+            const cur = map.get(nm) || { qty: 0, omset: 0 };
+            cur.qty += Number(it.qty || 0);
+            cur.omset += Number(it.subtotal ?? Number(it.price || 0) * Number(it.qty || 0));
+            map.set(nm, cur);
+          }
+        }
+        const top10 = [...map.entries()].sort((a, b) => b[1].qty - a[1].qty || b[1].omset - a[1].omset).slice(0, 10);
+        if (!top10.length) {
+          topListEl.innerHTML = `<p class="text-xs text-slate-400 py-6 text-center">Belum ada penjualan pada periode ini.</p>`;
+        } else {
+          const maxQ = Math.max(1, top10[0][1].qty);
+          topListEl.innerHTML = top10.map(([nm, v], idx) => {
+            const pct = Math.max(8, Math.round((v.qty / maxQ) * 100));
+            return `<div class="uikit-row !py-2 !px-2.5">
+              <div class="uikit-row-head">
+                <span class="uikit-row-label">${idx + 1}. ${esc(nm)}</span>
+                <span class="text-xs font-extrabold text-amber-400 tabular-nums shrink-0">${v.qty} pcs · ${esc(shortRpTick(v.omset))}</span>
+              </div>
+              <div class="uikit-bar-track !h-1.5"><div class="uikit-bar-fill" style="width:${pct}%;background:${idx < 3 ? "#facc15" : "#3b82f6"}"></div></div>
+            </div>`;
+          }).join("");
+        }
+      }
+
+      // 2. Analisis Profitabilitas Kategori (Modal, Omzet, Margin)
+      const catWrap = document.getElementById("bizCatProfitWrap");
+      if (catWrap) {
+        const invById = new Map(inventory.map(i => [i.id, i]));
+        const catMap = new Map();
+        for (const tx of transactions) {
+          for (const it of (tx.items || [])) {
+            const ref = invById.get(it.inventoryId) || { name: it.name };
+            const cat = detectProductCategoryLabel(ref);
+            const cur = catMap.get(cat.label) || { cat, modal: 0, omset: 0 };
+            const qty = Number(it.qty || 0);
+            cur.modal += Number(it.cost || 0) * qty;
+            cur.omset += Number(it.subtotal ?? Number(it.price || 0) * qty);
+            catMap.set(cat.label, cur);
+          }
+        }
+        const cats = [...catMap.values()].sort((a, b) => b.omset - a.omset);
+        if (!cats.length) {
+          catWrap.innerHTML = `<p class="text-xs text-slate-400 py-6 text-center">Belum ada data penjualan kategori.</p>`;
+        } else {
+          catWrap.innerHTML = cats.map(c => {
+            const margin = c.omset > 0 ? Math.round(((c.omset - c.modal) / c.omset) * 100) : 0;
+            const mColor = margin >= 40 ? "#34d399" : margin >= 20 ? "#60a5fa" : "#fb923c";
+            return `<div class="uikit-row !py-2.5 !px-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="${c.cat.cls}">${esc(c.cat.label)}</span>
+                <span style="color:${mColor}" class="text-sm font-extrabold tabular-nums">Margin ${margin}%</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-xs pt-1">
+                <span class="text-slate-400">Modal: <strong class="text-slate-200 tabular-nums">${esc(shortRpTick(c.modal))}</strong></span>
+                <span class="text-slate-400 text-right">Omzet: <strong class="text-blue-400 tabular-nums">${esc(shortRpTick(c.omset))}</strong></span>
+              </div>
+            </div>`;
+          }).join("");
+        }
+      }
+
+      // 3. Prediksi Restock (Rata-rata terjual 30 hari terakhir -> perkiraan tanggal habis)
+      const fcEl = document.getElementById("bizForecastList");
+      if (fcEl) {
+        const since30 = shiftDate(today, -29);
+        const sold30 = new Map();
+        for (const tx of transactions) {
+          if (tx.date >= since30) {
+            for (const it of (tx.items || [])) {
+              if (it.inventoryId) sold30.set(it.inventoryId, (sold30.get(it.inventoryId) || 0) + Number(it.qty || 0));
+            }
+          }
+        }
+        const forecasts = active
+          .map(it => {
+            const s30 = sold30.get(it.id) || 0;
+            const stock = Number(it.stock || 0);
+            if (s30 <= 0 || stock <= 0) return null;
+            const perDay = s30 / 30;
+            const perWeek = (s30 / 30) * 7;
+            const daysLeft = Math.max(1, Math.round(stock / perDay));
+            const estDate = shiftDate(today, daysLeft);
+            const fmtDate = parseLocalDate(estDate).toLocaleDateString("id-ID", { day: "numeric", month: "long" });
+            return { it, stock, perWeek, daysLeft, fmtDate };
+          })
+          .filter(Boolean)
+          .sort((a, b) => a.daysLeft - b.daysLeft)
+          .slice(0, 8);
+
+        if (!forecasts.length) {
+          fcEl.innerHTML = `<p class="text-xs text-slate-400 py-6 text-center">Belum ada cukup histori penjualan 30 hari terakhir untuk prediksi restock.</p>`;
+        } else {
+          fcEl.innerHTML = forecasts.map(f => {
+            const urgent = f.daysLeft <= 14;
+            return `<div class="uikit-row !py-2 !px-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="uikit-row-label">${esc(f.it.name)}</span>
+                <span class="text-xs font-extrabold ${urgent ? "text-amber-400" : "text-emerald-400"} shrink-0">Stok: ${f.stock}</span>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+                <span>Rata-rata: <strong class="text-slate-200">${f.perWeek.toFixed(1).replace(".", ",")} pcs/minggu</strong></span>
+                <span>Perkiraan habis: <strong class="${urgent ? "text-rose-400" : "text-blue-300"}">${esc(f.fmtDate)}</strong> (${f.daysLeft} hari)</span>
+              </div>
+            </div>`;
+          }).join("");
+        }
+      }
+
+      // 4. Slow Moving Product (30 / 60 / 90 Hari)
+      const slowEl = document.getElementById("bizSlowList");
+      if (slowEl) {
+        const sinceN = shiftDate(today, -(bizSlowDays - 1));
+        const movedIds = new Set();
+        const movedNames = new Set();
+        for (const tx of transactions) {
+          if (tx.date >= sinceN) {
+            for (const it of (tx.items || [])) {
+              if (it.inventoryId) movedIds.add(it.inventoryId);
+              if (it.name) movedNames.add(String(it.name).trim());
+            }
+          }
+        }
+        const slowItems = active
+          .filter(it => Number(it.stock || 0) >= 1 && !movedIds.has(it.id) && !movedNames.has(String(it.name || "").trim()))
+          .map(it => ({ it, st: Number(it.stock || 0), modal: Number(it.stock || 0) * Number(it.cost || 0) }))
+          .sort((a, b) => b.modal - a.modal || b.st - a.st)
+          .slice(0, 10);
+
+        if (!slowItems.length) {
+          slowEl.innerHTML = `<p class="text-xs text-emerald-400 py-6 text-center">Semua barang aktif bergerak dalam ${bizSlowDays} hari terakhir.</p>`;
+        } else {
+          slowEl.innerHTML = slowItems.map(x => `
+            <div class="uikit-row !py-2 !px-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="uikit-row-label">${esc(x.it.name)}</span>
+                <span class="text-xs font-extrabold text-amber-400 shrink-0">${x.st} pcs</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 text-[11px] text-slate-400">
+                <span>Tidak terjual ${bizSlowDays} hari</span>
+                <span>Modal mengendap: <strong class="text-rose-400">${esc(shortRpTick(x.modal))}</strong></span>
+              </div>
+            </div>`).join("");
+        }
+      }
+    }
+
     function renderAllReportsView() {
       if (!isAdmin) return;
+      renderBusinessAnalytics();
       const mInput = document.getElementById("allReportsMonth");
       if (mInput && !mInput.value) {
         mInput.value = document.getElementById("bookMonth")?.value || todayStr().slice(0, 7);
@@ -6656,7 +6847,29 @@
         }
       });
 
+      document.addEventListener("click", ev => {
+        if (!ev.target.closest(".inv-more-wrap")) {
+          document.querySelectorAll(".inv-more-menu:not([hidden])").forEach(m => { m.hidden = true; });
+          document.querySelectorAll("[data-inv-more-btn][aria-expanded='true']").forEach(b => b.setAttribute("aria-expanded", "false"));
+        }
+      });
       const inventoryActionClick = async e => {
+        const moreBtn = e.target.closest("[data-inv-more-btn]");
+        if (moreBtn) {
+          const wrap = moreBtn.closest(".inv-more-wrap");
+          const menu = wrap?.querySelector(".inv-more-menu");
+          const willOpen = Boolean(menu?.hidden);
+          document.querySelectorAll(".inv-more-menu:not([hidden])").forEach(m => { m.hidden = true; });
+          document.querySelectorAll("[data-inv-more-btn][aria-expanded='true']").forEach(b => b.setAttribute("aria-expanded", "false"));
+          if (menu) menu.hidden = !willOpen;
+          moreBtn.setAttribute("aria-expanded", String(willOpen));
+          return;
+        }
+        const inMenu = e.target.closest(".inv-more-menu");
+        if (inMenu) {
+          inMenu.hidden = true;
+          inMenu.closest(".inv-more-wrap")?.querySelector("[data-inv-more-btn]")?.setAttribute("aria-expanded", "false");
+        }
         const sc = e.target.closest("[data-stock-card]");
         if (sc) return openStockCard(sc.dataset.stockCard);
         const qin = e.target.closest("[data-quick-in]");
@@ -6707,6 +6920,19 @@
       document.getElementById("inventoryMobileList")?.addEventListener("input", handleQrQtyInput);
 
       const txActionClick = e => {
+        const expBtn = e.target.closest("[data-tx-expand]");
+        if (expBtn) {
+          const box = expBtn.nextElementSibling;
+          if (box) {
+            const willOpen = box.hidden;
+            box.hidden = !willOpen;
+            const cnt = box.children.length;
+            expBtn.innerHTML = willOpen
+              ? `Sembunyikan <i class="fa-solid fa-chevron-up text-[9px]"></i>`
+              : `+${cnt} barang lain <i class="fa-solid fa-chevron-down text-[9px]"></i>`;
+          }
+          return;
+        }
         const rc = e.target.closest("[data-receipt-tx]");
         if (rc) return openReceiptModal(rc.dataset.receiptTx);
         const cn = e.target.closest("[data-cancel-tx]");
@@ -7208,6 +7434,20 @@
 
       document.getElementById("bookMonth").addEventListener("change", renderOwnerBooks);
       document.getElementById("allReportsMonth")?.addEventListener("change", renderAllReportsView);
+      document.getElementById("bizTopRankTabs")?.addEventListener("click", e => {
+        const btn = e.target.closest("[data-top-period]");
+        if (!btn) return;
+        bizTopPeriod = btn.dataset.topPeriod || "day";
+        document.querySelectorAll("#bizTopRankTabs .biz-tab-btn").forEach(b => b.classList.toggle("is-active", b === btn));
+        renderBusinessAnalytics();
+      });
+      document.getElementById("bizSlowTabs")?.addEventListener("click", e => {
+        const btn = e.target.closest("[data-slow-days]");
+        if (!btn) return;
+        bizSlowDays = Number(btn.dataset.slowDays || 30);
+        document.querySelectorAll("#bizSlowTabs .biz-tab-btn").forEach(b => b.classList.toggle("is-active", b === btn));
+        renderBusinessAnalytics();
+      });
       document.getElementById("btnAllReportsPrint")?.addEventListener("click", () => printMode("report"));
       document.getElementById("expenseMonth").addEventListener("change", renderOwnerBooks);
       document.getElementById("cashClosingForm").addEventListener("input", renderCashClosing);
