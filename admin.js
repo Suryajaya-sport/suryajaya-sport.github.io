@@ -2595,11 +2595,7 @@
     }
 
     function renderProductCatalog() {
-      renderCustomerCatalogState({
-        publicCatalog,
-        catalogLoadState,
-        onRendered: () => updateCustomerPreviewStats()
-      });
+      renderCustomerCatalogState({ publicCatalog, catalogLoadState });
     }
 
     // ==================== KERANJANG KATALOG ====================
@@ -2623,7 +2619,6 @@
     function updateCartSummary() {
       const lines = cartProducts();
       document.getElementById("catalogCartCount").textContent = lines.length;
-      updateCustomerPreviewStats();
       const total = lines.reduce((s, { item, line }) => s + (Number(item?.price) || 0) * line.qty, 0);
       document.getElementById("catalogCartTotal").textContent = lines.length ? `Perkiraan total: ${rp(total)}` : "";
       const link = document.getElementById("catalogCartWhatsApp");
@@ -6024,57 +6019,14 @@
       inventory: { btn: "tabBtnInventory", panel: "viewInventory" },
       books: { btn: "tabBtnBooks", panel: "viewBooks" },
       reports: { btn: "tabBtnAllReports", panel: "viewAllReports" },
-      backup: { btn: "tabBtnBackup", panel: "viewBackup" },
-      catalog: { btn: "tabBtnCatalog", panel: "viewCatalog" }
+      backup: { btn: "tabBtnBackup", panel: "viewBackup" }
     };
-    let lastAdminWorkspace = "kasir";
-    function updateCustomerPreviewStats() {
-      const inStockCount = publicCatalog.filter(item => Number(item.stock) > 0).length;
-      const lines = cartProducts();
-      const cartQty = lines.reduce((s, { line }) => s + Math.max(0, Number(line.qty) || 0), 0);
-      const pEl = document.getElementById("previewStatProducts");
-      const cEl = document.getElementById("previewStatCart");
-      if (pEl) pEl.textContent = String(inStockCount);
-      if (cEl) cEl.textContent = String(cartQty);
-    }
-
     function switchWorkspace(name) {
       const target = isAdmin ? (WORKSPACES[name] ? name : "kasir") : "catalog";
-      if (isAdmin && target !== "catalog") lastAdminWorkspace = target;
-      const inCustomerPreview = isAdmin && target === "catalog";
-
-      document.body.classList.toggle("sjs-customer-preview", inCustomerPreview);
-      const hdrEl = document.querySelector("header.shop-header");
-      if (hdrEl) hdrEl.style.display = inCustomerPreview ? "none" : "";
-      const navEl = document.getElementById("mainNavigation");
-      if (navEl) {
-        navEl.hidden = !isAdmin || inCustomerPreview;
-        navEl.style.display = (!isAdmin || inCustomerPreview) ? "none" : "";
-      }
-      const pmEl = document.getElementById("adminPastelMenu");
-      if (pmEl) pmEl.hidden = !isAdmin || inCustomerPreview;
-      const aiFab = document.getElementById("sjsAiFab");
-      if (aiFab) aiFab.classList.toggle("hidden", !isAdmin || inCustomerPreview);
-      if (inCustomerPreview) {
-        document.getElementById("sjsAiBox")?.classList.add("hidden");
-      }
-
-      const dock = document.getElementById("adminQuickDock");
-      const qMenu = document.getElementById("adminQuickMenu");
-      const qBtn = document.getElementById("btnToggleAdminQuickDock");
-      if (dock) dock.hidden = !inCustomerPreview;
-      if (!inCustomerPreview && qMenu) {
-        qMenu.hidden = true;
-        qBtn?.setAttribute("aria-expanded", "false");
-      }
-      const banner = document.getElementById("customerPreviewBanner");
-      if (banner) banner.hidden = !inCustomerPreview;
-      updateCustomerPreviewStats();
-
       for (const [key, cfg] of Object.entries(WORKSPACES)) {
         document.getElementById(cfg.btn).setAttribute("aria-current", key === target ? "page" : "false");
       }
-      const panel = WORKSPACES[target].panel;
+      const panel = WORKSPACES[target]?.panel || "viewCatalog";
       for (const p of ["viewCatalog", "viewKasir", "viewInventory", "viewBooks", "viewAllReports", "viewBackup"]) {
         document.getElementById(p).classList.toggle("hidden", p !== panel);
       }
@@ -6319,35 +6271,7 @@
           window.scrollTo({ top: 0, behavior: "smooth" });
         });
       }
-      document.getElementById("btnToggleAdminQuickDock")?.addEventListener("click", e => {
-        const menu = document.getElementById("adminQuickMenu");
-        if (!menu) return;
-        const willOpen = menu.hidden;
-        menu.hidden = !willOpen;
-        e.currentTarget.setAttribute("aria-expanded", String(willOpen));
-      });
-      document.getElementById("adminQuickMenu")?.addEventListener("click", e => {
-        const btn = e.target.closest("[data-quick-admin]");
-        if (!btn) return;
-        const dest = btn.classList.contains("is-return-admin") ? (lastAdminWorkspace || "kasir") : btn.dataset.quickAdmin;
-        switchWorkspace(dest);
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
-      const backToAdminHandler = () => {
-        switchWorkspace(lastAdminWorkspace || "kasir");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      };
-      document.getElementById("btnQuickBackToAdmin")?.addEventListener("click", backToAdminHandler);
-      document.getElementById("btnBannerBackToAdmin")?.addEventListener("click", backToAdminHandler);
-      document.addEventListener("click", e => {
-        const dock = document.getElementById("adminQuickDock");
-        const menu = document.getElementById("adminQuickMenu");
-        if (dock && menu && !menu.hidden && !dock.contains(e.target)) {
-          menu.hidden = true;
-          document.getElementById("btnToggleAdminQuickDock")?.setAttribute("aria-expanded", "false");
-        }
-      });
-      for (const b of document.querySelectorAll("[data-workspace]")) {
+      for (const b of document.querySelectorAll("#mainNavigation button[data-workspace]")) {
         b.addEventListener("click", () => {
           switchWorkspace(b.dataset.workspace);
           window.scrollTo({ top: 0, behavior: "smooth" });
@@ -7218,10 +7142,7 @@
       document.getElementById("btnCloseCloudModal").addEventListener("click", () => document.getElementById("cloudConfigModal").classList.add("hidden"));
 
       renderCustomerViewTemplate(document.getElementById("viewCatalog"), { isAdminPreview: true });
-      document.getElementById("btnBannerBackToAdmin")?.addEventListener("click", () => {
-        switchWorkspace(lastAdminWorkspace || "kasir");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
+      document.getElementById("customerPreviewBanner").hidden = true;
       document.getElementById("catalogSearch").addEventListener("input", renderProductCatalog);
       document.getElementById("catalogSearchForm").addEventListener("submit", e => e.preventDefault());
       document.getElementById("btnClearCatalogSearch").addEventListener("click", () => {
@@ -7955,6 +7876,7 @@
     startPublicListener();
     switchWorkspace("catalog");
     authM.onAuthStateChanged(auth, user => {
+      const wasAdmin = isAdmin;
       isAdmin = Boolean(user && user.uid === OWNER_UID);
       if (isAdmin) startAdminListeners();
       else {
@@ -7962,4 +7884,5 @@
         updateSyncStatus(true, "Katalog publik");
       }
       applyAuthState();
+      if (isAdmin && !wasAdmin) switchWorkspace("kasir");
     });
