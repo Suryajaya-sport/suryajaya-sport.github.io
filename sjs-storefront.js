@@ -505,13 +505,7 @@ export function renderCustomerViewTemplate(container, { isAdminPreview = false }
       </div>
     </section>
 
-    <section id="testimoni-pelanggan" class="flex flex-col gap-4" aria-labelledby="testimonialsTitle">
-      <div class="catalog-heading">
-        <h2 id="testimonialsTitle" class="!text-[#facc15]">&#11088; Testimoni Pelanggan</h2>
-        <span class="text-xs font-bold text-slate-500">Dipercaya pemain badminton, futsal, &amp; musisi di Berau</span>
-      </div>
-      <div id="testimonialsRandomGrid" class="testimonials-grid"></div>
-    </section>
+    ${renderGoogleMapsReviews()}
   `;
 }
 
@@ -572,7 +566,6 @@ export function renderCustomerCatalogState({ publicCatalog, catalogLoadState, on
   else if (sortMode === "price-desc") grouped.sort((a, b) => b.maxPrice - a.maxPrice);
   else if (sortMode === "name-asc") grouped.sort((a, b) => String(a.primary.name || "").localeCompare(String(b.primary.name || ""), "id"));
 
-  renderRandomTestimonials(3);
   const countEl = document.getElementById("catalogResultCount");
   if (countEl) countEl.textContent = `${grouped.length} produk`;
   if (onRendered) onRendered(grouped);
@@ -661,32 +654,36 @@ export function openCustomerProductModal({ publicCatalog, id, onAddCart }) {
 }
 
 
-const TESTIMONIAL_POOL = [
-  { initial: "A", name: "Andi", role: "Pelanggan Tanjung Redeb", quote: "Barang lengkap dan harga bersahabat." },
-  { initial: "R", name: "Rizky", role: "Pemain Badminton Berau", quote: "Pasang senar cepat dan rapi." },
-  { initial: "B", name: "Budi", role: "Pelanggan Tetap Berau", quote: "Langganan beli shuttlecock di sini." },
-  { initial: "F", name: "Fajar", role: "Atlet Futsal Berau", quote: "Bola futsal dan sepatu olahraga pilihannya banyak." },
-  { initial: "D", name: "Dimas", role: "Pemain Hobi Musik Berau", quote: "Senar gitar dan perlengkapan musik selalu tersedia." },
-  { initial: "H", name: "Hendra", role: "Pengurus Klub Berau", quote: "Bisa tanya stok dulu via WhatsApp sebelum ke toko." }
+const GOOGLE_MAPS_REVIEWS_URL = "https://www.google.com/maps/place/Surya+Jaya+Sport/@2.1598127,117.4957366,17z/data=!4m8!3m7!1s0x320df5a43d97083f:0x925ad0c3539d4de0!8m2!3d2.1598127!4d117.4957366!9m1!1b1!16s%2Fg%2F11g6pyj1xm?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D";
+
+const GOOGLE_MAPS_REVIEWS = [
+  { author: "Efendy", rating: 5, summary: "Pelayanan bagus dan mendapat diskon saat membeli gitar." },
+  { author: "sunarya", rating: 5, summary: "Harga terjangkau, kualitas barang bagus, dan pilihan perlengkapan renang cukup lengkap." },
+  { author: "FRADIL GAMING", rating: 5, summary: "Berbelanja aksesori olahraga di Berau." }
 ];
 
-export function renderRandomTestimonials(count = 3) {
-  const wrap = document.getElementById("testimonialsRandomGrid");
-  if (!wrap) return;
-  const shuffled = TESTIMONIAL_POOL.slice().sort(() => Math.random() - 0.5).slice(0, count);
-  wrap.innerHTML = shuffled.map(t => `
-    <article class="testimonial-card" style="border-top:2px solid #facc15">
-      <div class="space-y-2">
-        <div class="testimonial-stars" aria-label="5 dari 5 bintang">⭐⭐⭐⭐⭐</div>
-        <p class="text-sm font-semibold text-slate-200 leading-relaxed">"${escHtml(t.quote)}"</p>
-      </div>
-      <div class="flex items-center gap-2.5 pt-2 border-t border-slate-700/70">
-        <span class="w-8 h-8 rounded-full bg-amber-400/15 border border-amber-400/50 text-xs font-extrabold text-amber-300 inline-flex items-center justify-center">${escHtml(t.initial)}</span>
+export function renderGoogleMapsReviews() {
+  const reviews = GOOGLE_MAPS_REVIEWS.filter(({ rating }) => rating === 4 || rating === 5);
+  return `
+    <section id="testimoni-pelanggan" class="flex flex-col gap-4" aria-labelledby="testimonialsTitle">
+      <div class="catalog-heading">
         <div>
-          <strong class="block text-xs font-extrabold text-white">${escHtml(t.name)}</strong>
-          <span class="block text-[11px] text-slate-400">${escHtml(t.role)}</span>
+          <h2 id="testimonialsTitle">Ulasan Google Maps</h2>
+          <p class="text-xs font-bold text-slate-500">Ringkasan ulasan pilihan berbintang 4–5</p>
         </div>
+        <a class="shop-button shop-button-secondary" href="${escHtml(GOOGLE_MAPS_REVIEWS_URL)}" target="_blank" rel="noopener noreferrer">Baca semua ulasan di Google Maps</a>
       </div>
-    </article>
-  `).join("");
+      <div class="testimonials-grid">
+        ${reviews.map(({ author, rating, summary }) => `
+          <article class="testimonial-card">
+            <div class="space-y-2">
+              <span class="testimonial-stars" role="img" aria-label="${rating} dari 5 bintang">${"★".repeat(rating)}</span>
+              <p class="text-sm text-slate-200 leading-relaxed">${escHtml(summary)}</p>
+            </div>
+            <strong class="text-xs font-extrabold text-white">${escHtml(author)}</strong>
+          </article>
+        `).join("")}
+      </div>
+    </section>
+  `;
 }
