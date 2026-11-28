@@ -252,8 +252,8 @@
     .shop-button-accent { background: linear-gradient(135deg,#facc15,#eab308); color: #0b0e14; border: 1px solid #fde047; font-weight: 800; box-shadow: 0 6px 18px rgba(234, 179, 8, 0.25); }
     .shop-button-accent:hover { filter: brightness(1.05); }
     .shop-button-outline { background: rgba(255,255,255,.12); color: #fff; border: 1.5px solid rgba(255,255,255,.32); }
-    .shop-button-wa { background: linear-gradient(135deg,#16a34a,#15803d); color: #fff; border: 1px solid #22c55e; }
-    .shop-button-wa:hover { background: #15803d; }
+    .shop-button-wa { background: #25D366; color: #0F172A; border: 1px solid #25D366; }
+    .shop-button-wa:hover { background: #43DC7C; }
 
     .shop-hero { position: relative; border-radius: 2rem; overflow: hidden; min-height: 370px; background: radial-gradient(circle at 80% 45%, rgba(250,204,21,0.16), transparent 44%), linear-gradient(105deg, rgba(7,16,38,.97) 0%, rgba(15,37,87,.92) 56%, rgba(29,78,216,.78) 100%); color: #fff; border: 1.5px solid var(--dark-border); display: grid; grid-template-columns: minmax(0,1.22fr) minmax(0,.78fr); gap: 1.75rem; align-items: center; padding: 2.4rem 2.2rem; }
     @media (max-width: 900px) { .shop-hero { grid-template-columns: 1fr; padding: 1.85rem 1.35rem; } }
@@ -684,53 +684,7 @@
         </iframe>
       </div>
     </section>
-    <section id="testimoni-pelanggan" class="flex flex-col gap-4" aria-labelledby="testimonialsTitle">
-      <div class="catalog-heading">
-        <h2 id="testimonialsTitle">Testimoni Pelanggan</h2>
-        <span class="text-xs font-bold text-slate-500">Dipercaya pemain badminton, futsal, &amp; musisi di Berau</span>
-      </div>
-      <div class="testimonials-grid">
-        <article class="testimonial-card">
-          <div class="space-y-2">
-            <div class="testimonial-stars" aria-label="5 dari 5 bintang">⭐⭐⭐⭐⭐</div>
-            <p class="text-sm font-semibold text-slate-200 leading-relaxed">"Barang lengkap dan harga bersahabat."</p>
-          </div>
-          <div class="flex items-center gap-2.5 pt-2 border-t border-slate-200">
-            <span class="w-8 h-8 rounded-full bg-slate-800 border border-slate-700 text-xs font-extrabold text-amber-300 inline-flex items-center justify-center">A</span>
-            <div>
-              <strong class="block text-xs font-extrabold text-white">Andi</strong>
-              <span class="block text-[11px] text-slate-500">Pelanggan Tanjung Redeb</span>
-            </div>
-          </div>
-        </article>
-        <article class="testimonial-card">
-          <div class="space-y-2">
-            <div class="testimonial-stars" aria-label="5 dari 5 bintang">⭐⭐⭐⭐⭐</div>
-            <p class="text-sm font-semibold text-slate-200 leading-relaxed">"Pasang senar cepat dan rapi."</p>
-          </div>
-          <div class="flex items-center gap-2.5 pt-2 border-t border-slate-200">
-            <span class="w-8 h-8 rounded-full bg-slate-800 border border-slate-700 text-xs font-extrabold text-amber-300 inline-flex items-center justify-center">R</span>
-            <div>
-              <strong class="block text-xs font-extrabold text-white">Rizky</strong>
-              <span class="block text-[11px] text-slate-500">Pemain Badminton Berau</span>
-            </div>
-          </div>
-        </article>
-        <article class="testimonial-card">
-          <div class="space-y-2">
-            <div class="testimonial-stars" aria-label="5 dari 5 bintang">⭐⭐⭐⭐⭐</div>
-            <p class="text-sm font-semibold text-slate-200 leading-relaxed">"Langganan beli shuttlecock di sini."</p>
-          </div>
-          <div class="flex items-center gap-2.5 pt-2 border-t border-slate-200">
-            <span class="w-8 h-8 rounded-full bg-slate-800 border border-slate-700 text-xs font-extrabold text-amber-300 inline-flex items-center justify-center">B</span>
-            <div>
-              <strong class="block text-xs font-extrabold text-white">Budi</strong>
-              <span class="block text-[11px] text-slate-500">Pelanggan Tetap Berau</span>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
+    <div id="googleMapsReviews"></div>
   </main>
 
   <footer id="tentang-kami" class="border-t border-slate-200 bg-white py-8 px-4 text-xs text-slate-500">
@@ -791,6 +745,10 @@
   <div id="toastMsg" role="status" aria-live="polite" class="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full bg-slate-900 px-4 py-2 text-xs font-bold text-white opacity-0 shadow-lg transition-opacity"></div>
 
   <script type="module">
+    import { renderGoogleMapsReviews } from "/sjs-storefront.js?v=20261129-3";
+
+    document.getElementById("googleMapsReviews").innerHTML = renderGoogleMapsReviews();
+
     const EMBEDDED_FIREBASE_CONFIG = {
       apiKey: "AIzaSyBFtI_lwLU7cDcioDE1GpgC0AjKPZ1mHag",
       authDomain: "suryajayasport-3fd5e.firebaseapp.com",

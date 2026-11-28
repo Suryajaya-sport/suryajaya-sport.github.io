@@ -92,8 +92,8 @@
     .senar-note { margin: 0; padding: .55rem .8rem; border-radius: .85rem; background: #eff6ff; border: 1.5px solid #bfdbfe; color: #1e3a8a; font-size: .82rem; font-weight: 700; }
     .price-row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding-top: .8rem; border-top: 1px solid #f1f5f9; flex-wrap: wrap; }
     .price { margin: 0; background: #fef9c3; color: #0f2557; border: 1.5px solid #fde047; padding: .35rem .85rem; border-radius: .9rem; font-size: 1.45rem; font-weight: 900; }
-    .stock { --stock-color: var(--sj-success); --stock-ink: var(--sj-success-ink); padding: .35rem .85rem; border-radius: 9999px; font-size: .85rem; font-weight: 800; background: color-mix(in srgb, var(--stock-color) 12%, var(--sj-light-surface)); color: var(--stock-ink); }
-    .stock.out { --stock-color: var(--sj-danger); --stock-ink: var(--sj-danger-ink); }
+    .stock { padding: .35rem .85rem; border-radius: 9999px; font-size: .85rem; font-weight: 800; background: #0F3D2E; color: #6EE7A8; }
+    .stock.out { background: color-mix(in srgb, var(--sj-danger) 12%, var(--sj-light-surface)); color: var(--sj-danger-ink); }
     .actions { display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; padding-top: .5rem; }
     @media (max-width: 520px) { .actions { grid-template-columns: 1fr; } }
     .btn {
@@ -101,7 +101,8 @@
       min-height: 48px; padding: .7rem 1.1rem; border-radius: 1rem;
       font-size: .92rem; font-weight: 800; text-decoration: none; cursor: pointer;
     }
-    .btn-wa { background: var(--sj-success-ink); color: var(--sj-light-surface); border-bottom: 4px solid var(--sj-navy); }
+    .btn-wa { background: #25D366; color: var(--sj-navy); border-bottom: 4px solid var(--sj-navy); }
+    .btn-wa:hover { background: #43DC7C; }
     .btn-cat { background: linear-gradient(135deg,#1d4ed8,#2563eb); color: #fff; border-bottom: 4px solid #1e3a8a; }
     .order-guide-link { color: var(--sj-blue); font-weight: 700; }
     .info-foot { font-size: .78rem; color: #64748b; text-align: center; padding: 1.25rem 1rem; }

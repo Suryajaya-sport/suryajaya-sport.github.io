@@ -83,10 +83,9 @@
       --storefront-gold-hover: #FDE047;
       --storefront-link: #BFDBFE;
       --store-blue-tint: #243956;
-      --store-wa-bg: #ECFDF5;
-      --store-wa-hover: #D1FAE5;
-      --store-wa-border: #A7F3D0;
-      --store-wa-text: #047857;
+      --storefront-muted: #B8C2D6;
+      --store-wa-bg: #25D366;
+      --store-wa-hover: #43DC7C;
     }
     *, ::before, ::after { border-width: 0; border-style: solid; border-color: var(--sj-dark-border); box-sizing: border-box; }
     h1, h2, h3, h4, p, figure, blockquote, dl, dd { margin: 0; }
@@ -212,9 +211,9 @@
     .text-lg { font-size:1.125rem;line-height:1.75rem; }
     .text-rose-600, .text-rose-700 { color: #FECACA; }
     .text-slate-200 { color:#e2e8f0; }
-    .text-slate-500 { color: var(--sj-text-dim); }
-    .text-slate-600 { color: var(--sj-text-dim); }
-    .text-slate-700 { color: #CBD5E1; }
+    .text-slate-500 { color: var(--storefront-muted); }
+    .text-slate-600 { color: var(--storefront-muted); }
+    .text-slate-700 { color: var(--storefront-muted); }
     .text-slate-900 { color: var(--sj-text-light); }
     .text-slate-950 { color: var(--sj-navy); }
     .text-sm { font-size:.875rem;line-height:1.25rem; }
@@ -294,7 +293,7 @@
     .fun-highlight-icon.is-blue { background: var(--store-blue-tint); color: var(--storefront-link); }
     .fun-highlight-icon.is-yellow { background: #3A2D19; color: #FDE68A; }
     .fun-highlight-icon.is-green { background: #064E3B; color: #6EE7B7; }
-    .fun-highlight-icon.is-navy { background: var(--sj-dark-card); color: var(--sj-text-dim); border: 1px solid var(--sj-dark-border); }
+    .fun-highlight-icon.is-navy { background: var(--sj-dark-card); color: var(--storefront-muted); border: 1px solid var(--sj-dark-border); }
 
     .quick-cat-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .6rem; }
     @media (max-width: 1024px) { .quick-cat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -308,9 +307,9 @@
     .catalog-heading h2 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.85rem; font-weight: 800; text-transform: uppercase; color: var(--sj-text-light); }
     .catalog-toolbar { background: var(--storefront-panel); border: 1.5px solid var(--sj-dark-border); border-radius: 1.4rem; padding: 1.1rem; display: flex; flex-direction: column; gap: .9rem; }
     .catalog-search-form { position: relative; display: flex; align-items: center; }
-    .catalog-search-form > i { position: absolute; left: 1rem; color: var(--sj-text-dim); }
+    .catalog-search-form > i { position: absolute; left: 1rem; color: var(--storefront-muted); }
     .catalog-search-form input { width: 100%; height: 48px; padding: .75rem 2.75rem; border-radius: .95rem; border: 1px solid #64748B; background: var(--sj-navy); font-weight: 600; color: var(--sj-text-light); transition: border-color .15s ease, box-shadow .15s ease; }
-    .catalog-search-form input::placeholder { color: var(--sj-text-dim); }
+    .catalog-search-form input::placeholder { color: var(--storefront-muted); }
     .catalog-search-form input:focus { outline: 2px solid #93C5FD; outline-offset: 1px; }
     #btnClearCatalogSearch { position: absolute; right: .75rem; width: 2rem; height: 2rem; border-radius: 9999px; background: var(--sj-dark-card); color: var(--sj-text-light); }
     #catalogSort, .catalog-toolbar label:has(#toggleShowOutOfStock) { border-color: #64748B; }
@@ -320,10 +319,10 @@
     .catalog-categories label span { display: inline-block; padding: .48rem .95rem; border-radius: 9999px; font-size: .8125rem; font-weight: 700; background: var(--sj-dark-card); color: var(--sj-text-light); border: 1px solid var(--sj-dark-border); cursor: pointer; }
     .catalog-categories label input:checked + span { background: var(--storefront-gold); color: var(--sj-navy); border-color: var(--storefront-gold); }
     .catalog-categories label input:focus-visible + span, .catalog-card-photo-wrap:focus-visible, .quick-cat-btn:focus-visible, .hero-feature-card:focus-visible { outline: 2px solid #93C5FD; outline-offset: 2px; }
-    #catalogResultCount { font-size: .8125rem; font-weight: 700; color: var(--sj-text-dim); }
+    #catalogResultCount { font-size: .8125rem; font-weight: 700; color: var(--storefront-muted); }
 
     .catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px,1fr)); gap: .95rem; }
-    .catalog-empty { grid-column: 1 / -1; background: var(--storefront-panel); border: 1.5px dashed var(--sj-dark-border); border-radius: 1.3rem; padding: 2.25rem 1.25rem; text-align: center; font-weight: 600; color: var(--sj-text-dim); }
+    .catalog-empty { grid-column: 1 / -1; background: var(--storefront-panel); border: 1.5px dashed var(--sj-dark-border); border-radius: 1.3rem; padding: 2.25rem 1.25rem; text-align: center; font-weight: 600; color: var(--storefront-muted); }
     .catalog-card {
       background: var(--sj-navy);
       color: var(--sj-text-light);
@@ -400,7 +399,7 @@
     }
     .catalog-studio-price-label {
       display: block;
-      color: #CBD5E1;
+      color: var(--storefront-muted);
       font-size: .65rem;
       font-weight: 700;
       text-transform: uppercase;
@@ -416,14 +415,14 @@
     .howto-card { background: var(--storefront-panel); border: 1.5px solid var(--sj-dark-border); border-radius: 1.35rem; padding: 1.25rem; display: flex; flex-direction: column; gap: .45rem; }
     .howto-step { width: 2rem; height: 2rem; border-radius: 9999px; background: var(--storefront-gold); color: var(--sj-navy); font-weight: 900; font-size: .9rem; display: inline-flex; align-items: center; justify-content: center; }
     .howto-card h3 { font-weight: 800; font-size: 1rem; color: var(--sj-text-light); }
-    .howto-card p { font-size: .86rem; color: var(--sj-text-dim); line-height: 1.5; }
+    .howto-card p { font-size: .86rem; color: var(--storefront-muted); line-height: 1.5; }
     .howto-icon-row { display: flex; align-items: center; gap: .65rem; }
     .howto-icon-badge { width: 42px; height: 42px; border-radius: .95rem; background: var(--sj-dark-card); border: 1px solid var(--sj-dark-border); color: var(--storefront-link); display: inline-flex; align-items: center; justify-content: center; font-size: 1.15rem; }
 
     .shop-location { background: var(--storefront-panel); border: 1.5px solid var(--sj-dark-border); border-radius: 1.6rem; padding: 1.5rem; display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr); gap: 1.4rem; align-items: center; }
     @media (max-width: 860px) { .shop-location { grid-template-columns: 1fr; } }
     .shop-location h2 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.85rem; font-weight: 800; text-transform: uppercase; color: var(--sj-text-light); }
-    .shop-location address { font-style: normal; font-size: .92rem; color: var(--sj-text-dim); line-height: 1.65; }
+    .shop-location address { font-style: normal; font-size: .92rem; color: var(--storefront-muted); line-height: 1.65; }
     .shop-map-frame { width: 100%; height: 224px; min-height: 220px; border: 1.5px solid var(--sj-dark-border); border-radius: 1.2rem; overflow: hidden; background: var(--sj-navy); }
     .shop-map-frame iframe { width: 100%; height: 100%; min-height: 220px; border: 0; display: block; }
     .pay-methods-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .4rem; padding-top: .35rem; }
@@ -434,7 +433,7 @@
     .pay-method-tile svg { width: 34px; height: 24px; flex-shrink: 0; border-radius: .35rem; }
     .pay-method-tile div { min-width: 0; line-height: 1.15; }
     .pay-method-tile strong { display: block; font-size: .71rem; font-weight: 800; color: var(--sj-text-light); white-space: nowrap; }
-    .pay-method-tile span { display: block; font-size: .61rem; font-weight: 600; color: var(--sj-text-dim); white-space: nowrap; }
+    .pay-method-tile span { display: block; font-size: .61rem; font-weight: 600; color: var(--storefront-muted); white-space: nowrap; }
     .testimonials-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
     @media (max-width: 820px) { .testimonials-grid { grid-template-columns: 1fr; } }
     .testimonial-card { background: var(--storefront-panel); border: 1.5px solid var(--sj-dark-border); border-radius: 1.35rem; padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between; gap: .75rem; }
@@ -513,8 +512,8 @@
       overflow-wrap: anywhere;
     }
     .catalog-card-badge, .catalog-stock {
-      background: #064E3B;
-      color: #6EE7B7;
+      background: #0F3D2E;
+      color: #6EE7A8;
       border: 1px solid #2C705B;
     }
     .catalog-card-badge.is-limited, .catalog-stock.is-limited {
@@ -558,15 +557,15 @@
     #catalogCartWhatsApp,
     .shop-button-secondary[href^="https://wa.me/"] {
       background: var(--store-wa-bg);
-      border: 1px solid var(--store-wa-border);
-      color: var(--store-wa-text);
+      border: 1px solid var(--store-wa-bg);
+      color: var(--sj-navy);
     }
     .shop-button-wa:hover,
     .shop-button-wa-icon:hover,
     #catalogCartWhatsApp:hover,
     .shop-button-secondary[href^="https://wa.me/"]:hover {
       background: var(--store-wa-hover);
-      border-color: var(--store-wa-text);
+      border-color: var(--store-wa-hover);
     }
     .shop-button:focus-visible,
     .shop-links a:focus-visible {
@@ -574,7 +573,7 @@
       outline-offset: 3px;
     }
     .shop-hero .shop-button:focus-visible { outline-color: var(--storefront-gold-hover); }
-    .shop-brand p { color: var(--sj-text-dim); }
+    .shop-brand p { color: var(--storefront-muted); }
     .hero-visual-caption > span:last-child {
       background: var(--storefront-gold);
       color: var(--sj-navy);
@@ -624,7 +623,7 @@
       align-items: center;
       gap: .35rem;
       margin-top: .14rem;
-      color: var(--sj-text-dim);
+      color: var(--storefront-muted);
       font-family: Arial, Helvetica, sans-serif;
       font-size: .73rem;
       font-style: italic;
@@ -645,7 +644,7 @@
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
-      color: #CBD5E1;
+      color: var(--storefront-muted);
       font-size: .78rem;
       line-height: 1.4;
       overflow-wrap: anywhere;
@@ -679,11 +678,12 @@
       background: var(--sj-dark-border);
       border-color: #94A3B8;
     }
+    #catalogProductModal .shop-button-secondary[data-copy-link] { border-color: #3A4A66; }
     dialog :is(button, a):focus-visible {
       outline: 2px solid #BFDBFE;
       outline-offset: 3px;
     }
-    #catalogProductModal :is(.text-slate-600, .text-slate-700) { color: #CBD5E1; }
+    #catalogProductModal :is(.text-slate-600, .text-slate-700) { color: var(--storefront-muted); }
     #catalogProductModal .border-slate-100 { border-color: #51627A; }
     #catalogDetailBody > .bg-white,
     #catalogDetailBody [data-pick-variant] > .bg-white {
@@ -709,14 +709,7 @@
       background: var(--sj-navy);
       border-color: var(--sj-dark-border);
     }
-    .testimonial-card .text-slate-200,
-    .testimonial-card .text-white { color: var(--sj-text-light); }
-    .testimonial-card .text-slate-400 { color: var(--sj-text-dim); }
-    .testimonial-card .text-amber-300 {
-      background: #3A2D19;
-      color: #FDE68A;
-    }
-    .testimonial-card > :last-child { border-color: var(--sj-dark-border); }
+    .testimonial-card .text-slate-200 { color: var(--storefront-muted); }
     noscript section { color: var(--sj-text-light); }
   </style>
 </head>
@@ -762,7 +755,7 @@
         <h2 class="text-xl font-extrabold">Surya Jaya Sport — Toko Olahraga &amp; Alat Musik Tanjung Redeb, Berau</h2>
         <p class="text-sm leading-relaxed">Browser Anda menonaktifkan JavaScript sehingga katalog otomatis tidak dapat dimuat. Anda tetap dapat mengecek stok dan memesan langsung lewat WhatsApp kami untuk perlengkapan <strong>Badminton (raket, kok, senar termasuk jasa pasang, grip)</strong>, <strong>Futsal &amp; Bola</strong>, <strong>Catur</strong>, <strong>Alat Musik &amp; Gitar</strong>, dan <strong>Olahraga Lainnya</strong>.</p>
         <p class="text-sm font-bold">Alamat: Jl. Ahmad Yani 37, Tanjung Redeb, Berau · Jam Buka: Senin–Minggu, 08.00–21.00 WITA</p>
-        <p><a href="https://wa.me/6282320033333" class="inline-block rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-extrabold text-white">Chat WhatsApp: 0823-200-33333</a></p>
+        <p><a href="https://wa.me/6282320033333" class="shop-button shop-button-wa">Chat WhatsApp: 0823-200-33333</a></p>
       </section>
     </noscript>
 
@@ -841,7 +834,7 @@
       isCatalogAssortment,
       getProductVariants,
       normalizeCatalogProduct
-    } from "./sjs-storefront.js?v=20261129-2";
+    } from "./sjs-storefront.js?v=20261129-3";
 
     const EMBEDDED_FIREBASE_CONFIG = {
       apiKey: "AIzaSyBFtI_lwLU7cDcioDE1GpgC0AjKPZ1mHag",
