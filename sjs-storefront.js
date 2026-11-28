@@ -122,28 +122,29 @@ export function buildCatalogCardHtml({ primary: item, variants, totalStock, minP
     : `Halo Surya Jaya Sport, saya ingin bertanya tentang ${item.name}${item.code ? ` (${item.code})` : ""} (${priceLabel}). Apakah stoknya tersedia?`;
   const showSenarNote = isSenarBadminton(item);
   const primaryActionBtn = hasVariants
-    ? `<button type="button" data-view-product="${escHtml(item.id)}" ${outOfStock ? "disabled" : ""} class="shop-button shop-button-primary"><i class="fa-solid ${outOfStock ? "fa-ban" : "fa-layer-group"}" aria-hidden="true"></i> ${outOfStock ? "Habis" : "Pilih Varian"}</button>`
-    : `<button type="button" data-add-cart="${escHtml(item.id)}" ${outOfStock ? "disabled" : ""} class="shop-button shop-button-primary"><i class="fa-solid ${outOfStock ? "fa-ban" : "fa-plus"}" aria-hidden="true"></i> ${outOfStock ? "Habis" : "Keranjang"}</button>`;
-  const badgeLabel = outOfStock ? "⛔ Stok Habis" : isFeatured ? "🔥 Best Seller" : limited ? "⚠️ Stok Terbatas" : hasVariants ? `🟢 ${variants.length} Varian` : "🟢 Stok Tersedia";
-  const badgeStyle = outOfStock ? "is-out" : isFeatured ? "is-featured" : limited ? "is-limited" : "";
+    ? `<button type="button" data-view-product="${escHtml(item.id)}" ${outOfStock ? "disabled" : ""} class="shop-button shop-button-gold-cart"><i class="fa-solid ${outOfStock ? "fa-ban" : "fa-layer-group"}" aria-hidden="true"></i> ${outOfStock ? "Habis" : "Pilih Varian"}</button>`
+    : `<button type="button" data-add-cart="${escHtml(item.id)}" ${outOfStock ? "disabled" : ""} class="shop-button shop-button-gold-cart"><i class="fa-solid ${outOfStock ? "fa-ban" : "fa-cart-shopping"}" aria-hidden="true"></i> ${outOfStock ? "Habis" : "Keranjang"}</button>`;
+  const badgeLabel = outOfStock ? "Habis" : limited ? `Stok ${totalStock}` : hasVariants ? `${variants.length} Varian` : "Tersedia";
+  const badgeStyle = outOfStock ? "is-out" : limited ? "is-limited" : "";
+  const skuLabel = item.code ? `SKU: ${escHtml(item.code)}` : `Stok: ${totalStock}`;
   return `
   <article class="catalog-card ${outOfStock ? "opacity-85" : ""}">
     <div class="catalog-card-photo-wrap" data-view-product="${escHtml(item.id)}" role="button" tabindex="0" aria-label="Lihat detail ${escHtml(item.name)}">
       ${productImageMarkup(item, "catalog-card-photo", 360, index < 2)}
     </div>
     <div class="catalog-card-body">
-      <div class="flex items-center justify-between gap-1.5">
+      <div class="flex items-center justify-between gap-2">
+        <span class="catalog-card-sku">${skuLabel}</span>
         <span class="catalog-card-badge ${badgeStyle}">${badgeLabel}</span>
-        <span class="catalog-stock ${outOfStock ? "!bg-rose-50 !text-rose-700" : ""}">${outOfStock ? "Habis" : `Stok ${totalStock}`}</span>
       </div>
-      <h3 class="catalog-card-title hover:text-blue-300" data-view-product="${escHtml(item.id)}">${escHtml(item.name)}</h3>
+      <h3 class="catalog-card-title" data-view-product="${escHtml(item.id)}">${escHtml(item.name)}</h3>
       ${showSenarNote ? `<p class="senar-service-note"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>${SENAR_SERVICE_NOTE}</span></p>` : ""}
       <div class="catalog-card-facts">
         <p class="catalog-card-price">${priceLabel}</p>
       </div>
       <div class="catalog-card-actions">
         ${primaryActionBtn}
-        <a href="${CATALOG_WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener noreferrer" class="shop-button shop-button-secondary"><i class="fa-brands fa-whatsapp text-emerald-600" aria-hidden="true"></i> Tanya WA</a>
+        <a href="${CATALOG_WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener noreferrer" aria-label="Tanya ${escHtml(item.name)} via WhatsApp" title="Tanya via WhatsApp" class="shop-button shop-button-wa-icon"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
       </div>
     </div>
   </article>`;
