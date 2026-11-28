@@ -25,6 +25,8 @@
   <meta property="og:image" content="https://suryajaya-sport.github.io/og-surya-jaya-sport.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Surya Jaya Sport, toko perlengkapan olahraga dan alat musik di Tanjung Redeb, Berau">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://suryajaya-sport.github.io/og-surya-jaya-sport.jpg">
   <script type="application/ld+json">
@@ -372,8 +374,8 @@
   <style id="sjs-frontpage-charcoal-ice">
     :root {
       color-scheme: dark;
-      --store-accent: #80b7ff;
-      --store-accent-hover: #a3ccff;
+      --store-accent: #6FAAF7;
+      --store-accent-hover: #7DB5FF;
       --store-accent-ink: #102037;
       --store-accent-border: #7498c7;
       --store-wa-bg: #12362d;
@@ -488,8 +490,9 @@
       border-radius: 1.15rem !important;
     }
     .catalog-card:hover {
-      border-color: rgba(128, 183, 255, 0.65) !important;
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.52) !important;
+      transform: translateY(-4px);
+      border-color: #7DB5FF !important;
+      box-shadow: 0 12px 24px rgba(125, 181, 255, .12) !important;
     }
     .catalog-card-photo-wrap,
     .catalog-card-photo,
@@ -535,7 +538,7 @@
     .catalog-card-price {
       color: #F6C453 !important;
       font-size: 1.12rem !important;
-      font-weight: 700 !important;
+      font-weight: 800 !important;
     }
     .catalog-card-actions {
       grid-template-columns: 1fr auto !important;
@@ -605,6 +608,67 @@
       background: #11141a !important;
       border-top: 1px solid var(--dark-border) !important;
     }
+
+    #floatingCatalogWhatsApp { display: none; }
+    .catalog-stock.is-limited { background: #493410; color: #f6c453; }
+    .catalog-stock.is-out { background: #46222a; color: #ffacb6; }
+    #catalogStockStatus, [data-cart-stock-warning] { color: #f6c453; }
+    @media (max-width: 640px) {
+      #floatingCatalogWhatsApp {
+        display: inline-flex;
+        position: fixed;
+        right: max(.8rem, env(safe-area-inset-right));
+        bottom: max(.8rem, env(safe-area-inset-bottom));
+        z-index: 40;
+        width: 3rem;
+        min-height: 3rem;
+        padding: 0;
+        border-radius: 50%;
+        font-size: 1.4rem;
+        box-shadow: 0 6px 18px #0008;
+      }
+      #floatingCatalogWhatsApp.is-obstructing,
+      body:has(dialog[open]) #floatingCatalogWhatsApp { visibility: hidden; }
+      #toastMsg { bottom: max(4.4rem, calc(env(safe-area-inset-bottom) + 3.5rem)); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .catalog-card, .catalog-card:hover { transition: none; transform: none; }
+    }
+
+    .shop-wordmark {
+      display: inline-grid;
+      justify-items: center;
+      margin-bottom: .3rem;
+    }
+    .shop-wordmark h1 {
+      color: #fff;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: clamp(1.06rem, 2.7vw, 1.42rem);
+      font-weight: 700;
+      font-style: italic;
+      letter-spacing: .02em;
+      line-height: 1.08;
+      white-space: nowrap;
+    }
+    .shop-wordmark-tagline {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      margin-top: .14rem;
+      color: #f3f5f8;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: .73rem;
+      font-style: italic;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+    .shop-wordmark-tagline::after {
+      content: "";
+      width: 1.7rem;
+      height: .43rem;
+      background: linear-gradient(100deg, #f6c453, #aa732a);
+      clip-path: polygon(28% 10%, 100% 32%, 0 100%);
+    }
   </style>
 </head>
 <body class="antialiased min-h-screen flex flex-col">
@@ -614,7 +678,10 @@
       <a href="#top" class="shop-brand">
         <img src="sjs-mark-192.png" alt="Logo Surya Jaya Sport" width="48" height="48">
         <div>
-          <h1>Surya Jaya Sport</h1>
+          <div class="shop-wordmark">
+            <h1>Surya Jaya Sport</h1>
+            <span class="shop-wordmark-tagline">Sport for a Better Life</span>
+          </div>
           <p class="text-[11px] font-semibold text-slate-600">Jl. Ahmad Yani 37, Tanjung Redeb, Berau · Buka setiap hari 08.00–21.00 WITA</p>
         </div>
       </a>
@@ -670,6 +737,7 @@
       <div class="space-y-1.5">
         <p class="text-xs font-extrabold text-slate-700 uppercase">Kontak</p>
         <p><a href="https://wa.me/6282320033333" target="_blank" rel="noopener noreferrer" class="font-extrabold underline">0823-200-33333 (WhatsApp)</a></p>
+        <p><a href="https://www.instagram.com/suryajaya.sport/" target="_blank" rel="noopener noreferrer" class="font-bold underline"><i class="fa-brands fa-instagram" aria-hidden="true"></i> @suryajaya.sport</a></p>
         <p>Pembayaran di toko: Tunai, QRIS, Kartu, Transfer</p>
       </div>
       <div class="space-y-1.5">
@@ -708,6 +776,8 @@
     </div>
   </dialog>
 
+  <a id="floatingCatalogWhatsApp" class="shop-button shop-button-wa" href="https://wa.me/6282320033333" target="_blank" rel="noopener noreferrer" aria-label="Chat toko lewat WhatsApp" title="Chat WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+
   <div id="toastMsg" role="status" aria-live="polite" class="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full bg-slate-900 px-4 py-2 text-xs font-bold text-white opacity-0 shadow-lg transition-opacity"></div>
 
   <script type="module">
@@ -718,8 +788,10 @@
       productImageMarkup,
       renderCustomerViewTemplate,
       renderCustomerCatalogState,
-      openCustomerProductModal
-    } from "./sjs-storefront.js?v=20261128-9";
+      openCustomerProductModal,
+      isCatalogAssortment,
+      getProductVariants
+    } from "./sjs-storefront.js?v=20261128-10";
 
     const EMBEDDED_FIREBASE_CONFIG = {
       apiKey: "AIzaSyBFtI_lwLU7cDcioDE1GpgC0AjKPZ1mHag",
@@ -822,13 +894,30 @@
       const byId = new Map(publicCatalog.map(p => [p.id, p]));
       return [...catalogCart].map(([id, line]) => ({ id, line, item: byId.get(id) }));
     }
+
+    function cartLineIssue(item, qty) {
+      if (!item || Number(item.stock) <= 0) return "Barang sedang tidak tersedia.";
+      if (isCatalogAssortment(item, getProductVariants(publicCatalog, item))) return "Tanyakan pilihan dan harga langsung lewat WhatsApp produk.";
+      const stock = Math.floor(Number(item.stock) || 0);
+      if (qty > stock) return "Stok tercatat tinggal " + stock + ". Sesuaikan jumlah.";
+      return qty > 0 ? "" : "Isi jumlah barang yang valid.";
+    }
+
     function updateCartSummary() {
       const lines = cartProducts();
       document.getElementById("catalogCartCount").textContent = lines.length;
       const total = lines.reduce((s, { item, line }) => s + (Number(item?.price) || 0) * line.qty, 0);
       document.getElementById("catalogCartTotal").textContent = lines.length ? `Perkiraan total: ${rp(total)}` : "";
       const link = document.getElementById("catalogCartWhatsApp");
-      const canSend = lines.length > 0 && lines.every(({ item, line }) => item && Number(item.stock) > 0 && line.qty > 0);
+      const issues = new Map(lines.map(({ id, item, line }) => [id, cartLineIssue(item, line.qty)]));
+      for (const row of document.querySelectorAll("#catalogCartLines [data-cart-line]")) {
+        const hint = row.querySelector("[data-cart-stock-warning]");
+        if (hint) {
+          hint.textContent = issues.get(row.dataset.cartLine) || "";
+          hint.hidden = !hint.textContent;
+        }
+      }
+      const canSend = lines.length > 0 && [...issues.values()].every(issue => !issue);
       link.classList.toggle("hidden", !canSend);
       if (!canSend) { link.removeAttribute("href"); return; }
       const text = ["Halo Surya Jaya Sport, saya mau cek stok / pesan untuk ambil di toko:",
@@ -857,6 +946,7 @@
               </div>
               <button type="button" data-remove-cart="${esc(id)}" class="px-2.5 py-1.5 rounded-lg text-sm font-bold text-rose-700 hover:bg-rose-50 shrink-0">Hapus</button>
             </div>
+            <p data-cart-stock-warning class="text-xs font-bold mt-2" role="status" hidden></p>
             <div class="mt-2.5 grid grid-cols-[5.5rem_minmax(0,1fr)] gap-2">
               <label class="text-xs font-bold text-slate-600">Jumlah<input data-cart-qty type="number" min="1" max="99" value="${line.qty}" class="mt-1 w-full rounded-xl border border-slate-300 p-2 font-bold"></label>
               <label class="text-xs font-bold text-slate-600">Varian / catatan<input data-cart-note maxlength="100" value="${esc(line.note)}" class="mt-1 w-full rounded-xl border border-slate-300 p-2"></label>
@@ -868,9 +958,11 @@
     }
     function addToCatalogCart(id) {
       const item = publicCatalog.find(p => p.id === id);
-      if (!item || Number(item.stock) <= 0) return showToast("Stok barang ini sedang habis.");
       const prev = catalogCart.get(id);
-      catalogCart.set(id, { qty: Math.min(99, (prev?.qty || 0) + 1), note: prev?.note || "" });
+      const qty = Math.min(99, (prev?.qty || 0) + 1);
+      const issue = cartLineIssue(item, qty);
+      if (issue) return showToast(issue);
+      catalogCart.set(id, { qty, note: prev?.note || "" });
       saveCart();
       updateCartSummary();
       showToast(`${item.name} masuk ke keranjang.`);
@@ -898,6 +990,26 @@
       });
     }
 
+
+    const floatingWhatsApp = document.getElementById("floatingCatalogWhatsApp");
+    let floatingCheckPending = false;
+    function updateFloatingWhatsApp() {
+      if (floatingCheckPending || !floatingWhatsApp.getClientRects().length) return;
+      floatingCheckPending = true;
+      requestAnimationFrame(() => {
+        const float = floatingWhatsApp.getBoundingClientRect();
+        const overlapsAction = Array.from(document.querySelectorAll(".catalog-card-actions .shop-button")).some(action => {
+          const bounds = action.getBoundingClientRect();
+          return bounds.right > float.left && bounds.left < float.right &&
+            bounds.bottom > float.top && bounds.top < float.bottom;
+        });
+        floatingWhatsApp.classList.toggle("is-obstructing", overlapsAction);
+        floatingCheckPending = false;
+      });
+    }
+    window.addEventListener("scroll", updateFloatingWhatsApp, { passive: true });
+    window.addEventListener("resize", updateFloatingWhatsApp);
+
     function renderProductCatalog() {
       renderCustomerCatalogState({
         publicCatalog,
@@ -905,6 +1017,7 @@
         onRetry: () => loadPublicCatalog(true),
         onRendered: grouped => updateCatalogSchema(grouped.map(g => g.primary))
       });
+      updateFloatingWhatsApp();
     }
 
     const syncHeaderHeight = () => {
@@ -975,47 +1088,57 @@
 
     let deepLinkOpened = false;
     const requestedProductId = new URLSearchParams(location.search).get("id");
+
+    const CATALOG_REFRESH_MS = 60000;
     const CATALOG_CACHE_KEY = "sjs-public-catalog-cache-v1";
-    function applyLoadedCatalog(items) {
-      publicCatalog = Array.isArray(items) ? items : [];
+    let activeCatalogLoad;
+    let lastCatalogAttempt = 0;
+    function applyLoadedCatalog(items, fromCache = false) {
+      const changed = catalogLoadState !== "ready" || JSON.stringify(publicCatalog) !== JSON.stringify(items);
+      publicCatalog = items;
       catalogLoadState = "ready";
-      renderProductCatalog();
+      document.getElementById("catalogStockStatus").hidden = !fromCache;
+      if (changed) renderProductCatalog();
       updateCartSummary();
       if (requestedProductId && !deepLinkOpened && publicCatalog.some(p => p.id === requestedProductId)) {
         deepLinkOpened = true;
         openCustomerProductModal({ publicCatalog, id: requestedProductId, onAddCart: addToCatalogCart });
       }
     }
-    async function loadPublicCatalog(forceRefresh = false) {
-      if (!forceRefresh) {
-        try {
-          const cached = JSON.parse(localStorage.getItem(CATALOG_CACHE_KEY) || "null");
-          if (Array.isArray(cached) && cached.length) applyLoadedCatalog(cached);
-        } catch {}
-      } else {
+    function loadPublicCatalog(forceRefresh = false) {
+      if (activeCatalogLoad) return activeCatalogLoad;
+      if (!forceRefresh && Date.now() - lastCatalogAttempt < CATALOG_REFRESH_MS) return;
+      lastCatalogAttempt = Date.now();
+      if (catalogLoadState === "error") {
         catalogLoadState = "loading";
         renderProductCatalog();
       }
-      try {
-        const fresh = await fetchPublicCatalogRest();
-        try { localStorage.setItem(CATALOG_CACHE_KEY, JSON.stringify(fresh)); } catch {}
-        applyLoadedCatalog(fresh);
-      } catch {
+
+      activeCatalogLoad = (async () => {
         try {
-          const fallback = await fetchPublicCatalogSdkFallback();
-          try { localStorage.setItem(CATALOG_CACHE_KEY, JSON.stringify(fallback)); } catch {}
-          applyLoadedCatalog(fallback);
+          const fresh = await fetchPublicCatalogRest().catch(() => fetchPublicCatalogSdkFallback());
+          try { localStorage.setItem(CATALOG_CACHE_KEY, JSON.stringify(fresh)); } catch {}
+          applyLoadedCatalog(fresh);
         } catch {
-          if (!publicCatalog.length) {
+          if (catalogLoadState !== "ready") {
             catalogLoadState = "error";
             renderProductCatalog();
           } else {
-            showToast("Gagal memperbarui stok terbaru, menampilkan data tersimpan.");
+            document.getElementById("catalogStockStatus").hidden = false;
           }
         }
-      }
+      })().finally(() => { activeCatalogLoad = null; });
+      return activeCatalogLoad;
     }
-    loadPublicCatalog(false);
+    try {
+      const cached = JSON.parse(localStorage.getItem(CATALOG_CACHE_KEY) || "null");
+      if (Array.isArray(cached) && cached.length) applyLoadedCatalog(cached, true);
+    } catch {}
+    loadPublicCatalog();
+    const refreshVisibleCatalog = () => { if (!document.hidden) loadPublicCatalog(); };
+    window.addEventListener("focus", refreshVisibleCatalog);
+    document.addEventListener("visibilitychange", refreshVisibleCatalog);
+    setInterval(refreshVisibleCatalog, CATALOG_REFRESH_MS);
 
     document.addEventListener("click", e => {
       const a = e.target.closest('a[href*="wa.me"]');
@@ -1030,6 +1153,7 @@
         : modal ? "modal_detail"
         : cart ? "keranjang_wa"
         : a.closest("#lokasi-toko") ? "lokasi_toko"
+        : a.id === "floatingCatalogWhatsApp" ? "floating_mobile"
         : "header_hero";
       window.gtag("event", "whatsapp_click", {
         product_name: productName,

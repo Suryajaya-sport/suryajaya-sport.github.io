@@ -65,8 +65,16 @@ export function matchesCatalogCategory(item, category) {
   return false;
 }
 
-export function productImageMarkup(item, extraClass = "", width = 360, eager = false) {
+function catalogPhotoUrl(item) {
   const url = safeHttpsUrl(item?.imageUrl);
+  const isAvoSock = item?.code === "SJS-033" || item?.variantGroup === "2YIkiT7eTSx1uS7pahLM";
+  // Foto lama untuk kaos kaki memperlihatkan penyangga lutut.
+  const isMismatched = url && isAvoSock && new URL(url).pathname.endsWith("/2YIkiT7eTSx1uS7pahLM-1795827552702.webp");
+  return isMismatched ? "" : url;
+}
+
+export function productImageMarkup(item, extraClass = "", width = 360, eager = false) {
+  const url = catalogPhotoUrl(item);
   if (url) {
     return `<div class="${extraClass} relative overflow-hidden bg-white"><img src="${escHtml(thumbnailUrl(url, width))}" width="${width}" height="${Math.round(width * 0.75)}" alt="${escHtml(item?.name ? `${item.name} - Surya Jaya Sport Berau` : "Foto produk Surya Jaya Sport Berau")}" loading="${eager ? "eager" : "lazy"}" decoding="async" class="h-full w-full object-contain bg-white"></div>`;
   }
@@ -105,26 +113,41 @@ export function groupCatalogProducts(list) {
       || variants.find(v => Number(v.stock || 0) > 0)
       || variants[0];
     const totalStock = variants.reduce((s, v) => s + Math.max(0, Number(v.stock || 0)), 0);
-    const prices = variants.map(v => Number(v.price || 0)).filter(p => p > 0);
+    const prices = variants.filter(v => totalStock === 0 || Number(v.stock) > 0).map(v => Number(v.price || 0)).filter(p => p > 0);
     const minPrice = prices.length ? Math.min(...prices) : Number(primary.price || 0);
     const maxPrice = prices.length ? Math.max(...prices) : minPrice;
     return { primary, variants, totalStock, minPrice, maxPrice };
   });
 }
 
+// Entri koleksi tanpa SKU per model memerlukan konfirmasi pilihan dan harga.
+export function isCatalogAssortment(item, variants) {
+  return variants.length === 1 && !item.variantGroup && (
+    item.code === "SJS-008" || item.code === "SJS-025" || /^(?:\[SJS-\d+\]\s*)?jersey olahraga$/i.test(String(item.name || "").trim())
+  );
+}
+
+function productWhatsAppMessage(item, { soldOut, inquiry, includeVariant = false }) {
+  const variant = includeVariant ? [item.size, item.color].filter(Boolean).join(" / ") : "";
+  const details = [item.code ? `SKU: ${item.code}` : "", variant].filter(Boolean).join(" · ");
+  const product = item.name + (details ? ` (${details})` : "");
+  if (soldOut) return `Halo Surya Jaya Sport, kapan ${product} tersedia lagi?`;
+  if (inquiry) return `Halo Surya Jaya Sport, apa saja pilihan dan harga ${product} yang tersedia?`;
+  return `Halo Surya Jaya Sport, apakah ${product} tersedia?`;
+}
+
 export function buildCatalogCardHtml({ primary: item, variants, totalStock, minPrice, maxPrice }, index, isFeatured = false) {
   const hasVariants = variants.length > 1;
   const outOfStock = totalStock <= 0;
+  const inquiry = isCatalogAssortment(item, variants);
   const limited = !outOfStock && totalStock < LOW_STOCK_LIMIT;
-  const priceLabel = minPrice !== maxPrice ? `Mulai ${formatRp(minPrice)}` : formatRp(minPrice);
-  const msg = outOfStock
-    ? `Halo Surya Jaya Sport, apakah stok ${item.name}${item.code ? ` (${item.code})` : ""} akan tersedia lagi?`
-    : `Halo Surya Jaya Sport, saya ingin bertanya tentang ${item.name}${item.code ? ` (${item.code})` : ""} (${priceLabel}). Apakah stoknya tersedia?`;
+  const priceLabel = inquiry ? "Tanya harga" : minPrice !== maxPrice ? `Mulai dari ${formatRp(minPrice)}` : formatRp(minPrice);
+  const msg = productWhatsAppMessage(item, { soldOut: outOfStock, inquiry, includeVariant: !hasVariants });
   const showSenarNote = isSenarBadminton(item);
-  const primaryActionBtn = hasVariants
-    ? `<button type="button" data-view-product="${escHtml(item.id)}" ${outOfStock ? "disabled" : ""} class="shop-button shop-button-gold-cart"><i class="fa-solid ${outOfStock ? "fa-ban" : "fa-layer-group"}" aria-hidden="true"></i> ${outOfStock ? "Habis" : "Pilih Varian"}</button>`
+  const primaryActionBtn = hasVariants || inquiry
+    ? `<button type="button" data-view-product="${escHtml(item.id)}" ${outOfStock ? "disabled" : ""} class="shop-button shop-button-gold-cart"><i class="fa-solid ${outOfStock ? "fa-ban" : "fa-layer-group"}" aria-hidden="true"></i> ${outOfStock ? "Habis" : inquiry ? "Tanya Pilihan" : "Pilih Varian"}</button>`
     : `<button type="button" data-add-cart="${escHtml(item.id)}" ${outOfStock ? "disabled" : ""} class="shop-button shop-button-gold-cart"><i class="fa-solid ${outOfStock ? "fa-ban" : "fa-cart-shopping"}" aria-hidden="true"></i> ${outOfStock ? "Habis" : "Keranjang"}</button>`;
-  const badgeLabel = outOfStock ? "Habis" : limited ? `Stok ${totalStock}` : hasVariants ? `${variants.length} Varian` : "Tersedia";
+  const badgeLabel = outOfStock ? "Habis" : totalStock === 1 ? "Stok terbatas · 1" : limited ? `Stok ${totalStock}` : hasVariants ? `${variants.length} Varian` : "Tersedia";
   const badgeStyle = outOfStock ? "is-out" : limited ? "is-limited" : "";
   const skuLabel = item.code ? `SKU: ${escHtml(item.code)}` : `Stok: ${totalStock}`;
   return `
@@ -221,14 +244,14 @@ export function renderCustomerViewTemplate(container, { isAdminPreview = false }
     <section class="flex flex-col gap-3" aria-label="Kenapa Belanja di Surya Jaya Sport">
       <div class="catalog-heading">
         <h2>Kenapa Belanja di Surya Jaya Sport</h2>
-        <span class="text-xs font-bold text-slate-500">Katalog real-time toko lokal Berau · Konfirmasi cepat lewat WhatsApp</span>
+        <span class="text-xs font-bold text-slate-500">Katalog toko lokal Berau · Konfirmasi cepat lewat WhatsApp</span>
       </div>
       <div class="fun-highlights-strip">
         <div class="fun-highlight-pill">
           <span class="fun-highlight-icon is-navy"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span>
           <div>
-            <strong class="block text-sm font-extrabold text-slate-900">Stok Real-Time</strong>
-            <span class="text-xs font-semibold text-slate-600">Tersinkron langsung dari stok toko</span>
+            <strong class="block text-sm font-extrabold text-slate-900">Stok Toko</strong>
+            <span class="text-xs font-semibold text-slate-600">Diperbarui berkala · konfirmasi via WhatsApp</span>
           </div>
         </div>
         <div class="fun-highlight-pill">
@@ -335,6 +358,7 @@ export function renderCustomerViewTemplate(container, { isAdminPreview = false }
               <option value="name-asc">Nama: A–Z</option>
             </select>
             <p id="catalogResultCount" aria-live="polite"></p>
+            <span id="catalogStockStatus" class="text-xs font-bold" role="status" hidden>Stok tersimpan · konfirmasi via WhatsApp</span>
           </div>
         </div>
       </div>
@@ -489,7 +513,7 @@ export function renderCustomerCatalogState({ publicCatalog, catalogLoadState, on
   const featuredPrimaryIds = new Set();
   if (featuredSecEl && featuredGridEl) {
     const allAvailable = groupCatalogProducts(publicCatalog).filter(g => g.totalStock > 0);
-    const withPhoto = allAvailable.filter(g => Boolean(safeHttpsUrl(g.primary.imageUrl)));
+    const withPhoto = allAvailable.filter(g => Boolean(catalogPhotoUrl(g.primary)));
     const sortedAvailable = (withPhoto.length ? withPhoto : allAvailable)
       .slice()
       .sort((a, b) => (Boolean(b.primary.featured) - Boolean(a.primary.featured)) || b.totalStock - a.totalStock);
@@ -536,8 +560,9 @@ export function openCustomerProductModal({ publicCatalog, id, onAddCart }) {
   const item = publicCatalog.find(p => p.id === id);
   if (!item) return;
   const variants = getProductVariants(publicCatalog, item);
-  const specLabel = [item.size, item.color].filter(Boolean).join(" / ");
-  const msg = `Halo Surya Jaya Sport, saya ingin bertanya tentang ${item.name}${specLabel ? ` (${specLabel})` : ""}${item.code ? ` [${item.code}]` : ""} dengan harga ${formatRp(item.price)}. Apakah stoknya tersedia?`;
+  const stock = Math.max(0, Number(item.stock) || 0);
+  const inquiry = isCatalogAssortment(item, variants);
+  const msg = productWhatsAppMessage(item, { soldOut: stock === 0, inquiry, includeVariant: true });
   document.getElementById("catalogDetailTitle").textContent = item.name;
   if (typeof window.gtag === "function") {
     window.gtag("event", "view_item", { currency: "IDR", value: Number(item.price || 0), items: [{ item_id: item.code || item.id, item_name: item.name, price: Number(item.price || 0) }] });
@@ -570,12 +595,12 @@ export function openCustomerProductModal({ publicCatalog, id, onAddCart }) {
     ${item.description ? `<p class="text-sm text-slate-600 leading-relaxed">${escHtml(item.description)}</p>` : ""}
     ${showSenarNote ? `<p class="senar-service-note !text-xs !py-2 !px-3"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>${SENAR_SERVICE_NOTE}</span></p>` : ""}
     <div class="flex items-center justify-between pt-2 border-t border-slate-100">
-      <p class="text-2xl font-extrabold text-slate-900">${formatRp(item.price)}</p>
-      <span class="catalog-stock">Stok ${Number(item.stock || 0)} pcs</span>
+      <p class="text-2xl font-extrabold text-slate-900">${inquiry ? "Tanya harga" : formatRp(item.price)}</p>
+      <span class="catalog-stock${stock > 0 && stock < LOW_STOCK_LIMIT ? " is-limited" : stock === 0 ? " is-out" : ""}">${stock === 1 ? "Stok terbatas · 1" : stock === 0 ? "Habis" : `Stok ${stock} pcs`}</span>
     </div>
     <div class="grid grid-cols-2 gap-2 pt-2">
-      <button type="button" data-detail-add="${escHtml(item.id)}" ${Number(item.stock || 0) <= 0 ? "disabled" : ""} class="shop-button shop-button-primary"><i class="fa-solid ${Number(item.stock || 0) <= 0 ? "fa-ban" : "fa-plus"}" aria-hidden="true"></i> ${Number(item.stock || 0) <= 0 ? "Stok Habis" : "Keranjang"}</button>
-      <a href="${CATALOG_WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener noreferrer" class="shop-button shop-button-secondary"><i class="fa-brands fa-whatsapp text-emerald-600" aria-hidden="true"></i> Tanya WA</a>
+      ${inquiry ? "" : `<button type="button" data-detail-add="${escHtml(item.id)}" ${Number(item.stock || 0) <= 0 ? "disabled" : ""} class="shop-button shop-button-primary"><i class="fa-solid ${Number(item.stock || 0) <= 0 ? "fa-ban" : "fa-plus"}" aria-hidden="true"></i> ${Number(item.stock || 0) <= 0 ? "Stok Habis" : "Keranjang"}</button>`}
+      <a href="${CATALOG_WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener noreferrer" class="shop-button shop-button-wa${inquiry ? " col-span-2" : ""}"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> ${inquiry ? "Tanya Pilihan &amp; Harga" : "Tanya WA"}</a>
       <button type="button" data-copy-link="${escHtml(item.id)}" class="shop-button shop-button-secondary col-span-2"><i class="fa-solid fa-link text-blue-700" aria-hidden="true"></i> Salin Link Produk</button>
     </div>`;
   const dlg = document.getElementById("catalogProductModal");
