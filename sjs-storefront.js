@@ -153,7 +153,7 @@ function productWhatsAppMessage(item, { soldOut, inquiry, includeVariant = false
   return `Halo Surya Jaya Sport, apakah ${product} tersedia?`;
 }
 
-export function buildCatalogCardHtml({ primary: item, variants, totalStock, minPrice, maxPrice }, index, isFeatured = false) {
+export function buildCatalogCardHtml({ primary: item, variants, totalStock, minPrice, maxPrice }, index, { studio = false } = {}) {
   const hasVariants = variants.length > 1;
   const outOfStock = totalStock <= 0;
   const inquiry = isCatalogAssortment(item, variants);
@@ -170,20 +170,24 @@ export function buildCatalogCardHtml({ primary: item, variants, totalStock, minP
   const details = [item.catalogSpec, item.shortDescription, item.description].map(value => String(value || "").trim()).find(Boolean);
   const summary = details?.split(/\r?\n/)[0].trim();
   return `
-  <article class="catalog-card ${outOfStock ? "opacity-85" : ""}">
+  <article class="catalog-card ${studio ? "catalog-card-studio" : outOfStock ? "opacity-85" : ""}">
+    ${studio ? `<div class="catalog-studio-head">
+      <span>Surya Jaya Sport</span>
+      ${item.code ? `<span class="catalog-card-sku" title="SKU: ${escHtml(item.code)}">${escHtml(item.code)}</span>` : ""}
+    </div>` : ""}
     <div class="catalog-card-photo-wrap" data-view-product="${escHtml(item.id)}" role="button" tabindex="0" aria-label="Lihat detail ${escHtml(item.name)}">
       ${productImageMarkup(item, "catalog-card-photo", 360, index < 2)}
     </div>
     <div class="catalog-card-body">
-      <div class="flex items-center justify-between gap-2">
-        <span class="catalog-card-sku">${skuLabel}</span>
+      <div class="catalog-card-meta flex items-center justify-between gap-2">
+        ${studio ? "" : `<span class="catalog-card-sku">${skuLabel}</span>`}
         <span class="catalog-card-badge ${badgeStyle}">${badgeLabel}</span>
       </div>
       <h3 class="catalog-card-title" data-view-product="${escHtml(item.id)}">${escHtml(item.name)}</h3>
       ${summary ? `<p class="catalog-card-description">${escHtml(summary)}</p>` : ""}
-      ${showSenarNote ? `<p class="senar-service-note"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>${SENAR_SERVICE_NOTE}</span></p>` : ""}
+      ${showSenarNote && !studio ? `<p class="senar-service-note"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>${SENAR_SERVICE_NOTE}</span></p>` : ""}
       <div class="catalog-card-facts">
-        <p class="catalog-card-price">${priceLabel}</p>
+        <p class="catalog-card-price">${studio && showSenarNote && !inquiry ? '<span class="catalog-studio-price-label">Termasuk pasang</span>' : ""}${priceLabel}</p>
         <button type="button" class="catalog-detail-link" data-view-product="${escHtml(item.id)}" aria-haspopup="dialog" aria-label="Lihat detail ${escHtml(item.name)}">Lihat detail <span aria-hidden="true">→</span></button>
       </div>
       <div class="catalog-card-actions">
@@ -509,7 +513,7 @@ export function renderCustomerViewTemplate(container, { isAdminPreview = false }
   `;
 }
 
-export function renderCustomerCatalogState({ publicCatalog, catalogLoadState, onRetry, onRendered }) {
+export function renderCustomerCatalogState({ publicCatalog, catalogLoadState, onRetry, onRendered, studioCards = false }) {
   const grid = document.getElementById("productCatalogGrid");
   const search = document.getElementById("catalogSearch");
   if (!grid || !search) return;
@@ -541,7 +545,7 @@ export function renderCustomerCatalogState({ publicCatalog, catalogLoadState, on
     const featuredList = sortedAvailable.slice(0, 5);
     if (featuredList.length && !q && category === "all") {
       featuredSecEl.hidden = false;
-      featuredGridEl.innerHTML = featuredList.map((g, i) => buildCatalogCardHtml(g, i, true)).join("");
+      featuredGridEl.innerHTML = featuredList.map((g, i) => buildCatalogCardHtml(g, i, { studio: studioCards })).join("");
       for (const g of featuredList) featuredPrimaryIds.add(g.primary.id);
     } else {
       featuredSecEl.hidden = true;
@@ -574,7 +578,7 @@ export function renderCustomerCatalogState({ publicCatalog, catalogLoadState, on
     grid.innerHTML = `<p class="catalog-empty" role="status">Produk tidak ditemukan. Coba kata kunci lain, pilih kategori "Semua", atau centang "Tampilkan produk habis".</p>`;
     return;
   }
-  grid.innerHTML = grouped.map((g, index) => buildCatalogCardHtml(g, index, false)).join("");
+  grid.innerHTML = grouped.map((g, index) => buildCatalogCardHtml(g, index, { studio: studioCards })).join("");
 }
 
 export function openCustomerProductModal({ publicCatalog, id, onAddCart }) {
