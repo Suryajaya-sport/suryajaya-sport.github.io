@@ -4150,6 +4150,71 @@
         color: var(--red-danger) !important;
       }
     }
+      /* Kontras grafik dan kontrol pada dashboard gelap. */
+      body.sjs-admin .sjs-donut-label {
+        fill: var(--muted);
+      }
+      body.sjs-admin .sjs-donut-value {
+        fill: var(--text);
+      }
+      body.sjs-admin .sjs-donut-track {
+        stroke: var(--line);
+      }
+      body.sjs-admin .sjs-donut-guide {
+        stroke: #71819c;
+      }
+
+      body.sjs-admin .sjs-status {
+        background-color: #183557;
+        color: #c5e1ff;
+      }
+      body.sjs-admin .sjs-status.is-good {
+        background-color: #143c32;
+        color: #84e6b9;
+      }
+      body.sjs-admin .sjs-status.is-warning {
+        background-color: #473211;
+        color: #ffe0a0;
+      }
+      body.sjs-admin .sjs-quick-print {
+        background-color: #473211;
+        border: 1px solid #b08132;
+        color: #ffe0a0;
+      }
+      body.sjs-admin .sjs-quick-print:hover {
+        background-color: #604416;
+      }
+      body.sjs-admin .sjs-quick-print:focus-visible {
+        outline: 2px solid #ffe0a0;
+        outline-offset: 2px;
+      }
+      body.sjs-admin #inputMonthlyTarget {
+        color-scheme: dark;
+      }
+
+      /* Tombol kartu pada pratinjau Mode Pelanggan. */
+      #viewCatalog .catalog-card-actions .shop-button-accent,
+      #viewCatalog .catalog-card-actions .shop-button-primary {
+        background: linear-gradient(135deg, #c59a3f, #e4bd61) !important;
+        color: #14110b !important;
+        border: 1px solid #e4bd61 !important;
+      }
+      #viewCatalog .catalog-card-actions .shop-button-accent:hover:not(:disabled),
+      #viewCatalog .catalog-card-actions .shop-button-primary:hover:not(:disabled) {
+        background: #ecc979 !important;
+      }
+      #viewCatalog .catalog-card-actions .shop-button-secondary,
+      #viewCatalog .catalog-card-actions .shop-button-outline,
+      #viewCatalog .catalog-card-actions .shop-button-wa {
+        background: #1a2332 !important;
+        color: #dce9ff !important;
+        border: 1px solid #3c4b63 !important;
+      }
+      #viewCatalog .catalog-card-actions .shop-button:focus-visible {
+        outline: 2px solid #e4bd61;
+        outline-offset: 2px;
+      }
+
   </style>
 </head>
 <body class="antialiased min-h-screen flex flex-col">
@@ -5932,6 +5997,6 @@
     </form>
   </section>
 
-  <script type="module" src="./admin.js?v=20261128-9"></script>
+  <script type="module" src="./admin.js?v=20261128-10"></script>
 </body>
 </html>

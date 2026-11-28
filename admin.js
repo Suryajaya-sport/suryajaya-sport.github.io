@@ -3305,8 +3305,8 @@
       const cx = 92, cy = 84, r = 56;
       const circ = 2 * Math.PI * r;
       let offset = 0;
-      const trackRing = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#f1f5f9" stroke-width="11"/>`;
-      const innerDash = `<circle cx="${cx}" cy="${cy}" r="${r - 13}" fill="none" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="2.5 3.5"/>`;
+      const trackRing = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" class="sjs-donut-track" stroke-width="11"/>`;
+      const innerDash = `<circle cx="${cx}" cy="${cy}" r="${r - 13}" fill="none" class="sjs-donut-guide" stroke-width="1.2" stroke-dasharray="2.5 3.5"/>`;
       const arcs = total > 0
         ? segments.filter(s => s.value > 0).map(seg => {
             const frac = seg.value / total;
@@ -3321,8 +3321,8 @@
       const svg = `<svg viewBox="0 0 184 168" class="w-40 h-36 mx-auto shrink-0" role="img" aria-label="${esc(centerTop)} ${esc(centerMain)}">
         ${trackRing}${innerDash}
         <g transform="rotate(-90 ${cx} ${cy})">${arcs}</g>
-        <text x="${cx}" y="${cy - 6}" text-anchor="middle" fill="#94a3b8" font-size="9" font-weight="800" letter-spacing="0.06em">${esc(centerTop)}</text>
-        <text x="${cx}" y="${cy + 14}" text-anchor="middle" fill="#0f2557" font-size="16" font-weight="900">${esc(centerMain)}</text>
+        <text x="${cx}" y="${cy - 6}" text-anchor="middle" class="sjs-donut-label" font-size="9" font-weight="800" letter-spacing="0.06em">${esc(centerTop)}</text>
+        <text x="${cx}" y="${cy + 14}" text-anchor="middle" class="sjs-donut-value" font-size="16" font-weight="900">${esc(centerMain)}</text>
       </svg>`;
 
       const rows = `<div class="w-full space-y-2 pt-1">` + segments.map(seg => {
@@ -3681,11 +3681,11 @@
               </thead>
               <tbody class="divide-y divide-slate-100">${topProfitProds.map((p, idx) => {
                 const wPct = Math.max(8, Math.round((Math.max(0, p.profit) / maxP) * 100));
-                const mCls = p.marginPct >= 30 ? "bg-emerald-100 text-emerald-800" : p.marginPct >= 15 ? "bg-blue-100 text-blue-800" : "bg-amber-100 text-amber-800";
+                const mCls = p.marginPct >= 30 ? "sjs-status is-good" : p.marginPct >= 15 ? "sjs-status" : "sjs-status is-warning";
                 return `<tr>
                   <td class="py-2 pr-2">
                     <span class="font-bold text-slate-900 block leading-snug">${idx + 1}. ${esc(p.name)}</span>
-                    <div class="w-full h-1.5 rounded-full bg-slate-100 mt-1 overflow-hidden"><div style="width:${wPct}%;background:${idx === 0 ? "#0f2557" : idx === 1 ? "#1d4ed8" : "#3b82f6"}" class="h-full rounded-full"></div></div>
+                    <div class="w-full h-1.5 rounded-full bg-slate-100 mt-1 overflow-hidden"><div style="width:${wPct}%;background:${idx === 0 ? "#8dc3ff" : idx === 1 ? "#609df9" : "#3b82f6"}" class="h-full rounded-full"></div></div>
                   </td>
                   <td class="py-2 px-2 text-right tabular-nums text-slate-600 whitespace-nowrap">${p.qty} pcs</td>
                   <td class="py-2 px-2 text-right tabular-nums text-slate-600 whitespace-nowrap">${esc(shortRpTick(p.omset))}</td>
@@ -3747,7 +3747,7 @@
           const curM = byOmset ? x.val : x.cnt;
           const pct = curM > 0 ? Math.max(18, Math.round((curM / mxMetric) * 100)) : 0;
           const isPeak = Boolean(peakHr && x.h === peakHr.h);
-          const fill = isPeak ? "#0f2557" : (curM > 0 ? (byOmset ? "#eab308" : "#1d4ed8") : "transparent");
+          const fill = isPeak ? "#8dc3ff" : (curM > 0 ? (byOmset ? "#eab308" : "#1d4ed8") : "transparent");
           const topLbl = curM > 0 ? (byOmset ? shortRpTick(x.val).replace("Rp ", "").replace(" rb", "k").replace(" jt", "jt") : String(x.cnt)) : "";
           return `<div class="flex flex-col items-center gap-0.5" title="Jam ${x.label}.00–${x.label}.59 WITA: ${rp(x.val)} (${x.cnt} nota)">
             <span class="text-[8.5px] font-extrabold ${isPeak ? "text-blue-900" : "text-slate-400"} tabular-nums truncate max-w-full">${esc(topLbl)}</span>
@@ -4095,14 +4095,14 @@
             <tbody class="divide-y divide-slate-100">${top10Urgent.map((it, idx) => {
               const st = Math.max(0, Number(it.stock || 0));
               const eid = esc(it.id);
-              const badgeCls = st <= 0 ? "bg-rose-100 text-rose-800" : "bg-amber-100 text-amber-900";
+              const badgeCls = st <= 0 ? "bg-rose-100 text-rose-800" : "sjs-status is-warning";
               return `<tr>
                 <td class="py-2 pr-2"><strong class="text-slate-900 block leading-snug">${idx + 1}. ${esc(it.name)}</strong><span class="text-[11px] font-mono text-blue-700">${esc(it.code || "-")}</span></td>
                 <td class="py-2 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-xs font-extrabold ${badgeCls}">${st === 0 ? "Habis" : st + " pcs"}</span></td>
                 <td class="py-2 pl-2 text-right whitespace-nowrap">
                   <div class="inline-flex items-center gap-1.5">
                     ${isAdmin ? `<button type="button" data-quick-in="${eid}" class="px-2.5 py-1.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-extrabold text-xs">+ Tambah stok</button>
-                    <button type="button" data-qr-item="${eid}" class="px-2.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 font-extrabold text-xs"><i class="fa-solid fa-qrcode mr-1" aria-hidden="true"></i>Cetak QR</button>` : ""}
+                    <button type="button" data-qr-item="${eid}" class="sjs-quick-print px-2.5 py-1.5 rounded-lg font-extrabold text-xs"><i class="fa-solid fa-qrcode mr-1" aria-hidden="true"></i>Cetak QR</button>` : ""}
                   </div>
                 </td>
               </tr>`;
@@ -5008,7 +5008,7 @@
           </div>
           <div class="flex flex-wrap items-baseline justify-between gap-2">
             <div class="text-sm font-extrabold text-slate-900 tabular-nums">Tercapai: <span class="${reached ? "text-emerald-700" : "text-blue-800"}">${rp(revenue)}</span> <span class="text-xs font-bold text-slate-500">/ ${rp(tgt)}</span></div>
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${reached ? "bg-emerald-100 text-emerald-800" : "bg-blue-100 text-blue-900"}">${pctDisp}%</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold sjs-status${reached ? " is-good" : ""}">${pctDisp}%</span>
           </div>
           <div class="w-full h-3 rounded-full bg-white border border-amber-200 overflow-hidden">
             <div style="width:${barW.toFixed(1)}%;background:${barColor}" class="h-full rounded-full transition-all duration-300"></div>
