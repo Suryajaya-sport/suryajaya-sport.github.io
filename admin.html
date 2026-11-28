@@ -3717,6 +3717,88 @@
       }
     }
   </style>
+
+  <style id="sjs-fix-badges-and-catalog-toolbar">
+    @media screen {
+      /* === 1. PERBAIKAN BADGE & TOMBOL PASTEL DI RIWAYAT PENJUALAN === */
+      body.sjs-admin #activeBookBadge,
+      body.sjs-admin #btnExportCSV {
+        background: rgba(16, 185, 129, 0.16) !important;
+        color: #34d399 !important;
+        border: 1px solid rgba(52, 211, 153, 0.45) !important;
+      }
+      body.sjs-admin #btnExportCSV:hover {
+        background: rgba(16, 185, 129, 0.28) !important;
+      }
+      body.sjs-admin #btnOpenRecap {
+        background: rgba(250, 204, 21, 0.14) !important;
+        color: #facc15 !important;
+        border: 1px solid rgba(250, 204, 21, 0.45) !important;
+      }
+      body.sjs-admin #btnOpenRecap:hover {
+        background: rgba(250, 204, 21, 0.25) !important;
+      }
+      body.sjs-admin #btnPrintReport {
+        background: #1e293b !important;
+        color: #f8fafc !important;
+        border: 1px solid #334155 !important;
+      }
+      body.sjs-admin #btnPrintReport:hover {
+        background: #283548 !important;
+        border-color: #60a5fa !important;
+      }
+      body.sjs-admin #badgeTopCustomersSales,
+      body.sjs-admin #badgeSalesTrend,
+      body.sjs-admin #badgeTopProducts {
+        background: rgba(59, 130, 246, 0.18) !important;
+        color: #93c5fd !important;
+        border: 1px solid rgba(96, 165, 250, 0.4) !important;
+      }
+
+      /* Badge jumlah transaksi (0x, 5x) di 4 kartu Metode Pembayaran */
+      body.sjs-admin #salesHistoryWorkspace > .workspace-metrics #countCash {
+        background: rgba(16, 185, 129, 0.18) !important;
+        color: #34d399 !important;
+        border: 1px solid rgba(52, 211, 153, 0.4) !important;
+      }
+      body.sjs-admin #salesHistoryWorkspace > .workspace-metrics #countQris {
+        background: rgba(56, 189, 248, 0.18) !important;
+        color: #38bdf8 !important;
+        border: 1px solid rgba(56, 189, 248, 0.4) !important;
+      }
+      body.sjs-admin #salesHistoryWorkspace > .workspace-metrics #countCard {
+        background: rgba(251, 146, 60, 0.18) !important;
+        color: #fb923c !important;
+        border: 1px solid rgba(251, 146, 60, 0.4) !important;
+      }
+      body.sjs-admin #salesHistoryWorkspace > .workspace-metrics #countTransfer {
+        background: rgba(168, 85, 247, 0.18) !important;
+        color: #c084fc !important;
+        border: 1px solid rgba(192, 132, 252, 0.4) !important;
+      }
+
+      /* === 2. PERBAIKAN TOOLBAR PUTIH DI MODE PELANGGAN (#viewCatalog) === */
+      #viewCatalog .catalog-toolbar {
+        background: #121c30 !important;
+        border: 1.5px solid #24324d !important;
+        color: #f1f5f9 !important;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35) !important;
+      }
+      #viewCatalog .catalog-toolbar label:has(#toggleShowOutOfStock) {
+        background: #0b1220 !important;
+        border: 1px solid #334155 !important;
+        color: #e2e8f0 !important;
+      }
+      #viewCatalog #catalogSort {
+        background: #0b1220 !important;
+        border: 1px solid #334155 !important;
+        color: #f8fafc !important;
+      }
+      #viewCatalog #catalogResultCount {
+        color: #a9b8d0 !important;
+      }
+    }
+  </style>
 </head>
 <body class="antialiased min-h-screen flex flex-col">
 
