@@ -12,8 +12,8 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
-  <meta name="theme-color" content="#F8FAFC">
-  <link rel="stylesheet" href="/palette.css" media="screen">
+  <meta name="theme-color" content="#E8EEF6">
+  <link rel="stylesheet" href="/palette.css?v=20261129-2" media="screen">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Surya Jaya Sport">
@@ -229,7 +229,7 @@
     html { scroll-behavior: smooth; overflow-x: clip; max-width: 100%; }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: var(--sj-light-bg);
+      background: var(--sj-storefront-bg);
       color: var(--sj-text-dark);
       max-width: 100%;
       overflow-x: clip;
@@ -337,7 +337,7 @@
     .catalog-card-photo-wrap {
       position: relative;
       cursor: pointer;
-      background: radial-gradient(ellipse at 50% 62%, #1B315B 0%, var(--sj-navy) 74%);
+      background: var(--sj-dark-card) radial-gradient(ellipse at 50% 62%, #283D5D, transparent 75%);
       border-bottom: 1px solid var(--sj-dark-border);
       padding: .65rem .8rem .8rem;
     }
@@ -652,6 +652,14 @@
     .catalog-card:focus-within { border-color: var(--sj-blue) !important; }
     .catalog-detail-price, .catalog-variant-price, .catalog-cart-price { color: var(--sj-text-dark); }
     #catalogCartCount { background: var(--sj-blue); }
+    #catalogDetailBody > .bg-white,
+    #catalogDetailBody [data-pick-variant] > .bg-white {
+      background-color: var(--sj-dark-card);
+    }
+    #catalogDetailBody > .bg-white .bg-white,
+    #catalogDetailBody [data-pick-variant] > .bg-white .bg-white {
+      background-color: transparent;
+    }
     #catalogDetailBody [data-pick-variant] {
       background: var(--sj-light-bg);
       border-color: var(--sj-light-border);
