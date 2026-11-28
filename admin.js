@@ -167,51 +167,6 @@
       }
     }
 
-    // ---- Watermark merek: teks + logo berulang, miring, transparan ----
-    let sjsMarkImgPromise = null;
-    function loadSjsMark() {
-      if (!sjsMarkImgPromise) sjsMarkImgPromise = loadImageCors("sjs-mark.png").catch(() => null);
-      return sjsMarkImgPromise;
-    }
-    function watermarkEnabled() {
-      return document.getElementById("invWatermark")?.checked !== false;
-    }
-    async function drawSjsWatermark(ctx, w, h) {
-      const mark = await loadSjsMark();
-      const fs = Math.max(13, Math.round(Math.min(w, h) * 0.034));
-      const label = "SURYA JAYA SPORT";
-      ctx.save();
-      ctx.font = `700 ${fs}px Arial, sans-serif`;
-      const textW = ctx.measureText(label).width;
-      const iconH = Math.round(fs * 1.7);
-      const iconW = mark && mark.naturalHeight ? Math.round(iconH * (mark.naturalWidth / mark.naturalHeight)) : 0;
-      const iconGap = iconW ? Math.round(fs * 0.45) : 0;
-      const unitW = iconW + iconGap + textW;
-      const stepX = unitW * 1.55;
-      const stepY = fs * 5.4;
-      const diag = Math.hypot(w, h);
-      ctx.translate(w / 2, h / 2);
-      ctx.rotate(-22 * Math.PI / 180);
-      ctx.textBaseline = "middle";
-      ctx.textAlign = "left";
-      ctx.shadowColor = "rgba(0,0,0,.35)";
-      ctx.shadowBlur = 2;
-      let row = 0;
-      for (let y = -diag / 2; y < diag / 2; y += stepY, row++) {
-        const offset = (row % 2) * (stepX / 2);
-        for (let x = -diag / 2 - offset; x < diag / 2; x += stepX) {
-          if (iconW) {
-            ctx.globalAlpha = 0.22;
-            ctx.drawImage(mark, x, y - iconH / 2, iconW, iconH);
-          }
-          ctx.globalAlpha = 0.17;
-          ctx.fillStyle = "#ffffff";
-          ctx.fillText(label, x + iconW + iconGap, y);
-        }
-      }
-      ctx.restore();
-    }
-
     async function compressImage(file, maxSide = COMPRESS_MAX_SIDE, quality = 0.8) {
       if (isCanvasReadBlocked()) return file;
       const bitmap = await createImageBitmap(file);
@@ -224,9 +179,6 @@
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
       bitmap.close?.();
-      if (watermarkEnabled()) {
-        try { await drawSjsWatermark(ctx, canvas.width, canvas.height); } catch (err) { console.error("Watermark gagal:", err); }
-      }
       const webp = await new Promise(resolve => canvas.toBlob(resolve, "image/webp", quality));
       if (webp && webp.type === "image/webp") return webp;
       return await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", quality));
@@ -663,9 +615,6 @@
       ctx.strokeStyle = "#ffffff";
       ctx.stroke();
 
-      if (opts.watermark !== false && watermarkEnabled() && typeof sourceFileOrUrl !== "string") {
-        try { await drawSjsWatermark(ctx, 800, 800); } catch (err) { console.error("Watermark poster gagal:", err); }
-      }
       return c;
     }
 
@@ -849,11 +798,9 @@
       };
 
       try {
-        if (pendingPosterBlob || imageFile) {
+        if (imageFile) {
           showToast("Mengunggah foto produk...");
-          const uploaded = pendingPosterBlob
-            ? await uploadBlobToCloudinary(pendingPosterBlob, itemId)
-            : await uploadProductImage(imageFile, itemId);
+          const uploaded = await uploadProductImage(imageFile, itemId);
           itemData.imageUrl = uploaded.imageUrl;
           itemData.imagePath = uploaded.imagePath;
         }
@@ -3089,13 +3036,13 @@
         const cost = Number(item.cost || 0), price = Number(item.price || 0);
         const badge = stock <= 0 ? "is-empty" : stock < LOW_STOCK_LIMIT ? "is-low" : "";
         const stockBadgeStyle = stock <= 0
-          ? "background:rgba(239,68,68,0.16);color:#ef4444;border:1px solid rgba(239,68,68,0.55);font-weight:700;"
+          ? "background:rgba(239,68,68,0.15);color:#EF4444;border:1px solid rgba(239,68,68,0.48);font-weight:700;"
           : stock < LOW_STOCK_LIMIT
-            ? "background:rgba(245,158,11,0.16);color:#f59e0b;border:1px solid rgba(245,158,11,0.55);font-weight:700;"
-            : "background:rgba(16,185,129,0.16);color:#10b981;border:1px solid rgba(16,185,129,0.55);font-weight:700;";
+            ? "background:rgba(245,183,0,0.15);color:#F5B700;border:1px solid rgba(234,179,8,0.48);font-weight:700;"
+            : "background:rgba(23,201,100,0.16);color:#17C964;border:1px solid rgba(34,197,94,0.50);font-weight:700;";
         const stockLabelText = stock <= 0 ? "0 pcs ⛔ Merah" : stock < LOW_STOCK_LIMIT ? `${stock} pcs ⚠️ Oranye` : `${stock} pcs ✅ Hijau`;
         const profitVal = price - cost;
-        const profitStyle = profitVal < 0 ? "color:#ef4444 !important;font-weight:700 !important;" : "color:#60a5fa;font-weight:700;";
+        const profitStyle = profitVal < 0 ? "color:#ef4444 !important;font-weight:700 !important;" : "color:#4D8DFF;font-weight:700;";
         const status = item.archivedAt ? "Diarsipkan" : published.has(item.id) ? "Terbit" : "Belum terbit";
         const cat = detectProductCategoryLabel(item);
         const id = esc(item.id);
@@ -3491,8 +3438,8 @@
         return `<g>
           <title>${esc(tip)}</title>
           <rect x="${(cx - trackW / 2).toFixed(1)}" y="${padT}" width="${trackW.toFixed(1)}" height="${plotH}" rx="8" fill="#f1f5f9"/>
-          <rect x="${(cx - barW - 2).toFixed(1)}" y="${y1.toFixed(1)}" width="${barW.toFixed(1)}" height="${h1.toFixed(1)}" rx="5" fill="${isPeak ? "#0f2557" : "#1d4ed8"}"/>
-          <rect x="${(cx + 2).toFixed(1)}" y="${y2.toFixed(1)}" width="${barW.toFixed(1)}" height="${h2.toFixed(1)}" rx="5" fill="#eab308"/>
+          <rect x="${(cx - barW - 2).toFixed(1)}" y="${y1.toFixed(1)}" width="${barW.toFixed(1)}" height="${h1.toFixed(1)}" rx="5" fill="${isPeak ? "#14264D" : "#2F6BFF"}"/>
+          <rect x="${(cx + 2).toFixed(1)}" y="${y2.toFixed(1)}" width="${barW.toFixed(1)}" height="${h2.toFixed(1)}" rx="5" fill="#F5B700"/>
           ${valBadge}
           <text x="${cx.toFixed(1)}" y="${H - 11}" text-anchor="middle" fill="${isPeak ? "#0f2557" : "#475569"}" font-size="10.5" font-weight="${isPeak ? "900" : "700"}">Tgl ${esc(it.label)}</text>
         </g>`;
@@ -3917,7 +3864,7 @@
         <text x="50" y="${Math.max(12, yModal - 6).toFixed(1)}" text-anchor="middle" fill="#334155" font-size="9.5" font-weight="800">${esc(shortRpTick(modalVal))}</text>
         <text x="50" y="${H - 7}" text-anchor="middle" fill="#64748b" font-size="9.5" font-weight="800">Modal</text>
 
-        <rect x="118" y="${yLaba.toFixed(1)}" width="44" height="${hLaba.toFixed(1)}" rx="6" fill="#eab308"/>
+        <rect x="118" y="${yLaba.toFixed(1)}" width="44" height="${hLaba.toFixed(1)}" rx="6" fill="#F5B700"/>
         <text x="140" y="${Math.max(12, yLaba - 6).toFixed(1)}" text-anchor="middle" fill="#b45309" font-size="9.5" font-weight="900">+${esc(shortRpTick(labaVal))}</text>
         <text x="140" y="${H - 7}" text-anchor="middle" fill="#b45309" font-size="9.5" font-weight="800">Est. Laba</text>
 
@@ -4076,9 +4023,9 @@
           <div class="flex flex-wrap items-center justify-between gap-2 pb-1">
             <span class="text-xs font-bold text-slate-500">Diurutkan dari kategori yang paling butuh perhatian restok</span>
             <div class="flex items-center gap-3 text-[11px] font-bold text-slate-600">
-              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#1d4ed8]"></span>Aman (stok &ge;5)</span>
-              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#eab308]"></span>Menipis (stok 1–4)</span>
-              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#e11d48]"></span>Habis (stok 0)</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#2F6BFF]"></span>Aman (stok &ge;5)</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#F5B700]"></span>Menipis (stok 1–4)</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#EF4444]"></span>Habis (stok 0)</span>
             </div>
           </div>
           ${sortedCats.map(([k, v]) => {
@@ -4092,9 +4039,9 @@
                 <span class="text-xs font-extrabold text-slate-800 tabular-nums shrink-0">${v.ok} aman · <span class="text-amber-700">${v.low} menipis</span> · <span class="text-rose-700">${v.out} habis</span></span>
               </div>
               <div class="w-full h-3.5 rounded-full bg-slate-200 overflow-hidden flex gap-px">
-                ${v.ok > 0 ? `<div style="flex:${v.ok} 0 0%;min-width:6px;background:#1d4ed8" title="${v.ok} aman (${Math.round(wOk)}%)"></div>` : ""}
-                ${v.low > 0 ? `<div style="flex:${v.low} 0 0%;min-width:6px;background:#eab308" title="${v.low} menipis (${Math.round(wLow)}%)"></div>` : ""}
-                ${v.out > 0 ? `<div style="flex:${v.out} 0 0%;min-width:6px;background:#e11d48" title="${v.out} habis (${Math.round(wOut)}%)"></div>` : ""}
+                ${v.ok > 0 ? `<div style="flex:${v.ok} 0 0%;min-width:6px;background:#2F6BFF" title="${v.ok} aman (${Math.round(wOk)}%)"></div>` : ""}
+                ${v.low > 0 ? `<div style="flex:${v.low} 0 0%;min-width:6px;background:#F5B700" title="${v.low} menipis (${Math.round(wLow)}%)"></div>` : ""}
+                ${v.out > 0 ? `<div style="flex:${v.out} 0 0%;min-width:6px;background:#EF4444" title="${v.out} habis (${Math.round(wOut)}%)"></div>` : ""}
               </div>
             </div>`;
           }).join("")}`;
@@ -4104,9 +4051,9 @@
       const healthWrap = document.getElementById("svgStockHealthWrap");
       if (healthWrap) {
         healthWrap.innerHTML = buildSvgDonut([
-          { label: "Stok Aman (≥5)", value: okCount, color: "#1d4ed8", display: `${okCount} item` },
-          { label: "Menipis (1–4)", value: lowCount, color: "#facc15", display: `${lowCount} item` },
-          { label: "Habis (stok 0)", value: outCount, color: "#e11d48", display: `${outCount} item` }
+          { label: "Stok Aman (≥5)", value: okCount, color: "#2F6BFF", display: `${okCount} item` },
+          { label: "Menipis (1–4)", value: lowCount, color: "#F5B700", display: `${lowCount} item` },
+          { label: "Habis (stok 0)", value: outCount, color: "#EF4444", display: `${outCount} item` }
         ], "AMAN", `${okPct}%`);
       }
 
@@ -4233,7 +4180,7 @@
           const yOut = padT + plotH - hOut;
           return `
             ${hIn > 0 ? `<rect x="${(cx - barW - 1.5).toFixed(1)}" y="${yIn.toFixed(1)}" width="${barW.toFixed(1)}" height="${hIn.toFixed(1)}" rx="3" fill="#1d4ed8"><title>${esc(p.d)} Masuk: ${p.vin} pcs</title></rect>` : ""}
-            ${hOut > 0 ? `<rect x="${(cx + 1.5).toFixed(1)}" y="${yOut.toFixed(1)}" width="${barW.toFixed(1)}" height="${hOut.toFixed(1)}" rx="3" fill="#eab308"><title>${esc(p.d)} Keluar: ${p.vout} pcs</title></rect>` : ""}
+            ${hOut > 0 ? `<rect x="${(cx + 1.5).toFixed(1)}" y="${yOut.toFixed(1)}" width="${barW.toFixed(1)}" height="${hOut.toFixed(1)}" rx="3" fill="#F5B700"><title>${esc(p.d)} Keluar: ${p.vout} pcs</title></rect>` : ""}
             <text x="${cx.toFixed(1)}" y="${H - 12}" text-anchor="middle" fill="#64748b" font-size="9.5" font-weight="700">${esc(p.lbl)}</text>`;
         }).join("");
         trend14Wrap.innerHTML = `
@@ -4404,7 +4351,7 @@
         <text x="161" y="${Math.max(14, yCost - 7).toFixed(1)}" text-anchor="middle" fill="#475569" font-size="10" font-weight="800">−${esc(shortRpTick(cost))}</text>
         <text x="161" y="${H - 8}" text-anchor="middle" fill="#475569" font-size="10" font-weight="800">Modal</text>
 
-        <rect x="234" y="${Math.min(baseZero - 4, yExp).toFixed(1)}" width="54" height="${Math.max(4, Math.min(baseZero - Math.min(baseZero - 4, yExp), hExp)).toFixed(1)}" rx="6" fill="#eab308"/>
+        <rect x="234" y="${Math.min(baseZero - 4, yExp).toFixed(1)}" width="54" height="${Math.max(4, Math.min(baseZero - Math.min(baseZero - 4, yExp), hExp)).toFixed(1)}" rx="6" fill="#F5B700"/>
         <text x="261" y="${Math.max(14, Math.min(baseZero - 10, yExp) - 7).toFixed(1)}" text-anchor="middle" fill="#b45309" font-size="10" font-weight="800">−${esc(shortRpTick(spending))}</text>
         <text x="261" y="${H - 8}" text-anchor="middle" fill="#b45309" font-size="10" font-weight="800">Biaya</text>
 
@@ -4622,7 +4569,7 @@
                 <span class="uikit-row-label">${idx + 1}. ${esc(nm)}</span>
                 <span class="text-xs font-extrabold text-amber-400 tabular-nums shrink-0">${v.qty} pcs · ${esc(shortRpTick(v.omset))}</span>
               </div>
-              <div class="uikit-bar-track !h-1.5"><div class="uikit-bar-fill" style="width:${pct}%;background:${idx < 3 ? "#facc15" : "#3b82f6"}"></div></div>
+              <div class="uikit-bar-track !h-1.5"><div class="uikit-bar-fill" style="width:${pct}%;background:${idx < 3 ? "#F5B700" : "#2F6BFF"}"></div></div>
             </div>`;
           }).join("");
         }
@@ -4870,9 +4817,9 @@
       const sdW = document.getElementById("repStockDonutWrap");
       if (sdW) {
         sdW.innerHTML = buildSvgDonut([
-          { label: "Stok Aman (≥5)", value: okC, color: "#1d4ed8", display: `${okC} item` },
-          { label: "Menipis (1–4)", value: lowC, color: "#facc15", display: `${lowC} item` },
-          { label: "Habis (0)", value: outC, color: "#e11d48", display: `${outC} item` }
+          { label: "Stok Aman (≥5)", value: okC, color: "#2F6BFF", display: `${okC} item` },
+          { label: "Menipis (1–4)", value: lowC, color: "#F5B700", display: `${lowC} item` },
+          { label: "Habis (0)", value: outC, color: "#EF4444", display: `${outC} item` }
         ], "AMAN", `${okPct}%`);
       }
 
@@ -6021,7 +5968,6 @@
       backup: { btn: "tabBtnBackup", panel: "viewBackup" },
       catalog: { btn: "tabBtnCatalog", panel: "viewCatalog" }
     };
-    let activeWorkspace = "catalog";
     let lastAdminWorkspace = "kasir";
     function updateCustomerPreviewStats() {
       const inStockCount = publicCatalog.filter(item => Number(item.stock) > 0).length;
@@ -6035,7 +5981,6 @@
 
     function switchWorkspace(name) {
       const target = isAdmin ? (WORKSPACES[name] ? name : "kasir") : "catalog";
-      activeWorkspace = target;
       if (isAdmin && target !== "catalog") lastAdminWorkspace = target;
       const inCustomerPreview = isAdmin && target === "catalog";
 
@@ -7750,8 +7695,6 @@
         a.click();
         localStorage.setItem(MANUAL_BACKUP_LAST_KEY, new Date().toISOString());
         renderManualBackupReminder();
-        showToast("Cadangan data JSON berhasil diunduh.");
-      });
       let pendingRestorePayload = null;
       const restoreInput = document.getElementById("restoreBackupFile");
       const restoreBox = document.getElementById("restoreBackupPreview");
@@ -7823,6 +7766,8 @@
         } finally {
           btn.disabled = false;
         }
+      });
+        showToast("Cadangan data JSON berhasil diunduh.");
       });
       renderManualBackupReminder();
       document.getElementById("publishCatalog").addEventListener("click", async () => {

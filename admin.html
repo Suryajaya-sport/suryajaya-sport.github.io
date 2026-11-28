@@ -3906,59 +3906,249 @@
       .biz-tab-btn.is-active {
         background: #facc15; border-color: #facc15; color: #0b1220;
       }
+      /* Kontras tombol + Masuk & - Keluar di tema gelap */
+      body.sjs-admin [data-quick-in] {
+        background: rgba(16, 185, 129, 0.18) !important;
+        border: 1px solid rgba(52, 211, 153, 0.45) !important;
+        color: #34d399 !important;
+      }
+      body.sjs-admin [data-quick-in]:hover {
+        background: #059669 !important;
+        color: #ffffff !important;
+      }
+      body.sjs-admin [data-quick-out] {
+        background: rgba(239, 68, 68, 0.16) !important;
+        border: 1px solid rgba(248, 113, 113, 0.45) !important;
+        color: #fca5a5 !important;
+      }
+      body.sjs-admin [data-quick-out]:hover {
+        background: #dc2626 !important;
+        color: #ffffff !important;
+      }
     }
   </style>
-  <style id="sjs-contrast-fix">
-    /* Perbaikan kontras: chip/tombol pastel di tema gelap admin */
+
+  <style id="sjs-palette-v5-hierarchy">
     @media screen {
-      body.sjs-admin .shop-main .bg-emerald-50,body.sjs-admin .shop-main .bg-emerald-100,body.sjs-admin .shop-main .bg-emerald-200 { background: rgba(16,185,129,.18) !important; border-color: rgba(52,211,153,.45) !important; color: #6ee7b7 !important; }
-      body.sjs-admin .shop-main .bg-emerald-100:hover,body.sjs-admin .shop-main .bg-emerald-200:hover { background: rgba(16,185,129,.30) !important; }
-      body.sjs-admin .shop-main :is(.bg-emerald-50,.bg-emerald-100,.bg-emerald-200) :is(i,span,svg,strong,b) { color: inherit !important; }
-      body.sjs-admin dialog .bg-emerald-50,body.sjs-admin dialog .bg-emerald-100,body.sjs-admin dialog .bg-emerald-200 { background: rgba(16,185,129,.18) !important; border-color: rgba(52,211,153,.45) !important; color: #6ee7b7 !important; }
-      body.sjs-admin dialog .bg-emerald-100:hover,body.sjs-admin dialog .bg-emerald-200:hover { background: rgba(16,185,129,.30) !important; }
-      body.sjs-admin dialog :is(.bg-emerald-50,.bg-emerald-100,.bg-emerald-200) :is(i,span,svg,strong,b) { color: inherit !important; }
-      body.sjs-admin .shop-main .bg-amber-50,body.sjs-admin .shop-main .bg-amber-100,body.sjs-admin .shop-main .bg-amber-200 { background: rgba(245,183,0,.18) !important; border-color: rgba(245,183,0,.45) !important; color: #fcd34d !important; }
-      body.sjs-admin .shop-main .bg-amber-100:hover,body.sjs-admin .shop-main .bg-amber-200:hover { background: rgba(245,183,0,.30) !important; }
-      body.sjs-admin .shop-main :is(.bg-amber-50,.bg-amber-100,.bg-amber-200) :is(i,span,svg,strong,b) { color: inherit !important; }
-      body.sjs-admin dialog .bg-amber-50,body.sjs-admin dialog .bg-amber-100,body.sjs-admin dialog .bg-amber-200 { background: rgba(245,183,0,.18) !important; border-color: rgba(245,183,0,.45) !important; color: #fcd34d !important; }
-      body.sjs-admin dialog .bg-amber-100:hover,body.sjs-admin dialog .bg-amber-200:hover { background: rgba(245,183,0,.30) !important; }
-      body.sjs-admin dialog :is(.bg-amber-50,.bg-amber-100,.bg-amber-200) :is(i,span,svg,strong,b) { color: inherit !important; }
-      body.sjs-admin .shop-main .bg-rose-50,body.sjs-admin .shop-main .bg-rose-100,body.sjs-admin .shop-main .bg-rose-200 { background: rgba(225,29,72,.18) !important; border-color: rgba(251,113,133,.45) !important; color: #fda4af !important; }
-      body.sjs-admin .shop-main .bg-rose-100:hover,body.sjs-admin .shop-main .bg-rose-200:hover { background: rgba(225,29,72,.30) !important; }
-      body.sjs-admin .shop-main :is(.bg-rose-50,.bg-rose-100,.bg-rose-200) :is(i,span,svg,strong,b) { color: inherit !important; }
-      body.sjs-admin dialog .bg-rose-50,body.sjs-admin dialog .bg-rose-100,body.sjs-admin dialog .bg-rose-200 { background: rgba(225,29,72,.18) !important; border-color: rgba(251,113,133,.45) !important; color: #fda4af !important; }
-      body.sjs-admin dialog .bg-rose-100:hover,body.sjs-admin dialog .bg-rose-200:hover { background: rgba(225,29,72,.30) !important; }
-      body.sjs-admin dialog :is(.bg-rose-50,.bg-rose-100,.bg-rose-200) :is(i,span,svg,strong,b) { color: inherit !important; }
-      body.sjs-admin .shop-main .bg-red-50,body.sjs-admin .shop-main .bg-red-100,body.sjs-admin .shop-main .bg-red-200 { background: rgba(225,29,72,.18) !important; border-color: rgba(251,113,133,.45) !important; color: #fda4af !important; }
-      body.sjs-admin .shop-main .bg-red-100:hover,body.sjs-admin .shop-main .bg-red-200:hover { background: rgba(225,29,72,.30) !important; }
-      body.sjs-admin .shop-main :is(.bg-red-50,.bg-red-100,.bg-red-200) :is(i,span,svg,strong,b) { color: inherit !important; }
-      body.sjs-admin dialog .bg-red-50,body.sjs-admin dialog .bg-red-100,body.sjs-admin dialog .bg-red-200 { background: rgba(225,29,72,.18) !important; border-color: rgba(251,113,133,.45) !important; color: #fda4af !important; }
-      body.sjs-admin dialog .bg-red-100:hover,body.sjs-admin dialog .bg-red-200:hover { background: rgba(225,29,72,.30) !important; }
-      body.sjs-admin dialog :is(.bg-red-50,.bg-red-100,.bg-red-200) :is(i,span,svg,strong,b) { color: inherit !important; }
-      body.sjs-admin .shop-main .bg-sky-50,body.sjs-admin .shop-main .bg-sky-100,body.sjs-admin .shop-main .bg-sky-200 { background: rgba(14,165,233,.18) !important; border-color: rgba(56,189,248,.45) !important; color: #7dd3fc !important; }
-      body.sjs-admin .shop-main .bg-sky-100:hover,body.sjs-admin .shop-main .bg-sky-200:hover { background: rgba(14,165,233,.30) !important; }
-      body.sjs-admin .shop-main :is(.bg-sky-50,.bg-sky-100,.bg-sky-200) :is(i,span,svg,strong,b) { color: inherit !important; }
-      body.sjs-admin dialog .bg-sky-50,body.sjs-admin dialog .bg-sky-100,body.sjs-admin dialog .bg-sky-200 { background: rgba(14,165,233,.18) !important; border-color: rgba(56,189,248,.45) !important; color: #7dd3fc !important; }
-      body.sjs-admin dialog .bg-sky-100:hover,body.sjs-admin dialog .bg-sky-200:hover { background: rgba(14,165,233,.30) !important; }
-      body.sjs-admin dialog :is(.bg-sky-50,.bg-sky-100,.bg-sky-200) :is(i,span,svg,strong,b) { color: inherit !important; }
-      body.sjs-admin .shop-main .bg-blue-50,body.sjs-admin .shop-main .bg-blue-100,body.sjs-admin .shop-main .bg-blue-200 { background: rgba(37,99,235,.18) !important; border-color: rgba(96,165,250,.45) !important; color: #bfdbfe !important; }
-      body.sjs-admin .shop-main .bg-blue-100:hover,body.sjs-admin .shop-main .bg-blue-200:hover { background: rgba(37,99,235,.30) !important; }
-      body.sjs-admin .shop-main :is(.bg-blue-50,.bg-blue-100,.bg-blue-200) :is(i,span,svg,strong,b) { color: inherit !important; }
-      body.sjs-admin dialog .bg-blue-50,body.sjs-admin dialog .bg-blue-100,body.sjs-admin dialog .bg-blue-200 { background: rgba(37,99,235,.18) !important; border-color: rgba(96,165,250,.45) !important; color: #bfdbfe !important; }
-      body.sjs-admin dialog .bg-blue-100:hover,body.sjs-admin dialog .bg-blue-200:hover { background: rgba(37,99,235,.30) !important; }
-      body.sjs-admin dialog :is(.bg-blue-50,.bg-blue-100,.bg-blue-200) :is(i,span,svg,strong,b) { color: inherit !important; }
-      body.sjs-admin .shop-main .bg-purple-50,body.sjs-admin .shop-main .bg-purple-100,body.sjs-admin .shop-main .bg-purple-200 { background: rgba(147,51,234,.18) !important; border-color: rgba(192,132,252,.45) !important; color: #e9d5ff !important; }
-      body.sjs-admin .shop-main .bg-purple-100:hover,body.sjs-admin .shop-main .bg-purple-200:hover { background: rgba(147,51,234,.30) !important; }
-      body.sjs-admin .shop-main :is(.bg-purple-50,.bg-purple-100,.bg-purple-200) :is(i,span,svg,strong,b) { color: inherit !important; }
-      body.sjs-admin dialog .bg-purple-50,body.sjs-admin dialog .bg-purple-100,body.sjs-admin dialog .bg-purple-200 { background: rgba(147,51,234,.18) !important; border-color: rgba(192,132,252,.45) !important; color: #e9d5ff !important; }
-      body.sjs-admin dialog .bg-purple-100:hover,body.sjs-admin dialog .bg-purple-200:hover { background: rgba(147,51,234,.30) !important; }
-      body.sjs-admin dialog :is(.bg-purple-50,.bg-purple-100,.bg-purple-200) :is(i,span,svg,strong,b) { color: inherit !important; }
-      body.sjs-admin .shop-main .bg-indigo-50,body.sjs-admin .shop-main .bg-indigo-100,body.sjs-admin .shop-main .bg-indigo-200 { background: rgba(99,102,241,.18) !important; border-color: rgba(129,140,248,.45) !important; color: #c7d2fe !important; }
-      body.sjs-admin .shop-main .bg-indigo-100:hover,body.sjs-admin .shop-main .bg-indigo-200:hover { background: rgba(99,102,241,.30) !important; }
-      body.sjs-admin .shop-main :is(.bg-indigo-50,.bg-indigo-100,.bg-indigo-200) :is(i,span,svg,strong,b) { color: inherit !important; }
-      body.sjs-admin dialog .bg-indigo-50,body.sjs-admin dialog .bg-indigo-100,body.sjs-admin dialog .bg-indigo-200 { background: rgba(99,102,241,.18) !important; border-color: rgba(129,140,248,.45) !important; color: #c7d2fe !important; }
-      body.sjs-admin dialog .bg-indigo-100:hover,body.sjs-admin dialog .bg-indigo-200:hover { background: rgba(99,102,241,.30) !important; }
-      body.sjs-admin dialog :is(.bg-indigo-50,.bg-indigo-100,.bg-indigo-200) :is(i,span,svg,strong,b) { color: inherit !important; }
+      /* === REFINED PALETTE v5: HIRARKI BIRU, HIJAU HIDUP, GOLD PREMIUM, MERAH ELEGAN === */
+      :root {
+        --blue-primary: #2F6BFF;
+        --blue-info: #4D8DFF;
+        --blue-dark: #14264D;
+        --green-vivid: #17C964;
+        --green-soft: #22C55E;
+        --gold-brand: #F5B700;
+        --gold-deep: #EAB308;
+        --red-danger: #EF4444;
+
+        --brand: #F5B700;
+        --info: #4D8DFF;
+        --good: #17C964;
+        --bad: #EF4444;
+      }
+
+      /* 1. Hirarki Biru: Dark Blue (#14264D) untuk header/sidebar, Primary Blue (#2F6BFF) untuk aksi/bar utama, Info Blue (#4D8DFF) untuk info/KPI */
+      body.sjs-admin .shop-header {
+        background: linear-gradient(90deg, #0b1220 0%, var(--blue-dark) 100%) !important;
+        border-bottom: 2px solid var(--gold-brand) !important;
+      }
+      @media (min-width: 768px) {
+        body.sjs-admin #mainNavigation:not([hidden]) {
+          background: linear-gradient(180deg, #0b1220 0%, var(--blue-dark) 100%) !important;
+          border-right: 2px solid var(--gold-brand) !important;
+        }
+      }
+      @media (max-width: 767px) {
+        body.sjs-admin #mainNavigation:not([hidden]) {
+          background: var(--blue-dark) !important;
+          border-top: 2px solid var(--gold-brand) !important;
+        }
+      }
+      body.sjs-admin #posTotalPayHeroBox {
+        background: linear-gradient(135deg, #0b1220 0%, var(--blue-dark) 100%) !important;
+        border: 1px solid rgba(245, 183, 0, 0.38) !important;
+        border-top: 3px solid var(--gold-brand) !important;
+      }
+      body.sjs-admin .shop-button-primary,
+      body.sjs-admin #btnTodayMode {
+        background: var(--blue-primary) !important;
+        border-color: var(--blue-primary) !important;
+        color: #ffffff !important;
+      }
+      body.sjs-admin .shop-button-primary:hover:not(:disabled),
+      body.sjs-admin #btnTodayMode:hover {
+        background: #2558d9 !important;
+      }
+      body.sjs-admin .kledo-kpi-grid > .kledo-card:nth-child(1) {
+        border-left: 4px solid var(--blue-primary) !important;
+      }
+      body.sjs-admin .kledo-kpi-grid > .kledo-card:nth-child(1) .kledo-card-title,
+      body.sjs-admin .kledo-kpi-grid > .kledo-card:nth-child(1) #totalOmset,
+      body.sjs-admin .kledo-kpi-grid > .kledo-card:nth-child(4) #totalTerjual {
+        color: var(--blue-info) !important;
+      }
+      body.sjs-admin .sjs-chart-badge-icon.is-blue {
+        background: var(--blue-primary) !important;
+        color: #ffffff !important;
+      }
+      body.sjs-admin .sjs-chart-badge-icon.is-navy {
+        background: var(--blue-dark) !important;
+        color: var(--gold-brand) !important;
+      }
+      body.sjs-admin #badgeTopCustomersSales,
+      body.sjs-admin #badgeSalesTrend,
+      body.sjs-admin #badgeTopProducts,
+      body.sjs-admin .sjs-chart-pill {
+        background: rgba(77, 141, 255, 0.14) !important;
+        border-color: rgba(77, 141, 255, 0.38) !important;
+        color: var(--blue-info) !important;
+      }
+      body.sjs-admin .pos-exact-seg .pay-option-btn[aria-pressed="true"],
+      body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Split"][aria-pressed="true"],
+      body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Bon"][aria-pressed="true"] {
+        background: var(--blue-dark) !important;
+        border-color: var(--gold-brand) !important;
+      }
+      body.sjs-admin .pos-received-frame:focus-within,
+      body.sjs-admin .pos-received-frame.filled {
+        background: #0d1a36 !important;
+        border: 2px solid var(--blue-primary) !important;
+      }
+
+      /* 2. Hijau Hidup (#17C964 / #22C55E) menggantikan hijau mint pucat */
+      body.sjs-admin .shop-owner-button,
+      body.sjs-admin #activeBookBadge,
+      body.sjs-admin #btnExportCSV,
+      body.sjs-admin #salesHistoryWorkspace > .workspace-metrics #countCash,
+      body.sjs-admin [data-quick-in] {
+        background: rgba(23, 201, 100, 0.16) !important;
+        border: 1px solid rgba(34, 197, 94, 0.5) !important;
+        color: var(--green-vivid) !important;
+      }
+      body.sjs-admin [data-quick-in]:hover,
+      body.sjs-admin #btnExportCSV:hover {
+        background: var(--green-vivid) !important;
+        color: #06180e !important;
+      }
+      body.sjs-admin .kledo-kpi-grid > .kledo-card:nth-child(2) {
+        border-left: 4px solid var(--green-vivid) !important;
+      }
+      body.sjs-admin .kledo-kpi-grid > .kledo-card:nth-child(2) .kledo-card-title,
+      body.sjs-admin .kledo-kpi-grid > .kledo-card:nth-child(2) #totalUntung,
+      body.sjs-admin .tx-profit-highlight,
+      body.sjs-admin #salesHistoryWorkspace > .workspace-metrics > div:nth-child(1) span:first-child {
+        color: var(--green-vivid) !important;
+      }
+      body.sjs-admin #salesHistoryWorkspace > .workspace-metrics > div:nth-child(1) {
+        border-left: 4px solid var(--green-vivid) !important;
+      }
+      body.sjs-admin .sjs-cat-badge.is-ball {
+        background: rgba(23, 201, 100, 0.16) !important;
+        border-color: rgba(34, 197, 94, 0.45) !important;
+        color: var(--green-soft) !important;
+      }
+      body.sjs-admin #posCashChangeBox.is-change {
+        background: rgba(23, 201, 100, 0.15) !important;
+        border: 1.5px solid var(--green-vivid) !important;
+      }
+      body.sjs-admin #posCashChangeBox.is-change span,
+      body.sjs-admin #posCashChangeBox.is-change strong {
+        color: var(--green-vivid) !important;
+      }
+      body.sjs-admin .pos-received-frame.enough {
+        background: rgba(23, 201, 100, 0.10) !important;
+        border: 2px solid var(--green-vivid) !important;
+      }
+      /* Badge cara bayar Tunai di tabel riwayat penjualan */
+      body.sjs-admin #salesHistoryWorkspace .bg-emerald-100 {
+        background: rgba(23, 201, 100, 0.16) !important;
+        border: 1px solid rgba(34, 197, 94, 0.45) !important;
+        color: var(--green-vivid) !important;
+      }
+
+      /* 3. Kuning bergeser ke Gold Premium (#F5B700 / #EAB308) */
+      body.sjs-admin #mainNavigation button[data-workspace][aria-current="page"],
+      body.sjs-admin #mainNavigation button[data-workspace][aria-current="page"] span:not(#navStockBadge),
+      body.sjs-admin #btnSaveAndPrintTx:not(:disabled):not(.is-disabled),
+      body.sjs-admin #btnAddItemRow,
+      body.sjs-admin .biz-tab-btn.is-active {
+        background: var(--gold-brand) !important;
+        border-color: var(--gold-brand) !important;
+        color: #0b1220 !important;
+      }
+      body.sjs-admin #btnSaveAndPrintTx:not(:disabled):not(.is-disabled):hover,
+      body.sjs-admin #btnAddItemRow:hover {
+        background: var(--gold-deep) !important;
+        border-color: var(--gold-deep) !important;
+        color: #0b1220 !important;
+      }
+      body.sjs-admin .pos-fav-pro-card .pos-fav-pro-price,
+      body.sjs-admin .inv-more-btn:hover,
+      body.sjs-admin .inv-more-btn[aria-expanded="true"],
+      body.sjs-admin #btnOpenRecap,
+      body.sjs-admin .kledo-kpi-grid > .kledo-card:nth-child(4) .kledo-card-title {
+        color: var(--gold-brand) !important;
+      }
+      body.sjs-admin #btnOpenRecap {
+        background: rgba(245, 183, 0, 0.14) !important;
+        border-color: rgba(245, 183, 0, 0.45) !important;
+      }
+      body.sjs-admin .pos-fav-pro-card:hover,
+      body.sjs-admin .pos-exact-numpad .pos-cash-pill[data-cash-exact] {
+        border-color: var(--gold-brand) !important;
+      }
+      body.sjs-admin .pos-exact-numpad .pos-cash-pill[data-cash-exact] {
+        background: rgba(245, 183, 0, 0.14) !important;
+        color: var(--gold-brand) !important;
+      }
+      body.sjs-admin .pos-exact-numpad .pos-cash-pill[data-cash-exact]:hover {
+        background: var(--gold-brand) !important;
+        color: #0b1220 !important;
+      }
+      body.sjs-admin .sjs-chart-badge-icon.is-yellow {
+        background: linear-gradient(135deg, var(--gold-brand), var(--gold-deep)) !important;
+        color: #0b1220 !important;
+      }
+      body.sjs-admin #stockTodayPriorityCard {
+        border-left-color: var(--gold-brand) !important;
+      }
+
+      /* 4. Merah Stok Habis Elegan (#EF4444 — bukan merah neon) */
+      body.sjs-admin [data-quick-out],
+      body.sjs-admin #posRecentTxList [data-pos-void],
+      body.sjs-admin .pos-exact-numpad .pos-num-btn[data-numpad="C"],
+      body.sjs-admin #posCashChangeBox.is-short {
+        background: rgba(239, 68, 68, 0.14) !important;
+        border: 1px solid rgba(239, 68, 68, 0.48) !important;
+        color: var(--red-danger) !important;
+      }
+      body.sjs-admin #posCashChangeBox.is-short span,
+      body.sjs-admin #posCashChangeBox.is-short strong,
+      body.sjs-admin #listDeadStockWrap > div,
+      body.sjs-admin #listDeadStockWrap > div .text-rose-950,
+      body.sjs-admin #listDeadStockWrap > div .text-rose-800 {
+        color: #f87171 !important;
+      }
+      body.sjs-admin #inventoryCharts > .sjs-chart-card:last-child,
+      body.sjs-admin #listDeadStockWrap > div {
+        background: rgba(239, 68, 68, 0.10) !important;
+        border-color: rgba(239, 68, 68, 0.40) !important;
+      }
+      body.sjs-admin #badgeDeadStockCount {
+        background: rgba(239, 68, 68, 0.16) !important;
+        border-color: rgba(239, 68, 68, 0.45) !important;
+        color: var(--red-danger) !important;
+      }
+      body.sjs-admin #viewInventory .bg-rose-100,
+      body.sjs-admin #viewInventory .bg-rose-600 {
+        background: rgba(239, 68, 68, 0.16) !important;
+        border: 1px solid rgba(239, 68, 68, 0.45) !important;
+        color: var(--red-danger) !important;
+      }
+      body.sjs-admin #viewInventory .text-rose-700,
+      body.sjs-admin #viewInventory .text-rose-800 {
+        color: var(--red-danger) !important;
+      }
     }
   </style>
 </head>
@@ -5305,7 +5495,6 @@
           <!-- SECTION 2: MEDIA RINGKAS (PANEL PRATINJAU MUNCUL SAAT FOTO DIPILIH) -->
           <section class="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-2xs space-y-2.5">
             <input type="file" id="invImageFile" accept="image/jpeg,image/png,image/webp" class="sr-only">
-            <label class="flex items-center gap-2 text-[11px] font-bold text-slate-600 cursor-pointer select-none"><input type="checkbox" id="invWatermark" checked class="h-3.5 w-3.5 rounded border-slate-300"> Tambahkan watermark "SURYA JAYA SPORT" pada foto yang diunggah</label>
             <div class="flex items-center justify-between gap-3">
               <div class="flex items-center gap-2 min-w-0">
                 <span class="w-5 h-5 rounded-md bg-slate-900 text-white inline-flex items-center justify-center text-[10px] font-extrabold shrink-0">2</span>
@@ -5743,6 +5932,6 @@
     </form>
   </section>
 
-  <script type="module" src="./admin.js?v=20261128-8"></script>
+  <script type="module" src="./admin.js?v=20261128-9"></script>
 </body>
 </html>
