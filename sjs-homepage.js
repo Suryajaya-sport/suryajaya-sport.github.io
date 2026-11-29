@@ -1,14 +1,13 @@
-import { buildCatalogCardHtml, groupCatalogProducts, matchesCatalogCategory, safeHttpsUrl } from "./sjs-storefront.js?v=home-16";
+import { buildCatalogCardHtml, groupCatalogProducts, matchesCatalogCategory, safeHttpsUrl } from "./sjs-storefront.js?v=home-17";
 
 const FAVORITES_KEY = "sjs-home-favorites-v1";
 
-// Foto kategori asli yang sudah ada di repositori
 const categoryVisuals = {
-  badminton: { label: "Badminton", img: "/cat-badminton.webp" },
-  ball: { label: "Bola & Futsal", img: "/cat-futsal-bola.webp" },
-  music: { label: "Gitar & Musik", img: "/cat-musik.webp" },
-  chess: { label: "Catur", img: "/cat-catur.webp" },
-  sport: { label: "Olahraga Lain", img: "/cat-olahraga-lainnya.webp" },
+  badminton: { label: "Badminton", img: "/assets/category-studio/badminton.jpg" },
+  ball: { label: "Bola & Futsal", img: "/assets/category-studio/bola-futsal.jpg" },
+  music: { label: "Gitar & Musik", img: "/assets/category-studio/gitar-musik.jpg" },
+  chess: { label: "Catur", img: "/assets/category-studio/catur.jpg" },
+  sport: { label: "Olahraga Lain", img: "/assets/category-studio/olahraga-lain.jpg" },
   all: { label: "Semua", icon: "fa-solid fa-table-cells-large" }
 };
 
@@ -133,7 +132,7 @@ export function setupHomepage({ rerender }) {
     if (!button) continue;
     const visual = button.querySelector(".quick-cat-emoji");
     if (meta.img) {
-      visual.innerHTML = `<img src="${meta.img}" alt="" width="300" height="300" loading="lazy" decoding="async">`;
+      visual.innerHTML = `<img src="${meta.img}" alt="" width="640" height="400" loading="lazy" decoding="async">`;
     } else if (meta.icon) {
       visual.innerHTML = `<i class="${meta.icon}" aria-hidden="true"></i>`;
     }

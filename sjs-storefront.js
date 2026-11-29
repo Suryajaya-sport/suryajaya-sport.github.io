@@ -574,25 +574,25 @@ export function renderCustomerViewTemplate(container, { isAdminPreview = false, 
     <section id="cara-pesan" class="flex flex-col gap-4" aria-labelledby="howToOrderTitle">
       <div class="catalog-heading">
         <h2 id="howToOrderTitle">Cara Pesan &amp; Pembayaran</h2>
-        <a class="shop-button shop-button-wa" href="https://wa.me/6282320033333" target="_blank" rel="noopener noreferrer">
+        ${!homepage ? `<a class="shop-button shop-button-wa" href="https://wa.me/6282320033333" target="_blank" rel="noopener noreferrer">
           <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Pesan lewat WhatsApp
-        </a>
+        </a>` : ""}
       </div>
       <div class="howto-grid">
         <article class="howto-card">
           <div class="howto-icon-row"><span class="howto-step">1</span><span class="howto-icon-badge"><i class="fa-solid fa-basket-shopping" aria-hidden="true"></i></span></div>
           <h3>Pilih produk dan kirim pesanan</h3>
-          <p>Pilih produk, varian, dan jumlah. Buka keranjang lalu tekan <strong>Kirim daftar ke WhatsApp</strong>. Untuk satu produk, bisa langsung tekan <strong>Tanya WA</strong>.</p>
+          <p>Pilih produk, varian, dan jumlah. Buka keranjang lalu tekan <strong>Kirim daftar ke WhatsApp</strong>. Untuk satu produk, bisa langsung tekan <strong>WhatsApp</strong>.</p>
         </article>
         <article class="howto-card">
           <div class="howto-icon-row"><span class="howto-step">2</span><span class="howto-icon-badge"><i class="fa-solid fa-truck" aria-hidden="true"></i></span></div>
-          <h3>Pilih ambil di toko atau cek ongkir</h3>
-          <p>Untuk pengiriman, termasuk luar kota, sebutkan <strong>kecamatan, kota/kabupaten, dan kode pos</strong>. Toko akan mengonfirmasi stok, pilihan pengiriman, ongkir, dan total sebelum Anda bayar.</p>
+          <h3>Pilih ambil di toko atau kirim</h3>
+          <p>Untuk pengiriman, sebutkan <strong>kecamatan, kota/kabupaten, dan kode pos</strong>.</p>
         </article>
         <article class="howto-card">
           <div class="howto-icon-row"><span class="howto-step">3</span><span class="howto-icon-badge"><i class="fa-solid fa-wallet" aria-hidden="true"></i></span></div>
           <h3>Bayar setelah total dikonfirmasi</h3>
-          <p>Untuk pengiriman, bayar lewat <strong>transfer bank atau QRIS</strong> sesuai instruksi toko di WhatsApp. Untuk ambil di toko, tersedia tunai, QRIS, kartu, atau transfer bank. Jika ingin DP, konfirmasikan lewat WhatsApp.</p>
+          <p>Bayar lewat <strong>transfer, QRIS, atau di toko</strong> setelah toko mengonfirmasi stok dan total.</p>
         </article>
       </div>
     </section>
@@ -607,7 +607,7 @@ export function renderCustomerViewTemplate(container, { isAdminPreview = false, 
             <span class="inline-flex items-center gap-1.5 mt-1 font-bold text-blue-900"><i class="fa-solid fa-clock text-blue-300" aria-hidden="true"></i> Buka setiap hari (Senin – Minggu): 08.00 – 21.00 WITA</span><br>
             Telp / WhatsApp: <a href="tel:+6282320033333" class="font-bold text-blue-700 underline">0823-200-33333</a>
           </address>
-          <div class="rounded-2xl bg-blue-50 border border-blue-200 p-3 text-xs font-semibold text-blue-950 space-y-1">
+          <div class="rounded-2xl bg-blue-50 border border-blue-200 p-4 text-xs font-semibold text-blue-950 space-y-1">
             <p><i class="fa-solid fa-wallet text-blue-700 mr-1" aria-hidden="true"></i> <strong>Pembayaran di toko:</strong></p>
             <div class="pay-methods-grid" role="list" aria-label="Metode pembayaran yang diterima">
               <div class="pay-method-tile" role="listitem">
@@ -667,13 +667,11 @@ export function renderCustomerViewTemplate(container, { isAdminPreview = false, 
                 <div><strong>QRIS</strong><span>Scan Instan</span></div>
               </div>
             </div>
-            <p><i class="fa-brands fa-whatsapp text-emerald-600 mr-1" aria-hidden="true"></i> <strong>Pemesanan WA:</strong> Konfirmasi stok dan pembayaran lewat WhatsApp. Pilih ambil di toko atau minta cek pengiriman.</p>
           </div>
         </div>
-        <div class="flex flex-wrap gap-2.5">
-          <a class="shop-button shop-button-wa" href="https://wa.me/6282320033333" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Chat WhatsApp</a>
+        ${!homepage ? `<div class="flex flex-wrap gap-2.5">
           <a class="shop-button shop-button-accent" href="https://www.google.com/maps/search/?api=1&amp;query=Surya+Jaya+Sport+Jl.+Ahmad+Yani+37+Tanjung+Redeb+Berau" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Buka di Google Maps</a>
-        </div>
+        </div>` : ""}
       </div>
       <div class="shop-map-frame">
         <iframe
