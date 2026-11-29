@@ -82,15 +82,6 @@ body :focus-visible { outline: 2px solid #2563EB; outline-offset: 3px; }
   object-fit: contain;
   flex-shrink: 0;
 }
-.home-footer-brand strong {
-  display: block;
-  font: 800 clamp(1.15rem, 4.2vw, 1.7rem)/1 'Barlow Condensed', 'Arial Narrow', sans-serif;
-  letter-spacing: .02em;
-  white-space: nowrap;
-  text-transform: uppercase;
-  color: #FFFFFF;
-}
-.home-footer-brand strong span { color: var(--home-accent); }
 .home-wordmark {
   display: grid;
   align-content: center;
@@ -1008,6 +999,7 @@ footer#tentang-kami {
   text-decoration: none;
 }
 .home-footer-brand img {
+  flex: none;
   width: 2.35rem;
   height: 2.35rem;
   border-radius: .6rem;
@@ -1015,8 +1007,7 @@ footer#tentang-kami {
   padding: .18rem;
   object-fit: contain;
 }
-.home-footer-brand strong { font-size: 1.35rem; }
-.home-footer-brand small { display: block; color: #94A3B8; font-size: .7rem; margin-top: .1rem; }
+.home-footer-brand .home-wordmark strong { font-size: 1rem; white-space: normal; }
 .home-footer-desc, .home-footer-note { color: #94A3B8; line-height: 1.6; font-size: .8rem; }
 .home-footer-heading {
   font-size: .75rem;
