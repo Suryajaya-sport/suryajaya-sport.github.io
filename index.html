@@ -907,9 +907,24 @@
       border-radius: .65rem;
       overflow: hidden;
     }
-    .catalog-card-photo img {
+    .catalog-card-photo {
       width: 100% !important;
-      height: 100% !important;
+      aspect-ratio: 4 / 3 !important;
+      min-height: 140px;
+      background: #ffffff !important;
+      border-radius: .65rem;
+      overflow: hidden;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+    .catalog-card-photo img {
+      display: block !important;
+      visibility: visible !important;
+      width: auto !important;
+      height: auto !important;
+      max-width: 100% !important;
+      max-height: 100% !important;
       object-fit: contain !important;
       object-position: center center !important;
       padding: 2px;
@@ -1050,6 +1065,14 @@
     [data-home-section="gitar"],
     [data-collection="gitar"],
     [data-hidden-by-sjs="true"] {
+      display: none !important;
+    }
+
+    /* Sembunyikan bagian Produk Badminton dari antarmuka sesuai permintaan */
+    #homeBadmintonGrid,
+    [data-home-section="badminton"],
+    [data-collection="badminton"],
+    [data-hidden-badminton="true"] {
       display: none !important;
     }
   </style>
@@ -1220,7 +1243,7 @@
       getProductVariants,
       normalizeCatalogProduct,
       handleCardVariantSelect
-    } from "./sjs-storefront.js?v=home-12";
+    } from "./sjs-storefront.js?v=home-14";
     import { setupHomepage } from "./sjs-homepage.js?v=4";
 
     const EMBEDDED_FIREBASE_CONFIG = {
@@ -1603,6 +1626,25 @@
     } catch {}
     loadPublicCatalog();
 
+    document.addEventListener("error", e => {
+      const img = e.target;
+      if (!(img instanceof HTMLImageElement)) return;
+      const wrap = img.closest(".catalog-card-photo");
+      if (!wrap) return;
+      if (img.dataset.retriedOrig !== "1" && img.dataset.origSrc && img.src !== img.dataset.origSrc) {
+        img.dataset.retriedOrig = "1";
+        img.src = img.dataset.origSrc;
+        return;
+      }
+      const titleText = (img.alt || "Surya Jaya Sport").replace(/ - Surya Jaya Sport Berau$/i, "").slice(0, 38);
+      wrap.innerHTML = `<div class="flex flex-col items-center justify-center w-full h-full p-2.5 text-center" style="background:linear-gradient(155deg,#f8fafc 0%,#e2e8f0 100%);">
+        <img src="/sjs-home-mark.png" alt="Surya Jaya Sport" style="width:38px;height:38px;object-fit:contain;border-radius:8px;background:#fff;padding:3px;">
+        <span style="margin-top:4px;font-size:9px;font-weight:800;text-transform:uppercase;color:#0f172a;">SURYA JAYA SPORT</span>
+        <span style="margin-top:2px;font-size:10px;font-weight:700;line-height:1.2;color:#334155;">${esc(titleText)}</span>
+      </div>`;
+    }, true);
+
+
     function hideUnwantedGuitarSections() {
       document.querySelectorAll("section, article, div").forEach(el => {
         if (el.id === "customerViewRoot" || el.id === "productCatalogGrid" || el.id === "publicProductCatalog") return;
@@ -1620,6 +1662,34 @@
       hideUnwantedGuitarSections();
     };
     setTimeout(hideUnwantedGuitarSections, 100);
+
+    function hideUnwantedBadmintonSections() {
+      document.querySelectorAll("section, article, div").forEach(el => {
+        if (el.id === "customerViewRoot" || el.id === "productCatalogGrid" || el.id === "publicProductCatalog") return;
+        const h = el.querySelector(":scope > div > h2, :scope > h2, :scope > div > div > h2");
+        if (h && /^produk\s+badminton$/i.test((h.textContent || "").trim())) {
+          const sec = el.closest("section") || el;
+          sec.setAttribute("data-hidden-badminton", "true");
+          sec.style.display = "none";
+        }
+      });
+      const badGrid = document.getElementById("homeBadmintonGrid");
+      if (badGrid) {
+        const sec = badGrid.closest("section") || badGrid.parentElement;
+        if (sec && sec.id !== "customerViewRoot" && sec.id !== "publicProductCatalog") {
+          sec.setAttribute("data-hidden-badminton", "true");
+          sec.style.display = "none";
+        }
+      }
+    }
+    const _prevRenderCatalog = renderProductCatalog;
+    renderProductCatalog = function() {
+      _prevRenderCatalog();
+      hideUnwantedBadmintonSections();
+      if (typeof hideUnwantedGuitarSections === "function") hideUnwantedGuitarSections();
+    };
+    setTimeout(hideUnwantedBadmintonSections, 120);
+
 
     const refreshVisibleCatalog = () => { if (!document.hidden) loadPublicCatalog(); };
     window.addEventListener("focus", refreshVisibleCatalog);
