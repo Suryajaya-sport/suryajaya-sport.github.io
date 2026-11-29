@@ -1336,3 +1336,142 @@ body:has(dialog[open]) #floatingCatalogWhatsApp { visibility: hidden; }
   #customerViewRoot .catalog-card,
   #floatingCatalogWhatsApp { transition: none; transform: none; }
 }
+
+/* Beranda navy–kuning */
+.shop-header .shop-links:not([data-open="true"]) { display: none; }
+.home-header-contact { text-decoration: underline; text-underline-offset: .18em; }
+.home-hero-copy { gap: .65rem; }
+.home-hero-place {
+  font-size: clamp(.95rem, 2.6vw, 1.85rem);
+  font-weight: 650;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.home-hero h1 { font-size: clamp(1.8rem, 5.6vw, 4.6rem); }
+.home-hero .home-hero-copy { max-width: 44rem; }
+.home-hero-actions { margin-top: .35rem; }
+.home-hero .shop-button {
+  min-height: 2.75rem;
+  padding-inline: clamp(.8rem, 2vw, 1.45rem);
+  font-size: clamp(.85rem, 1.6vw, 1.15rem);
+}
+#customerViewRoot { padding-top: 0; }
+#kategori-unggulan { margin-inline: calc(-1 * var(--home-pad)); }
+#quickCatGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  padding: 0;
+  overflow: visible;
+  background: #f1f5f9;
+  border-bottom: 1px solid #dbe2eb;
+}
+#quickCatGrid .quick-cat-btn {
+  position: relative;
+  justify-content: center;
+  min-height: 3.1rem;
+  padding: .3rem;
+  border-radius: 0;
+  transform: none;
+}
+#quickCatGrid .quick-cat-btn + .quick-cat-btn::before {
+  position: absolute;
+  inset: .9rem auto .9rem 0;
+  width: 1px;
+  background: #cad3df;
+  content: "";
+}
+#quickCatGrid .quick-cat-btn strong {
+  color: #0b1120;
+  font-size: clamp(.69rem, 1.8vw, 1.22rem);
+}
+#quickCatGrid .quick-cat-btn:hover::after,
+#quickCatGrid .quick-cat-btn.is-active::after {
+  position: absolute;
+  inset: auto 12% 0;
+  height: .25rem;
+  border-radius: .25rem .25rem 0 0;
+  background: var(--home-accent);
+  content: "";
+}
+.home-more-categories { display: flex; flex-wrap: wrap; gap: .45rem; }
+.home-more-categories button {
+  padding: .35rem .65rem;
+  border: 1px solid var(--home-line);
+  border-radius: .45rem;
+  background: #f8fafc;
+  color: var(--home-navy);
+  font-size: .8rem;
+}
+.home-more-categories button.is-active { background: #fef3c7; border-color: var(--home-accent); }
+#customerViewRoot #featuredProductsTitle { font-size: clamp(1.45rem, 3.5vw, 2.25rem); }
+#produk-unggulan .catalog-heading > a,
+#produk-unggulan > :last-child:not(.catalog-grid),
+#produk-unggulan .catalog-heading span,
+#customerViewRoot #featuredProductsGrid :is(.sjs-photo-badge, .home-card-top-seller, .sjs-card-brand, .sjs-card-code, .sjs-card-variants, .senar-service-note, .catalog-compact-stock, .catalog-card-actions) {
+  display: none !important;
+}
+#customerViewRoot #featuredProductsGrid .catalog-card { border-radius: .75rem; box-shadow: 0 2px 5px #0b112013; }
+#customerViewRoot #featuredProductsGrid .catalog-card-photo-wrap {
+  padding: .25rem;
+  border: 0;
+  background: white;
+}
+#customerViewRoot #featuredProductsGrid .catalog-card-photo img { object-fit: contain !important; }
+#customerViewRoot #featuredProductsGrid .catalog-card-body {
+  gap: .16rem;
+  padding: .35rem .6rem .6rem !important;
+}
+#customerViewRoot #featuredProductsGrid .catalog-card-body::before { display: none; }
+#customerViewRoot #featuredProductsGrid .catalog-card-title {
+  display: block;
+  block-size: auto;
+  min-block-size: 1.2em;
+  font-size: clamp(.83rem, 2.5vw, 1.1rem);
+  font-weight: 800;
+}
+#customerViewRoot #featuredProductsGrid .catalog-card-price {
+  color: #0b1120;
+  font-size: clamp(1rem, 2vw, 1.35rem);
+}
+.home-service-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .6rem;
+  padding: .65rem;
+  border: 1px solid var(--home-line);
+  border-radius: .8rem;
+  background: white;
+  color: #0b1120;
+}
+.home-service-strip a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  min-height: 2.75rem;
+  text-align: center;
+  font-weight: 800;
+}
+.home-service-strip a + a:not(.home-strip-whatsapp) { border-left: 1px solid var(--home-line); }
+.home-service-strip .home-strip-whatsapp,
+.home-bottom-nav > .home-bottom-whatsapp {
+  border-radius: .65rem;
+  background: #25d366;
+  color: #072b17;
+}
+#floatingCatalogWhatsApp { display: none !important; }
+@media (max-width: 47.99rem) {
+  .home-hero { min-height: 15rem; }
+  .home-hero .home-hero-outline { display: none; }
+  .home-hero-bg { width: min(100%, 28rem); object-position: 68% center; }
+  .home-hero-scrim { background: linear-gradient(90deg, #0b1120f5 0%, #0b1120bd 47%, #0b112010 100%); }
+  .home-service-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); font-size: .82rem; }
+  .home-service-strip a + a:not(.home-strip-whatsapp) { border-left: 0; }
+  .home-bottom-nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .35rem;
+    padding: .3rem .5rem max(.3rem, env(safe-area-inset-bottom));
+  }
+  .home-bottom-nav > a { color: #0b1120; font-size: .75rem; }
+}

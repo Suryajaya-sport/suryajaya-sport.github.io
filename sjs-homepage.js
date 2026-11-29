@@ -1,15 +1,13 @@
-import { buildCatalogCardHtml, groupCatalogProducts, matchesCatalogCategory, safeHttpsUrl } from "./sjs-storefront.js?v=home-19";
+import { buildCatalogCardHtml, groupCatalogProducts, matchesCatalogCategory, safeHttpsUrl } from "./sjs-storefront.js?v=home-20";
 
 const FAVORITES_KEY = "sjs-home-favorites-v1";
 
-const categoryVisuals = {
-  badminton: { label: "Badminton", img: "/assets/category-studio/badminton.jpg" },
-  ball: { label: "Bola & Futsal", img: "/assets/category-studio/bola-futsal.jpg" },
-  music: { label: "Gitar & Musik", img: "/assets/category-studio/gitar-musik.jpg" },
-  chess: { label: "Catur", img: "/assets/category-studio/catur.jpg" },
-  sport: { label: "Olahraga Lain", img: "/assets/category-studio/olahraga-lain.jpg" },
-  all: { label: "Semua", icon: "fa-solid fa-table-cells-large" }
-};
+const primaryCategories = [
+  ["badminton", "Badminton"],
+  ["shoes", "Sepatu"],
+  ["jersey", "Jersey"],
+  ["music", "Gitar & Aksesori"]
+];
 
 const featuredPhotoNames = [
   "xuy10kaqzozht8in4u80.png", // Yonex Arcsaber
@@ -60,10 +58,6 @@ export function setupHomepage({ rerender }) {
       menuButton.focus();
     }
   });
-  document.getElementById("openMobileCart").addEventListener("click", () => {
-    document.getElementById("openCatalogCart").click();
-  });
-
   // Aktifkan indikator tab aktif pada Bottom Navigation Android
   const bottomNavItems = [...document.querySelectorAll(".home-bottom-nav [data-bnav]")];
   const setBottomNavActive = key => {
@@ -80,7 +74,7 @@ export function setupHomepage({ rerender }) {
   // Pindahkan kolom pencarian ke header utama (56px premium)
   const search = document.getElementById("catalogSearchForm");
   document.getElementById("homeSearchSlot").append(search);
-  document.getElementById("catalogSearch").placeholder = "Cari raket, senar, gitar, sepatu...";
+  document.getElementById("catalogSearch").placeholder = "Cari raket, sepatu, atau gitar";
   search.insertAdjacentHTML("beforeend", '<button class="home-search-submit" type="submit" aria-label="Cari produk"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>');
 
   // Trust Bar 4 Kolom ramping di bawah Hero
@@ -122,27 +116,40 @@ export function setupHomepage({ rerender }) {
   const featured = document.getElementById("produk-unggulan");
   featured.hidden = true;
   featured.before(categories);
-  categories.querySelector(".catalog-heading span").outerHTML = '<a class="home-section-link" href="#publicProductCatalog">Lihat Semua <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>';
+  categories.querySelector(".catalog-heading").remove();
 
   const categoryRow = document.getElementById("quickCatGrid");
   const categoryButtons = new Map([...categoryRow.children].map(button => [button.dataset.quickCat, button]));
-  for (const [key, meta] of Object.entries(categoryVisuals)) {
-    const button = categoryButtons.get(key);
-    if (!button) continue;
-    const visual = button.querySelector(".quick-cat-emoji");
-    if (meta.img) {
-      visual.innerHTML = `<img src="${meta.img}" alt="" width="640" height="400" loading="lazy" decoding="async">`;
-    } else if (meta.icon) {
-      visual.innerHTML = `<i class="${meta.icon}" aria-hidden="true"></i>`;
+  const catalog = document.getElementById("publicProductCatalog");
+  const filters = document.createElement("div");
+  filters.className = "home-more-categories";
+  filters.setAttribute("aria-label", "Kategori lainnya");
+  catalog.querySelector(".catalog-filter-row").before(filters);
+
+  for (const [key, label] of primaryCategories) {
+    let button = categoryButtons.get(key);
+    if (!button) {
+      button = document.createElement("button");
+      button.type = "button";
+      button.className = "quick-cat-btn";
+      button.dataset.quickCat = key;
+      categoryButtons.set(key, button);
+      const radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = "catalogCategory";
+      radio.value = key;
+      radio.setAttribute("aria-label", label);
+      document.getElementById("catalogCategory").append(radio);
     }
-    button.querySelector("strong").textContent = meta.label;
-    if (!button.querySelector("[data-cat-count]")) {
-      const badge = document.createElement("span");
-      badge.className = "quick-cat-count";
-      badge.dataset.catCount = key;
-      button.append(badge);
-    }
+    button.setAttribute("aria-pressed", "false");
+    const title = document.createElement("strong");
+    title.textContent = label;
+    button.replaceChildren(title);
     categoryRow.append(button);
+  }
+  for (const button of [...categoryRow.children].filter(button => !primaryCategories.some(([key]) => key === button.dataset.quickCat))) {
+    button.querySelector(".quick-cat-emoji")?.remove();
+    filters.append(button);
   }
 
   categories.insertAdjacentHTML("afterend", `
@@ -217,6 +224,13 @@ export function setupHomepage({ rerender }) {
   featuredHeading.classList.remove("!text-[#facc15]");
   featuredHeading.textContent = "Pilihan Produk";
   categories.after(featured, trust, document.getElementById("promo-toko"));
+  featured.insertAdjacentHTML("afterend", `
+    <nav class="home-service-strip" aria-label="Layanan toko">
+      <a href="#lokasi-toko"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Toko Tanjung Redeb</a>
+      <a href="#cara-pesan"><i class="fa-solid fa-store" aria-hidden="true"></i>Ambil di Toko</a>
+      <a href="#promo-toko"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>Pasang Senar Raket</a>
+      <a class="home-strip-whatsapp" href="https://wa.me/6282320033333" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>WhatsApp</a>
+    </nav>`);
 
   // Testimoni Pelanggan: Slider Horizontal + Dot Indicator di Mobile
   const testimonials = document.getElementById("testimoni-pelanggan");
@@ -327,19 +341,6 @@ export function setupHomepage({ rerender }) {
   };
   const favoriteGrid = document.getElementById("homeFavoriteGrid");
 
-  function updateCategoryCounts(allGroups) {
-    const available = allGroups.filter(g => g.totalStock > 0);
-    const source = available.length ? available : allGroups;
-    for (const key of Object.keys(categoryVisuals)) {
-      const badge = categoryRow.querySelector(`[data-cat-count="${key}"]`);
-      if (!badge) continue;
-      const count = key === "all"
-        ? source.length
-        : source.filter(g => matchesCatalogCategory(g.primary, key)).length;
-      badge.textContent = count > 0 ? `${count} produk` : "";
-    }
-  }
-
   function prepareCards(scope) {
     const isFeaturedGrid = scope === document.getElementById("featuredProductsGrid");
     for (const card of scope.querySelectorAll(".catalog-card")) {
@@ -392,7 +393,6 @@ export function setupHomepage({ rerender }) {
       if (lastCatalog !== catalog) {
         lastCatalog = catalog;
         groups = groupCatalogProducts(catalog);
-        updateCategoryCounts(groups);
         for (const [category, grid] of Object.entries(collectionGrids)) {
           const available = groups.filter(group => group.totalStock > 0 && matchesCatalogCategory(group.primary, category));
           available.sort((a, b) => featuredPriority(b.primary) - featuredPriority(a.primary) || b.totalStock - a.totalStock);

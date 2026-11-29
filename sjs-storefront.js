@@ -104,6 +104,10 @@ export function isRaketBadminton(item) {
 export function matchesCatalogCategory(item, category) {
   if (category === "all") return true;
   const name = String(item?.name || "");
+  const shoes = /\b(sepatu|sandal)\b/i.test(name) && !/\b(kaos|kaus) kaki\b/i.test(name);
+  const jersey = /\b(jersey|baju|kaos|kaus|celana|jaket)\b/i.test(name) && !/\b(kaos|kaus) kaki\b/i.test(name);
+  if (category === "shoes") return shoes;
+  if (category === "jersey") return jersey;
   const isPingpong = /\b(pingpong|tenis\s*meja)\b/i.test(name);
   const ball = !MUSIC_RE.test(name) && BALL_ITEM_RE.test(name);
   const badminton = !isPingpong && !ball && !MUSIC_RE.test(name) && (isSenarBadminton(item) || /\b(badminton|bulutangkis|raket|shuttlecock|kok|yonex|lining|li-ning|victor|felet|hi-?qua|maxbolt|hundred|kizuna|toalson|apacs|power\s*max|tectonic|flypower|mizuno|astec|hart|ebox|prochamps|ashaway|gosen|bg\s*\d{1,2}m?(?!\d)|nbg\s*\d{2,3}(?!\d)|exbolt|nanogy)\b/i.test(name));
@@ -688,7 +692,7 @@ export function renderCustomerViewTemplate(container, { isAdminPreview = false, 
   `;
 }
 
-export function renderCustomerCatalogState({ publicCatalog, catalogLoadState, onRetry, onRendered, studioCards = false, compactCards = false, featuredLimit = 5, featuredPriority = () => 0 }) {
+export function renderCustomerCatalogState({ publicCatalog, catalogLoadState, onRetry, onRendered, studioCards = false, compactCards = false, featuredLimit = 5, featuredPriority = () => 0, featuredCategories = [] }) {
   const grid = document.getElementById("productCatalogGrid");
   const search = document.getElementById("catalogSearch");
   if (!grid || !search) return;
@@ -704,8 +708,10 @@ export function renderCustomerCatalogState({ publicCatalog, catalogLoadState, on
     return;
   }
 
-  for (const btn of document.querySelectorAll("#quickCatGrid .quick-cat-btn")) {
-    btn.classList.toggle("is-active", btn.dataset.quickCat === category);
+  for (const btn of document.querySelectorAll(".quick-cat-btn[data-quick-cat]")) {
+    const active = btn.dataset.quickCat === category;
+    btn.classList.toggle("is-active", active);
+    btn.setAttribute("aria-pressed", String(active));
   }
 
   const featuredSecEl = document.getElementById("produk-unggulan");
@@ -717,7 +723,12 @@ export function renderCustomerCatalogState({ publicCatalog, catalogLoadState, on
     const sortedAvailable = (withPhoto.length ? withPhoto : allAvailable)
       .slice()
       .sort((a, b) => (Boolean(b.primary.featured) - Boolean(a.primary.featured)) || featuredPriority(b.primary) - featuredPriority(a.primary) || b.totalStock - a.totalStock);
-    const featuredList = sortedAvailable.slice(0, featuredLimit);
+    const selectedGroups = new Set();
+    for (const category of featuredCategories) {
+      const match = sortedAvailable.find(g => !selectedGroups.has(g) && matchesCatalogCategory(g.primary, category));
+      if (match) selectedGroups.add(match);
+    }
+    const featuredList = [...new Set([...selectedGroups, ...sortedAvailable])].slice(0, featuredLimit);
     if (featuredList.length && !q && category === "all") {
       featuredSecEl.hidden = false;
       featuredGridEl.innerHTML = featuredList.map((g, i) => buildCatalogCardHtml(g, i, { studio: studioCards, compact: compactCards })).join("");

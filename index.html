@@ -1020,7 +1020,7 @@
     }
 
   </style>
-  <link rel="stylesheet" href="/sjs-homepage.css?v=9">
+  <link rel="stylesheet" href="/sjs-homepage.css?v=10">
   <style id="sjs-contrast-overrides">
     /* Jika kartu memakai latar putih/terang dari palette.css, pastikan label merek & jumlah produk tetap gelap dan kontras */
     .catalog-card.bg-white .sjs-card-brand,
@@ -1050,7 +1050,7 @@
       </a>
       <div id="homeSearchSlot"></div>
       <div class="shop-header-actions">
-        <a class="home-header-contact" href="https://wa.me/6282320033333" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Hubungi Toko</a>
+        <a class="home-header-contact" href="#lokasi-toko"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Lokasi Toko</a>
         <button type="button" id="openCatalogCart" class="home-icon-button" aria-label="Buka keranjang"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i><span id="catalogCartCount" aria-hidden="true">0</span></button>
       </div>
     </div>
@@ -1069,8 +1069,8 @@
       <div class="home-hero-scrim" aria-hidden="true"></div>
       <div class="home-hero-inner">
         <div class="home-hero-copy">
-          <p class="home-hero-place">Tanjung Redeb, Berau</p>
           <h1 id="catalogPageTitle">Perlengkapan<br>Olahraga &amp; Gitar</h1>
+          <p class="home-hero-place">Tanjung Redeb, Berau</p>
           <div class="home-hero-actions">
             <a class="shop-button shop-button-primary" href="#publicProductCatalog">Lihat Katalog</a>
             <a class="shop-button home-hero-outline" href="#lokasi-toko">Lokasi Toko</a>
@@ -1136,10 +1136,9 @@
   </footer>
 
   <nav class="home-bottom-nav" aria-label="Navigasi cepat">
-    <a href="#beranda" class="is-active" data-bnav="beranda"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Beranda</span></a>
-    <a href="#kategori-unggulan" data-bnav="kategori"><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i><span>Kategori</span></a>
-    <button id="openMobileCart" data-bnav="keranjang" type="button" aria-label="Buka keranjang"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i><span>Keranjang</span><span id="mobileCartCount" class="home-cart-count" aria-hidden="true" hidden>0</span></button>
-    <a href="#lokasi-toko" data-bnav="toko"><i class="fa-solid fa-store" aria-hidden="true"></i><span>Toko</span></a>
+    <a href="#publicProductCatalog" data-bnav="katalog"><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i><span>Katalog</span></a>
+    <a href="#lokasi-toko" data-bnav="toko"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Lokasi Toko</span></a>
+    <a class="home-bottom-whatsapp" href="https://wa.me/6282320033333" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
   </nav>
 
   <dialog id="catalogProductModal" aria-labelledby="catalogDetailTitle" class="m-auto max-h-[88dvh] w-11/12 max-w-lg rounded-3xl border p-5 shadow-2xl">
@@ -1183,8 +1182,8 @@
       getProductVariants,
       normalizeCatalogProduct,
       handleCardVariantSelect
-    } from "./sjs-storefront.js?v=home-19";
-    import { setupHomepage } from "./sjs-homepage.js?v=9";
+    } from "./sjs-storefront.js?v=home-20";
+    import { setupHomepage } from "./sjs-homepage.js?v=10";
 
     const EMBEDDED_FIREBASE_CONFIG = {
       apiKey: "AIzaSyBFtI_lwLU7cDcioDE1GpgC0AjKPZ1mHag",
@@ -1302,10 +1301,6 @@
       const cartCount = document.getElementById("catalogCartCount");
       cartCount.textContent = lines.length;
       document.getElementById("openCatalogCart").setAttribute("aria-label", "Buka keranjang, " + lines.length + " produk");
-      const mobileCount = document.getElementById("mobileCartCount");
-      mobileCount.textContent = lines.length;
-      mobileCount.hidden = !lines.length;
-      document.getElementById("openMobileCart").setAttribute("aria-label", "Buka keranjang, " + lines.length + " produk");
       const total = lines.reduce((s, { item, line }) => s + (Number(item?.price) || 0) * line.qty, 0);
       document.getElementById("catalogCartTotal").hidden = lines.length === 0;
       document.getElementById("catalogCartTotalValue").textContent = lines.length ? rp(total) : "";
@@ -1402,6 +1397,7 @@
       renderCustomerCatalogState({
         compactCards: true,
         featuredLimit: 4,
+        featuredCategories: ["badminton", "shoes", "jersey", "music"],
         featuredPriority: homepage.featuredPriority,
         publicCatalog,
         catalogLoadState,
@@ -1436,6 +1432,7 @@
     for (const btn of document.querySelectorAll("[data-quick-cat]")) {
       btn.addEventListener("click", () => {
         const val = btn.dataset.quickCat;
+        document.getElementById("catalogSearch").value = "";
         const radio = document.querySelector(`#catalogCategory input[value="${val}"]`);
         if (radio) radio.checked = true;
         renderProductCatalog();
