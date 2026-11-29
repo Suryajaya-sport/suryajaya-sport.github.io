@@ -2218,7 +2218,7 @@
     }
     let lastPreviewedReceiptTx = null;
     // Dipakai modul printer thermal (admin.html) agar thermal mencetak gambar yang sama dengan pratinjau.
-    window.__sjsRenderReceiptPng = (tx) => renderReceiptPngDataUrl(tx);
+    window.__sjsRenderReceiptPng = (tx, opts) => renderReceiptPngDataUrl(tx, opts);
     function formatWhatsAppReceiptText(tx) {
       const lines = (tx.items || []).map(it => `• ${cleanDisplayItemName(it.name)} (${it.qty}x) = ${rp(it.subtotal ?? it.price * it.qty)}`).join("\n");
       const discLine = Number(tx.discount || 0) > 0 ? `\nDiskon: −${rp(tx.discount)}` : "";
@@ -2232,8 +2232,11 @@
       for (let i = 0; i < bstr.length; i++) arr[i] = bstr.charCodeAt(i);
       return new Blob([arr], { type: "image/png" });
     }
-    function renderReceiptPngDataUrl(tx) {
-      const W = 680, pad = 40, innerW = W - pad * 2;
+    // opts (opsional, dipakai thermal): width = lebar logis tata letak, pad = margin kiri-kanan,
+    // outWidth = lebar piksel gambar akhir (tata letak digambar langsung di resolusi ini, tanpa dikecilkan).
+    function renderReceiptPngDataUrl(tx, opts = {}) {
+      const W = opts.width || 680, pad = opts.pad ?? 40, innerW = W - pad * 2;
+      const S = opts.outWidth ? opts.outWidth / W : 1;
       const tmp = document.createElement("canvas");
       const tctx = tmp.getContext("2d");
       const wrapLines = (text, font, maxW) => {
@@ -2291,8 +2294,9 @@
       H += 128 + ketHeight; // CATATAN & KETENTUAN + compact footer + bottom pad
 
       const canvas = document.createElement("canvas");
-      canvas.width = W; canvas.height = H;
+      canvas.width = Math.round(W * S); canvas.height = Math.round(H * S);
       const ctx = canvas.getContext("2d");
+      ctx.scale(S, S);
       ctx.fillStyle = "#ffffff";
       ctx.fillRect(0, 0, W, H);
       ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 2;

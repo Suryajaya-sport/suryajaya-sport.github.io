@@ -6098,7 +6098,7 @@
     </form>
   </section>
 
-  <script type="module" src="./admin.js?v=20261129-5"></script>
+  <script type="module" src="./admin.js?v=20261129-6"></script>
   <script id="sjs-iware-xs80bt-js">
 /* =========================================================================
    SURYA JAYA SPORT — DRIVER WEB ESC/POS IWARE XS80BT (80mm / 48 Kolom)
@@ -6116,6 +6116,10 @@
   const STORAGE_AUTO = "sjs_printer_xs80_autoprint";
   const STORAGE_IMAGE = "sjs_printer_xs80_image";
   const DOT_WIDTH = 576; // 80mm @ 203dpi: area cetak 72mm = 576 titik
+  // Lebar logis tata letak nota thermal. Makin KECIL = huruf makin BESAR (digambar ke 576 titik).
+  // 520 -> huruf ~31% lebih besar dari versi 680. Jangan di bawah ~480 (baris tanggal bisa terpotong).
+  const NOTA_LEBAR_LOGIS = 520;
+  const NOTA_MARGIN_LOGIS = 16;
 
   const CONFIG = {
     nama: "SURYA JAYA SPORT",
@@ -6657,7 +6661,7 @@
 
   async function buatCanvasNotaThermal(rawTx) {
     if (typeof global.__sjsRenderReceiptPng !== "function") throw new Error("Fungsi gambar nota belum tersedia");
-    const url = global.__sjsRenderReceiptPng(rawTx);
+    const url = global.__sjsRenderReceiptPng(rawTx, { width: NOTA_LEBAR_LOGIS, pad: NOTA_MARGIN_LOGIS, outWidth: DOT_WIDTH });
     if (!url) throw new Error("Gambar nota kosong");
     const img = await muatGambar(url);
 
@@ -6734,7 +6738,7 @@
     const el = ensureBrowserPrintContainer();
     const img = new Image();
     img.alt = "Struk";
-    img.style.cssText = "display:block;width:100%;height:auto;image-rendering:pixelated;";
+    img.style.cssText = "display:block;width:72mm;max-width:72mm;height:auto;image-rendering:pixelated;margin:0;";
     img.src = canvas.toDataURL("image/png");
     try { await img.decode(); } catch (e) { /* tetap lanjut */ }
     el.replaceChildren(img);
@@ -6745,7 +6749,9 @@
       pageStyle.id = "sjs-xs80-temp-page";
       document.head.appendChild(pageStyle);
     }
-    pageStyle.textContent = "@page { size: 80mm auto; margin: 0; }";
+    // Hilangkan padding kolom cetak agar 1 titik gambar = 1 titik printer (tanpa penskalaan).
+    pageStyle.textContent = "@page { size: 80mm auto; margin: 0; } " +
+      'body[data-print="xs80-receipt"] #area-struk-80mm{padding:0!important;margin:0!important;width:72mm!important;max-width:72mm!important;box-sizing:border-box!important}';
     document.body.dataset.print = "xs80-receipt";
     const cleanup = () => {
       delete document.body.dataset.print;
