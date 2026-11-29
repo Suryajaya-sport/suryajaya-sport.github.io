@@ -821,6 +821,72 @@
     [data-home-banner="olahraga"] h3 {
       color: #93c5fd !important;
     }
+
+    /* ====== FIX KLIK & MOBILE FRIENDLY KATALOG ====== */
+    .catalog-card,
+    .catalog-card-photo-wrap,
+    .catalog-card-photo,
+    .catalog-card-photo img,
+    .catalog-card-body,
+    .catalog-card-title,
+    .catalog-detail-link,
+    .sjs-variant-chip,
+    .catalog-card-actions,
+    .catalog-card-actions .shop-button,
+    .catalog-card-actions a {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: rgba(250, 204, 21, 0.22);
+    }
+    .catalog-card-photo-wrap,
+    .catalog-card-title,
+    .catalog-detail-link,
+    .sjs-variant-chip,
+    .catalog-card-actions {
+      position: relative;
+      z-index: 2;
+    }
+    .catalog-card-photo img {
+      pointer-events: none;
+    }
+    @media (max-width: 640px) {
+      .shop-main {
+        padding: 1rem .8rem 5.5rem;
+        gap: 1.4rem;
+      }
+      .catalog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .65rem;
+      }
+      .catalog-card-body {
+        padding: .55rem .6rem .7rem;
+      }
+      .catalog-card-title {
+        font-size: 1.05rem;
+        line-height: 1.15;
+      }
+      .catalog-card-price {
+        font-size: .98rem;
+      }
+      .catalog-card-actions {
+        grid-template-columns: minmax(0, 1fr) auto !important;
+        gap: .35rem !important;
+      }
+      .catalog-card-actions .shop-button-gold-cart {
+        min-height: 2.35rem !important;
+        font-size: .75rem !important;
+        padding: .35rem .45rem !important;
+      }
+      .shop-button-wa-icon {
+        width: 2.35rem !important;
+        min-width: 2.35rem !important;
+        min-height: 2.35rem !important;
+        font-size: .98rem !important;
+      }
+      #catalogSearchForm input {
+        height: 44px;
+        font-size: 15px !important;
+      }
+    }
   </style>
   <link rel="stylesheet" href="/sjs-homepage.css?v=4">
 </head>
@@ -974,7 +1040,7 @@
       isCatalogAssortment,
       getProductVariants,
       normalizeCatalogProduct
-    } from "./sjs-storefront.js?v=home-6";
+    } from "./sjs-storefront.js?v=home-7";
     import { setupHomepage } from "./sjs-homepage.js?v=4";
 
     const EMBEDDED_FIREBASE_CONFIG = {
@@ -1254,6 +1320,24 @@
     bindCatalogGridInteractions(document.getElementById("homeBadmintonGrid"));
     bindCatalogGridInteractions(document.getElementById("homeGuitarGrid"));
     bindCatalogGridInteractions(document.getElementById("homeFavoriteGrid"));
+
+    document.addEventListener("click", e => {
+      const addBtn = e.target.closest("[data-add-cart]");
+      if (addBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        return addToCatalogCart(addBtn.dataset.addCart);
+      }
+      const viewEl = e.target.closest("[data-view-product]");
+      if (viewEl) {
+        const tag = viewEl.tagName;
+        if (tag === "A" || (tag === "BUTTON" && viewEl.disabled)) return;
+        e.preventDefault();
+        e.stopPropagation();
+        return openCustomerProductModal({ publicCatalog, id: viewEl.dataset.viewProduct, onAddCart: addToCatalogCart });
+      }
+    }, { capture: true });
+
 
     document.getElementById("openCatalogCart").addEventListener("click", () => {
       renderCart();
