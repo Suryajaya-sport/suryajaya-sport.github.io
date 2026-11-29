@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-accent="gold">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -968,12 +968,10 @@
       border-radius: .6rem;
     }
 
-    /* 4. Detail beranda: jarak judul hero ke navigasi, ikon keunggulan terpusat, foto kategori utuh */
-    .home-hero-inner,
+    /* Detail jarak judul, ikon keunggulan, dan foto kategori */
     .shop-hero {
       padding-top: clamp(2.4rem, 5vw, 3.6rem) !important;
     }
-    .home-hero-copy h1,
     .shop-hero h2 {
       margin-top: .35rem !important;
     }
@@ -1022,7 +1020,7 @@
     }
 
   </style>
-  <link rel="stylesheet" href="/sjs-homepage.css?v=8">
+  <link rel="stylesheet" href="/sjs-homepage.css?v=9">
   <style id="sjs-contrast-overrides">
     /* Jika kartu memakai latar putih/terang dari palette.css, pastikan label merek & jumlah produk tetap gelap dan kontras */
     .catalog-card.bg-white .sjs-card-brand,
@@ -1067,17 +1065,16 @@
 
   <main id="top" class="shop-main flex-grow">
     <section class="home-hero" aria-labelledby="catalogPageTitle">
-      <img class="home-hero-bg" src="/sjs-berau-hero.jpg" width="1360" height="907" alt="Pemandangan senja Berau dengan gitar akustik, raket badminton, bola sepak, shuttlecock, dan sepatu futsal" fetchpriority="high">
+      <img class="home-hero-bg" src="/assets/hero-badminton-navy.webp" width="581" height="348" alt="" fetchpriority="high">
       <div class="home-hero-scrim" aria-hidden="true"></div>
       <div class="home-hero-inner">
         <div class="home-hero-copy">
-          <h1 id="catalogPageTitle">Perlengkapan Olahraga &amp; <span>Gitar Terlengkap</span></h1>
-          <p class="home-hero-sub">Produk Original <span aria-hidden="true">&bull;</span> Harga Terbaik <span aria-hidden="true">&bull;</span> Pelayanan Ramah<span class="home-hero-sub-extra"><br>Untuk Masyarakat Berau dan Sekitarnya</span></p>
+          <p class="home-hero-place">Tanjung Redeb, Berau</p>
+          <h1 id="catalogPageTitle">Perlengkapan<br>Olahraga &amp; Gitar</h1>
           <div class="home-hero-actions">
-            <a class="shop-button shop-button-primary" href="#publicProductCatalog">Belanja Sekarang <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-            <a class="shop-button home-hero-outline" href="#promo-toko">Gratis Pasang Senar</a>
+            <a class="shop-button shop-button-primary" href="#publicProductCatalog">Lihat Katalog</a>
+            <a class="shop-button home-hero-outline" href="#lokasi-toko">Lokasi Toko</a>
           </div>
-          <a class="home-hero-location" href="#lokasi-toko"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Jl. Ahmad Yani 37, Tanjung Redeb, Berau</a>
         </div>
       </div>
     </section>
@@ -1186,8 +1183,8 @@
       getProductVariants,
       normalizeCatalogProduct,
       handleCardVariantSelect
-    } from "./sjs-storefront.js?v=home-18";
-    import { setupHomepage } from "./sjs-homepage.js?v=8";
+    } from "./sjs-storefront.js?v=home-19";
+    import { setupHomepage } from "./sjs-homepage.js?v=9";
 
     const EMBEDDED_FIREBASE_CONFIG = {
       apiKey: "AIzaSyBFtI_lwLU7cDcioDE1GpgC0AjKPZ1mHag",

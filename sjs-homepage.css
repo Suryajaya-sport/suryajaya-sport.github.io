@@ -1,11 +1,11 @@
 /* ==================== SURYA JAYA SPORT STOREFRONT THEME (v4) ====================
  * Mobile-first (< 640px) -> Tablet (640px–1023px) -> Laptop/Desktop (>= 1024px)
- * Default aksen: Oranye hangat (#F97316). Untuk beralih ke Kuning-Emas (#F5B800),
+ * Default aksen: Oranye hangat (#F97316). Untuk beralih ke Kuning-Emas (#FACC15),
  * tambahkan atribut data-accent="gold" pada tag <html lang="id" data-accent="gold">.
  */
 :root {
   color-scheme: light;
-  --home-navy: #0B1324;
+  --home-navy: #0B1120;
   --home-navy-2: #0F172A;
   --home-navy-bar: #080E1B;
   --home-accent: #F97316;
@@ -31,7 +31,7 @@
 }
 
 :root[data-accent="gold"] {
-  --home-accent: #F5B800;
+  --home-accent: #FACC15;
   --home-accent-hover: #EAB308;
   --home-accent-on: #0F172A;
   --home-accent-ink: #B45309;
@@ -243,29 +243,24 @@ body :focus-visible { outline: 2px solid #2563EB; outline-offset: 3px; }
   overflow: hidden;
   background: var(--home-navy);
   color: #FFFFFF;
-  min-height: 11.75rem;
+  min-height: 13rem;
   display: flex;
   align-items: center;
 }
 .home-hero-bg {
   position: absolute;
-  inset: 0;
-  width: 100%;
+  inset: 0 0 0 auto;
+  width: min(100%, 45rem);
   height: 100%;
   object-fit: cover;
-  object-position: 76% 48%;
+  object-position: right center;
   z-index: 0;
 }
 .home-hero-scrim {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(
-    98deg,
-    rgba(8, 14, 27, 0.94) 0%,
-    rgba(11, 19, 36, 0.84) 52%,
-    rgba(11, 19, 36, 0.35) 100%
-  );
+  background: linear-gradient(90deg, #0B1120 0%, #0B1120eb 32%, #0B112055 77%);
 }
 .home-hero-inner {
   position: relative;
@@ -273,32 +268,28 @@ body :focus-visible { outline: 2px solid #2563EB; outline-offset: 3px; }
   width: 100%;
   max-width: var(--home-max);
   margin: 0 auto;
-  padding: 1rem var(--home-pad) 1.1rem;
+  padding: 1.65rem var(--home-pad);
 }
 .home-hero-copy {
-  max-width: 24rem;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: .48rem;
+  gap: .55rem;
+}
+.home-hero-place {
+  margin: 0;
+  color: #E2E8F0;
+  font-size: .75rem;
+  font-weight: 750;
+  letter-spacing: .1em;
+  text-transform: uppercase;
 }
 .home-hero h1 {
   margin: 0;
-  font: 800 clamp(1.52rem, 6vw, 2.05rem)/.98 'Barlow Condensed', 'Arial Narrow', sans-serif;
-  text-transform: uppercase;
-  letter-spacing: .01em;
+  font: 800 clamp(1.7rem, 7vw, 2.4rem)/1.04 'Plus Jakarta Sans', system-ui, sans-serif;
+  letter-spacing: -.05em;
   color: #FFFFFF;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
 }
-.home-hero h1 span { color: var(--home-accent); }
-.home-hero-sub {
-  color: #E2E8F0;
-  font-size: .78rem;
-  font-weight: 500;
-  line-height: 1.38;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
-}
-.home-hero-sub-extra { display: none; }
 .home-hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -322,18 +313,6 @@ body :focus-visible { outline: 2px solid #2563EB; outline-offset: 3px; }
   background: rgba(255, 255, 255, 0.14);
   border-color: #FFFFFF;
 }
-.home-hero-location {
-  display: inline-flex;
-  align-items: center;
-  gap: .35rem;
-  color: #CBD5E1;
-  font-size: .72rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-.home-hero-location i { color: var(--home-accent); font-size: .8rem; }
-.home-hero-location:hover { color: #FFFFFF; text-decoration: underline; }
-
 /* ==================== TRUST BAR RAMPING ==================== */
 #customerViewRoot {
   width: 100%;
@@ -341,6 +320,7 @@ body :focus-visible { outline: 2px solid #2563EB; outline-offset: 3px; }
   margin: 0 auto;
   padding: 0 var(--home-pad);
   gap: clamp(1.05rem, 2.6vw, 2.2rem);
+  padding-top: clamp(.85rem, 2.4vw, 1.8rem);
 }
 #customerViewRoot > section { min-width: 0; }
 #customerViewRoot .home-store-benefits {
@@ -673,7 +653,7 @@ body :focus-visible { outline: 2px solid #2563EB; outline-offset: 3px; }
   border-bottom: 1px solid #EEF2F6;
 }
 #customerViewRoot .catalog-card-photo {
-  width: 82% !important;
+  width: 100% !important;
   aspect-ratio: 1 / 1 !important;
   min-height: 0;
   border-radius: .6rem;
@@ -1200,8 +1180,6 @@ body:has(dialog[open]) #floatingCatalogWhatsApp { visibility: hidden; }
   .home-hero { min-height: 15.5rem; }
   .home-hero-copy { max-width: 30rem; gap: .65rem; }
   .home-hero h1 { font-size: clamp(2rem, 4.8vw, 2.7rem); }
-  .home-hero-sub { font-size: .88rem; }
-  .home-hero-sub-extra { display: inline; }
   .home-hero .shop-button { min-height: 2.65rem; padding: .55rem 1.15rem; font-size: .86rem; }
 }
 
@@ -1333,21 +1311,14 @@ body:has(dialog[open]) #floatingCatalogWhatsApp { visibility: hidden; }
 
 /* ==================== LAPTOP / DESKTOP (>= 1024px) ==================== */
 @media (min-width: 64rem) {
-  .home-hero { min-height: clamp(23rem, 32vw, 28rem); }
+  .home-hero { min-height: clamp(21rem, 28vw, 26rem); }
   .home-hero-bg { object-position: right center; }
   .home-hero-scrim {
-    background: linear-gradient(
-      95deg,
-      rgba(8, 14, 27, 0.95) 0%,
-      rgba(11, 19, 36, 0.86) 38%,
-      rgba(11, 19, 36, 0.34) 68%,
-      rgba(11, 19, 36, 0.08) 100%
-    );
+    background: linear-gradient(90deg, #0B1120 0%, #0B1120 44%, #0B112020 75%);
   }
-  .home-hero-inner { padding: 2.6rem var(--home-pad); }
-  .home-hero-copy { max-width: 35rem; gap: .8rem; }
-  .home-hero h1 { font-size: clamp(2.6rem, 4.2vw, 3.55rem); }
-  .home-hero-sub { font-size: .96rem; }
+  .home-hero-inner { padding: 3rem var(--home-pad); }
+  .home-hero-copy { max-width: 44rem; gap: .8rem; }
+  .home-hero h1 { font-size: clamp(3rem, 5.5vw, 4.6rem); }
   .home-hero .shop-button { min-height: 2.85rem; padding: .62rem 1.35rem; font-size: .9rem; }
 
   #customerViewRoot .catalog-grid {

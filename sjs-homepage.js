@@ -1,4 +1,4 @@
-import { buildCatalogCardHtml, groupCatalogProducts, matchesCatalogCategory, safeHttpsUrl } from "./sjs-storefront.js?v=home-18";
+import { buildCatalogCardHtml, groupCatalogProducts, matchesCatalogCategory, safeHttpsUrl } from "./sjs-storefront.js?v=home-19";
 
 const FAVORITES_KEY = "sjs-home-favorites-v1";
 
@@ -118,7 +118,6 @@ export function setupHomepage({ rerender }) {
       </a>
     </div>`;
 
-  // Urutan Mobile-First: Hero -> Trust -> Kategori -> Gratis Pasang Senar -> Produk Unggulan
   const categories = document.getElementById("kategori-unggulan");
   const featured = document.getElementById("produk-unggulan");
   featured.hidden = true;
@@ -146,7 +145,6 @@ export function setupHomepage({ rerender }) {
     categoryRow.append(button);
   }
 
-  // Sisipkan Banner Gratis Jasa Pasang Senar LANGSUNG SETELAH KATEGORI (sebelum Produk Unggulan)
   categories.insertAdjacentHTML("afterend", `
     <section id="promo-toko" class="home-promo" aria-labelledby="homePromoTitle">
       <div class="home-promo-left">
@@ -214,6 +212,11 @@ export function setupHomepage({ rerender }) {
       <div class="catalog-heading"><h2 id="homeFavoritesTitle" tabindex="-1">Produk Favorit</h2><button type="button" id="closeHomepageFavorites" class="home-section-link">Tutup</button></div>
       <div id="homeFavoriteGrid" class="catalog-grid"></div>
     </section>`);
+
+  const featuredHeading = featured.querySelector("#featuredProductsTitle");
+  featuredHeading.classList.remove("!text-[#facc15]");
+  featuredHeading.textContent = "Pilihan Produk";
+  categories.after(featured, trust, document.getElementById("promo-toko"));
 
   // Testimoni Pelanggan: Slider Horizontal + Dot Indicator di Mobile
   const testimonials = document.getElementById("testimoni-pelanggan");

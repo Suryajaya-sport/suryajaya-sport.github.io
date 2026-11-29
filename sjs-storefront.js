@@ -767,6 +767,7 @@ export function openCustomerProductModal({ publicCatalog, id, onAddCart }) {
     window.gtag("event", "view_item", { currency: "IDR", value: Number(item.price || 0), items: [{ item_id: item.code || item.id, item_name: item.name, price: Number(item.price || 0) }] });
   }
   const showSenarNote = isSenarBadminton(item);
+  const showRaketNote = isRaketBadminton(item);
   const brand = detectProductBrand(item);
   const variantPickerHtml = variants.length > 1 ? `
     <div class="space-y-2 pt-1">
