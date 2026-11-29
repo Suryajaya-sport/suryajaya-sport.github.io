@@ -1466,3 +1466,73 @@ body:has(dialog[open]) #floatingCatalogWhatsApp { visibility: hidden; }
   }
   .home-bottom-nav > a { color: #0b1120; font-size: .75rem; }
 }
+
+/* Detail dan keranjang beranda */
+#catalogProductModal.home-store-dialog,
+#catalogCart.home-store-dialog {
+  color-scheme: light;
+  max-height: min(90dvh, 52rem);
+  border: 1px solid #dbe2eb;
+  background: white;
+  color: #101931;
+  padding: 1.1rem;
+}
+#catalogProductModal.home-store-dialog {
+  width: min(94vw, 49rem);
+  max-width: none;
+}
+#catalogProductModal.home-store-dialog::backdrop,
+#catalogCart.home-store-dialog::backdrop { background: #0b1120ba; }
+.home-store-dialog .catalog-detail-close {
+  border: 1px solid #c5d0df;
+  background: white;
+  color: #101931;
+}
+.catalog-card { cursor: pointer; }
+.home-product-detail { display: grid; grid-template-columns: .9fr 1fr; gap: 1.25rem; }
+.home-detail-info { min-width: 0; }
+.home-detail-description { margin-bottom: .55rem; color: #526074; white-space: pre-line; }
+.home-detail-image { min-width: 0; }
+.home-detail-photo { width: 100%; aspect-ratio: 1; overflow: hidden; border-radius: .65rem; background: #edf0f4; }
+.home-detail-photo img { width: 100%; height: 100%; object-fit: contain; }
+#catalogProductModal .home-product-detail .catalog-detail-price {
+  margin-bottom: .2rem;
+  color: #101931;
+  font-size: 1.45rem;
+  font-weight: 850;
+}
+.home-detail-stock { color: #145735; font-size: .9rem; font-weight: 750; }
+.home-detail-stock[data-sold="true"] { color: #962b38; }
+.home-detail-note { font-size: .85rem; color: #526074; margin-top: .35rem; }
+.home-detail-info fieldset { margin-block: .7rem; min-width: 0; }
+.home-detail-info legend { font-weight: 750; margin-bottom: .35rem; }
+.home-detail-options, .home-detail-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.home-detail-option, .home-detail-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 44px;
+  padding: .4rem .65rem;
+  border: 1px solid #c5d0df;
+  border-radius: .6rem;
+  background: white;
+  color: #101931;
+  font-weight: 750;
+}
+.home-detail-option[aria-pressed="true"] { border-color: #253f70; box-shadow: inset 0 0 0 1px #253f70; background: #eaf1ff; }
+.home-detail-option[data-sold="true"] { text-decoration: line-through; color: #526074; }
+.home-detail-swatch, .home-detail-swatch-photo { width: 1.2rem; height: 1.2rem; border-radius: 50%; overflow: hidden; border: 1px solid #344963; }
+.home-detail-swatch-photo img { width: 100%; height: 100%; object-fit: cover; }
+.home-detail-share { display: grid; margin-top: .6rem; font-size: .85rem; }
+.home-detail-share input, .home-cart-method select { border: 1px solid #c5d0df; border-radius: .55rem; background: white; padding: .5rem; color: #101931; }
+.home-cart-method { display: grid; gap: .25rem; font-weight: 750; }
+.home-cart-note { color: #526074; font-size: .85rem; }
+#catalogCart.home-store-dialog #catalogCartWhatsApp:not(.hidden) { background: #25d366; border-color: #25d366; color: #072b17; }
+#catalogCart.home-store-dialog :is(.catalog-cart-price, .text-slate-900, .text-slate-600) { color: #101931; }
+#catalogCart.home-store-dialog input { background: white; color: #101931; }
+.home-store-dialog [hidden] { display: none !important; }
+@media (max-width: 37.5rem) {
+  #catalogProductModal.home-store-dialog, #catalogCart.home-store-dialog { padding: .8rem; }
+  .home-product-detail { grid-template-columns: 1fr; gap: .75rem; }
+  .home-detail-photo { height: min(15rem, 50vw); aspect-ratio: auto; }
+}

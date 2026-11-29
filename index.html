@@ -1020,7 +1020,7 @@
     }
 
   </style>
-  <link rel="stylesheet" href="/sjs-homepage.css?v=11">
+  <link rel="stylesheet" href="/sjs-homepage.css?v=12">
   <style id="sjs-contrast-overrides">
     /* Jika kartu memakai latar putih/terang dari palette.css, pastikan label merek & jumlah produk tetap gelap dan kontras */
     .catalog-card.bg-white .sjs-card-brand,
@@ -1141,7 +1141,7 @@
     <a class="home-bottom-whatsapp" href="https://wa.me/6282320033333" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></a>
   </nav>
 
-  <dialog id="catalogProductModal" aria-labelledby="catalogDetailTitle" class="m-auto max-h-[88dvh] w-11/12 max-w-lg rounded-3xl border p-5 shadow-2xl">
+  <dialog id="catalogProductModal" aria-labelledby="catalogDetailTitle" class="home-store-dialog m-auto rounded-2xl border shadow-2xl">
     <div class="mb-3 flex items-center justify-between gap-3">
       <h2 id="catalogDetailTitle" class="text-lg font-extrabold leading-snug"></h2>
       <form method="dialog"><button class="catalog-detail-close min-h-10 rounded-xl px-3.5 text-sm font-bold">Tutup</button></form>
@@ -1149,18 +1149,25 @@
     <div id="catalogDetailBody" class="space-y-3"></div>
   </dialog>
 
-  <dialog id="catalogCart" aria-labelledby="catalogCartTitle" class="m-auto max-h-[85dvh] w-11/12 max-w-xl rounded-3xl border p-5 shadow-2xl">
+  <dialog id="catalogCart" aria-labelledby="catalogCartTitle" class="home-store-dialog m-auto max-h-[85dvh] w-11/12 max-w-xl rounded-3xl border p-5 shadow-2xl">
     <div class="mb-3 flex items-center justify-between gap-3">
-      <h2 id="catalogCartTitle" class="text-lg font-extrabold">Keranjang WhatsApp</h2>
+      <h2 id="catalogCartTitle" class="text-lg font-extrabold">Keranjang</h2>
       <form method="dialog"><button class="catalog-detail-close min-h-11 rounded-xl px-3.5 text-sm font-bold">Tutup</button></form>
     </div>
     <div id="catalogCartLines" class="space-y-3"></div>
     <div class="mt-4 border-t border-slate-200 pt-3 space-y-2.5">
       <p id="catalogCartTotal" class="font-extrabold text-slate-900" aria-live="polite" hidden>Perkiraan subtotal barang <strong id="catalogCartTotalValue" class="catalog-cart-price"></strong></p>
-      <p class="text-xs text-slate-500">Pilih ambil di toko atau minta cek pengiriman lewat WhatsApp. Toko akan mengonfirmasi harga, stok, dan ongkir sebelum Anda bayar.</p>
+      <label id="catalogCartMethodRow" class="home-cart-method" hidden>
+        Metode
+        <select id="catalogCartMethod">
+          <option value="ambil">Ambil di Toko</option>
+          <option value="kirim">Kirim</option>
+        </select>
+      </label>
+      <p class="home-cart-note">Toko mengonfirmasi stok, harga, dan ongkir lewat WhatsApp.</p>
       <a id="catalogCartWhatsApp" target="_blank" rel="noopener noreferrer" class="hidden shop-button shop-button-primary !w-full">
         <i class="fa-brands fa-whatsapp text-lg" aria-hidden="true"></i>
-        <span>Kirim daftar ke WhatsApp</span>
+        <span>Pesan via WhatsApp</span>
       </a>
     </div>
   </dialog>
@@ -1177,13 +1184,13 @@
       productImageMarkup,
       renderCustomerViewTemplate,
       renderCustomerCatalogState,
-      openCustomerProductModal,
       isCatalogAssortment,
       getProductVariants,
       normalizeCatalogProduct,
       handleCardVariantSelect
     } from "./sjs-storefront.js?v=home-20";
     import { setupHomepage } from "./sjs-homepage.js?v=10";
+    import { openHomepageProductModal } from "./sjs-product-dialog.js?v=1";
 
     const EMBEDDED_FIREBASE_CONFIG = {
       apiKey: "AIzaSyBFtI_lwLU7cDcioDE1GpgC0AjKPZ1mHag",
@@ -1290,7 +1297,7 @@
 
     function cartLineIssue(item, qty) {
       if (!item || Number(item.stock) <= 0) return "Barang sedang tidak tersedia.";
-      if (isCatalogAssortment(item, getProductVariants(publicCatalog, item))) return "Tanyakan pilihan dan harga langsung lewat WhatsApp produk.";
+      if (isCatalogAssortment(item, getProductVariants(publicCatalog, item)) || !(Number(item.price) > 0)) return "Tanyakan pilihan dan harga langsung lewat WhatsApp produk.";
       const stock = Math.floor(Number(item.stock) || 0);
       if (qty > stock) return "Stok tercatat tinggal " + stock + ". Sesuaikan jumlah.";
       return qty > 0 ? "" : "Isi jumlah barang yang valid.";
@@ -1303,6 +1310,7 @@
       document.getElementById("openCatalogCart").setAttribute("aria-label", "Buka keranjang, " + lines.length + " produk");
       const total = lines.reduce((s, { item, line }) => s + (Number(item?.price) || 0) * line.qty, 0);
       document.getElementById("catalogCartTotal").hidden = lines.length === 0;
+      document.getElementById("catalogCartMethodRow").hidden = lines.length === 0;
       document.getElementById("catalogCartTotalValue").textContent = lines.length ? rp(total) : "";
       const link = document.getElementById("catalogCartWhatsApp");
       const issues = new Map(lines.map(({ id, item, line }) => [id, cartLineIssue(item, line.qty)]));
@@ -1316,14 +1324,15 @@
       const canSend = lines.length > 0 && [...issues.values()].every(issue => !issue);
       link.classList.toggle("hidden", !canSend);
       if (!canSend) { link.removeAttribute("href"); return; }
+      const shipping = document.getElementById("catalogCartMethod").value === "kirim";
       const text = ["Halo Surya Jaya Sport, saya ingin memesan barang berikut:",
         ...lines.map(({ item, line }, i) => {
           const spec = [item.size, item.color].filter(Boolean).join(" / ");
           return `${i + 1}. ${item.name}${spec ? ` [${spec}]` : ""}${item.code ? ` (${item.code})` : ""} × ${line.qty}${line.note ? ` — ${line.note}` : ""}`;
         }),
         `Perkiraan subtotal barang: ${rp(total)}`,
-        "Pilihan saya (ambil di toko / kirim): ...",
-        "Jika dikirim, kecamatan, kota/kabupaten, dan kode pos: ...",
+        "Metode: " + (shipping ? "Kirim" : "Ambil di Toko"),
+        ...(shipping ? ["Kecamatan, kota/kabupaten, dan kode pos: ..."] : []),
         "Mohon konfirmasi stok, ongkir jika dikirim, dan total pembayaran."
       ].join("\n");
       link.href = CATALOG_WA + "?" + new URLSearchParams({ text });
@@ -1361,11 +1370,19 @@
       const prev = catalogCart.get(id);
       const qty = Math.min(99, (prev?.qty || 0) + 1);
       const issue = cartLineIssue(item, qty);
-      if (issue) return showToast(issue);
+      if (issue) { showToast(issue); return false; }
       catalogCart.set(id, { qty, note: prev?.note || "" });
       saveCart();
       updateCartSummary();
       showToast(`${item.name} masuk ke keranjang.`);
+      return true;
+    }
+
+    function openProduct(id) {
+      openHomepageProductModal({
+        publicCatalog, id, onAddCart: addToCatalogCart,
+        quantityInCart: variantId => catalogCart.get(variantId)?.qty || 0
+      });
     }
 
     function updateCatalogSchema(items) {
@@ -1439,32 +1456,13 @@
         document.getElementById("publicProductCatalog")?.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     }
-    function bindCatalogGridInteractions(el) {
-      if (!el) return;
-      el.addEventListener("click", e => {
-        const sel = e.target.closest("[data-select-variant]");
-        if (sel) {
-          e.stopPropagation();
-          return handleCardVariantSelect({ publicCatalog, triggerEl: sel });
-        }
-        const btn = e.target.closest("[data-add-cart]");
-        if (btn) return addToCatalogCart(btn.dataset.addCart);
-        const view = e.target.closest("[data-view-product]");
-        if (view) return openCustomerProductModal({ publicCatalog, id: view.dataset.viewProduct, onAddCart: addToCatalogCart });
-      });
-      el.addEventListener("keydown", e => {
-        if (e.key !== "Enter" && e.key !== " ") return;
-        const view = e.target.closest('[data-view-product][role="button"]');
-        if (!view) return;
-        e.preventDefault();
-        openCustomerProductModal({ publicCatalog, id: view.dataset.viewProduct, onAddCart: addToCatalogCart });
-      });
-    }
-    bindCatalogGridInteractions(document.getElementById("productCatalogGrid"));
-    bindCatalogGridInteractions(document.getElementById("featuredProductsGrid"));
-    bindCatalogGridInteractions(document.getElementById("homeBadmintonGrid"));
-    bindCatalogGridInteractions(document.getElementById("homeGuitarGrid"));
-    bindCatalogGridInteractions(document.getElementById("homeFavoriteGrid"));
+    document.getElementById("customerViewRoot").addEventListener("keydown", e => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const trigger = e.target.closest('.catalog-card [role="button"][data-view-product]');
+      if (!trigger) return;
+      e.preventDefault();
+      openProduct(trigger.dataset.viewProduct);
+    });
 
     document.addEventListener("click", e => {
       const selectVarBtn = e.target.closest("[data-select-variant]");
@@ -1480,14 +1478,14 @@
         e.stopPropagation();
         return addToCatalogCart(addBtn.dataset.addCart);
       }
-      const viewEl = e.target.closest("[data-view-product]");
-      if (viewEl) {
-        const tag = viewEl.tagName;
-        if (tag === "A" || (tag === "BUTTON" && viewEl.disabled)) return;
-        e.preventDefault();
-        e.stopPropagation();
-        return openCustomerProductModal({ publicCatalog, id: viewEl.dataset.viewProduct, onAddCart: addToCatalogCart });
-      }
+      const interactive = e.target.closest("a, button, input, select, textarea, label");
+      const card = e.target.closest(".catalog-card");
+      const viewEl = e.target.closest("[data-view-product]") ||
+        (!interactive && card?.querySelector(".catalog-card-photo-wrap[data-view-product]"));
+      if (!viewEl || (interactive && interactive !== viewEl) || viewEl.disabled) return;
+      e.preventDefault();
+      e.stopPropagation();
+      openProduct(viewEl.dataset.viewProduct);
     }, { capture: true });
 
 
@@ -1495,6 +1493,7 @@
       renderCart();
       document.getElementById("catalogCart").showModal();
     });
+    document.getElementById("catalogCartMethod").addEventListener("change", updateCartSummary);
     document.getElementById("catalogCartLines").addEventListener("click", e => {
       const btn = e.target.closest("[data-remove-cart]");
       if (!btn) return;
@@ -1513,7 +1512,8 @@
     });
 
     let deepLinkOpened = false;
-    const requestedProductId = new URLSearchParams(location.search).get("id");
+    const productParams = new URLSearchParams(location.search);
+    const requestedProductId = productParams.get("id") || productParams.get("varian") || productParams.get("produk");
 
     const CATALOG_REFRESH_MS = 60000;
     const CATALOG_CACHE_KEY = "sjs-public-catalog-cache-v1";
@@ -1529,7 +1529,7 @@
       updateCartSummary();
       if (requestedProductId && !deepLinkOpened && publicCatalog.some(p => p.id === requestedProductId)) {
         deepLinkOpened = true;
-        openCustomerProductModal({ publicCatalog, id: requestedProductId, onAddCart: addToCatalogCart });
+        openProduct(requestedProductId);
       }
     }
     function loadPublicCatalog(forceRefresh = false) {
