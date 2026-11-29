@@ -4346,7 +4346,7 @@
   }
 }
   </style>
-  <link rel="stylesheet" href="./sjs-admin-theme.css?v=2" media="screen">
+  <link rel="stylesheet" href="./sjs-admin-theme.css?v=3" media="screen">
 </head>
 <body class="antialiased min-h-screen flex flex-col">
 
@@ -4357,21 +4357,16 @@
   <header class="shop-header no-print">
     <div class="shop-header-inner">
       <div class="shop-brand">
-        <img src="sjs-mark-192.png" alt="" width="48" height="48">
+        <img src="/sjs-home-mark.png" alt="" width="40" height="40">
         <div>
           <div class="flex items-center gap-2">
             <h1 id="shopNameDisplay">Surya Jaya Sport</h1>
             <button type="button" id="shopHeaderTrigger" class="hidden" aria-label="Ubah nama toko"><i class="fa-solid fa-pen" aria-hidden="true"></i></button>
           </div>
-          <p class="text-[11px] font-semibold text-slate-500 hidden sm:block">Jl. Ahmad Yani 37, Tanjung Redeb, Berau • 0823-200-33333</p>
+          <p class="admin-brand-tagline" lang="en">Sport for a Better Life</p>
         </div>
       </div>
-      <nav class="shop-links" aria-label="Navigasi toko">
-        <a href="#kategori-unggulan">Kategori</a>
-        <a href="#publicProductCatalog">Katalog</a>
-        <a href="#cara-pesan">Cara pesan</a>
-        <a href="#lokasi-toko">Lokasi toko</a>
-      </nav>
+      <a class="admin-store-link" href="/">Lihat Katalog</a>
       <div class="shop-header-actions">
         <button type="button" id="btnToggleTabletMode" class="hidden tablet-toggle-btn" aria-pressed="false" title="Aktifkan ikon & tombol besar ramah sentuh">
           <i class="fa-solid fa-tablet-screen-button" aria-hidden="true"></i>
@@ -4393,9 +4388,24 @@
   </header>
 
   <main class="shop-main flex-grow">
+    <section id="adminWelcome" class="admin-welcome no-print" aria-labelledby="adminWelcomeTitle">
+      <div class="admin-welcome-copy">
+        <h2 id="adminWelcomeTitle">Panel Toko</h2>
+        <p>Kelola kasir, stok produk, dan pembukuan Surya Jaya Sport dalam satu tempat.</p>
+        <div class="admin-welcome-actions">
+          <button type="button" id="adminWelcomeLogin" class="shop-button shop-button-primary">Masuk sebagai Pemilik</button>
+          <a class="shop-button shop-button-secondary" href="/">Kembali ke Katalog</a>
+        </div>
+      </div>
+    </section>
+    <script>
+      document.getElementById("adminWelcomeLogin").addEventListener("click", function () {
+        document.getElementById("adminModeBadge").click();
+      });
+    </script>
 
     <nav id="mainNavigation" hidden class="no-print" aria-label="Navigasi pemilik">
-      <p class="workspace-nav-title">Ruang kerja</p>
+      <p class="workspace-nav-title">Panel Toko</p>
       <button type="button" id="tabBtnKasir" data-workspace="kasir" aria-controls="cashierWorkspace"><i class="fa-solid fa-cash-register" aria-hidden="true"></i><span>Kasir</span></button>
       <button type="button" id="tabBtnSales" data-workspace="sales" aria-controls="salesHistoryWorkspace"><i class="fa-solid fa-chart-column" aria-hidden="true"></i><span>Penjualan</span></button>
       <button type="button" id="tabBtnInventory" data-workspace="inventory" aria-controls="viewInventory"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i><span>Stok &amp; QR</span><span id="navStockBadge">0</span></button>
@@ -5859,7 +5869,7 @@
   <div id="adminAuthModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-4 no-print">
     <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden">
       <div class="bg-slate-900 px-5 py-4 text-white flex items-center justify-between">
-        <h3 class="font-extrabold text-lg"><i class="fa-solid fa-key text-amber-400 mr-2"></i>Kunci Pengelola (Admin)</h3>
+        <h3 class="font-extrabold text-lg"><i class="fa-solid fa-key text-amber-400 mr-2"></i>Masuk sebagai Pemilik</h3>
         <button type="button" id="btnCloseAdminModal" class="px-3.5 py-2 rounded-xl bg-white/15 font-extrabold text-sm">Tutup</button>
       </div>
       <form id="adminLoginPanel" class="p-5 space-y-4">

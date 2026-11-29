@@ -1,21 +1,22 @@
 /* Palet storefront untuk ruang kerja pemilik. */
+@layer sjs-admin-layout, sjs-admin-theme;
 @layer sjs-admin-theme {
   @media screen {
     body.sjs-admin,
     #adminAuthModal {
-      --admin-navy: #0b1324;
+      --admin-navy: #0b1120;
       --admin-ink: #0f172a;
-      --admin-paper: #f8fafc;
+      --admin-paper: #f5f7fa;
       --admin-white: #fff;
       --admin-subtle: #f1f5f9;
       --admin-line: #e2e8f0;
       --admin-control-line: #94a3b8;
       --admin-muted: #475569;
-      --admin-accent: #f97316;
-      --admin-accent-hover: #fb923c;
-      --admin-accent-ink: #9a3412;
-      --admin-accent-soft: #fff7ed;
-      --admin-accent-ring: #fdba74;
+      --admin-accent: #facc15;
+      --admin-accent-hover: #eab308;
+      --admin-accent-ink: #854d0e;
+      --admin-accent-soft: #fef9c3;
+      --admin-accent-ring: #fde047;
       --admin-info: #1e40af;
       --admin-info-soft: #eff6ff;
       --admin-good: #166534;
@@ -90,11 +91,11 @@
     body.sjs-admin .shop-header :is(.shop-owner-button, .shop-status, .shop-date, .tablet-toggle-btn) {
       background-color: #172337 !important;
       background-image: none !important;
-      color: #f8fafc !important;
+      color: #f5f7fa !important;
       border-color: #425168 !important;
     }
     body.sjs-admin .shop-header .shop-owner-button { color: #86efac !important; }
-    body.sjs-admin .shop-header #shopHeaderTrigger { color: #fdba74 !important; }
+    body.sjs-admin .shop-header #shopHeaderTrigger { color: #fde047 !important; }
     body.sjs-admin .shop-header #btnToggleTabletMode[aria-pressed="true"] {
       background-color: var(--admin-accent) !important;
       background-image: none !important;
@@ -127,14 +128,14 @@
       background-image: none !important;
     }
     body.sjs-admin #mainNavigation #navStockBadge {
-      background-color: #fed7aa !important;
+      background-color: #fef08a !important;
       background-image: none !important;
       color: #7c2d12 !important;
     }
     body.sjs-admin #mainNavigation [aria-current="page"] #navStockBadge {
       background-color: var(--admin-navy) !important;
       background-image: none !important;
-      color: #fff7ed !important;
+      color: #fef9c3 !important;
     }
 
     body.sjs-admin .shop-main :where(
@@ -530,13 +531,13 @@
       background-color: var(--admin-chart-teal) !important;
     }
 
-    body.sjs-admin .shop-main :where(.sjs-chart-card, .sjs-ratio-card, .bento-pastel-card, .kledo-card, #salesCharts, #booksCharts, #inventoryCharts, #bizAnalyticsSection) svg :is(circle, path, rect, polygon):is([fill="#eab308" i], [fill="#facc15" i], [fill="#f5b700" i], [fill="#fb923c" i], [fill="#f97316" i]) {
+    body.sjs-admin .shop-main :where(.sjs-chart-card, .sjs-ratio-card, .bento-pastel-card, .kledo-card, #salesCharts, #booksCharts, #inventoryCharts, #bizAnalyticsSection) svg :is(circle, path, rect, polygon):is([fill="#eab308" i], [fill="#facc15" i], [fill="#f5b700" i], [fill="#eab308" i], [fill="#facc15" i]) {
       fill: var(--admin-chart-orange) !important;
     }
-    body.sjs-admin .shop-main :where(.sjs-chart-card, .sjs-ratio-card, .bento-pastel-card, .kledo-card, #salesCharts, #booksCharts, #inventoryCharts, #bizAnalyticsSection) svg :is(line, circle, path, rect, polyline):is([stroke="#eab308" i], [stroke="#facc15" i], [stroke="#f5b700" i], [stroke="#fb923c" i], [stroke="#f97316" i]) {
+    body.sjs-admin .shop-main :where(.sjs-chart-card, .sjs-ratio-card, .bento-pastel-card, .kledo-card, #salesCharts, #booksCharts, #inventoryCharts, #bizAnalyticsSection) svg :is(line, circle, path, rect, polyline):is([stroke="#eab308" i], [stroke="#facc15" i], [stroke="#f5b700" i], [stroke="#eab308" i], [stroke="#facc15" i]) {
       stroke: var(--admin-chart-orange) !important;
     }
-    body.sjs-admin .shop-main :is(.uikit-bar-fill, .uikit-row span[style^="background:"], .sjs-chart-card [style*="height:"][style*="background:"], .bento-pastel-card [style*="height:"][style*="background:"], .kledo-card [style*="height:"][style*="background:"]):is([style*="background:#eab308" i], [style*="background:#facc15" i], [style*="background:#f5b700" i], [style*="background:#fb923c" i], [style*="background:#f97316" i]) {
+    body.sjs-admin .shop-main :is(.uikit-bar-fill, .uikit-row span[style^="background:"], .sjs-chart-card [style*="height:"][style*="background:"], .bento-pastel-card [style*="height:"][style*="background:"], .kledo-card [style*="height:"][style*="background:"]):is([style*="background:#eab308" i], [style*="background:#facc15" i], [style*="background:#f5b700" i], [style*="background:#eab308" i], [style*="background:#facc15" i]) {
       background-color: var(--admin-chart-orange) !important;
     }
 
@@ -593,5 +594,198 @@
     body.sjs-admin .shop-main .sjs-ratio-card :is(.sjs-ratio-dot, .sjs-ratio-seg).bg-blue-600 { background-color: var(--admin-chart-navy) !important; }
     body.sjs-admin .shop-main .sjs-ratio-card :is(.sjs-ratio-dot, .sjs-ratio-seg).bg-amber-400 { background-color: var(--admin-chart-orange) !important; }
     body.sjs-admin .shop-main .sjs-ratio-card .sjs-ratio-dot.bg-rose-500 { background-color: var(--admin-chart-red) !important; }
+  }
+}
+
+@layer sjs-admin-layout {
+  @media screen {
+    body { --panel-ink: #101931; --panel-navy: #0b1120; --panel-paper: #f5f7fa; --panel-gold: #facc15; }
+    body .shop-header {
+      background: var(--panel-navy) !important;
+      border-color: #253147 !important;
+      color: white !important;
+    }
+    body .shop-header .shop-header-inner {
+      width: min(calc(100% - 2rem), 1440px) !important;
+      max-width: none !important;
+      min-height: 70px;
+      margin-inline: auto !important;
+      display: flex !important;
+      flex-wrap: wrap !important;
+      justify-content: space-between !important;
+      gap: .65rem !important;
+    }
+    body .shop-header .shop-brand { display: flex !important; gap: .55rem !important; align-items: center !important; }
+    body .shop-header .shop-brand img {
+      width: 40px !important;
+      height: 40px !important;
+      flex: none;
+      object-fit: contain;
+      padding: .15rem;
+      border-radius: .55rem;
+      background: white;
+    }
+    body .shop-header #shopNameDisplay {
+      color: white !important;
+      font: italic 800 clamp(.83rem, 2.4vw, 1.35rem)/1.1 "Plus Jakarta Sans", system-ui, sans-serif !important;
+      text-transform: uppercase;
+    }
+    body .shop-header .admin-brand-tagline { color: #dce4ef !important; font: italic 500 .72rem/1.3 "Plus Jakarta Sans", system-ui, sans-serif; }
+    body .shop-header .shop-header-actions { margin-inline-start: auto; }
+    .admin-store-link { color: #e2e8f0; font-size: .9rem; text-decoration: underline; text-underline-offset: .2em; }
+    body:not(.sjs-admin) { background: var(--panel-paper) !important; color: var(--panel-ink) !important; color-scheme: light; }
+    body:not(.sjs-admin) #viewCatalog,
+    body.sjs-admin #adminWelcome,
+    html.auth-pending #adminWelcome { display: none !important; }
+    body:not(.sjs-admin) #adminModeBadge,
+    #adminAuthModal #adminLoginPanel button[type="submit"],
+    #adminAuthModal #adminLoginPanel button:not([type]) {
+      background: var(--panel-gold) !important;
+      color: var(--panel-navy) !important;
+      border-color: var(--panel-gold) !important;
+    }
+    .admin-welcome {
+      max-width: 950px;
+      margin: clamp(2rem, 10vh, 6rem) auto;
+      overflow: hidden;
+      border: 1px solid #dde5ed;
+      border-top: 4px solid var(--panel-gold);
+      border-radius: 1.15rem;
+      background: white;
+      color: var(--panel-ink);
+      box-shadow: 0 12px 36px #0b11200c;
+    }
+    .admin-welcome-copy { padding: clamp(1.25rem, 7vw, 4.2rem); }
+    .admin-welcome h2 { font: 800 clamp(2rem, 5vw, 3.8rem)/1.05 "Plus Jakarta Sans", system-ui, sans-serif; letter-spacing: -.05em; }
+    .admin-welcome p { max-width: 33rem; margin-block: .75rem 1.15rem; color: #526074; font-size: 1rem; }
+    .admin-welcome-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+    .admin-welcome .shop-button-primary { background: var(--panel-gold) !important; color: var(--panel-navy) !important; border-color: var(--panel-gold) !important; box-shadow: none !important; }
+
+    body.sjs-admin .shop-main {
+      max-width: 1480px !important;
+      width: 100% !important;
+      min-width: 0;
+      margin-inline: auto !important;
+      padding: 1rem clamp(.75rem, 2.4vw, 2rem) 2.25rem !important;
+      gap: .95rem !important;
+    }
+    body.sjs-admin #mainNavigation:not([hidden]) {
+      position: sticky !important;
+      top: var(--sjs-header-h, 74px) !important;
+      inset-inline: auto !important;
+      bottom: auto !important;
+      margin: 0 !important;
+      padding: .55rem !important;
+      width: auto !important;
+      border-radius: .85rem !important;
+      box-shadow: 0 5px 14px #0b11201a !important;
+    }
+    body.sjs-admin #mainNavigation [data-workspace] {
+      min-height: 44px !important;
+      border-radius: .58rem !important;
+      font-size: .86rem !important;
+      white-space: nowrap;
+    }
+    body.sjs-admin #adminPastelMenu:not([hidden]) {
+      position: static !important;
+      margin: 0 !important;
+      min-width: 0;
+      border: 1px solid #dbe2eb !important;
+      border-radius: .8rem !important;
+      background: white !important;
+      box-shadow: none !important;
+      padding: .45rem !important;
+    }
+    body.sjs-admin #adminPastelMenu .sjs-pastel-grid {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      justify-content: flex-start;
+      gap: .45rem !important;
+      overflow: visible !important;
+    }
+    body.sjs-admin #adminPastelMenu .sjs-pastel-btn:not([data-quick-jump="restock"], [data-quick-jump="expenses"], [data-quick-jump="closing"]) { display: none !important; }
+    body.sjs-admin #adminPastelMenu .sjs-pastel-btn {
+      display: inline-flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      padding: .35rem .6rem !important;
+      gap: .45rem !important;
+      min-width: auto !important;
+      min-height: 40px !important;
+      border: 1px solid #dbe2eb !important;
+      border-radius: .55rem !important;
+      background: #f5f7fa !important;
+      color: var(--panel-ink) !important;
+      font-size: .86rem !important;
+    }
+    body.sjs-admin #adminPastelMenu .sjs-pastel-tile {
+      background: transparent !important;
+      width: auto !important;
+      height: auto !important;
+      box-shadow: none !important;
+      color: #274471 !important;
+    }
+    body.sjs-admin .workspace-heading h2 {
+      font: 800 clamp(1.5rem, 3.2vw, 2.35rem)/1.08 "Plus Jakarta Sans", system-ui, sans-serif !important;
+      text-transform: none !important;
+      letter-spacing: -.045em !important;
+    }
+    body.sjs-admin .workspace-heading,
+    body.sjs-admin :is(.workspace-record, .pos-catalog-pane, .pos-cart-sticky, #inventoryListPanel, .sjs-chart-card) {
+      border-radius: .9rem !important;
+      box-shadow: 0 2px 8px #0b112008 !important;
+    }
+
+    @media (min-width: 1110px) {
+      body.sjs-admin .shop-main {
+        display: grid !important;
+        grid-template-columns: 13rem minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+        align-items: start;
+      }
+      body.sjs-admin #mainNavigation:not([hidden]) {
+        grid-area: 1 / 1 / span 2;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: .35rem !important;
+        max-height: calc(100dvh - var(--sjs-header-h, 74px) - 1rem);
+        overflow: auto !important;
+      }
+      body.sjs-admin #mainNavigation .workspace-nav-title {
+        display: block !important;
+        color: #b9c8dc !important;
+        font-size: .75rem !important;
+        padding: .5rem .5rem .35rem !important;
+      }
+      body.sjs-admin #mainNavigation [data-workspace] {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: .55rem !important;
+        padding: .6rem .65rem !important;
+        width: 100% !important;
+      }
+      body.sjs-admin #mainNavigation [data-workspace] > span { display: inline !important; }
+      body.sjs-admin #adminPastelMenu { grid-area: 1 / 2; }
+      body.sjs-admin .shop-main > :is(#viewKasir, #viewInventory, #viewBooks, #viewAllReports, #viewBackup) { grid-area: 2 / 2; min-width: 0; }
+    }
+    @media (max-width: 1109px) {
+      body.sjs-admin #mainNavigation:not([hidden]) {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        justify-content: flex-start !important;
+        overflow: auto hidden !important;
+        gap: .35rem !important;
+      }
+      body.sjs-admin #mainNavigation [data-workspace] > span { display: inline !important; }
+      body.sjs-admin #mainNavigation [data-workspace] { flex: 0 0 auto !important; }
+    }
+    @media (max-width: 560px) {
+      .admin-store-link { display: none; }
+      body .shop-header .shop-header-inner { width: calc(100% - 1.15rem) !important; }
+      body.sjs-admin .shop-header .shop-header-actions { flex-wrap: wrap; justify-content: flex-end; }
+    }
   }
 }

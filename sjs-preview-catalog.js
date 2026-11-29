@@ -1,0 +1,106 @@
+import { normalizeCatalogProduct, isCatalogAssortment } from "./sjs-storefront.js?v=home-20";
+
+const FIREBASE_PROJECT = 'suryajayasport-3fd5e';
+const FIREBASE_CATALOG = 'https://firestore.googleapis.com/v1/projects/'+FIREBASE_PROJECT+'/databases/(default)/documents/publicCatalog';
+
+const catalogColors = {
+  hitam:'#1f2937', putih:'#f3f4f6', merah:'#d32f2f', biru:'#1e5fd0',
+  'biru tua':'#003b7a', navy:'#003b7a', hijau:'#2e9e5b', kuning:'#f4c20d',
+  oranye:'#ff6b00', orange:'#ff6b00', abu:'#8a94a3', 'abu-abu':'#8a94a3',
+  pink:'#ec6fa6', ungu:'#7e57c2', coklat:'#8b5a2b', cokelat:'#8b5a2b',
+  emas:'#c9a227', silver:'#c0c6cf', perak:'#c0c6cf', natural:'#b5804e'
+};
+
+function publicValue(value) {
+  return value?.stringValue ?? value?.integerValue ?? value?.doubleValue ?? '';
+}
+
+function publicImage(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && !url.username && !url.password ? url.href : '';
+  } catch {
+    return '';
+  }
+}
+
+function legacyCategory(name) {
+  const label = name.toLowerCase();
+  if (/\b(gitar|guitar|ukulele|capo|kapo|plektrum|musik|akustik|biola|drum|harmonika)\b/.test(label)) return 'Gitar & Aksesori';
+  if (/\b(sepatu|sandal)\b/.test(label) && !/\b(kaos|kaus) kaki\b/.test(label)) return 'Sepatu';
+  if (/\b(jersey|baju|kaos|kaus|celana|jaket)\b/.test(label)) return 'Jersey';
+  if (/\b(catur|chess)\b/.test(label)) return 'Catur';
+  if (/\b(voli|volley|basket|futsal|bola|sepak)\b/.test(label)) return 'Bola';
+  if (/\b(raket|badminton|bulutangkis|shuttlecock|shutlecock|kok|grip|senar|yonex)\b/.test(label)) return 'Badminton';
+  return 'Aksesori';
+}
+
+function publicProduct(doc) {
+  const fields = doc.fields || {};
+  const id = String(doc.name || '').split('/').pop();
+  const publicFields = Object.fromEntries(Object.entries(fields).map(([key, value]) => [key, publicValue(value)]));
+  const item = normalizeCatalogProduct({ ...publicFields, id });
+  const get = key => String(item[key] ?? '').trim();
+  const name = get('name');
+  if (!id || !name) return null;
+  const color = get('color');
+  const group = get('variantGroup');
+  const lower = name.toLowerCase();
+  const colorSuffix = ' '+color.toLowerCase();
+  const groupName = color && lower.length > colorSuffix.length+2 && lower.endsWith(colorSuffix)
+    ? name.slice(0,-colorSuffix.length) : name;
+  const price = Number(get('price'));
+  const stock = Number(get('stock'));
+  const spec = get('size');
+  return {
+    id, name, group, groupName, code:get('code'), description:get('description'),
+    category:legacyCategory(name), color:color || 'Standar', size:spec || 'Standar',
+    swatch:catalogColors[color.toLowerCase()] || '', image:publicImage(get('imageUrl')),
+    available:Number.isSafeInteger(stock) && stock>0 ? stock : 0,
+    price:Number.isSafeInteger(price) && price>0 ? price : null
+  };
+}
+
+export function normalizeLegacyCatalog(documents) {
+  const groups = new Map();
+  for (const document of documents) {
+    const item = publicProduct(document);
+    if (!item) continue;
+    const key = item.group ? 'g:'+item.group : 'n:'+item.groupName.toLowerCase();
+    if (!groups.has(key)) groups.set(key,[]);
+    groups.get(key).push(item);
+  }
+  return [...groups.values()].map(items => {
+    const primary = items.find(v=>v.id===v.group && v.available && v.image)
+      || items.find(v=>v.available && v.image)
+      || items.find(v=>v.image) || items.find(v=>v.available) || items[0];
+    const id = primary.group || [...items].sort((a,b)=>a.id.localeCompare(b.id))[0].id;
+    const inquiry = isCatalogAssortment(primary,items);
+    return {
+      id, name:primary.groupName, category:primary.category, image:primary.image,
+      description:primary.description, active:1,
+      variants:items.map(({id,name,code,color,size,swatch,image,available,price})=>({id,name,code,color,size,swatch,image,available,price:inquiry?null:price}))
+    };
+  }).sort((a,b)=>a.name.localeCompare(b.name,'id'));
+}
+
+export async function readLegacyCatalog(apiKey, get = fetch) {
+  const docs = [];
+  let pageToken = '';
+  for (let i=0; i<20; i++) {
+    const url = new URL(FIREBASE_CATALOG);
+    url.searchParams.set('pageSize','200');
+    url.searchParams.set('key',apiKey);
+    if (pageToken) url.searchParams.set('pageToken',pageToken);
+    const res = await get(url,{signal:AbortSignal.timeout(6000),headers:{Accept:'application/json'}});
+    if (!res.ok) throw new Error('Firestore HTTP '+res.status);
+    const payload = await res.json();
+    if (!payload || typeof payload!=='object' || (payload.documents && !Array.isArray(payload.documents))) throw new Error('Respons katalog tidak valid');
+    docs.push(...(payload.documents || []));
+    pageToken = typeof payload.nextPageToken==='string' ? payload.nextPageToken : '';
+    if (!pageToken) return normalizeLegacyCatalog(docs);
+  }
+  throw new Error('Jumlah halaman katalog melebihi batas');
+}
+
+export const publicCatalogKey = "AIzaSyBFtI_lwLU7cDcioDE1GpgC0AjKPZ1mHag";
