@@ -381,7 +381,7 @@ body :focus-visible { outline: 2px solid #2563EB; outline-offset: 3px; }
   justify-content: space-between;
   gap: .75rem;
 }
-#customerViewRoot .catalog-heading h2 {
+#customerViewRoot :is(.catalog-heading h2, .shop-location h2) {
   font: 800 clamp(1.18rem, 3.6vw, 1.65rem)/1.2 'Plus Jakarta Sans', system-ui, sans-serif;
   text-transform: none;
   letter-spacing: -.015em;
@@ -417,6 +417,12 @@ body :focus-visible { outline: 2px solid #2563EB; outline-offset: 3px; }
 #customerViewRoot .shop-location .bg-blue-50,
 #customerViewRoot .pay-method-tile { background: #F8FAFC; border-color: var(--home-line); }
 #customerViewRoot .pay-method-tile :is(strong, span) { color: var(--home-text); }
+#customerViewRoot :is(#cara-pesan, #lokasi-toko) {
+  inline-size: 100%;
+  max-inline-size: 75rem;
+  margin-inline: auto;
+}
+#customerViewRoot :is(.howto-card p, .shop-location address) { color: #4B5563; }
 #customerViewRoot .howto-card h3 { color: var(--home-navy-2); }
 #customerViewRoot .howto-step { background: var(--home-accent); color: var(--home-accent-on); }
 #customerViewRoot .howto-icon-badge { background: var(--home-accent-soft); border-color: var(--home-line); color: var(--home-accent-ink); }
@@ -451,7 +457,7 @@ body :focus-visible { outline: 2px solid #2563EB; outline-offset: 3px; }
 #quickCatGrid {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: 5.25rem;
+  grid-auto-columns: 6.5rem;
   grid-template-columns: none;
   gap: .55rem;
   overflow-x: auto;
@@ -508,18 +514,20 @@ body :focus-visible { outline: 2px solid #2563EB; outline-offset: 3px; }
   position: relative;
   display: grid;
   place-items: center;
-  width: 3.95rem;
-  height: 3.95rem;
+  width: 100%;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
-  border-radius: 50%;
-  background: linear-gradient(145deg, #0F172A, #1E3A5F);
-  border: 2.5px solid #FFFFFF;
-  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.14);
+  border-radius: .65rem;
+  background: radial-gradient(ellipse at 50% 65%, #263E5D, #101D34);
+  border: 1px solid #344965;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, .12);
   color: #FFFFFF;
   font-size: 1.35rem !important;
   transition: border-color .15s ease, box-shadow .15s ease;
 }
 #quickCatGrid .quick-cat-emoji img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -720,6 +728,15 @@ body :focus-visible { outline: 2px solid #2563EB; outline-offset: 3px; }
   margin: 0;
 }
 #customerViewRoot .catalog-card-title::before { display: none; }
+#customerViewRoot .sjs-card-code {
+  order: 1;
+  min-block-size: 1rem;
+  margin: 0;
+  color: #6B7280;
+  font-size: .75rem;
+  line-height: 1rem;
+  overflow-wrap: anywhere;
+}
 #customerViewRoot .catalog-card-description { color: var(--home-muted); font-size: .72rem; }
 
 /* Harga besar & tegas + garis pemisah ke stok */
@@ -1242,7 +1259,7 @@ body:has(dialog[open]) #floatingCatalogWhatsApp { visibility: hidden; }
   .home-trust-item strong { font-size: .84rem; }
   .home-trust-item span { display: block; }
 
-  /* Kategori Pilihan 6-kolom kartu foto persegi */
+  /* Kategori Pilihan dalam enam kolom di desktop */
   #quickCatGrid {
     grid-template-columns: repeat(6, minmax(0, 1fr));
     grid-auto-flow: row;
@@ -1253,12 +1270,8 @@ body:has(dialog[open]) #floatingCatalogWhatsApp { visibility: hidden; }
   }
   #quickCatGrid .quick-cat-btn { padding: 0; gap: .42rem; }
   #quickCatGrid .quick-cat-emoji {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 10;
     border-radius: .75rem;
-    border: 2px solid transparent;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, .12);
     font-size: 1.9rem !important;
   }
   #quickCatGrid .quick-cat-btn strong { font-size: .86rem; }

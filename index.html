@@ -425,23 +425,6 @@
     .sjs-photo-badge.is-new      { background: var(--storefront-gold); color: var(--sj-navy); }
     .sjs-photo-badge.is-out      { background: #475569; color: #e2e8f0; }
 
-    .sjs-photo-sku {
-      position: absolute;
-      bottom: .3rem;
-      right: .4rem;
-      z-index: 3;
-      padding: .06rem .26rem;
-      border-radius: .25rem;
-      background: rgba(15, 23, 42, .35);
-      border: 1px solid rgba(148, 163, 184, .12);
-      color: #94a3b8;
-      opacity: .36;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: .44rem;
-      font-weight: 500;
-      letter-spacing: .01em;
-      pointer-events: none;
-    }
     [data-open-favorites],
     [data-bnav="favorit"] {
       display: none !important;
@@ -1007,8 +990,6 @@
       display: block;
       line-height: 1;
     }
-    .quick-cat-btn img,
-    [data-quick-cat] img,
     .home-category-card img {
       object-fit: contain !important;
       object-position: center center !important;
@@ -1041,7 +1022,7 @@
     }
 
   </style>
-  <link rel="stylesheet" href="/sjs-homepage.css?v=5">
+  <link rel="stylesheet" href="/sjs-homepage.css?v=7">
   <style id="sjs-contrast-overrides">
     /* Jika kartu memakai latar putih/terang dari palette.css, pastikan label merek & jumlah produk tetap gelap dan kontras */
     .catalog-card.bg-white .sjs-card-brand,
@@ -1205,8 +1186,8 @@
       getProductVariants,
       normalizeCatalogProduct,
       handleCardVariantSelect
-    } from "./sjs-storefront.js?v=home-15";
-    import { setupHomepage } from "./sjs-homepage.js?v=5";
+    } from "./sjs-storefront.js?v=home-17";
+    import { setupHomepage } from "./sjs-homepage.js?v=7";
 
     const EMBEDDED_FIREBASE_CONFIG = {
       apiKey: "AIzaSyBFtI_lwLU7cDcioDE1GpgC0AjKPZ1mHag",
