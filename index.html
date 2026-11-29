@@ -300,7 +300,7 @@
     @media (max-width: 560px) { .quick-cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .quick-cat-btn { background: var(--storefront-panel); border: 1.5px solid var(--sj-dark-border); border-radius: 1rem; padding: .65rem .8rem; min-height: 82px; max-height: 98px; display: flex; align-items: center; justify-content: center; gap: .5rem; text-align: left; cursor: pointer; transition: all .15s; }
     .quick-cat-btn:hover { border-color: var(--sj-blue); transform: translateY(-2px); }
-        .quick-cat-emoji { font-size: 1.35rem; line-height: 1; flex-shrink: 0; }
+    .quick-cat-emoji { font-size: 1.35rem; line-height: 1; flex-shrink: 0; }
     .quick-cat-btn strong { font-size: .88rem; font-weight: 800; line-height: 1.2; white-space: nowrap; }
 
     .catalog-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
@@ -364,21 +364,12 @@
       object-fit: contain;
     }
     .catalog-card-badge { display: inline-flex; letter-spacing: .01em; }
-    .catalog-card-body { padding: .85rem; display: flex; flex-direction: column; flex: 1; gap: .35rem; }
+    .catalog-card-body { padding: .85rem; display: flex; flex-direction: column; flex: 1; gap: .32rem; }
     .catalog-card-title {
-      font: 800 1.24rem/1.1 'Barlow Condensed', 'Arial Narrow', sans-serif;
+      font: 800 1.2rem/1.15 'Barlow Condensed', 'Arial Narrow', sans-serif;
       text-transform: uppercase;
       overflow-wrap: anywhere;
       cursor: pointer;
-    }
-    .catalog-card-title::before {
-      content: "";
-      display: block;
-      width: 1.65rem;
-      height: 3px;
-      border-radius: 999px;
-      margin: .25rem 0 .35rem;
-      background: var(--storefront-gold);
     }
     .senar-service-note { display: inline-flex; align-items: center; gap: .3rem; padding: .2rem .48rem; border-radius: .5rem; background: var(--store-blue-tint); border: 1px solid var(--sj-dark-border); color: var(--sj-text-light); font-size: .68rem; font-weight: 700; line-height: 1.25; }
     .senar-service-note i { color: var(--storefront-link); flex-shrink: 0; }
@@ -409,6 +400,123 @@
     .catalog-stock { padding: .16rem .52rem; border-radius: 9999px; font-size: .7rem; font-weight: 800; white-space: nowrap; }
     .catalog-card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; margin-top: .3rem; }
     .catalog-card-actions .shop-button { padding: .38rem .5rem; font-size: .76rem; min-height: 2.15rem; border-radius: .75rem; }
+
+    /* ====== UPGRADE GAYA KARTU PRODUK (BADGE, MEREK, VARIAN, HARGA CORET, STOK) ====== */
+    .sjs-photo-badge {
+      position: absolute;
+      top: .55rem;
+      left: .55rem;
+      z-index: 3;
+      padding: .22rem .55rem;
+      border-radius: .45rem;
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .02em;
+      line-height: 1.15;
+      color: #ffffff;
+      background: #15803d;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, .35);
+      pointer-events: none;
+    }
+    .sjs-photo-badge.is-discount { background: #dc2626; color: #ffffff; }
+    .sjs-photo-badge.is-limited  { background: #d97706; color: #ffffff; }
+    .sjs-photo-badge.is-new      { background: var(--storefront-gold); color: var(--sj-navy); }
+    .sjs-photo-badge.is-out      { background: #475569; color: #e2e8f0; }
+
+    .sjs-photo-sku {
+      position: absolute;
+      bottom: .45rem;
+      right: .55rem;
+      z-index: 3;
+      padding: .14rem .42rem;
+      border-radius: .35rem;
+      background: rgba(15, 23, 42, .82);
+      border: 1px solid rgba(250, 204, 21, .45);
+      color: var(--storefront-gold);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: .62rem;
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    .sjs-card-brand {
+      display: inline-block;
+      font-size: .7rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: var(--storefront-gold);
+      line-height: 1.1;
+    }
+
+    .sjs-variant-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .3rem;
+      margin-top: .12rem;
+    }
+    .sjs-variant-chip {
+      font-size: .67rem;
+      font-weight: 700;
+      padding: .18rem .46rem;
+      border-radius: .4rem;
+      background: var(--storefront-panel);
+      border: 1px solid #475569;
+      color: #e2e8f0;
+      cursor: pointer;
+      line-height: 1.15;
+      transition: all .14s ease;
+    }
+    .sjs-variant-chip:hover,
+    .sjs-variant-chip.is-active {
+      border-color: var(--storefront-gold);
+      background: rgba(250, 204, 21, .16);
+      color: var(--storefront-gold);
+    }
+    .sjs-variant-chip.is-out {
+      opacity: .45;
+      text-decoration: line-through;
+    }
+
+    .sjs-price-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: .4rem;
+    }
+    .sjs-original-price {
+      font-size: .75rem;
+      font-weight: 600;
+      color: #94a3b8;
+      text-decoration: line-through;
+      font-variant-numeric: tabular-nums;
+    }
+    .sjs-card-stock {
+      font-size: .72rem;
+      font-weight: 700;
+      color: #6ee7b7;
+      margin-top: .15rem;
+    }
+    .sjs-card-stock.is-limited { color: #fbbf24; }
+    .sjs-card-stock.is-out { color: #94a3b8; }
+
+    .catalog-card.is-out-of-stock .catalog-card-photo img {
+      opacity: .52;
+      filter: grayscale(45%);
+    }
+    .catalog-card.is-out-of-stock .catalog-card-price {
+      color: #94a3b8;
+    }
+    .sjs-btn-soldout {
+      min-width: 0;
+      min-height: 2.5rem !important;
+      border-radius: .65rem !important;
+      font-size: .82rem !important;
+      background: #1e293b !important;
+      color: #94a3b8 !important;
+      border: 1px solid #334155 !important;
+      cursor: not-allowed;
+    }
 
     .howto-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
     @media (max-width: 820px) { .howto-grid { grid-template-columns: 1fr; } }
@@ -512,7 +620,7 @@
     }
     .catalog-card-actions .shop-button-gold-cart {
       min-width: 0;
-      min-height: 2.75rem !important;
+      min-height: 2.5rem !important;
       border-radius: 0.65rem !important;
       font-size: 0.84rem !important;
     }
@@ -836,7 +944,7 @@
       isCatalogAssortment,
       getProductVariants,
       normalizeCatalogProduct
-    } from "./sjs-storefront.js?v=home-2";
+    } from "./sjs-storefront.js?v=home-3";
     import { setupHomepage } from "./sjs-homepage.js?v=4";
 
     const EMBEDDED_FIREBASE_CONFIG = {
