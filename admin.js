@@ -2211,9 +2211,10 @@
           </ul>
         </div>
         <hr class="rc-hr">
-        <div class="rc-center rc-thanks" style="margin-top:6px">Terima kasih telah berbelanja</div>
-        <div class="rc-center rc-sub" style="margin-top:4px">WA: 0823-200-33333</div>
-        <div class="rc-center rc-sub">suryajaya-sport.github.io</div>
+        <div class="rc-center rc-thanks" style="margin-top:8px">Terima kasih atas kepercayaan Anda</div>
+        <div class="rc-center rc-sub" style="margin-top:12px">WhatsApp:</div>
+        <div class="rc-center rc-meta">0823-200-33333</div>
+        <div class="rc-center rc-sub" style="margin-top:12px">suryajaya-sport.github.io</div>
       </div>`;
     }
     let lastPreviewedReceiptTx = null;
@@ -2291,7 +2292,7 @@
       H += 106; // Item + TOTAL BAYAR + 1 payment line + divider
       if (Number(tx.discount || 0) > 0) H += 30;
       if (cashRec > 0) H += 28; // extra line for KEMBALIAN
-      H += 128 + ketHeight; // CATATAN & KETENTUAN + compact footer + bottom pad
+      H += 128 + 46 + ketHeight; // CATATAN & KETENTUAN + footer lega + bottom pad
 
       const canvas = document.createElement("canvas");
       canvas.width = Math.round(W * S); canvas.height = Math.round(H * S);
@@ -2299,8 +2300,8 @@
       ctx.scale(S, S);
       ctx.fillStyle = "#ffffff";
       ctx.fillRect(0, 0, W, H);
-      ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 2;
-      ctx.strokeRect(8, 8, W - 16, H - 16);
+      ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 1;
+      ctx.strokeRect(8.5, 8.5, W - 17, H - 17);
 
       let y = 54;
       const centerText = (txt, font, color = "#000000") => {
@@ -2370,8 +2371,9 @@
       }
       y += 4;
       dashRule(); y += 30;
-      centerText("Terima kasih telah berbelanja", fontBold); y += 26;
-      centerText("WA: 0823-200-33333", fontSub, "#334155"); y += 24;
+      centerText("Terima kasih atas kepercayaan Anda", fontBold); y += 40;
+      centerText("WhatsApp:", fontSub, "#334155"); y += 26;
+      centerText("0823-200-33333", fontMono); y += 40;
       centerText("suryajaya-sport.github.io", fontSub, "#334155");
 
       return canvas.toDataURL("image/png");
@@ -2429,8 +2431,8 @@
       try { pngUrl = renderReceiptPngDataUrl(tx); } catch (err) { console.error("PNG receipt err:", err); }
       if (pngUrl) {
         body.innerHTML = `<div class="space-y-2 text-center">
-          <img src="${pngUrl}" alt="Nota ${esc(receiptNumber(tx))}" class="mx-auto max-w-full rounded-xl border border-slate-300 shadow-sm bg-white">
-          <p class="text-[11px] font-bold text-slate-500">Tip PC: Klik kanan gambar nota &rarr; <strong>Salin Gambar</strong>, lalu tempel (<strong>Ctrl+V</strong>) di WhatsApp.</p>
+          <img src="${pngUrl}" alt="Nota ${esc(receiptNumber(tx))}" class="mx-auto max-w-full bg-white shadow-[0_6px_20px_-8px_rgba(15,23,42,0.28)]">
+          <p class="text-[10px] font-normal text-slate-400">Tip PC: Klik kanan gambar nota &rarr; <span class="font-medium">Salin Gambar</span>, lalu tempel (<span class="font-medium">Ctrl+V</span>) di WhatsApp.</p>
         </div>`;
       } else {
         body.innerHTML = buildReceiptHtml(tx);

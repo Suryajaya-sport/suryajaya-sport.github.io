@@ -5840,7 +5840,7 @@
     <div class="bg-white rounded-3xl max-w-md w-full max-h-[92vh] flex flex-col overflow-hidden">
       <div class="bg-slate-900 px-5 py-4 text-white flex items-center justify-between">
         <h3 class="font-extrabold text-base">Pratinjau nota</h3>
-        <button type="button" id="btnCloseReceiptModal" class="px-3.5 py-2 rounded-xl bg-white/15 font-extrabold text-sm">Tutup</button>
+        <button type="button" id="btnCloseReceiptModal" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-300 font-semibold text-xs">Tutup</button>
       </div>
       <div id="receiptWaHelpBanner" class="hidden mx-4 mt-3 rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-900 text-left"></div>
       <div id="receiptPreviewBody" class="p-5 overflow-y-auto bg-slate-50 text-sm"></div>
@@ -6098,7 +6098,7 @@
     </form>
   </section>
 
-  <script type="module" src="./admin.js?v=20261129-6"></script>
+  <script type="module" src="./admin.js?v=20261129-7"></script>
   <script id="sjs-iware-xs80bt-js">
 /* =========================================================================
    SURYA JAYA SPORT — DRIVER WEB ESC/POS IWARE XS80BT (80mm / 48 Kolom)
@@ -6134,7 +6134,7 @@
       "Barang yang sudah dibeli tidak dapat ditukar atau dikembalikan, kecuali terdapat kesalahan toko atau cacat produksi.",
       "Simpan nota ini sebagai bukti pembelian dan klaim garansi (jika berlaku)."
     ],
-    footer1: "Terima kasih telah berbelanja",
+    footer1: "Terima kasih atas kepercayaan Anda",
     lebarKarakter: 48 // Standar thermal 80mm Font A (Iware XS80BT)
   };
 
@@ -6404,7 +6404,7 @@
 
     B.push({ t: "notes", title: CONFIG.ketentuanJudul, bullets: CONFIG.ketentuan });
     B.push({ t: "hr" });
-    B.push({ t: "thanks", title: CONFIG.footer1, lines: [CONFIG.telpFooter, CONFIG.website] });
+    B.push({ t: "thanks", title: CONFIG.footer1, lines: ["", "WhatsApp:", CONFIG.telpFooter.replace(/^WA:\s*/, ""), "", CONFIG.website] });
     return B;
   }
 
