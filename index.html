@@ -427,20 +427,24 @@
 
     .sjs-photo-sku {
       position: absolute;
-      bottom: .35rem;
-      right: .45rem;
+      bottom: .3rem;
+      right: .4rem;
       z-index: 3;
-      padding: .1rem .35rem;
-      border-radius: .3rem;
-      background: rgba(15, 23, 42, .52);
-      border: 1px solid rgba(148, 163, 184, .18);
+      padding: .06rem .26rem;
+      border-radius: .25rem;
+      background: rgba(15, 23, 42, .35);
+      border: 1px solid rgba(148, 163, 184, .12);
       color: #94a3b8;
-      opacity: .62;
+      opacity: .36;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: .56rem;
-      font-weight: 600;
-      letter-spacing: .02em;
+      font-size: .44rem;
+      font-weight: 500;
+      letter-spacing: .01em;
       pointer-events: none;
+    }
+    [data-open-favorites],
+    [data-bnav="favorit"] {
+      display: none !important;
     }
 
     .sjs-card-brand {
@@ -887,8 +891,177 @@
         font-size: 15px !important;
       }
     }
+
+    /* ====== TAHAP 1: FOTO 4:3 UTUH, VARIAN AKTIF, KARTU PADAT SEJAJAR, KONTRAS TOMBOL & DETAIL BERANDA ====== */
+
+    /* 1. Bingkai foto 4:3 konsisten & produk utuh tidak terpotong */
+    .catalog-card-photo-wrap {
+      padding: .45rem !important;
+      background: #ffffff !important;
+      border-bottom: 1px solid #e2e8f0 !important;
+    }
+    .catalog-card-photo {
+      width: 100% !important;
+      aspect-ratio: 4 / 3 !important;
+      background: #ffffff !important;
+      border-radius: .65rem;
+      overflow: hidden;
+    }
+    .catalog-card-photo img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: contain !important;
+      object-position: center center !important;
+      padding: 2px;
+    }
+    /* Detail produk menampilkan poster lengkap tanpa terpotong */
+    #catalogDetailBody > .bg-white > div,
+    #catalogDetailBody .aspect-\[4\/3\] {
+      aspect-ratio: auto !important;
+      max-height: 68dvh;
+      background: #ffffff !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #catalogDetailBody > .bg-white img {
+      width: 100% !important;
+      height: auto !important;
+      max-height: 66dvh !important;
+      object-fit: contain !important;
+    }
+
+    /* 2. Padatkan isi kartu & sejajarkan harga + tombol antar-kartu */
+    .catalog-card-body {
+      padding: .6rem .75rem .75rem !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+      flex: 1 1 auto !important;
+      gap: .45rem !important;
+    }
+    .sjs-card-top {
+      display: flex;
+      flex-direction: column;
+      gap: .25rem;
+    }
+    .sjs-card-variants {
+      display: flex;
+      flex-direction: column;
+      gap: .25rem;
+      margin-top: .08rem;
+    }
+    .sjs-swatch-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .35rem;
+    }
+    .catalog-card-bottom {
+      margin-top: auto !important;
+      display: flex;
+      flex-direction: column;
+      gap: .4rem;
+    }
+    .catalog-card-facts {
+      margin-top: 0 !important;
+      padding-top: .25rem !important;
+      border-top: 1px solid rgba(148, 163, 184, .18);
+    }
+
+    /* 3. Kontras & prioritas tombol + label merek + jumlah produk */
+    .catalog-card-actions .shop-button-gold-cart {
+      background: #f97316 !important;
+      color: #0f172a !important;
+      border: 1px solid #ea580c !important;
+      font-weight: 800 !important;
+      letter-spacing: .01em;
+    }
+    .catalog-card-actions .shop-button-gold-cart:hover:not(:disabled) {
+      background: #fb923c !important;
+      color: #090d16 !important;
+    }
+    .shop-button-wa-icon {
+      background: #dcfce7 !important;
+      border: 1.5px solid #86efac !important;
+      color: #14532d !important;
+    }
+    .shop-button-wa-icon:hover {
+      background: #bbf7d0 !important;
+      border-color: #4ade80 !important;
+      color: #052e16 !important;
+    }
+    .sjs-card-brand {
+      color: #b45309 !important;
+      font-weight: 800 !important;
+    }
+    .catalog-card .sjs-card-brand {
+      color: #d97706 !important;
+    }
+    #catalogResultCount {
+      color: #cbd5e1 !important;
+      font-weight: 800 !important;
+      background: rgba(148, 163, 184, .14);
+      padding: .28rem .65rem;
+      border-radius: .6rem;
+    }
+
+    /* 4. Detail beranda: jarak judul hero ke navigasi, ikon keunggulan terpusat, foto kategori utuh */
+    .home-hero-inner,
+    .shop-hero {
+      padding-top: clamp(2.4rem, 5vw, 3.6rem) !important;
+    }
+    .home-hero-copy h1,
+    .shop-hero h2 {
+      margin-top: .35rem !important;
+    }
+    .fun-highlight-pill {
+      align-items: center !important;
+    }
+    .fun-highlight-icon {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      line-height: 1 !important;
+    }
+    .fun-highlight-icon i {
+      display: block;
+      line-height: 1;
+    }
+    .quick-cat-btn img,
+    [data-quick-cat] img,
+    .home-category-card img {
+      object-fit: contain !important;
+      object-position: center center !important;
+      padding-bottom: 4px;
+    }
+
+    [data-open-favorites],
+    [data-bnav="favorit"],
+    .catalog-card [aria-label*="favorit" i],
+    .catalog-card [title*="favorit" i],
+    .catalog-card button:has(.fa-heart) {
+      display: none !important;
+    }
   </style>
   <link rel="stylesheet" href="/sjs-homepage.css?v=4">
+  <style id="sjs-contrast-overrides">
+    /* Jika kartu memakai latar putih/terang dari palette.css, pastikan label merek & jumlah produk tetap gelap dan kontras */
+    .catalog-card.bg-white .sjs-card-brand,
+    body:not(.dark) .catalog-card .sjs-card-brand {
+      color: #b45309 !important;
+    }
+    .catalog-toolbar #catalogResultCount {
+      color: #334155 !important;
+      background: #e2e8f0 !important;
+    }
+    .catalog-card .catalog-card-photo-wrap {
+      aspect-ratio: auto !important;
+    }
+    .catalog-card .catalog-card-photo {
+      aspect-ratio: 4 / 3 !important;
+    }
+  </style>
 </head>
 <body id="beranda" class="antialiased min-h-screen flex flex-col">
 
@@ -904,15 +1077,13 @@
       </a>
       <div id="homeSearchSlot"></div>
       <div class="shop-header-actions">
-        <button class="home-icon-button home-desktop-favorites" type="button" data-open-favorites aria-label="Lihat produk favorit"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
         <a class="home-header-contact" href="https://wa.me/6282320033333" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Hubungi Toko</a>
         <button type="button" id="openCatalogCart" class="home-icon-button" aria-label="Buka keranjang"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i><span id="catalogCartCount" aria-hidden="true">0</span></button>
       </div>
     </div>
     <nav id="homeNavigation" class="shop-links" aria-label="Navigasi toko" data-open="false">
       <a href="#beranda">Beranda</a>
-      <a href="#kategori-unggulan">Olahraga</a>
-      <a href="#koleksi-gitar">Gitar</a>
+      <a href="#produk-unggulan">Laris &amp; Diskon</a>
       <a href="#promo-toko">Promo &amp; Layanan</a>
       <a href="#tentang-kami">Tentang Kami</a>
       <a href="#lokasi-toko">Lokasi Toko</a>
@@ -995,7 +1166,6 @@
   <nav class="home-bottom-nav" aria-label="Navigasi cepat">
     <a href="#beranda" class="is-active" data-bnav="beranda"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Beranda</span></a>
     <a href="#kategori-unggulan" data-bnav="kategori"><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i><span>Kategori</span></a>
-    <button data-open-favorites data-bnav="favorit" type="button" aria-label="Buka produk favorit"><i class="fa-regular fa-heart" aria-hidden="true"></i><span>Favorit</span><span id="mobileFavCount" class="home-cart-count home-fav-count" aria-hidden="true" hidden>0</span></button>
     <button id="openMobileCart" data-bnav="keranjang" type="button" aria-label="Buka keranjang"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i><span>Keranjang</span><span id="mobileCartCount" class="home-cart-count" aria-hidden="true" hidden>0</span></button>
     <a href="#lokasi-toko" data-bnav="toko"><i class="fa-solid fa-store" aria-hidden="true"></i><span>Toko</span></a>
   </nav>
@@ -1039,8 +1209,9 @@
       openCustomerProductModal,
       isCatalogAssortment,
       getProductVariants,
-      normalizeCatalogProduct
-    } from "./sjs-storefront.js?v=home-7";
+      normalizeCatalogProduct,
+      handleCardVariantSelect
+    } from "./sjs-storefront.js?v=home-11";
     import { setupHomepage } from "./sjs-homepage.js?v=4";
 
     const EMBEDDED_FIREBASE_CONFIG = {
@@ -1302,6 +1473,11 @@
     function bindCatalogGridInteractions(el) {
       if (!el) return;
       el.addEventListener("click", e => {
+        const sel = e.target.closest("[data-select-variant]");
+        if (sel) {
+          e.stopPropagation();
+          return handleCardVariantSelect({ publicCatalog, triggerEl: sel });
+        }
         const btn = e.target.closest("[data-add-cart]");
         if (btn) return addToCatalogCart(btn.dataset.addCart);
         const view = e.target.closest("[data-view-product]");
@@ -1322,6 +1498,13 @@
     bindCatalogGridInteractions(document.getElementById("homeFavoriteGrid"));
 
     document.addEventListener("click", e => {
+      const selectVarBtn = e.target.closest("[data-select-variant]");
+      if (selectVarBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        handleCardVariantSelect({ publicCatalog, triggerEl: selectVarBtn });
+        return;
+      }
       const addBtn = e.target.closest("[data-add-cart]");
       if (addBtn) {
         e.preventDefault();

@@ -119,21 +119,26 @@ export function matchesCatalogCategory(item, category) {
 
 function catalogPhotoUrl(item) {
   const url = safeHttpsUrl(item?.imageUrl);
+  if (!url) return "";
   const isAvoSock = item?.code === "SJS-033" || item?.variantGroup === "2YIkiT7eTSx1uS7pahLM";
-  const isMismatched = url && isAvoSock && new URL(url).pathname.endsWith("/2YIkiT7eTSx1uS7pahLM-1795827552702.webp");
-  return isMismatched ? "" : url;
+  if (isAvoSock) {
+    try {
+      if (new URL(url).pathname.endsWith("/2YIkiT7eTSx1uS7pahLM-1795827552702.webp")) return "";
+    } catch {}
+  }
+  return url;
 }
 
 export function productImageMarkup(item, extraClass = "", width = 360, eager = false) {
   const url = catalogPhotoUrl(item);
   if (url) {
-    return `<div class="${extraClass} relative overflow-hidden bg-white"><img src="${escHtml(thumbnailUrl(url, width))}" width="${width}" height="${Math.round(width * 0.75)}" alt="${escHtml(item?.name ? `${item.name} - Surya Jaya Sport Berau` : "Foto produk Surya Jaya Sport Berau")}" loading="${eager ? "eager" : "lazy"}" decoding="async" class="h-full w-full object-contain bg-white"></div>`;
+    return `<div class="${extraClass} relative overflow-hidden bg-white flex items-center justify-center"><img src="${escHtml(thumbnailUrl(url, width))}" width="${width}" height="${Math.round(width * 0.75)}" alt="${escHtml(item?.name ? `${item.name} - Surya Jaya Sport Berau` : "Foto produk Surya Jaya Sport Berau")}" loading="${eager ? "eager" : "lazy"}" decoding="async" class="max-h-full max-w-full h-full w-full object-contain bg-white"></div>`;
   }
-  const shortName = escHtml(String(item?.name || "Surya Jaya Sport").slice(0, 34));
-  return `<div class="${extraClass} relative overflow-hidden flex flex-col items-center justify-center p-3 text-center text-white" style="background:linear-gradient(135deg,#0b2566 0%,#1d5fd6 62%,#38bdf8 100%)">
-    <span class="px-2 py-0.5 rounded-full bg-white/90 text-slate-900 text-[10px] font-extrabold uppercase">Surya Jaya Sport</span>
-    <span class="mt-1.5 font-extrabold text-sm leading-tight drop-shadow">${shortName}</span>
-    ${item?.code ? `<span class="mt-1 font-mono text-[10px] text-blue-200 font-bold">${escHtml(item.code)}</span>` : ""}
+  const shortName = escHtml(String(item?.name || "Surya Jaya Sport").slice(0, 38));
+  return `<div class="${extraClass} relative overflow-hidden flex flex-col items-center justify-center p-3 text-center" style="background:linear-gradient(155deg,#f8fafc 0%,#e2e8f0 100%);border:1px solid #cbd5e1;">
+    <img src="/sjs-home-mark.png" alt="Surya Jaya Sport" width="44" height="44" loading="lazy" decoding="async" style="width:44px;height:44px;object-fit:contain;border-radius:10px;background:#fff;padding:4px;box-shadow:0 2px 6px rgba(15,23,42,.12);">
+    <span style="margin-top:6px;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#0f172a;">SURYA JAYA SPORT</span>
+    <span style="margin-top:3px;font-size:11px;font-weight:700;line-height:1.25;color:#334155;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${shortName}</span>
   </div>`;
 }
 
@@ -182,7 +187,10 @@ export function groupCatalogProducts(list) {
     groups.get(key).push(item);
   }
   return [...groups.values()].map(variants => {
-    const primary = variants.find(v => v.id === v.variantGroup && Number(v.stock || 0) > 0)
+    const primary = variants.find(v => v.id === v.variantGroup && Number(v.stock || 0) > 0 && catalogPhotoUrl(v))
+      || variants.find(v => Number(v.stock || 0) > 0 && catalogPhotoUrl(v))
+      || variants.find(v => catalogPhotoUrl(v))
+      || variants.find(v => v.id === v.variantGroup && Number(v.stock || 0) > 0)
       || variants.find(v => Number(v.stock || 0) > 0)
       || variants[0];
     const totalStock = variants.reduce((s, v) => s + Math.max(0, Number(v.stock || 0)), 0);
@@ -212,35 +220,45 @@ function prefersPhotoSwatch(item) {
   return /\b(baju|kaos|jersey|jaket|celana|rok|sepatu|sandal|topi|tas|kaos\s*kaki)\b/i.test(String(item?.name || ""));
 }
 
-function variantSwatchButton(v, size = 24, photoFirst = false) {
+function variantSwatchButton(v, size = 24, photoFirst = false, activeId = "") {
   const label = escHtml(variantShortLabel(v));
   const out = Number(v.stock || 0) <= 0;
+  const isActive = v.id === activeId;
   const photo = catalogPhotoUrl(v);
   const hex = photoFirst && photo ? "" : colorHex(v.color);
-  const base = `display:inline-flex;width:${size}px;height:${size}px;border-radius:${hex ? "50%" : "6px"};border:1px solid rgba(148,163,184,.4);overflow:hidden;padding:0;flex:none;background:${hex || "#fff"};cursor:pointer;${out ? "opacity:.45;" : ""}`;
+  const borderCss = isActive ? "2px solid #0f172a;box-shadow:0 0 0 2px #facc15;" : "1px solid rgba(100,116,139,.55);";
+  const base = `display:inline-flex;width:${size}px;height:${size}px;border-radius:${hex ? "50%" : "6px"};border:${borderCss}overflow:hidden;padding:0;flex:none;background:${hex || "#fff"};cursor:pointer;${out ? "opacity:.45;" : ""}`;
   const inner = !hex && photo
-    ? `<img src="${escHtml(thumbnailUrl(photo, size * 3))}" alt="" width="${size}" height="${size}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover">`
+    ? `<img src="${escHtml(thumbnailUrl(photo, size * 3))}" alt="" width="${size}" height="${size}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:contain">`
     : "";
-  return `<button type="button" data-view-product="${escHtml(v.id)}" aria-label="${label}${out ? ", stok habis" : ""}" title="${label}" style="${base}">${inner}</button>`;
+  return `<button type="button" data-select-variant="${escHtml(v.id)}" class="sjs-swatch-btn${isActive ? " is-active" : ""}" aria-pressed="${isActive}" aria-label="Pilih varian ${label}${out ? ", stok habis" : ""}" title="${label}" style="${base}">${inner}</button>`;
 }
 
-export function buildCatalogCardHtml({ primary: item, variants, totalStock, minPrice, maxPrice }, index, { studio = false, compact = false } = {}) {
+export function buildCatalogCardHtml({ primary: item, variants, totalStock, minPrice, maxPrice }, index, { studio = false, compact = false, selectedId = "" } = {}) {
+  const activeItem = (selectedId && variants.find(v => v.id === selectedId)) || item;
   const hasVariants = variants.length > 1;
-  const outOfStock = totalStock <= 0;
-  const inquiry = isCatalogAssortment(item, variants);
-  const limited = !outOfStock && totalStock < LOW_STOCK_LIMIT;
+  const isSpecificSelected = Boolean(selectedId && hasVariants);
+  const effectiveStock = isSpecificSelected ? Math.max(0, Number(activeItem.stock || 0)) : totalStock;
+  const outOfStock = effectiveStock <= 0;
+  const inquiry = isCatalogAssortment(activeItem, variants);
+  const limited = !outOfStock && effectiveStock < LOW_STOCK_LIMIT;
 
-  const originalPrice = Number(item.originalPrice || item.compareAtPrice || 0);
-  const hasDiscount = !inquiry && !outOfStock && originalPrice > minPrice && minPrice > 0;
-  const discountPct = hasDiscount ? Math.round(((originalPrice - minPrice) / originalPrice) * 100) : 0;
+  const displayMin = isSpecificSelected ? Number(activeItem.price || 0) : minPrice;
+  const displayMax = isSpecificSelected ? displayMin : maxPrice;
+  const originalPrice = Number(activeItem.originalPrice || activeItem.compareAtPrice || 0);
+  const hasDiscount = !inquiry && !outOfStock && originalPrice > displayMin && displayMin > 0;
+  const discountPct = hasDiscount ? Math.round(((originalPrice - displayMin) / originalPrice) * 100) : 0;
 
-  const priceLabel = inquiry ? "Tanya harga" : minPrice !== maxPrice ? `Mulai ${formatRp(minPrice)}` : formatRp(minPrice);
-  const msg = productWhatsAppMessage(item, { soldOut: outOfStock, inquiry, includeVariant: !hasVariants });
-  const showSenarNote = isSenarBadminton(item);
-  const showRaketNote = isRaketBadminton(item);
-  const brand = detectProductBrand(item);
+  const priceLabel = inquiry
+    ? "Tanya harga"
+    : displayMin !== displayMax
+      ? `Mulai ${formatRp(displayMin)}`
+      : formatRp(displayMin);
+  const msg = productWhatsAppMessage(activeItem, { soldOut: outOfStock, inquiry, includeVariant: !hasVariants || isSpecificSelected });
+  const showSenarNote = isSenarBadminton(activeItem);
+  const showRaketNote = isRaketBadminton(activeItem);
+  const brand = detectProductBrand(activeItem);
 
-  // Badge kiri atas foto (adopsi gaya kartu modern referensi)
   let topBadgeText = "";
   let topBadgeClass = "sjs-photo-badge";
   if (outOfStock) {
@@ -252,89 +270,102 @@ export function buildCatalogCardHtml({ primary: item, variants, totalStock, minP
   } else if (limited) {
     topBadgeText = "Stok terbatas";
     topBadgeClass += " is-limited";
-  } else if (item.isNew || item.featured) {
+  } else if (activeItem.isNew || activeItem.featured) {
     topBadgeText = "Unggulan";
     topBadgeClass += " is-new";
   }
 
-  // Chip varian ukuran/teks (mis. 3U, 4U, 39, 40, S, M, L, XL)
+  const isJunkVariantLabel = lbl => {
+    const clean = String(lbl || "").trim().toLowerCase();
+    if (!clean) return true;
+    if (/^(0\s*&\s*1|1\s*&\s*0|senua|semua|standar|default|n\/a|null|undefined)$/i.test(clean)) return true;
+    return false;
+  };
   const textVariants = hasVariants
-    ? variants.filter(v => String(v.size || "").trim() || (!colorHex(v.color) && !catalogPhotoUrl(v)))
-    : (String(item.size || "").trim() ? [item] : []);
+    ? variants.filter(v => {
+        const rawLbl = String(v.size || variantShortLabel(v)).trim();
+        if (isJunkVariantLabel(rawLbl)) return false;
+        return Boolean(String(v.size || "").trim() || (!colorHex(v.color) && !catalogPhotoUrl(v)));
+      })
+    : (String(activeItem.size || "").trim() && !isJunkVariantLabel(activeItem.size) ? [activeItem] : []);
 
   const sizeChipsHtml = textVariants.length > 0
     ? `<div class="sjs-variant-chips" role="group" aria-label="Pilihan ukuran atau tipe">${textVariants.slice(0, 4).map(v => {
         const lbl = escHtml(String(v.size || variantShortLabel(v)).trim());
         const vOut = Number(v.stock || 0) <= 0;
-        return `<button type="button" data-view-product="${escHtml(v.id)}" class="sjs-variant-chip${v.id === item.id ? " is-active" : ""}${vOut ? " is-out" : ""}" title="${lbl}${vOut ? " (Habis)" : ""}">${lbl}</button>`;
-      }).join("")}${textVariants.length > 4 ? `<button type="button" data-view-product="${escHtml(item.id)}" class="sjs-variant-chip">+${textVariants.length - 4}</button>` : ""}</div>`
+        const isAct = v.id === activeItem.id;
+        return `<button type="button" data-select-variant="${escHtml(v.id)}" aria-pressed="${isAct}" class="sjs-variant-chip${isAct ? " is-active" : ""}${vOut ? " is-out" : ""}" title="${lbl}${vOut ? " (Habis)" : ""}">${lbl}</button>`;
+      }).join("")}${textVariants.length > 4 ? `<button type="button" data-view-product="${escHtml(activeItem.id)}" class="sjs-variant-chip">+${textVariants.length - 4}</button>` : ""}</div>`
     : "";
 
-  const photoFirst = prefersPhotoSwatch(item);
+  const photoFirst = prefersPhotoSwatch(activeItem);
   const swatchItems = hasVariants ? variants.filter(v => colorHex(v.color) || catalogPhotoUrl(v)) : [];
   const swatchRow = swatchItems.length > 1
-    ? `<div class="flex items-center gap-1.5 mt-1" role="group" aria-label="Pilihan warna dan motif">${swatchItems.slice(0, 4).map(v => variantSwatchButton(v, 22, photoFirst)).join("")}${swatchItems.length > 4 ? `<span class="text-[11px] font-bold text-slate-500">+${swatchItems.length - 4}</span>` : ""}</div>`
+    ? `<div class="sjs-swatch-row" role="group" aria-label="Pilihan warna dan motif">${swatchItems.slice(0, 5).map(v => variantSwatchButton(v, 22, photoFirst, activeItem.id)).join("")}${swatchItems.length > 5 ? `<span class="text-[11px] font-bold text-slate-500">+${swatchItems.length - 5}</span>` : ""}</div>`
     : "";
 
-  // Info stok ringkas bergaya referensi
+  const hasVariantRow = Boolean(sizeChipsHtml || swatchRow);
+
   const stockLineHtml = outOfStock
     ? `<p class="sjs-card-stock is-out">Stok habis</p>`
     : inquiry
       ? `<p class="sjs-card-stock">Cek pilihan &amp; stok via WA</p>`
       : limited
-        ? `<p class="sjs-card-stock is-limited">Sisa ${totalStock} buah</p>`
-        : `<p class="sjs-card-stock">Stok tersedia (${totalStock})</p>`;
+        ? `<p class="sjs-card-stock is-limited">Sisa ${effectiveStock} buah</p>`
+        : `<p class="sjs-card-stock">Stok tersedia (${effectiveStock})</p>`;
 
+  const canDirectAdd = !inquiry && (!hasVariants || isSpecificSelected);
   const primaryActionBtn = outOfStock
     ? `<button type="button" disabled class="shop-button sjs-btn-soldout"><i class="fa-solid fa-ban" aria-hidden="true"></i> Stok habis</button>`
-    : hasVariants || inquiry
-      ? `<button type="button" data-view-product="${escHtml(item.id)}" class="shop-button shop-button-gold-cart"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> ${inquiry ? "Tanya Pilihan" : "Pilih Varian"}</button>`
-      : `<button type="button" data-add-cart="${escHtml(item.id)}" class="shop-button shop-button-gold-cart"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i> + Keranjang</button>`;
+    : canDirectAdd
+      ? `<button type="button" data-add-cart="${escHtml(activeItem.id)}" class="shop-button shop-button-gold-cart"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i> + Keranjang</button>`
+      : `<button type="button" data-view-product="${escHtml(activeItem.id)}" class="shop-button shop-button-gold-cart"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Pilih Varian</button>`;
 
   const actions = outOfStock
     ? `<div class="catalog-card-actions is-soldout">
         ${primaryActionBtn}
-        <a href="${CATALOG_WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener noreferrer" aria-label="Tanya ketersediaan ${escHtml(item.name)} via WhatsApp" title="Tanya kapan tersedia lagi" class="shop-button shop-button-wa-icon"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+        <a href="${CATALOG_WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener noreferrer" aria-label="Tanya ketersediaan ${escHtml(activeItem.name)} via WhatsApp" title="Tanya kapan tersedia lagi" class="shop-button shop-button-wa-icon"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
       </div>`
     : `<div class="catalog-card-actions">
         ${primaryActionBtn}
-        <a href="${CATALOG_WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener noreferrer" aria-label="Pesan ${escHtml(item.name)} via WhatsApp" title="Pesan via WhatsApp" class="shop-button shop-button-wa-icon"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+        <a href="${CATALOG_WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener noreferrer" aria-label="Pesan ${escHtml(activeItem.name)} via WhatsApp" title="Pesan via WhatsApp" class="shop-button shop-button-wa-icon"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
       </div>`;
 
-  const details = [item.catalogSpec, item.shortDescription, item.description].map(value => String(value || "").trim()).find(Boolean);
-  const summary = details?.split(/\r?\n/)[0].trim();
+  const variantIdsAttr = hasVariants ? ` data-variant-ids="${escHtml(variants.map(v => v.id).join(","))}"` : "";
 
   return `
-  <article class="catalog-card ${studio ? "catalog-card-studio" : ""} ${outOfStock ? "is-out-of-stock" : ""}">
+  <article class="catalog-card ${studio ? "catalog-card-studio" : ""} ${outOfStock ? "is-out-of-stock" : ""}" data-card-index="${index}"${variantIdsAttr}>
     ${studio ? `<div class="catalog-studio-head">
       <span>Surya Jaya Sport</span>
-      ${item.code ? `<span class="catalog-card-sku" title="SKU: ${escHtml(item.code)}">${escHtml(item.code)}</span>` : ""}
+      ${activeItem.code ? `<span class="catalog-card-sku" title="SKU: ${escHtml(activeItem.code)}">${escHtml(activeItem.code)}</span>` : ""}
     </div>` : ""}
-    <div class="catalog-card-photo-wrap" data-view-product="${escHtml(item.id)}" role="button" tabindex="0" aria-label="Lihat detail ${escHtml(item.name)}">
+    <div class="catalog-card-photo-wrap" data-view-product="${escHtml(activeItem.id)}" role="button" tabindex="0" aria-label="Lihat detail ${escHtml(activeItem.name)}">
       ${topBadgeText ? `<span class="${topBadgeClass}">${escHtml(topBadgeText)}</span>` : ""}
-      ${item.code && !studio ? `<span class="sjs-photo-sku">${escHtml(item.code)}</span>` : ""}
-      ${productImageMarkup(item, "catalog-card-photo", 360, index < 2)}
+      ${activeItem.code && !studio ? `<span class="sjs-photo-sku">${escHtml(activeItem.code)}</span>` : ""}
+      ${productImageMarkup(activeItem, "catalog-card-photo", 400, index < 2)}
     </div>
     <div class="catalog-card-body">
-      ${brand ? `<span class="sjs-card-brand">${escHtml(brand)}</span>` : ""}
-      <h3 class="catalog-card-title" data-view-product="${escHtml(item.id)}">${escHtml(item.name)}</h3>
-      ${sizeChipsHtml}
-      ${swatchRow}
-      ${!compact && summary ? `<p class="catalog-card-description">${escHtml(summary)}</p>` : ""}
-      ${showSenarNote && !studio ? `<p class="senar-service-note"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>${SENAR_SERVICE_NOTE}</span></p>` : ""}
-      ${showRaketNote && !studio ? `<p class="senar-service-note is-unstrung"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>${RAKET_UNSTRUNG_NOTE}</span></p>` : ""}
-      <div class="catalog-card-facts">
-        <div>
-          ${studio && showSenarNote && !inquiry ? '<span class="catalog-studio-price-label">Termasuk pasang</span>' : ""}
-          <div class="sjs-price-row">
-            <p class="catalog-card-price">${priceLabel}</p>
-            ${hasDiscount ? `<span class="sjs-original-price">${formatRp(originalPrice)}</span>` : ""}
-          </div>
-          ${stockLineHtml}
-        </div>
-        ${!compact ? `<button type="button" class="catalog-detail-link" data-view-product="${escHtml(item.id)}" aria-haspopup="dialog" aria-label="Lihat detail ${escHtml(item.name)}">Detail <span aria-hidden="true">→</span></button>` : ""}
+      <div class="sjs-card-top">
+        ${brand ? `<span class="sjs-card-brand">${escHtml(brand)}</span>` : ""}
+        <h3 class="catalog-card-title" data-view-product="${escHtml(activeItem.id)}">${escHtml(activeItem.name)}</h3>
+        ${hasVariantRow ? `<div class="sjs-card-variants">${sizeChipsHtml}${swatchRow}</div>` : ""}
+        ${showSenarNote && !studio ? `<p class="senar-service-note"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>${SENAR_SERVICE_NOTE}</span></p>` : ""}
+        ${showRaketNote && !studio ? `<p class="senar-service-note is-unstrung"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>${RAKET_UNSTRUNG_NOTE}</span></p>` : ""}
       </div>
-      ${actions}
+      <div class="catalog-card-bottom">
+        <div class="catalog-card-facts">
+          <div>
+            ${studio && showSenarNote && !inquiry ? '<span class="catalog-studio-price-label">Termasuk pasang</span>' : ""}
+            <div class="sjs-price-row">
+              <p class="catalog-card-price">${priceLabel}</p>
+              ${hasDiscount ? `<span class="sjs-original-price">${formatRp(originalPrice)}</span>` : ""}
+            </div>
+            ${stockLineHtml}
+          </div>
+          ${!compact ? `<button type="button" class="catalog-detail-link" data-view-product="${escHtml(activeItem.id)}" aria-haspopup="dialog" aria-label="Lihat detail ${escHtml(activeItem.name)}">Detail <span aria-hidden="true">→</span></button>` : ""}
+        </div>
+        ${actions}
+      </div>
     </div>
   </article>`;
 }
@@ -831,4 +862,136 @@ export function renderGoogleMapsReviews() {
       </div>
     </section>
   `;
+}
+
+
+export function handleCardVariantSelect({ publicCatalog, triggerEl }) {
+  const variantId = triggerEl?.dataset?.selectVariant;
+  const card = triggerEl?.closest(".catalog-card");
+  if (!variantId || !card) return false;
+
+  const picked = publicCatalog.find(p => p.id === variantId);
+  if (!picked) return false;
+
+  const ids = String(card.dataset.variantIds || "").split(",").filter(Boolean);
+  const variants = ids.length
+    ? ids.map(id => publicCatalog.find(p => p.id === id)).filter(Boolean)
+    : getProductVariants(publicCatalog, picked);
+  if (!variants.length) return false;
+
+  const vStock = Math.max(0, Number(picked.stock || 0));
+  const vOut = vStock <= 0;
+  const vPrice = Number(picked.price || 0);
+  const vOrig = Number(picked.originalPrice || picked.compareAtPrice || 0);
+  const hasDisc = !vOut && vOrig > vPrice && vPrice > 0;
+  const discPct = hasDisc ? Math.round(((vOrig - vPrice) / vOrig) * 100) : 0;
+
+  // 1. Perbarui foto produk / baju pada kartu
+  const photoWrap = card.querySelector(".catalog-card-photo-wrap");
+  if (photoWrap) {
+    photoWrap.setAttribute("data-view-product", picked.id);
+    const oldPhoto = photoWrap.querySelector(".catalog-card-photo");
+    if (oldPhoto) {
+      const tmp = document.createElement("div");
+      tmp.innerHTML = productImageMarkup(picked, "catalog-card-photo", 400, true).trim();
+      const nextPhoto = tmp.firstElementChild;
+      if (nextPhoto) oldPhoto.replaceWith(nextPhoto);
+    }
+    const badgeEl = photoWrap.querySelector(".sjs-photo-badge");
+    let nextBadgeText = "";
+    let nextBadgeClass = "sjs-photo-badge";
+    if (vOut) {
+      nextBadgeText = "Stok habis";
+      nextBadgeClass += " is-out";
+    } else if (hasDisc && discPct >= 5) {
+      nextBadgeText = `-${discPct}%`;
+      nextBadgeClass += " is-discount";
+    } else if (vStock < LOW_STOCK_LIMIT) {
+      nextBadgeText = "Stok terbatas";
+      nextBadgeClass += " is-limited";
+    } else if (picked.isNew || picked.featured) {
+      nextBadgeText = "Unggulan";
+      nextBadgeClass += " is-new";
+    }
+    if (badgeEl) {
+      badgeEl.textContent = nextBadgeText;
+      badgeEl.className = nextBadgeClass;
+      badgeEl.hidden = !nextBadgeText;
+    }
+  }
+
+  // 2. Perbarui status aktif pada chip varian & swatch warna/motif
+  card.querySelectorAll("[data-select-variant]").forEach(btn => {
+    const active = btn.dataset.selectVariant === variantId;
+    btn.classList.toggle("is-active", active);
+    btn.setAttribute("aria-pressed", String(active));
+    if (btn.classList.contains("sjs-swatch-btn")) {
+      btn.style.border = active ? "2px solid #0f172a" : "1px solid rgba(100,116,139,.55)";
+      btn.style.boxShadow = active ? "0 0 0 2px #facc15" : "none";
+    }
+  });
+
+  // 3. Perbarui harga & stok pada kartu
+  const priceEl = card.querySelector(".catalog-card-price");
+  if (priceEl && vPrice > 0) {
+    priceEl.textContent = formatRp(vPrice);
+  }
+  const origEl = card.querySelector(".sjs-original-price");
+  if (origEl) {
+    if (hasDisc) {
+      origEl.textContent = formatRp(vOrig);
+      origEl.hidden = false;
+    } else {
+      origEl.hidden = true;
+    }
+  }
+  const stockEl = card.querySelector(".sjs-card-stock");
+  if (stockEl) {
+    stockEl.classList.remove("is-out", "is-limited");
+    if (vOut) {
+      stockEl.textContent = "Stok habis";
+      stockEl.classList.add("is-out");
+    } else if (vStock < LOW_STOCK_LIMIT) {
+      stockEl.textContent = `Sisa ${vStock} buah`;
+      stockEl.classList.add("is-limited");
+    } else {
+      stockEl.textContent = `Stok tersedia (${vStock})`;
+    }
+  }
+
+  // 4. Perbarui tombol aksi (+ Keranjang langsung untuk varian terpilih & link WA spesifik varian)
+  const actionsWrap = card.querySelector(".catalog-card-actions");
+  if (actionsWrap) {
+    const inquiry = isCatalogAssortment(picked, variants);
+    const msg = productWhatsAppMessage(picked, { soldOut: vOut, inquiry, includeVariant: true });
+    const waLink = actionsWrap.querySelector('a[href*="wa.me"]');
+    if (waLink) {
+      waLink.href = `${CATALOG_WA}?text=${encodeURIComponent(msg)}`;
+    }
+    const primaryBtn = actionsWrap.querySelector("button");
+    if (primaryBtn) {
+      if (vOut) {
+        primaryBtn.disabled = true;
+        primaryBtn.removeAttribute("data-add-cart");
+        primaryBtn.removeAttribute("data-view-product");
+        primaryBtn.className = "shop-button sjs-btn-soldout";
+        primaryBtn.innerHTML = `<i class="fa-solid fa-ban" aria-hidden="true"></i> Stok habis`;
+      } else if (!inquiry) {
+        primaryBtn.disabled = false;
+        primaryBtn.setAttribute("data-add-cart", picked.id);
+        primaryBtn.removeAttribute("data-view-product");
+        primaryBtn.className = "shop-button shop-button-gold-cart";
+        primaryBtn.innerHTML = `<i class="fa-solid fa-cart-shopping" aria-hidden="true"></i> + Keranjang`;
+      } else {
+        primaryBtn.disabled = false;
+        primaryBtn.setAttribute("data-view-product", picked.id);
+        primaryBtn.removeAttribute("data-add-cart");
+        primaryBtn.className = "shop-button shop-button-gold-cart";
+        primaryBtn.innerHTML = `<i class="fa-solid fa-layer-group" aria-hidden="true"></i> Tanya Pilihan`;
+      }
+    }
+  }
+
+  card.classList.toggle("is-out-of-stock", vOut);
+  return true;
 }
