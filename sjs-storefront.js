@@ -219,7 +219,7 @@ function productWhatsAppMessage(item, { soldOut, inquiry, includeVariant = false
   const details = [productCodeLabel(item), variant].filter(Boolean).join(" · ");
   const product = item.name + (details ? ` (${details})` : "");
   if (soldOut) return `Halo Surya Jaya Sport, kapan ${product} tersedia lagi?`;
-  if (inquiry) return `Halo Surya Jaya Sport, apa saja pilihan dan harga ${product} yang tersedia?`;
+  if (inquiry) return `Halo Surya Jaya Sport, berapa harga ${product} dan apakah stoknya tersedia?`;
   return `Halo Surya Jaya Sport, apakah ${product} tersedia?\nPilihan saya (ambil di toko / kirim): ...\nJika dikirim, kecamatan, kota/kabupaten, dan kode pos: ...\nMohon konfirmasi total dan ongkir jika dikirim.`;
 }
 
@@ -316,17 +316,17 @@ export function buildCatalogCardHtml({ primary: item, variants, totalStock, minP
   const stockLineHtml = outOfStock
     ? `<p class="sjs-card-stock is-out">Stok habis</p>`
     : inquiry
-      ? `<p class="sjs-card-stock">Cek pilihan &amp; stok via WA</p>`
+      ? `<p class="sjs-card-stock">Tanya harga &amp; stok via WA</p>`
       : limited
         ? `<p class="sjs-card-stock is-limited">Sisa ${effectiveStock} buah</p>`
         : `<p class="sjs-card-stock">Stok tersedia (${effectiveStock})</p>`;
 
-  const canDirectAdd = !inquiry && (!hasVariants || isSpecificSelected);
   const primaryActionBtn = outOfStock
     ? `<button type="button" disabled class="shop-button sjs-btn-soldout"><i class="fa-solid fa-ban" aria-hidden="true"></i> Stok habis</button>`
-    : canDirectAdd
-      ? `<button type="button" data-add-cart="${escHtml(activeItem.id)}" class="shop-button shop-button-gold-cart"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i> + Keranjang</button>`
-      : `<button type="button" data-view-product="${escHtml(activeItem.id)}" class="shop-button shop-button-gold-cart"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Pilih Varian</button>`;
+    : inquiry ? ""
+    : hasVariants && !isSpecificSelected
+      ? `<button type="button" data-view-product="${escHtml(activeItem.id)}" class="shop-button shop-button-gold-cart"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Pilih Varian</button>`
+      : `<button type="button" data-add-cart="${escHtml(activeItem.id)}" class="shop-button shop-button-gold-cart"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i> + Keranjang</button>`;
 
   const actions = outOfStock
     ? `<div class="catalog-card-actions is-soldout">
@@ -335,7 +335,7 @@ export function buildCatalogCardHtml({ primary: item, variants, totalStock, minP
       </div>`
     : `<div class="catalog-card-actions">
         ${primaryActionBtn}
-        <a href="${CATALOG_WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener noreferrer" aria-label="Pesan ${escHtml(activeItem.name)} via WhatsApp" title="Pesan via WhatsApp" class="shop-button shop-button-wa-icon"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+        <a href="${CATALOG_WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener noreferrer" aria-label="${inquiry ? "Tanya harga dan stok" : "Pesan"} ${escHtml(activeItem.name)} via WhatsApp" title="${inquiry ? "Tanya harga dan stok" : "Pesan via WhatsApp"}" class="shop-button shop-button-wa-icon${inquiry ? " col-span-2" : ""}"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
       </div>`;
 
   const variantIdsAttr = hasVariants ? ` data-variant-ids="${escHtml(variants.map(v => v.id).join(","))}"` : "";
@@ -802,7 +802,7 @@ export function openCustomerProductModal({ publicCatalog, id, onAddCart }) {
     </div>
     <div class="grid grid-cols-2 gap-2 pt-2">
       ${inquiry ? "" : `<button type="button" data-detail-add="${escHtml(item.id)}" ${Number(item.stock || 0) <= 0 ? "disabled" : ""} class="shop-button shop-button-primary"><i class="fa-solid ${Number(item.stock || 0) <= 0 ? "fa-ban" : "fa-plus"}" aria-hidden="true"></i> ${Number(item.stock || 0) <= 0 ? "Stok Habis" : "Keranjang"}</button>`}
-      <a href="${CATALOG_WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener noreferrer" class="shop-button shop-button-wa${inquiry ? " col-span-2" : ""}"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> ${inquiry ? "Tanya Pilihan &amp; Harga" : "Tanya WA"}</a>
+      <a href="${CATALOG_WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener noreferrer" class="shop-button shop-button-wa${inquiry ? " col-span-2" : ""}"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> ${inquiry ? "Tanya Harga &amp; Stok" : "Tanya WA"}</a>
       <button type="button" data-copy-link="${escHtml(item.id)}" class="shop-button shop-button-secondary col-span-2"><i class="fa-solid fa-link text-blue-700" aria-hidden="true"></i> Salin Link Produk</button>
     </div>`;
   const dlg = document.getElementById("catalogProductModal");
