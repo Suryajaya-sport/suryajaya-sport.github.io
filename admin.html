@@ -6098,7 +6098,7 @@
     </form>
   </section>
 
-  <script type="module" src="./admin.js?v=20261129-4"></script>
+  <script type="module" src="./admin.js?v=20261129-5"></script>
   <script id="sjs-iware-xs80bt-js">
 /* =========================================================================
    SURYA JAYA SPORT — DRIVER WEB ESC/POS IWARE XS80BT (80mm / 48 Kolom)
@@ -6114,6 +6114,8 @@
   const STORAGE_MODE = "sjs_printer_xs80_mode";
   const STORAGE_DRAWER = "sjs_printer_xs80_drawer";
   const STORAGE_AUTO = "sjs_printer_xs80_autoprint";
+  const STORAGE_IMAGE = "sjs_printer_xs80_image";
+  const DOT_WIDTH = 576; // 80mm @ 203dpi: area cetak 72mm = 576 titik
 
   const CONFIG = {
     nama: "SURYA JAYA SPORT",
@@ -6157,6 +6159,12 @@
     const chk = document.getElementById("chkDrawerXS80");
     if (chk) return chk.checked;
     return localStorage.getItem(STORAGE_DRAWER) === "1";
+  }
+
+  function isImageModeEnabled() {
+    const chk = document.getElementById("chkGambarXS80");
+    if (chk) return chk.checked;
+    return localStorage.getItem(STORAGE_IMAGE) !== "0";
   }
 
   function isAutoPrintEnabled() {
@@ -6578,8 +6586,7 @@
     }
   }
 
-  async function kirimBleBertahap(bytes) {
-    const chunkSize = 100;
+  async function kirimBleBertahap(bytes, chunkSize = 100, delayMs = 25) {
     for (let i = 0; i < bytes.length; i += chunkSize) {
       const chunk = bytes.slice(i, i + chunkSize);
       if (bleChar.properties.writeWithoutResponse) {
@@ -6587,7 +6594,7 @@
       } else {
         await bleChar.writeValue(chunk);
       }
-      await new Promise((r) => setTimeout(r, 25));
+      await new Promise((r) => setTimeout(r, delayMs));
     }
   }
 
@@ -6635,8 +6642,160 @@
     setTimeout(() => window.print(), 80);
   }
 
+  // ==========================================================================
+  // CETAK SEBAGAI GAMBAR: thermal mencetak PNG nota yang sama dengan pratinjau
+  // (digambar admin.js), dikecilkan ke 576 titik lalu dijadikan hitam-putih.
+  // ==========================================================================
+  function muatGambar(src) {
+    return new Promise((resolve, reject) => {
+      const im = new Image();
+      im.onload = () => resolve(im);
+      im.onerror = () => reject(new Error("Gambar nota gagal dimuat"));
+      im.src = src;
+    });
+  }
+
+  async function buatCanvasNotaThermal(rawTx) {
+    if (typeof global.__sjsRenderReceiptPng !== "function") throw new Error("Fungsi gambar nota belum tersedia");
+    const url = global.__sjsRenderReceiptPng(rawTx);
+    if (!url) throw new Error("Gambar nota kosong");
+    const img = await muatGambar(url);
+
+    const w = DOT_WIDTH;
+    const h = Math.max(1, Math.round((img.height * w) / img.width));
+    const c = document.createElement("canvas");
+    c.width = w; c.height = h;
+    const ctx = c.getContext("2d", { willReadFrequently: true });
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, w, h);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(img, 0, 0, w, h);
+
+    // Hitam-putih dengan ambang. Garis abu-abu tipis (mis. bingkai #cbd5e1) jadi putih,
+    // teks dan garis putus-putus jadi hitam pekat.
+    const THRESHOLD = 170;
+    const data = ctx.getImageData(0, 0, w, h);
+    const px = data.data;
+    let lastInk = -1;
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const i = (y * w + x) * 4;
+        const lum = 0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2];
+        const black = lum < THRESHOLD;
+        const v = black ? 0 : 255;
+        px[i] = px[i + 1] = px[i + 2] = v;
+        px[i + 3] = 255;
+        if (black) lastInk = y;
+      }
+    }
+    // Kanvas terblokir (mis. Firefox) menghasilkan gambar putih polos -> biar jatuh ke cetak teks.
+    if (lastInk < 0) throw new Error("Gambar nota kosong (kanvas mungkin diblokir browser)");
+    ctx.putImageData(data, 0, 0);
+
+    // Buang ruang putih di bawah supaya kertas tidak terbuang.
+    const cropH = Math.min(h, lastInk + 24);
+    if (cropH >= h) return c;
+    const out = document.createElement("canvas");
+    out.width = w; out.height = cropH;
+    out.getContext("2d", { willReadFrequently: true }).drawImage(c, 0, 0);
+    return out;
+  }
+
+  // Raster ESC/POS (GS v 0), dipotong per 128 baris supaya buffer printer aman.
+  function canvasKeEscPos(canvas, rawTx) {
+    const w = canvas.width, h = canvas.height;
+    const px = canvas.getContext("2d").getImageData(0, 0, w, h).data;
+    const wb = w >> 3;
+    const out = [0x1b, 0x40];
+    const trx = normalizeTx(rawTx);
+    if (trx.bukaLaci && trx.metode.toLowerCase().includes("tunai")) out.push(0x1b, 0x70, 0x00, 0x19, 0xfa);
+    out.push(0x1b, 0x61, 0x00);
+    const BAND = 128;
+    for (let y0 = 0; y0 < h; y0 += BAND) {
+      const bh = Math.min(BAND, h - y0);
+      out.push(0x1d, 0x76, 0x30, 0x00, wb & 255, wb >> 8, bh & 255, bh >> 8);
+      for (let y = y0; y < y0 + bh; y++) {
+        for (let xb = 0; xb < wb; xb++) {
+          let b = 0;
+          for (let bit = 0; bit < 8; bit++) {
+            if (px[(y * w + xb * 8 + bit) * 4] < 128) b |= 0x80 >> bit;
+          }
+          out.push(b);
+        }
+      }
+    }
+    out.push(0x1b, 0x64, 0x04);        // feed 4 baris
+    out.push(0x1d, 0x56, 0x42, 0x00);  // potong
+    return new Uint8Array(out);
+  }
+
+  async function cetakGambarViaBrowser(canvas) {
+    const el = ensureBrowserPrintContainer();
+    const img = new Image();
+    img.alt = "Struk";
+    img.style.cssText = "display:block;width:100%;height:auto;image-rendering:pixelated;";
+    img.src = canvas.toDataURL("image/png");
+    try { await img.decode(); } catch (e) { /* tetap lanjut */ }
+    el.replaceChildren(img);
+
+    let pageStyle = document.getElementById("sjs-xs80-temp-page");
+    if (!pageStyle) {
+      pageStyle = document.createElement("style");
+      pageStyle.id = "sjs-xs80-temp-page";
+      document.head.appendChild(pageStyle);
+    }
+    pageStyle.textContent = "@page { size: 80mm auto; margin: 0; }";
+    document.body.dataset.print = "xs80-receipt";
+    const cleanup = () => {
+      delete document.body.dataset.print;
+      pageStyle?.remove();
+      window.removeEventListener("afterprint", cleanup);
+    };
+    window.addEventListener("afterprint", cleanup);
+    setTimeout(() => window.print(), 80);
+  }
+
+  async function cetakStrukSebagaiGambar(rawTx, mode) {
+    const canvas = await buatCanvasNotaThermal(rawTx);
+    if (mode === "browser") {
+      await cetakGambarViaBrowser(canvas);
+      return true;
+    }
+    const bytes = canvasKeEscPos(canvas, rawTx);
+    if (mode === "rawbt") {
+      cetakViaRawBT(bytes);
+      notify("Gambar struk dikirim ke Iware XS80BT (RawBT).");
+      return true;
+    }
+    if (mode === "ble") {
+      if (!bleChar) {
+        const ok = await hubungkanXS80BT();
+        if (!ok) return false;
+      }
+      await kirimBleBertahap(bytes, 180, 10);
+      notify("Struk (gambar) berhasil dicetak ke Iware XS80BT.");
+      return true;
+    }
+    return false;
+  }
+
   async function cetakStrukXS80BT(rawTx) {
     const mode = getMode();
+    if (isImageModeEnabled()) {
+      try {
+        const done = await cetakStrukSebagaiGambar(rawTx, mode);
+        if (done) return true;
+        return false; // mis. BLE batal dihubungkan
+      } catch (err) {
+        console.error("[XS80BT Print gambar]", err);
+        notify("Cetak gambar gagal, memakai cetak teks. " + (err.message || ""));
+      }
+    }
+    return cetakStrukTeks(rawTx, mode);
+  }
+
+  async function cetakStrukTeks(rawTx, mode) {
     if (mode === "browser") {
       cetakViaBrowser80mm(rawTx);
       return true;
@@ -6740,6 +6899,7 @@
         <button type="button" id="btnHubungkanXS80" class="sjs-xs80-btn">Hubungkan</button>
         <button type="button" id="btnTesCetakXS80" class="sjs-xs80-btn sjs-xs80-btn-ghost">Tes Cetak</button>
         <label style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#e2e8f0;cursor:pointer;" title="Otomatis cetak ke XS80BT saat tekan Simpan & Cetak (Enter)"><input type="checkbox" id="chkAutoPrintXS80" style="width:14px;height:14px;accent-color:#f5b800;">Auto</label>
+        <label style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#e2e8f0;cursor:pointer;" title="Cetak nota sebagai gambar (sama seperti pratinjau). Matikan untuk cetak teks bawaan printer."><input type="checkbox" id="chkGambarXS80" style="width:14px;height:14px;accent-color:#f5b800;">Gambar</label>
         <span id="statusPrinterXS80" class="sjs-xs80-status"></span>
       `;
       statsStrip.appendChild(bar);
@@ -6782,6 +6942,15 @@
       chkDrawer.checked = localStorage.getItem(STORAGE_DRAWER) === "1";
       chkDrawer.addEventListener("change", () => {
         localStorage.setItem(STORAGE_DRAWER, chkDrawer.checked ? "1" : "0");
+      });
+    }
+
+    const chkGambar = document.getElementById("chkGambarXS80");
+    if (chkGambar) {
+      chkGambar.checked = localStorage.getItem(STORAGE_IMAGE) !== "0";
+      chkGambar.addEventListener("change", () => {
+        localStorage.setItem(STORAGE_IMAGE, chkGambar.checked ? "1" : "0");
+        notify(chkGambar.checked ? "Thermal mencetak gambar nota." : "Thermal mencetak teks (cara lama).");
       });
     }
 

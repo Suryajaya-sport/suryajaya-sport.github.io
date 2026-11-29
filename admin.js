@@ -2217,6 +2217,8 @@
       </div>`;
     }
     let lastPreviewedReceiptTx = null;
+    // Dipakai modul printer thermal (admin.html) agar thermal mencetak gambar yang sama dengan pratinjau.
+    window.__sjsRenderReceiptPng = (tx) => renderReceiptPngDataUrl(tx);
     function formatWhatsAppReceiptText(tx) {
       const lines = (tx.items || []).map(it => `• ${cleanDisplayItemName(it.name)} (${it.qty}x) = ${rp(it.subtotal ?? it.price * it.qty)}`).join("\n");
       const discLine = Number(tx.discount || 0) > 0 ? `\nDiskon: −${rp(tx.discount)}` : "";
