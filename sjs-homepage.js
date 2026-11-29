@@ -1,4 +1,4 @@
-import { buildCatalogCardHtml, groupCatalogProducts, matchesCatalogCategory, safeHttpsUrl } from "./sjs-storefront.js?v=home-2";
+import { buildCatalogCardHtml, groupCatalogProducts, matchesCatalogCategory, safeHttpsUrl } from "./sjs-storefront.js?v=home-14";
 
 const FAVORITES_KEY = "sjs-home-favorites-v1";
 
@@ -12,18 +12,16 @@ const categoryVisuals = {
   all: { label: "Semua", icon: "fa-solid fa-table-cells-large" }
 };
 
-// Bounds use fractions of the original catalog images. A replacement image gets the default framing.
-const productPhotoCrops = new Map([
-  ["xuy10kaqzozht8in4u80.png", [.16, .18, .59, .85]], // Yonex Arcsaber
-  ["sn0cmrqfredy2pq4vqme.png", [.06, .21, .62, .78]], // Sepak Bola Anak
-  ["n824JQZqRNh4xRYme97s-1795841275359.webp", [.14, .33, .73, .62]], // Sepatu Bola Finotti
-  ["GFkubvCSzAQnkXAGZ30i-1795761439219.webp", [.34, .44, .76, .96]], // Senar Gitar Melody
-  ["xTSULFT9eCVZn5suPAYz-1795841319025.webp", [.35, .11, .70, .90]], // Isai Shuttlecock
-  ["c0Agz9oUkw90yyRxi0z9-1795841820387.webp", [.24, .25, .72, .74]], // Voli Mikasa
-  ["YYvx1Wp6PGoHyZDm7KSS-1795744735355.webp", [.37, .10, .78, .96]], // NAMS Shuttlecock
-  ["tDahi4wC7dIh4vsbY9BZ-1795744755906.webp", [.37, .09, .76, .95]] // HI-QUA Shuttlecock
-]);
-const featuredPhotoNames = [...productPhotoCrops.keys()];
+const featuredPhotoNames = [
+  "xuy10kaqzozht8in4u80.png", // Yonex Arcsaber
+  "sn0cmrqfredy2pq4vqme.png", // Sepak Bola Anak
+  "n824JQZqRNh4xRYme97s-1795841275359.webp", // Sepatu Bola Finotti
+  "GFkubvCSzAQnkXAGZ30i-1795761439219.webp", // Senar Gitar Melody
+  "xTSULFT9eCVZn5suPAYz-1795841319025.webp", // Isai Shuttlecock
+  "c0Agz9oUkw90yyRxi0z9-1795841820387.webp", // Voli Mikasa
+  "YYvx1Wp6PGoHyZDm7KSS-1795744735355.webp", // NAMS Shuttlecock
+  "tDahi4wC7dIh4vsbY9BZ-1795744755906.webp", // HI-QUA Shuttlecock
+];
 
 function imageFileName(url) {
   const source = safeHttpsUrl(url);
@@ -33,27 +31,6 @@ function imageFileName(url) {
 function featuredPriority(item) {
   const index = featuredPhotoNames.indexOf(imageFileName(item.imageUrl));
   return index === -1 ? 0 : featuredPhotoNames.length - index;
-}
-
-function frameProductPhoto(target) {
-  const photo = target.querySelector(".catalog-card-photo");
-  const img = photo?.querySelector("img");
-  const crop = img && productPhotoCrops.get(imageFileName(img.src));
-  if (!crop) return;
-  const [left, top, right, bottom] = crop;
-  const width = right - left;
-  const height = bottom - top;
-  const frameRatio = width / height / (4 / 3);
-  const frame = document.createElement("div");
-  frame.className = "home-photo-window";
-  frame.style.width = Math.min(100, frameRatio * 100) + "%";
-  frame.style.height = Math.min(100, 100 / frameRatio) + "%";
-  img.style.width = 100 / width + "%";
-  img.style.height = 100 / height + "%";
-  img.style.left = -100 * left / width + "%";
-  img.style.top = -100 * top / height + "%";
-  photo.append(frame);
-  frame.append(img);
 }
 
 function readFavorites() {
@@ -366,7 +343,6 @@ export function setupHomepage({ rerender }) {
     for (const card of scope.querySelectorAll(".catalog-card")) {
       if (card.querySelector("[data-favorite-product]")) continue;
       const target = card.querySelector(".catalog-card-photo-wrap");
-      frameProductPhoto(target);
 
       // Badge "Terlaris" di bagian Produk Unggulan
       if (isFeaturedGrid || card.closest("#featuredProductsGrid")) {
@@ -385,7 +361,7 @@ export function setupHomepage({ rerender }) {
       // Perbesar tombol WhatsApp di kartu: ikon WA + teks "WA" sejajar tinggi sama
       const waBtn = card.querySelector(".shop-button-wa-icon");
       if (waBtn) {
-        waBtn.innerHTML = '<i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>WA</span>';
+        waBtn.innerHTML = '<i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span>';
       }
 
       const title = card.querySelector(".catalog-card-title").textContent;
