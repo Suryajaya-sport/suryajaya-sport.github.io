@@ -1,13 +1,15 @@
 import { buildCatalogCardHtml, groupCatalogProducts, matchesCatalogCategory, safeHttpsUrl } from "./sjs-storefront.js?v=home-2";
 
 const FAVORITES_KEY = "sjs-home-favorites-v1";
-const categoryIcons = {
-  badminton: "🏸",
-  ball: "⚽",
-  music: "🎸",
-  sport: "🏋️",
-  chess: "♞",
-  all: "▦"
+
+// Menggunakan foto kategori asli yang sudah ada di repositori
+const categoryVisuals = {
+  badminton: { label: "Badminton", img: "/cat-badminton.webp" },
+  ball: { label: "Bola & Futsal", img: "/cat-futsal-bola.webp" },
+  music: { label: "Gitar & Musik", img: "/cat-musik.webp" },
+  chess: { label: "Catur", img: "/cat-catur.webp" },
+  sport: { label: "Olahraga Lain", img: "/cat-olahraga-lainnya.webp" },
+  all: { label: "Semua Produk", icon: "fa-solid fa-table-cells-large" }
 };
 
 // Bounds use fractions of the original catalog images. A replacement image gets the default framing.
@@ -85,64 +87,154 @@ export function setupHomepage({ rerender }) {
   document.getElementById("openMobileCart").addEventListener("click", () => {
     document.getElementById("openCatalogCart").click();
   });
+
+  // Pindahkan kolom pencarian ke header utama
   const search = document.getElementById("catalogSearchForm");
   document.getElementById("homeSearchSlot").append(search);
   document.getElementById("catalogSearch").placeholder = "Cari produk (raket, gitar, sepatu...)";
   search.insertAdjacentHTML("beforeend", '<button class="home-search-submit" type="submit" aria-label="Cari produk"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>');
 
+  // Trust Bar 4 Kolom di bawah Hero (selaras dengan desain mockup + info asli toko)
   const trust = root.querySelector('section[aria-label="Kenapa Belanja di Surya Jaya Sport"]');
   trust.classList.add("home-store-benefits");
   trust.innerHTML = `
-    <h2>Kenapa Belanja di Surya Jaya?</h2>
-    <ul class="home-benefit-list">
-      <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Info keaslian produk</li>
-      <li><i class="fa-solid fa-tag" aria-hidden="true"></i> Harga di katalog</li>
-      <li><i class="fa-solid fa-store" aria-hidden="true"></i> Toko lokal Berau</li>
-      <li><a href="https://wa.me/6282320033333?text=Halo%20Surya%20Jaya%20Sport%2C%20apakah%20COD%20tersedia%20untuk%20alamat%20saya%3F" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-truck" aria-hidden="true"></i> Tanya opsi COD</a></li>
-      <li><a href="https://wa.me/6282320033333" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> DP via WhatsApp</a></li>
-    </ul>
-    <p><a href="#lokasi-toko">Toko fisik di Tanjung Redeb.</a> Tanyakan pengiriman ke Sambaliung, Gunung Tabur, Teluk Bayur, Talisayan, dan sekitarnya.</p>`;
+    <div class="home-trust-grid">
+      <div class="home-trust-item">
+        <span class="home-trust-icon" aria-hidden="true"><i class="fa-solid fa-circle-check"></i></span>
+        <div>
+          <strong>Produk Original</strong>
+          <span>Stok nyata &amp; dicek langsung</span>
+        </div>
+      </div>
+      <div class="home-trust-item">
+        <span class="home-trust-icon" aria-hidden="true"><i class="fa-solid fa-feather-pointed"></i></span>
+        <div>
+          <strong>Gratis Pasang Senar</strong>
+          <span>Untuk semua senar badminton</span>
+        </div>
+      </div>
+      <div class="home-trust-item">
+        <span class="home-trust-icon" aria-hidden="true"><i class="fa-solid fa-clock"></i></span>
+        <div>
+          <strong>Buka Setiap Hari</strong>
+          <span>Senin–Minggu 08.00–21.00 WITA</span>
+        </div>
+      </div>
+      <a class="home-trust-item" href="#lokasi-toko">
+        <span class="home-trust-icon" aria-hidden="true"><i class="fa-solid fa-store"></i></span>
+        <div>
+          <strong>Toko Lokal Berau</strong>
+          <span>Ambil di toko, DP &amp; kirim via WA</span>
+        </div>
+      </a>
+    </div>`;
+
+  // Kategori Pilihan dengan foto kategori asli repositori
   const categories = document.getElementById("kategori-unggulan");
   const featured = document.getElementById("produk-unggulan");
   featured.hidden = true;
   featured.before(categories);
-  categories.querySelector(".catalog-heading span").outerHTML = '<a class="home-section-link" href="#publicProductCatalog">Lihat katalog</a>';
+  categories.querySelector(".catalog-heading span").outerHTML = '<a class="home-section-link" href="#publicProductCatalog">Lihat Semua <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>';
   const categoryRow = document.getElementById("quickCatGrid");
   const categoryButtons = new Map([...categoryRow.children].map(button => [button.dataset.quickCat, button]));
-  for (const [key, icon] of Object.entries(categoryIcons)) {
+  for (const [key, meta] of Object.entries(categoryVisuals)) {
     const button = categoryButtons.get(key);
-    button.querySelector(".quick-cat-emoji").textContent = icon;
+    if (!button) continue;
+    const visual = button.querySelector(".quick-cat-emoji");
+    if (meta.img) {
+      visual.innerHTML = `<img src="${meta.img}" alt="" width="300" height="300" loading="lazy" decoding="async">`;
+    } else if (meta.icon) {
+      visual.innerHTML = `<i class="${meta.icon}" aria-hidden="true"></i>`;
+    }
+    button.querySelector("strong").textContent = meta.label;
     categoryRow.append(button);
   }
-  categoryButtons.get("ball").querySelector("strong").textContent = "Bola & Futsal";
-  categoryButtons.get("music").querySelector("strong").textContent = "Gitar & Musik";
-  categoryButtons.get("sport").querySelector("strong").textContent = "Olahraga Lain";
+
+  // Produk Unggulan + Promo Diagonal + Dual Editorial Banner + Koleksi
   featured.querySelector(".catalog-heading").innerHTML =
-    '<h2 id="featuredProductsTitle">Produk Unggulan</h2><a class="home-section-link" href="#publicProductCatalog">Lihat katalog</a>';
-  featured.querySelector(":scope > .flex.justify-center").remove();
+    '<h2 id="featuredProductsTitle">Produk Unggulan</h2><a class="home-section-link" href="#publicProductCatalog">Lihat Semua <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>';
+  featured.querySelector(":scope > .flex.justify-center")?.remove();
   featured.insertAdjacentHTML("afterend", `
+    <section id="promo-toko" class="home-promo" aria-labelledby="homePromoTitle">
+      <div class="home-promo-left">
+        <span class="home-promo-eyebrow">Layanan Unggulan Toko</span>
+        <h2 id="homePromoTitle">Gratis Jasa Pasang Senar</h2>
+        <p>Untuk setiap pembelian senar badminton di Surya Jaya Sport Tanjung Redeb.</p>
+        <a class="shop-button home-promo-btn" href="https://wa.me/6282320033333?text=Halo%20Surya%20Jaya%20Sport%2C%20saya%20ingin%20tanya%20senar%20badminton%20dan%20jasa%20pasang." target="_blank" rel="noopener noreferrer">Tanya via WhatsApp <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+      <div class="home-promo-perks">
+        <div class="home-promo-perk">
+          <i class="fa-solid fa-truck-fast" aria-hidden="true"></i>
+          <strong>Ambil di Toko / Kirim</strong>
+          <span>Area Berau &amp; sekitarnya</span>
+        </div>
+        <div class="home-promo-perk">
+          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+          <strong>Bisa DP via WhatsApp</strong>
+          <span>Barang disiapkan dulu</span>
+        </div>
+        <div class="home-promo-perk">
+          <i class="fa-solid fa-tags" aria-hidden="true"></i>
+          <strong>Harga Transparan</strong>
+          <span>Sesuai katalog toko</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="koleksi-highlight" class="home-dual-banners" aria-label="Sorotan koleksi utama">
+      <article class="home-feature-banner is-guitar">
+        <img src="/sjs-berau-hero.jpg" alt="" width="1360" height="907" loading="lazy" decoding="async">
+        <div class="home-feature-banner-body">
+          <h3>Koleksi Gitar &amp; Musik</h3>
+          <p>Temukan gitar, senar &amp; aksesori impianmu — mulai dari pemula hingga profesional.</p>
+          <button type="button" class="shop-button shop-button-primary" data-open-collection="music">Lihat Koleksi <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+        </div>
+      </article>
+      <article class="home-feature-banner is-sport">
+        <img src="/assets/badminton-banner.webp" alt="" width="910" height="472" loading="lazy" decoding="async">
+        <div class="home-feature-banner-body">
+          <h3>Perlengkapan Olahraga</h3>
+          <p>Raket badminton, shuttlecock, bola futsal, catur &amp; kebutuhan gaya hidup aktif.</p>
+          <button type="button" class="shop-button shop-button-primary" data-open-collection="badminton">Lihat Koleksi <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+        </div>
+      </article>
+    </section>
+
     <section id="koleksi-badminton" class="home-collection" aria-labelledby="homeBadmintonTitle">
       <div class="catalog-heading"><h2 id="homeBadmintonTitle">Produk Badminton</h2>
-        <button type="button" class="home-section-link" data-open-collection="badminton">Lihat semua</button>
+        <button type="button" class="home-section-link" data-open-collection="badminton">Lihat Semua <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
       </div>
       <div id="homeBadmintonGrid" class="catalog-grid" hidden></div>
     </section>
     <section id="koleksi-gitar" class="home-collection" aria-labelledby="homeGuitarTitle">
       <div class="catalog-heading"><h2 id="homeGuitarTitle">Koleksi Gitar &amp; Musik</h2>
-        <button type="button" class="home-section-link" data-open-collection="music">Lihat semua</button>
+        <button type="button" class="home-section-link" data-open-collection="music">Lihat Semua <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
       </div>
       <div id="homeGuitarGrid" class="catalog-grid" hidden></div>
-    </section>
-    <section id="promo-toko" class="home-promo" aria-labelledby="homePromoTitle">
-      <i class="fa-solid fa-gift" aria-hidden="true"></i>
-      <div><h2 id="homePromoTitle">Gratis Jasa Pasang Senar</h2><p>Untuk pembelian senar badminton di Surya Jaya Sport.</p></div>
-      <a class="shop-button" href="https://wa.me/6282320033333" target="_blank" rel="noopener noreferrer">Tanya Toko</a>
     </section>
     <section id="homeFavorites" class="home-favorites" aria-labelledby="homeFavoritesTitle" hidden>
       <div class="catalog-heading"><h2 id="homeFavoritesTitle" tabindex="-1">Produk Favorit</h2><button type="button" id="closeHomepageFavorites" class="home-section-link">Tutup</button></div>
       <div id="homeFavoriteGrid" class="catalog-grid"></div>
     </section>`);
-  document.getElementById("lokasi-toko").before(document.getElementById("testimoni-pelanggan"));
+
+  // Posisikan Testimoni sebelum Lokasi Toko dan beri avatar inisial rapi pada kartu ulasan Google Maps
+  const testimonials = document.getElementById("testimoni-pelanggan");
+  document.getElementById("lokasi-toko").before(testimonials);
+  if (testimonials) {
+    for (const card of testimonials.querySelectorAll(".testimonial-card")) {
+      const authorEl = card.querySelector(":scope > strong");
+      if (!authorEl) continue;
+      const name = authorEl.textContent.trim();
+      const initials = name.split(/\s+/).slice(0, 2).map(w => w[0] || "").join("").toUpperCase() || "SJ";
+      const wrap = document.createElement("div");
+      wrap.className = "home-review-author";
+      wrap.innerHTML = `<span class="home-review-avatar" aria-hidden="true">${initials}</span><div><strong></strong><span>Ulasan Google Maps · Berau</span></div>`;
+      wrap.querySelector("strong").textContent = name;
+      authorEl.replaceWith(wrap);
+    }
+  }
+
+  // Interaksi Favorit & Koleksi
   const favorites = readFavorites();
   const favoritesSection = document.getElementById("homeFavorites");
   const favoritesButtons = [...document.querySelectorAll("[data-open-favorites]")];
@@ -155,7 +247,7 @@ export function setupHomepage({ rerender }) {
       favoritesSection.hidden = false;
       favoritesButtons.forEach(control => control.setAttribute("aria-expanded", "true"));
       rerender();
-      favoritesSection.scrollIntoView();
+      favoritesSection.scrollIntoView({ behavior: "smooth", block: "start" });
       document.getElementById("homeFavoritesTitle").focus({ preventScroll: true });
     });
   }
@@ -167,7 +259,8 @@ export function setupHomepage({ rerender }) {
   for (const button of root.querySelectorAll("[data-open-collection]")) {
     button.addEventListener("click", () => {
       document.getElementById("catalogSearch").value = "";
-      categoryButtons.get(button.dataset.openCollection).click();
+      const targetBtn = categoryButtons.get(button.dataset.openCollection);
+      if (targetBtn) targetBtn.click();
     });
   }
   root.addEventListener("click", event => {
@@ -195,11 +288,28 @@ export function setupHomepage({ rerender }) {
     music: document.getElementById("homeGuitarGrid")
   };
   const favoriteGrid = document.getElementById("homeFavoriteGrid");
+
   function prepareCards(scope) {
+    const isFeaturedGrid = scope === document.getElementById("featuredProductsGrid");
     for (const card of scope.querySelectorAll(".catalog-card")) {
       if (card.querySelector("[data-favorite-product]")) continue;
       const target = card.querySelector(".catalog-card-photo-wrap");
       frameProductPhoto(target);
+
+      // Tambahkan badge "Unggulan" pada kartu di bagian Produk Unggulan
+      if (isFeaturedGrid || card.closest("#featuredProductsGrid")) {
+        const pill = document.createElement("span");
+        pill.className = "home-featured-pill";
+        pill.textContent = "Unggulan";
+        target.prepend(pill);
+      }
+
+      // Perjelas label tombol keranjang pada kartu ringkas
+      const addBtn = card.querySelector("button[data-add-cart]:not([disabled])");
+      if (addBtn) {
+        addBtn.textContent = "+ Keranjang";
+      }
+
       const title = card.querySelector(".catalog-card-title").textContent;
       const button = document.createElement("button");
       button.type = "button";

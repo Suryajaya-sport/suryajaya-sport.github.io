@@ -63,7 +63,7 @@
     "hasMap": "https://www.google.com/maps/search/?api=1&query=Surya+Jaya+Sport&query_place_id=ChIJPwiXPaT1DTIR4E2dU8PQWpI"
   }
   </script>
-  <link rel="preload" as="image" href="hero-surya-jaya-sport.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="/sjs-berau-hero.jpg" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
@@ -684,7 +684,7 @@
     .testimonial-card .text-slate-200 { color: var(--storefront-muted); }
     noscript section { color: var(--sj-text-light); }
   </style>
-  <link rel="stylesheet" href="/sjs-homepage.css?v=2">
+  <link rel="stylesheet" href="/sjs-homepage.css?v=3">
 </head>
 <body id="beranda" class="antialiased min-h-screen flex flex-col">
 
@@ -717,13 +717,18 @@
 
   <main id="top" class="shop-main flex-grow">
     <section class="home-hero" aria-labelledby="catalogPageTitle">
+      <img class="home-hero-bg" src="/sjs-berau-hero.jpg" width="1360" height="907" alt="Pemandangan senja Berau dengan gitar akustik, raket badminton, bola sepak, shuttlecock, dan sepatu futsal" fetchpriority="high">
+      <div class="home-hero-scrim" aria-hidden="true"></div>
       <div class="home-hero-inner">
         <div class="home-hero-copy">
-          <a class="home-hero-location" href="#lokasi-toko"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Tanjung Redeb, Berau</a>
-          <h1 id="catalogPageTitle">Olahraga <span>&amp; Gitar</span></h1>
-          <a class="shop-button shop-button-primary" href="#kategori-unggulan">Belanja Sekarang</a>
+          <h1 id="catalogPageTitle">Perlengkapan<br>Olahraga &amp; <span>Gitar Terlengkap</span></h1>
+          <p class="home-hero-sub">Produk Original <span aria-hidden="true">&bull;</span> Harga Terbaik <span aria-hidden="true">&bull;</span> Pelayanan Ramah<br>Untuk Masyarakat Berau dan Sekitarnya</p>
+          <div class="home-hero-actions">
+            <a class="shop-button shop-button-primary" href="#publicProductCatalog">Belanja Sekarang <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <a class="shop-button home-hero-outline" href="#promo-toko">Lihat Layanan</a>
+          </div>
+          <a class="home-hero-location" href="#lokasi-toko"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Jl. Ahmad Yani 37, Tanjung Redeb, Berau &middot; Kalimantan Timur</a>
         </div>
-        <img class="home-hero-collage" src="/sjs-hero-collage.jpg" width="900" height="600" alt="Ilustrasi raket badminton, gitar akustik, bola, shuttlecock, dan sepatu futsal" fetchpriority="high">
       </div>
     </section>
     <noscript>
@@ -738,35 +743,48 @@
     <div id="customerViewRoot" class="flex flex-col gap-7"></div>
   </main>
 
-  <footer id="tentang-kami" class="border-t border-slate-200 bg-white py-8 px-4 text-xs text-slate-500">
-    <div style="max-width:82rem;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.5rem;text-align:left">
-      <div class="space-y-1.5">
-        <a class="home-footer-brand" href="#beranda"><img src="/sjs-home-mark.png" alt="" width="38" height="38"><strong>Surya Jaya <span>Sport</span></strong></a>
-        <p class="leading-relaxed">Perlengkapan olahraga &amp; alat musik Berau. Jl. Ahmad Yani 37, Tanjung Redeb, Kalimantan Timur.</p>
+  <footer id="tentang-kami" class="home-footer border-t border-slate-200 py-8 px-4 text-xs">
+    <div class="home-footer-grid">
+      <div class="space-y-2">
+        <a class="home-footer-brand" href="#beranda">
+          <img src="/sjs-home-mark.png" alt="" width="40" height="40">
+          <div>
+            <strong>Surya Jaya <span>Sport</span></strong>
+            <small>Olahraga &amp; Gitar untuk Berau</small>
+          </div>
+        </a>
+        <p class="home-footer-desc">Perlengkapan olahraga &amp; alat musik terpercaya sejak 1984. Jl. Ahmad Yani 37, Tanjung Redeb, Berau, Kalimantan Timur.</p>
       </div>
-      <div class="space-y-1.5">
-        <p class="text-xs font-extrabold text-slate-700 uppercase">Menu</p>
-        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.4rem">
-          <li><a href="#publicProductCatalog" class="font-bold underline">Katalog</a></li>
-          <li><a href="#cara-pesan" class="font-bold underline">Cara Pesan</a></li>
-          <li><a href="#lokasi-toko" class="font-bold underline">Lokasi Toko</a></li>
+      <div class="space-y-2">
+        <p class="home-footer-heading">Menu</p>
+        <ul class="home-footer-links">
+          <li><a href="#publicProductCatalog">Katalog Produk</a></li>
+          <li><a href="#promo-toko">Promo &amp; Layanan</a></li>
+          <li><a href="#cara-pesan">Cara Pesan</a></li>
+          <li><a href="#lokasi-toko">Lokasi Toko</a></li>
+          <li><a href="kebijakan-privasi.html">Kebijakan Privasi</a></li>
         </ul>
       </div>
-      <div class="space-y-1.5">
-        <p class="text-xs font-extrabold text-slate-700 uppercase">Kontak</p>
-        <p><a href="https://wa.me/6282320033333" target="_blank" rel="noopener noreferrer" class="font-extrabold underline">0823-200-33333 (WhatsApp)</a></p>
-        <p><a href="https://www.instagram.com/suryajaya.sport/" target="_blank" rel="noopener noreferrer" class="font-bold underline"><i class="fa-brands fa-instagram" aria-hidden="true"></i> @suryajaya.sport</a></p>
-        <p>Pembayaran di toko: Tunai, QRIS, Kartu, Transfer</p>
+      <div class="space-y-2">
+        <p class="home-footer-heading">Kontak &amp; Pembayaran</p>
+        <p><a href="https://wa.me/6282320033333" target="_blank" rel="noopener noreferrer" class="home-footer-contact-link"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> 0823-200-33333</a></p>
+        <p><a href="https://www.instagram.com/suryajaya.sport/" target="_blank" rel="noopener noreferrer" class="home-footer-contact-link"><i class="fa-brands fa-instagram" aria-hidden="true"></i> @suryajaya.sport</a></p>
+        <p class="home-footer-note">Pembayaran di toko: Tunai, QRIS, Debit/Kredit, Transfer</p>
       </div>
-      <div class="space-y-1.5">
-        <p class="text-xs font-extrabold text-slate-700 uppercase">Jam Operasional</p>
-        <p class="font-bold text-slate-700">08.00 – 21.00 WITA</p>
-        <p>Buka setiap hari (Senin – Minggu)</p>
+      <div class="space-y-2">
+        <p class="home-footer-heading">Jam Operasional</p>
+        <p class="home-footer-hours">08.00 – 21.00 WITA</p>
+        <p class="home-footer-note">Buka setiap hari (Senin – Minggu)</p>
+        <div class="home-footer-socials">
+          <a href="https://www.instagram.com/suryajaya.sport/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Surya Jaya Sport"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+          <a href="https://wa.me/6282320033333" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Surya Jaya Sport"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Surya+Jaya+Sport+Jl.+Ahmad+Yani+37+Tanjung+Redeb+Berau" target="_blank" rel="noopener noreferrer" aria-label="Google Maps Surya Jaya Sport"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></a>
+        </div>
       </div>
     </div>
-    <div style="max-width:82rem;margin:1.5rem auto 0;padding-top:1rem;border-top:1px solid var(--sj-dark-border);text-align:center" class="space-y-1.5">
-      <p>&copy; 2026 Surya Jaya Sport · Sport for a Better Life</p>
-      <p><a href="kebijakan-privasi.html" class="font-bold underline">Kebijakan Privasi</a></p>
+    <div class="home-footer-bottom">
+      <p>&copy; 2026 Surya Jaya Sport &middot; Tanjung Redeb, Berau &ndash; Kalimantan Timur</p>
+      <p class="home-footer-tagline">Berau Lebih Aktif, Lebih Harmonis &mdash; Bersama Surya Jaya Sport</p>
     </div>
   </footer>
 
@@ -819,7 +837,7 @@
       getProductVariants,
       normalizeCatalogProduct
     } from "./sjs-storefront.js?v=home-2";
-    import { setupHomepage } from "./sjs-homepage.js?v=2";
+    import { setupHomepage } from "./sjs-homepage.js?v=3";
 
     const EMBEDDED_FIREBASE_CONFIG = {
       apiKey: "AIzaSyBFtI_lwLU7cDcioDE1GpgC0AjKPZ1mHag",
