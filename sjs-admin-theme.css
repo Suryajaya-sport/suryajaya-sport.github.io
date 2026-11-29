@@ -68,7 +68,7 @@
       --admin-chart-navy: #1e3a5f;
       --admin-chart-ink: #0f172a;
       --admin-chart-blue: #496c91;
-      --admin-chart-blue-light: #7399bd;
+      --admin-chart-blue-light: #5f82a8;
       --admin-chart-teal: #0e7490;
       --admin-chart-orange: #c2410c;
       --admin-chart-purple: #6b46a1;
@@ -94,6 +94,7 @@
       border-color: #425168 !important;
     }
     body.sjs-admin .shop-header .shop-owner-button { color: #86efac !important; }
+    body.sjs-admin .shop-header #shopHeaderTrigger { color: #fdba74 !important; }
     body.sjs-admin .shop-header #btnToggleTabletMode[aria-pressed="true"] {
       background-color: var(--admin-accent) !important;
       background-image: none !important;
@@ -236,7 +237,7 @@
       background-color: var(--admin-subtle) !important;
       background-image: none !important;
       border-color: var(--admin-line) !important;
-      color: var(--admin-muted) !important;
+      color: var(--admin-ink) !important;
     }
     body.sjs-admin .shop-main :is(.shop-button-primary, #btnSaveAndPrintTx) i { color: inherit !important; }
     body.sjs-admin .shop-main :where(
@@ -340,6 +341,104 @@
     body.sjs-admin .shop-main .inv-more-menu button { color: var(--admin-ink) !important; }
     body.sjs-admin .shop-main .inv-more-menu button:hover { background-color: var(--admin-subtle) !important; background-image: none !important; }
     body.sjs-admin .shop-main .inv-more-menu button.is-danger { color: var(--admin-bad) !important; }
+    body.sjs-admin .shop-main .inv-more-menu [data-share-wa] i { color: var(--admin-good) !important; }
+    body.sjs-admin .shop-main .inv-more-menu [data-qr-item] i { color: var(--admin-accent-ink) !important; }
+    body.sjs-admin .shop-main .inv-more-menu [data-restore-item] i { color: var(--admin-info) !important; }
+
+    body.sjs-admin .shop-main .sjs-chart-badge-icon {
+      background-color: var(--admin-navy) !important;
+      background-image: none !important;
+      color: var(--admin-white) !important;
+      border-color: var(--admin-navy) !important;
+    }
+    body.sjs-admin .shop-main .sjs-chart-badge-icon.is-blue {
+      background-color: var(--admin-info-soft) !important;
+      color: var(--admin-info) !important;
+      border-color: #bfdbfe !important;
+    }
+    body.sjs-admin .shop-main .sjs-chart-badge-icon.is-yellow {
+      background-color: var(--admin-accent-soft) !important;
+      color: var(--admin-accent-ink) !important;
+      border-color: var(--admin-accent-ring) !important;
+    }
+    body.sjs-admin .shop-main .sjs-chart-badge-icon i { color: inherit !important; }
+    body.sjs-admin .shop-main #badgeDeadStockCount {
+      background-color: var(--admin-bad-soft) !important;
+      color: var(--admin-bad) !important;
+      border-color: #fda4af !important;
+    }
+
+    body.sjs-admin .shop-main .inv-sort-btn {
+      color: var(--admin-ink) !important;
+    }
+    body.sjs-admin .shop-main .inv-sort-btn:is(:hover, .is-active) {
+      background-color: var(--admin-accent-soft) !important;
+      color: var(--admin-accent-ink) !important;
+    }
+    body.sjs-admin .shop-main .inv-sort-btn i { color: inherit !important; }
+
+    body.sjs-admin :is(.shop-button-emerald, #btnPrioPromoSlow):not(#btnSaveAndPrintTx, #viewCatalog *, :disabled, .is-disabled) {
+      background-color: var(--admin-good) !important;
+      background-image: none !important;
+      color: var(--admin-white) !important;
+      border-color: var(--admin-good) !important;
+    }
+    body.sjs-admin :is(.shop-button-emerald, #btnPrioPromoSlow):not(#btnSaveAndPrintTx, #viewCatalog *, :disabled, .is-disabled):hover {
+      background-color: #14532d !important;
+      border-color: #14532d !important;
+    }
+    body.sjs-admin :is(.shop-button-emerald, #btnPrioPromoSlow):not(#btnSaveAndPrintTx, #viewCatalog *, :disabled, .is-disabled) i {
+      color: inherit !important;
+    }
+    body.sjs-admin :is(.shop-button-primary, .shop-button-secondary, .shop-button-emerald):is(:disabled, .is-disabled):not(#viewCatalog *) {
+      background-color: var(--admin-subtle) !important;
+      background-image: none !important;
+      color: #020617 !important;
+      border-color: var(--admin-control-line) !important;
+    }
+    body.sjs-admin #btnCloseRecapModal {
+      background-color: var(--admin-navy) !important;
+      color: var(--admin-white) !important;
+    }
+    body.sjs-admin #btnCloseRecapModal:hover { background-color: #23314a !important; }
+    body.sjs-admin #btnCloseRecapModal i { color: inherit !important; }
+    body.sjs-admin .shop-main .tx-expand-btn {
+      background-color: var(--admin-info-soft) !important;
+      border-color: #93c5fd !important;
+      color: var(--admin-info) !important;
+    }
+    body.sjs-admin .shop-main .tx-expand-btn:hover { background-color: #dbeafe !important; }
+    body.sjs-admin .shop-main .tx-expand-btn i { color: inherit !important; }
+    body.sjs-admin .shop-main [data-drop-hold] { color: var(--admin-bad) !important; }
+    body.sjs-admin #quickPickStockList [data-pick-id] { color: var(--admin-ink) !important; background-color: var(--admin-white) !important; }
+    body.sjs-admin #quickPickStockList [data-pick-id]:hover { background-color: var(--admin-info-soft) !important; }
+    body.sjs-admin #quickPickStockList [data-pick-id] :is(.text-slate-400, .text-slate-500, .text-slate-600) { color: var(--admin-muted) !important; }
+    body.sjs-admin #sjsAiActionPanel [data-close-panel] { color: #cbd5e1 !important; }
+    body.sjs-admin #sjsAiActionPanel [data-close-panel]:hover { color: var(--admin-white) !important; }
+
+    body.sjs-admin #sjsAssistantShortcuts [data-assistant-command] {
+      background-color: var(--admin-info-soft) !important;
+      color: var(--admin-info) !important;
+    }
+    body.sjs-admin #sjsAssistantShortcuts [data-assistant-command]:hover {
+      background-color: #dbeafe !important;
+    }
+    body.sjs-admin #sjsAssistantShortcuts [data-assistant-panel="cek-stok"] {
+      background-color: var(--admin-good-soft) !important;
+      color: var(--admin-good) !important;
+    }
+    body.sjs-admin #sjsAssistantShortcuts [data-assistant-panel="catat-jual"] {
+      background-color: var(--admin-accent-soft) !important;
+      color: var(--admin-accent-ink) !important;
+    }
+    body.sjs-admin #sjsAssistantShortcuts [data-assistant-panel="catat-pengeluaran"] {
+      background-color: var(--admin-bad-soft) !important;
+      color: var(--admin-bad) !important;
+    }
+    body.sjs-admin #sjsAssistantShortcuts [data-assistant-panel="cek-stok"]:hover { background-color: #dcfce7 !important; }
+    body.sjs-admin #sjsAssistantShortcuts [data-assistant-panel="catat-jual"]:hover { background-color: #ffedd5 !important; }
+    body.sjs-admin #sjsAssistantShortcuts [data-assistant-panel="catat-pengeluaran"]:hover { background-color: #ffe4e6 !important; }
+    body.sjs-admin #sjsAssistantShortcuts [data-assistant-panel] i { color: inherit !important; }
 
     body.sjs-admin .shop-main .sjs-book-waterfall .is-revenue {
       --step-color: var(--admin-chart-navy) !important;
