@@ -153,7 +153,7 @@ function productWhatsAppMessage(item, { soldOut, inquiry, includeVariant = false
   return `Halo Surya Jaya Sport, apakah ${product} tersedia?\nPilihan saya (ambil di toko / kirim): ...\nJika dikirim, kecamatan, kota/kabupaten, dan kode pos: ...\nMohon konfirmasi total dan ongkir jika dikirim.`;
 }
 
-export function buildCatalogCardHtml({ primary: item, variants, totalStock, minPrice, maxPrice }, index, { studio = false } = {}) {
+export function buildCatalogCardHtml({ primary: item, variants, totalStock, minPrice, maxPrice }, index, { studio = false, compact = false } = {}) {
   const hasVariants = variants.length > 1;
   const outOfStock = totalStock <= 0;
   const inquiry = isCatalogAssortment(item, variants);
@@ -163,12 +163,17 @@ export function buildCatalogCardHtml({ primary: item, variants, totalStock, minP
   const showSenarNote = isSenarBadminton(item);
   const primaryActionBtn = hasVariants || inquiry
     ? `<button type="button" data-view-product="${escHtml(item.id)}" ${outOfStock ? "disabled" : ""} class="shop-button shop-button-gold-cart"><i class="fa-solid ${outOfStock ? "fa-ban" : "fa-layer-group"}" aria-hidden="true"></i> ${outOfStock ? "Habis" : inquiry ? "Tanya Pilihan" : "Pilih Varian"}</button>`
-    : `<button type="button" data-add-cart="${escHtml(item.id)}" ${outOfStock ? "disabled" : ""} class="shop-button shop-button-gold-cart"><i class="fa-solid ${outOfStock ? "fa-ban" : "fa-cart-shopping"}" aria-hidden="true"></i> ${outOfStock ? "Habis" : "Keranjang"}</button>`;
+    : `<button type="button" data-add-cart="${escHtml(item.id)}" ${outOfStock ? "disabled" : ""} class="shop-button shop-button-gold-cart"><i class="fa-solid ${outOfStock ? "fa-ban" : "fa-cart-shopping"}" aria-hidden="true"></i> ${outOfStock ? "Habis" : compact ? "Beli" : "Keranjang"}</button>`;
   const badgeLabel = outOfStock ? "Habis" : totalStock === 1 ? "Stok terbatas · 1" : limited ? `Stok ${totalStock}` : hasVariants ? `${variants.length} Varian` : "Tersedia";
   const badgeStyle = outOfStock ? "is-out" : limited ? "is-limited" : "";
   const skuLabel = item.code ? `SKU: ${escHtml(item.code)}` : `Stok: ${totalStock}`;
   const details = [item.catalogSpec, item.shortDescription, item.description].map(value => String(value || "").trim()).find(Boolean);
   const summary = details?.split(/\r?\n/)[0].trim();
+  const compactStock = outOfStock ? "Stok habis" : inquiry ? "Cek stok varian" : `Stok ${totalStock}`;
+  const actions = `<div class="catalog-card-actions">
+    ${primaryActionBtn}
+    <a href="${CATALOG_WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener noreferrer" aria-label="Tanya ${escHtml(item.name)} via WhatsApp" title="Tanya via WhatsApp" class="shop-button shop-button-wa-icon"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+  </div>`;
   return `
   <article class="catalog-card ${studio ? "catalog-card-studio" : outOfStock ? "opacity-85" : ""}">
     ${studio ? `<div class="catalog-studio-head">
@@ -178,7 +183,12 @@ export function buildCatalogCardHtml({ primary: item, variants, totalStock, minP
     <div class="catalog-card-photo-wrap" data-view-product="${escHtml(item.id)}" role="button" tabindex="0" aria-label="Lihat detail ${escHtml(item.name)}">
       ${productImageMarkup(item, "catalog-card-photo", 360, index < 2)}
     </div>
-    <div class="catalog-card-body">
+    ${compact ? `<div class="catalog-card-body">
+      <h3 class="catalog-card-title" data-view-product="${escHtml(item.id)}">${escHtml(item.name)}</h3>
+      <p class="catalog-card-price">${priceLabel}</p>
+      <p class="catalog-compact-stock">${compactStock}</p>
+      ${actions}
+    </div>` : `<div class="catalog-card-body">
       <div class="catalog-card-meta flex items-center justify-between gap-2">
         ${studio ? "" : `<span class="catalog-card-sku">${skuLabel}</span>`}
         <span class="catalog-card-badge ${badgeStyle}">${badgeLabel}</span>
@@ -190,11 +200,8 @@ export function buildCatalogCardHtml({ primary: item, variants, totalStock, minP
         <p class="catalog-card-price">${studio && showSenarNote && !inquiry ? '<span class="catalog-studio-price-label">Termasuk pasang</span>' : ""}${priceLabel}</p>
         <button type="button" class="catalog-detail-link" data-view-product="${escHtml(item.id)}" aria-haspopup="dialog" aria-label="Lihat detail ${escHtml(item.name)}">Lihat detail <span aria-hidden="true">→</span></button>
       </div>
-      <div class="catalog-card-actions">
-        ${primaryActionBtn}
-        <a href="${CATALOG_WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener noreferrer" aria-label="Tanya ${escHtml(item.name)} via WhatsApp" title="Tanya via WhatsApp" class="shop-button shop-button-wa-icon"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
-      </div>
-    </div>
+      ${actions}
+    </div>`}
   </article>`;
 }
 
@@ -511,7 +518,7 @@ export function renderCustomerViewTemplate(container, { isAdminPreview = false, 
   `;
 }
 
-export function renderCustomerCatalogState({ publicCatalog, catalogLoadState, onRetry, onRendered, studioCards = false, featuredLimit = 5 }) {
+export function renderCustomerCatalogState({ publicCatalog, catalogLoadState, onRetry, onRendered, studioCards = false, compactCards = false, featuredLimit = 5, featuredPriority = () => 0 }) {
   const grid = document.getElementById("productCatalogGrid");
   const search = document.getElementById("catalogSearch");
   if (!grid || !search) return;
@@ -539,11 +546,11 @@ export function renderCustomerCatalogState({ publicCatalog, catalogLoadState, on
     const withPhoto = allAvailable.filter(g => Boolean(catalogPhotoUrl(g.primary)));
     const sortedAvailable = (withPhoto.length ? withPhoto : allAvailable)
       .slice()
-      .sort((a, b) => (Boolean(b.primary.featured) - Boolean(a.primary.featured)) || b.totalStock - a.totalStock);
+      .sort((a, b) => (Boolean(b.primary.featured) - Boolean(a.primary.featured)) || featuredPriority(b.primary) - featuredPriority(a.primary) || b.totalStock - a.totalStock);
     const featuredList = sortedAvailable.slice(0, featuredLimit);
     if (featuredList.length && !q && category === "all") {
       featuredSecEl.hidden = false;
-      featuredGridEl.innerHTML = featuredList.map((g, i) => buildCatalogCardHtml(g, i, { studio: studioCards })).join("");
+      featuredGridEl.innerHTML = featuredList.map((g, i) => buildCatalogCardHtml(g, i, { studio: studioCards, compact: compactCards })).join("");
       for (const g of featuredList) featuredPrimaryIds.add(g.primary.id);
     } else {
       featuredSecEl.hidden = true;
@@ -575,7 +582,7 @@ export function renderCustomerCatalogState({ publicCatalog, catalogLoadState, on
     grid.innerHTML = `<p class="catalog-empty" role="status">Produk tidak ditemukan. Coba kata kunci lain, pilih kategori "Semua", atau centang "Tampilkan produk habis".</p>`;
     return;
   }
-  grid.innerHTML = grouped.map((g, index) => buildCatalogCardHtml(g, index, { studio: studioCards })).join("");
+  grid.innerHTML = grouped.map((g, index) => buildCatalogCardHtml(g, index, { studio: studioCards, compact: compactCards })).join("");
 }
 
 export function openCustomerProductModal({ publicCatalog, id, onAddCart }) {

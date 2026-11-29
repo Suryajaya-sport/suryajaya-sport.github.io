@@ -466,34 +466,6 @@
       background: var(--storefront-gold-hover);
     }
 
-    /* Pill Kategori (Semua, Badminton, Futsal & Bola, Catur, Musik) */
-    .quick-cat-grid {
-      display: flex !important;
-      flex-wrap: wrap !important;
-      justify-content: center !important;
-      gap: 0.6rem !important;
-    }
-    .quick-cat-btn {
-      background: var(--storefront-panel) !important;
-      border: 1px solid var(--sj-dark-border) !important;
-      border-radius: 9999px !important;
-      min-height: 40px !important;
-      max-height: 44px !important;
-      padding: 0.45rem 1.15rem !important;
-      color: var(--sj-text-light) !important;
-    }
-    .quick-cat-btn:hover,
-    .quick-cat-btn.is-active {
-      border-color: #93C5FD !important;
-      color: var(--sj-text-light) !important;
-    }
-    .quick-cat-btn.is-active {
-      background: color-mix(in srgb, var(--storefront-gold) 12%, var(--storefront-panel)) !important;
-      border-color: var(--storefront-gold) !important;
-      color: var(--storefront-gold) !important;
-    }
-    .quick-cat-emoji { font-size: 1rem !important; }
-
     .catalog-card:hover {
       transform: translateY(-4px);
       border-color: #64748B;
@@ -712,8 +684,7 @@
     .testimonial-card .text-slate-200 { color: var(--storefront-muted); }
     noscript section { color: var(--sj-text-light); }
   </style>
-  <link rel="stylesheet" href="/sjs-homepage.css?v=1">
-  <link rel="preload" href="/sjs-berau-hero.jpg" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="/sjs-homepage.css?v=2">
 </head>
 <body id="beranda" class="antialiased min-h-screen flex flex-col">
 
@@ -747,13 +718,12 @@
   <main id="top" class="shop-main flex-grow">
     <section class="home-hero" aria-labelledby="catalogPageTitle">
       <div class="home-hero-inner">
-        <h1 id="catalogPageTitle">Perlengkapan<br>Olahraga &amp; <span>Gitar</span><br><span>untuk Berau</span></h1>
-        <p>Raket, bola, perlengkapan olahraga, dan kebutuhan gitar.</p>
-        <div class="home-hero-actions">
+        <div class="home-hero-copy">
+          <a class="home-hero-location" href="#lokasi-toko"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Tanjung Redeb, Berau</a>
+          <h1 id="catalogPageTitle">Olahraga <span>&amp; Gitar</span></h1>
           <a class="shop-button shop-button-primary" href="#kategori-unggulan">Belanja Sekarang</a>
-          <a class="shop-button shop-button-outline" href="#promo-toko">Lihat Layanan</a>
         </div>
-        <a class="home-hero-location" href="#lokasi-toko"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Tanjung Redeb, Berau, Kalimantan Timur</a>
+        <img class="home-hero-collage" src="/sjs-hero-collage.jpg" width="900" height="600" alt="Ilustrasi raket badminton, gitar akustik, bola, shuttlecock, dan sepatu futsal" fetchpriority="high">
       </div>
     </section>
     <noscript>
@@ -848,8 +818,8 @@
       isCatalogAssortment,
       getProductVariants,
       normalizeCatalogProduct
-    } from "./sjs-storefront.js?v=home-1";
-    import { setupHomepage } from "./sjs-homepage.js?v=1";
+    } from "./sjs-storefront.js?v=home-2";
+    import { setupHomepage } from "./sjs-homepage.js?v=2";
 
     const EMBEDDED_FIREBASE_CONFIG = {
       apiKey: "AIzaSyBFtI_lwLU7cDcioDE1GpgC0AjKPZ1mHag",
@@ -1082,8 +1052,9 @@
 
     function renderProductCatalog() {
       renderCustomerCatalogState({
-        studioCards: true,
+        compactCards: true,
         featuredLimit: 4,
+        featuredPriority: homepage.featuredPriority,
         publicCatalog,
         catalogLoadState,
         onRetry: () => loadPublicCatalog(true),
@@ -1141,6 +1112,7 @@
     }
     bindCatalogGridInteractions(document.getElementById("productCatalogGrid"));
     bindCatalogGridInteractions(document.getElementById("featuredProductsGrid"));
+    bindCatalogGridInteractions(document.getElementById("homeBadmintonGrid"));
     bindCatalogGridInteractions(document.getElementById("homeGuitarGrid"));
     bindCatalogGridInteractions(document.getElementById("homeFavoriteGrid"));
 
