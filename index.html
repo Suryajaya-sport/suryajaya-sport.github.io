@@ -684,7 +684,7 @@
     .testimonial-card .text-slate-200 { color: var(--storefront-muted); }
     noscript section { color: var(--sj-text-light); }
   </style>
-  <link rel="stylesheet" href="/sjs-homepage.css?v=3">
+  <link rel="stylesheet" href="/sjs-homepage.css?v=4">
 </head>
 <body id="beranda" class="antialiased min-h-screen flex flex-col">
 
@@ -721,13 +721,13 @@
       <div class="home-hero-scrim" aria-hidden="true"></div>
       <div class="home-hero-inner">
         <div class="home-hero-copy">
-          <h1 id="catalogPageTitle">Perlengkapan<br>Olahraga &amp; <span>Gitar Terlengkap</span></h1>
-          <p class="home-hero-sub">Produk Original <span aria-hidden="true">&bull;</span> Harga Terbaik <span aria-hidden="true">&bull;</span> Pelayanan Ramah<br>Untuk Masyarakat Berau dan Sekitarnya</p>
+          <h1 id="catalogPageTitle">Perlengkapan Olahraga &amp; <span>Gitar Terlengkap</span></h1>
+          <p class="home-hero-sub">Produk Original <span aria-hidden="true">&bull;</span> Harga Terbaik <span aria-hidden="true">&bull;</span> Pelayanan Ramah<span class="home-hero-sub-extra"><br>Untuk Masyarakat Berau dan Sekitarnya</span></p>
           <div class="home-hero-actions">
             <a class="shop-button shop-button-primary" href="#publicProductCatalog">Belanja Sekarang <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-            <a class="shop-button home-hero-outline" href="#promo-toko">Lihat Layanan</a>
+            <a class="shop-button home-hero-outline" href="#promo-toko">Gratis Pasang Senar</a>
           </div>
-          <a class="home-hero-location" href="#lokasi-toko"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Jl. Ahmad Yani 37, Tanjung Redeb, Berau &middot; Kalimantan Timur</a>
+          <a class="home-hero-location" href="#lokasi-toko"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Jl. Ahmad Yani 37, Tanjung Redeb, Berau</a>
         </div>
       </div>
     </section>
@@ -789,11 +789,11 @@
   </footer>
 
   <nav class="home-bottom-nav" aria-label="Navigasi cepat">
-    <a href="#beranda"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Beranda</span></a>
-    <a href="#kategori-unggulan"><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i><span>Kategori</span></a>
-    <button data-open-favorites type="button"><i class="fa-regular fa-heart" aria-hidden="true"></i><span>Favorit</span></button>
-    <button id="openMobileCart" type="button" aria-label="Buka keranjang"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i><span>Keranjang</span><span id="mobileCartCount" class="home-cart-count" aria-hidden="true" hidden>0</span></button>
-    <a href="#lokasi-toko"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Lokasi</span></a>
+    <a href="#beranda" class="is-active" data-bnav="beranda"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Beranda</span></a>
+    <a href="#kategori-unggulan" data-bnav="kategori"><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i><span>Kategori</span></a>
+    <button data-open-favorites data-bnav="favorit" type="button" aria-label="Buka produk favorit"><i class="fa-regular fa-heart" aria-hidden="true"></i><span>Favorit</span><span id="mobileFavCount" class="home-cart-count home-fav-count" aria-hidden="true" hidden>0</span></button>
+    <button id="openMobileCart" data-bnav="keranjang" type="button" aria-label="Buka keranjang"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i><span>Keranjang</span><span id="mobileCartCount" class="home-cart-count" aria-hidden="true" hidden>0</span></button>
+    <a href="#lokasi-toko" data-bnav="toko"><i class="fa-solid fa-store" aria-hidden="true"></i><span>Toko</span></a>
   </nav>
 
   <dialog id="catalogProductModal" aria-labelledby="catalogDetailTitle" class="m-auto max-h-[88dvh] w-11/12 max-w-lg rounded-3xl border p-5 shadow-2xl">
@@ -820,7 +820,7 @@
     </div>
   </dialog>
 
-  <a id="floatingCatalogWhatsApp" class="shop-button shop-button-wa" href="https://wa.me/6282320033333" target="_blank" rel="noopener noreferrer" aria-label="Chat toko lewat WhatsApp" title="Chat WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+  <a id="floatingCatalogWhatsApp" class="shop-button shop-button-wa" href="https://wa.me/6282320033333?text=Halo%20Surya%20Jaya%20Sport%2C%20saya%20ingin%20tanya%20stok%2C%20pilihan%20produk%2C%20atau%20pengiriman." target="_blank" rel="noopener noreferrer" aria-label="Chat toko lewat WhatsApp" title="Chat WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span class="floating-wa-label">Chat WhatsApp</span></a>
 
   <div id="toastMsg" role="status" aria-live="polite" class="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full bg-slate-900 px-4 py-2 text-xs font-bold text-white opacity-0 shadow-lg transition-opacity"></div>
 
@@ -837,7 +837,7 @@
       getProductVariants,
       normalizeCatalogProduct
     } from "./sjs-storefront.js?v=home-2";
-    import { setupHomepage } from "./sjs-homepage.js?v=3";
+    import { setupHomepage } from "./sjs-homepage.js?v=4";
 
     const EMBEDDED_FIREBASE_CONFIG = {
       apiKey: "AIzaSyBFtI_lwLU7cDcioDE1GpgC0AjKPZ1mHag",
@@ -1049,24 +1049,7 @@
     }
 
 
-    const floatingWhatsApp = document.getElementById("floatingCatalogWhatsApp");
-    let floatingCheckPending = false;
-    function updateFloatingWhatsApp() {
-      if (floatingCheckPending || !floatingWhatsApp.getClientRects().length) return;
-      floatingCheckPending = true;
-      requestAnimationFrame(() => {
-        const float = floatingWhatsApp.getBoundingClientRect();
-        const overlapsAction = Array.from(document.querySelectorAll(".catalog-card-actions .shop-button")).some(action => {
-          const bounds = action.getBoundingClientRect();
-          return bounds.right > float.left && bounds.left < float.right &&
-            bounds.bottom > float.top && bounds.top < float.bottom;
-        });
-        floatingWhatsApp.classList.toggle("is-obstructing", overlapsAction);
-        floatingCheckPending = false;
-      });
-    }
-    window.addEventListener("scroll", updateFloatingWhatsApp, { passive: true });
-    window.addEventListener("resize", updateFloatingWhatsApp);
+    function updateFloatingWhatsApp() {}
 
     function renderProductCatalog() {
       renderCustomerCatalogState({
