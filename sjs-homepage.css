@@ -720,6 +720,15 @@ body :focus-visible { outline: 2px solid #2563EB; outline-offset: 3px; }
   margin: 0;
 }
 #customerViewRoot .catalog-card-title::before { display: none; }
+#customerViewRoot .sjs-card-code {
+  order: 1;
+  min-block-size: 1rem;
+  margin: 0;
+  color: #6B7280;
+  font-size: .75rem;
+  line-height: 1rem;
+  overflow-wrap: anywhere;
+}
 #customerViewRoot .catalog-card-description { color: var(--home-muted); font-size: .72rem; }
 
 /* Harga besar & tegas + garis pemisah ke stok */
