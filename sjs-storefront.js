@@ -135,9 +135,9 @@ export function productImageMarkup(item, extraClass = "", width = 360, eager = f
   const altText = escHtml(item?.name ? `${item.name} - Surya Jaya Sport Berau` : "Foto produk Surya Jaya Sport Berau");
   if (url) {
     const cleanUrl = escHtml(url);
-    return `<div class="${extraClass} relative overflow-hidden bg-white" style="display:flex;align-items:center;justify-content:center;background:#ffffff;"><img src="${cleanUrl}" alt="${altText}" loading="eager" decoding="async" style="display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;opacity:1;visibility:visible;"></div>`;
+    return `<div class="${extraClass} relative overflow-hidden bg-white" style="position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;background:#ffffff;"><img src="${cleanUrl}" data-orig-src="${cleanUrl}" alt="${altText}" loading="eager" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center center;display:block;opacity:1;visibility:visible;"></div>`;
   }
-  return `<div class="${extraClass} relative overflow-hidden flex flex-col items-center justify-center p-3 text-center" style="background:linear-gradient(155deg,#f8fafc 0%,#e2e8f0 100%);border:1px solid #cbd5e1;">
+  return `<div class="${extraClass} relative overflow-hidden flex flex-col items-center justify-center p-3 text-center" style="position:relative;width:100%;aspect-ratio:4/3;background:linear-gradient(155deg,#f8fafc 0%,#e2e8f0 100%);border:1px solid #cbd5e1;">
     <img src="/sjs-home-mark.png" alt="Surya Jaya Sport" loading="eager" decoding="async" style="width:44px;height:44px;object-fit:contain;border-radius:10px;background:#fff;padding:4px;box-shadow:0 2px 6px rgba(15,23,42,.12);opacity:1;visibility:visible;">
     <span style="margin-top:6px;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#0f172a;">SURYA JAYA SPORT</span>
     <span style="margin-top:3px;font-size:11px;font-weight:700;line-height:1.25;color:#334155;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${shortName}</span>

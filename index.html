@@ -1075,6 +1075,32 @@
     [data-hidden-badminton="true"] {
       display: none !important;
     }
+
+    /* ====== FIX BINGKAI FOTO 4:3 AGAR TIDAK MENYEMPIT KE SAMPING / ATAS ====== */
+    .catalog-card-photo {
+      position: relative !important;
+      width: 100% !important;
+      aspect-ratio: 4 / 3 !important;
+      height: auto !important;
+      min-height: 140px !important;
+      background: #ffffff !important;
+      border-radius: .65rem;
+      overflow: hidden !important;
+      display: block !important;
+    }
+    .catalog-card-photo img {
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      max-width: 100% !important;
+      max-height: 100% !important;
+      object-fit: contain !important;
+      object-position: center center !important;
+      display: block !important;
+      visibility: visible !important;
+      padding: 4px !important;
+    }
   </style>
   <link rel="stylesheet" href="/sjs-homepage.css?v=4">
   <style id="sjs-contrast-overrides">
@@ -1243,7 +1269,7 @@
       getProductVariants,
       normalizeCatalogProduct,
       handleCardVariantSelect
-    } from "./sjs-storefront.js?v=home-14";
+    } from "./sjs-storefront.js?v=home-15";
     import { setupHomepage } from "./sjs-homepage.js?v=4";
 
     const EMBEDDED_FIREBASE_CONFIG = {
