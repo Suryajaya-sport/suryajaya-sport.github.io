@@ -82,7 +82,6 @@ body :focus-visible { outline: 2px solid #2563EB; outline-offset: 3px; }
   object-fit: contain;
   flex-shrink: 0;
 }
-.home-wordmark strong,
 .home-footer-brand strong {
   display: block;
   font: 800 clamp(1.15rem, 4.2vw, 1.7rem)/1 'Barlow Condensed', 'Arial Narrow', sans-serif;
@@ -91,15 +90,36 @@ body :focus-visible { outline: 2px solid #2563EB; outline-offset: 3px; }
   text-transform: uppercase;
   color: #FFFFFF;
 }
-.home-wordmark strong span,
 .home-footer-brand strong span { color: var(--home-accent); }
-.home-wordmark small {
-  display: block;
-  margin-top: .12rem;
-  color: #CBD5E1;
-  font-size: .66rem;
-  font-weight: 500;
+.home-wordmark {
+  display: grid;
+  align-content: center;
+  gap: .18rem;
+  min-height: 2rem;
+  padding-inline-start: .48rem;
+  border-inline-start: 1px solid rgba(255, 255, 255, .58);
+}
+.home-wordmark strong {
+  color: #FFFFFF;
+  font: italic 800 clamp(.81rem, 3.55vw, 1.5rem)/1.08 'Plus Jakarta Sans', system-ui, sans-serif;
+  letter-spacing: .015em;
   white-space: nowrap;
+}
+.home-wordmark small {
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+  color: #E2E8F0;
+  font: italic 500 clamp(.61rem, 2.45vw, .82rem)/1.15 'Plus Jakarta Sans', system-ui, sans-serif;
+  white-space: nowrap;
+}
+.home-wordmark small::after {
+  content: "";
+  width: clamp(.75rem, 3vw, 1.45rem);
+  height: .38rem;
+  flex: none;
+  background: #FACC15;
+  clip-path: polygon(25% 18%, 100% 32%, 0 100%);
 }
 .shop-header-actions {
   display: flex;
