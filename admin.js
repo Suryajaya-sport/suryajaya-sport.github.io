@@ -7891,4 +7891,6 @@
       }
       applyAuthState();
       if (isAdmin && !wasAdmin) switchWorkspace("kasir");
+      try { localStorage.setItem("sjs-owner-hint", isAdmin ? "1" : "0"); } catch (e) {}
+      document.documentElement.classList.remove("auth-pending");
     });

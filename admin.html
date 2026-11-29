@@ -34,6 +34,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Barlow+Condensed:wght@700;800&amp;display=swap" rel="stylesheet">
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 
+  <style>
+    /* Cegah kedipan tampilan pelanggan saat pemilik membuka /admin: sembunyikan sampai status login diketahui. */
+    html.auth-pending #viewCatalog { visibility: hidden; }
+    html.auth-pending body::after { content: "Memeriksa login\2026"; position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; color: #B8C2D6; font: 600 14px "Plus Jakarta Sans", sans-serif; pointer-events: none; }
+  </style>
+  <script>
+    (function () {
+      var d = document.documentElement;
+      try { if (localStorage.getItem("sjs-owner-hint") === "1") d.classList.add("auth-pending"); } catch (e) {}
+      setTimeout(function () { d.classList.remove("auth-pending"); }, 6000); // jaring pengaman
+    })();
+  </script>
   <script>
     tailwind.config = {
       theme: {
@@ -5969,6 +5981,6 @@
     </form>
   </section>
 
-  <script type="module" src="./admin.js?v=20261129-1"></script>
+  <script type="module" src="./admin.js?v=20261129-2"></script>
 </body>
 </html>
