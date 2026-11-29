@@ -198,7 +198,7 @@ export function buildCatalogCardHtml({ primary: item, variants, totalStock, minP
   </article>`;
 }
 
-export function renderCustomerViewTemplate(container, { isAdminPreview = false } = {}) {
+export function renderCustomerViewTemplate(container, { isAdminPreview = false, homepage = false } = {}) {
   if (!container) return;
   const adminBannerHtml = isAdminPreview ? `
     <div id="customerPreviewBanner" class="customer-preview-banner no-print" role="region" aria-label="Bar Pelanggan">
@@ -235,6 +235,7 @@ export function renderCustomerViewTemplate(container, { isAdminPreview = false }
 
   container.innerHTML = `
     ${adminBannerHtml}
+    ${homepage ? "" : `
     <section class="shop-hero" aria-labelledby="catalogPageTitle">
       <div class="shop-hero-content">
         <p class="shop-eyebrow"><i class="fa-solid fa-store" aria-hidden="true"></i> Jl. Ahmad Yani 37, Tanjung Redeb, Berau · Sejak 1984</p>
@@ -265,6 +266,7 @@ export function renderCustomerViewTemplate(container, { isAdminPreview = false }
         </figure>
       </div>
     </section>
+    `}
 
     <section class="flex flex-col gap-3" aria-label="Kenapa Belanja di Surya Jaya Sport">
       <div class="catalog-heading">
@@ -509,7 +511,7 @@ export function renderCustomerViewTemplate(container, { isAdminPreview = false }
   `;
 }
 
-export function renderCustomerCatalogState({ publicCatalog, catalogLoadState, onRetry, onRendered, studioCards = false }) {
+export function renderCustomerCatalogState({ publicCatalog, catalogLoadState, onRetry, onRendered, studioCards = false, featuredLimit = 5 }) {
   const grid = document.getElementById("productCatalogGrid");
   const search = document.getElementById("catalogSearch");
   if (!grid || !search) return;
@@ -538,7 +540,7 @@ export function renderCustomerCatalogState({ publicCatalog, catalogLoadState, on
     const sortedAvailable = (withPhoto.length ? withPhoto : allAvailable)
       .slice()
       .sort((a, b) => (Boolean(b.primary.featured) - Boolean(a.primary.featured)) || b.totalStock - a.totalStock);
-    const featuredList = sortedAvailable.slice(0, 5);
+    const featuredList = sortedAvailable.slice(0, featuredLimit);
     if (featuredList.length && !q && category === "all") {
       featuredSecEl.hidden = false;
       featuredGridEl.innerHTML = featuredList.map((g, i) => buildCatalogCardHtml(g, i, { studio: studioCards })).join("");
