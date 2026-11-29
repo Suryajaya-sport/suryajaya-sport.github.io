@@ -209,9 +209,14 @@ export function isCatalogAssortment(item, variants) {
   );
 }
 
+function productCodeLabel(item) {
+  const code = String(item.code ?? "").trim();
+  return code ? `Kode: ${code}` : "";
+}
+
 function productWhatsAppMessage(item, { soldOut, inquiry, includeVariant = false }) {
   const variant = includeVariant ? [item.size, item.color].filter(Boolean).join(" / ") : "";
-  const details = [item.code ? `SKU: ${item.code}` : "", variant].filter(Boolean).join(" · ");
+  const details = [productCodeLabel(item), variant].filter(Boolean).join(" · ");
   const product = item.name + (details ? ` (${details})` : "");
   if (soldOut) return `Halo Surya Jaya Sport, kapan ${product} tersedia lagi?`;
   if (inquiry) return `Halo Surya Jaya Sport, apa saja pilihan dan harga ${product} yang tersedia?`;
@@ -343,13 +348,13 @@ export function buildCatalogCardHtml({ primary: item, variants, totalStock, minP
     </div>` : ""}
     <div class="catalog-card-photo-wrap" data-view-product="${escHtml(activeItem.id)}" role="button" tabindex="0" aria-label="Lihat detail ${escHtml(activeItem.name)}">
       ${topBadgeText ? `<span class="${topBadgeClass}">${escHtml(topBadgeText)}</span>` : ""}
-      ${activeItem.code && !studio ? `<span class="sjs-photo-sku">${escHtml(activeItem.code)}</span>` : ""}
       ${productImageMarkup(activeItem, "catalog-card-photo", 400, index < 2)}
     </div>
     <div class="catalog-card-body">
       <div class="sjs-card-top">
         ${brand ? `<span class="sjs-card-brand">${escHtml(brand)}</span>` : ""}
         <h3 class="catalog-card-title" data-view-product="${escHtml(activeItem.id)}">${escHtml(activeItem.name)}</h3>
+        ${!studio ? `<p class="sjs-card-code text-xs">${escHtml(productCodeLabel(activeItem))}</p>` : ""}
         ${hasVariantRow ? `<div class="sjs-card-variants">${sizeChipsHtml}${swatchRow}</div>` : ""}
         ${showSenarNote && !studio ? `<p class="senar-service-note"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>${SENAR_SERVICE_NOTE}</span></p>` : ""}
         ${showRaketNote && !studio ? `<p class="senar-service-note is-unstrung"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>${RAKET_UNSTRUNG_NOTE}</span></p>` : ""}
@@ -933,7 +938,9 @@ export function handleCardVariantSelect({ publicCatalog, triggerEl }) {
     }
   });
 
-  // 3. Perbarui harga & stok pada kartu
+  // 3. Perbarui kode, harga & stok pada kartu
+  const codeEl = card.querySelector(".sjs-card-code");
+  if (codeEl) codeEl.textContent = productCodeLabel(picked);
   const priceEl = card.querySelector(".catalog-card-price");
   if (priceEl && vPrice > 0) {
     priceEl.textContent = formatRp(vPrice);
