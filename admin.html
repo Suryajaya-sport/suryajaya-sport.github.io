@@ -4229,6 +4229,110 @@
       .sjs-book-waterfall + .sjs-bep-summary { border-color: var(--line); }
   </style>
   <link rel="stylesheet" href="./admin-catalog.css" media="screen">
+  <style id="sjs-iware-xs80bt-css">
+/* =========================================================
+   SURYA JAYA SPORT — MODUL CETAK THERMAL 80MM IWARE XS80BT
+   ========================================================= */
+
+.sjs-xs80-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 12px;
+  background: #0b1220;
+  border: 1px solid rgba(245, 184, 0, 0.45);
+  color: #f8fafc;
+  font-size: 12px;
+}
+
+.sjs-xs80-select {
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 8px;
+  background: #020817;
+  color: #f8fafc;
+  border: 1px solid #334155;
+  font-size: 12px !important;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sjs-xs80-btn {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid #f5b800;
+  background: #f5b800;
+  color: #020817;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: filter 0.15s ease, transform 0.08s ease;
+}
+
+.sjs-xs80-btn:hover {
+  filter: brightness(1.06);
+}
+
+.sjs-xs80-btn:active {
+  transform: scale(0.97);
+}
+
+.sjs-xs80-btn-ghost {
+  background: #151922;
+  color: #facc15;
+  border: 1px solid rgba(250, 204, 21, 0.45);
+}
+
+.sjs-xs80-status {
+  font-size: 11px;
+  font-weight: 700;
+  color: #facc15;
+  padding: 0 4px;
+}
+
+.sjs-xs80-status.is-ok {
+  color: #34d399;
+}
+
+.sjs-xs80-status.is-err {
+  color: #fb7185;
+}
+
+/* Area cetak fallback 80mm untuk USB / Driver Windows */
+#area-struk-80mm {
+  display: none;
+}
+
+@media print {
+  body[data-print="xs80-receipt"] > *:not(#area-struk-80mm) {
+    display: none !important;
+  }
+
+  body[data-print="xs80-receipt"] #area-struk-80mm {
+    display: block !important;
+    width: 72mm !important;
+    max-width: 72mm !important;
+    margin: 0 auto !important;
+    padding: 2mm 1mm !important;
+    font-family: "Courier New", Courier, ui-monospace, monospace !important;
+    font-size: 11.5px !important;
+    line-height: 1.35 !important;
+    color: #000000 !important;
+    background: #ffffff !important;
+  }
+
+  body[data-print="xs80-receipt"] #area-struk-80mm * {
+    color: #000000 !important;
+    background: transparent !important;
+  }
+}
+  </style>
 </head>
 <body class="antialiased min-h-screen flex flex-col">
 
@@ -5981,6 +6085,755 @@
     </form>
   </section>
 
-  <script type="module" src="./admin.js?v=20261129-2"></script>
+  <script type="module" src="./admin.js?v=20261129-4"></script>
+  <script id="sjs-iware-xs80bt-js">
+/* =========================================================================
+   SURYA JAYA SPORT — DRIVER WEB ESC/POS IWARE XS80BT (80mm / 48 Kolom)
+   Mendukung:
+   1. Bluetooth Android (RawBT)  — paling stabil untuk Bluetooth Classic SPP
+   2. Web Bluetooth (BLE)        — langsung dari Chrome tanpa aplikasi tambahan
+   3. USB / Driver Windows       — cetak lewat dialog browser 80mm
+   Fitur: Auto-Cutter (GS V B 0), QR Code ESC/POS, Laci Kasir (Cash Drawer)
+   ========================================================================= */
+(function (global) {
+  "use strict";
+
+  const STORAGE_MODE = "sjs_printer_xs80_mode";
+  const STORAGE_DRAWER = "sjs_printer_xs80_drawer";
+  const STORAGE_QR = "sjs_printer_xs80_qr";
+  const STORAGE_AUTO = "sjs_printer_xs80_autoprint";
+
+  const CONFIG = {
+    nama: "SURYA JAYA SPORT",
+    subjudul: "Toko Olahraga & Alat Musik",
+    alamat: "Jl. Ahmad Yani 37, Tanjung Redeb, Berau",
+    telp: "WA: 0823-200-33333",
+    website: "suryajaya-sport.github.io",
+    qrUrl: "https://suryajaya-sport.github.io/",
+    footer1: "Terima kasih telah berbelanja!",
+    footer2: "Barang yg dibeli tidak dpt ditukar/kembali",
+    footer3: "kecuali salah toko / cacat produksi.",
+    lebarKarakter: 48 // Standar thermal 80mm Font A (Iware XS80BT)
+  };
+
+  let bleDevice = null;
+  let bleChar = null;
+
+  function getMode() {
+    const sel = document.getElementById("modePrinterXS80");
+    if (sel && sel.value) return sel.value;
+    return localStorage.getItem(STORAGE_MODE) || "rawbt";
+  }
+
+  function setMode(mode) {
+    const valid = ["rawbt", "ble", "browser"].includes(mode) ? mode : "rawbt";
+    localStorage.setItem(STORAGE_MODE, valid);
+    const sel = document.getElementById("modePrinterXS80");
+    if (sel) sel.value = valid;
+    syncUiStatus();
+  }
+
+  function isDrawerEnabled() {
+    const chk = document.getElementById("chkDrawerXS80");
+    if (chk) return chk.checked;
+    return localStorage.getItem(STORAGE_DRAWER) === "1";
+  }
+
+  function isQrEnabled() {
+    const chk = document.getElementById("chkQrXS80");
+    if (chk) return chk.checked;
+    return localStorage.getItem(STORAGE_QR) !== "0";
+  }
+
+  function isAutoPrintEnabled() {
+    const chk = document.getElementById("chkAutoPrintXS80");
+    if (chk) return chk.checked;
+    return localStorage.getItem(STORAGE_AUTO) !== "0";
+  }
+
+  function notify(msg) {
+    const toast = document.getElementById("toast");
+    const toastMsg = document.getElementById("toastMessage");
+    if (toast && toastMsg) {
+      toastMsg.textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(global.__sjsXs80ToastTimer);
+      global.__sjsXs80ToastTimer = setTimeout(() => toast.classList.add("hidden"), 3200);
+      return;
+    }
+    console.log("[XS80BT]", msg);
+  }
+
+  function syncUiStatus(customMsg, level) {
+    const el = document.getElementById("statusPrinterXS80");
+    const btnConnect = document.getElementById("btnHubungkanXS80");
+    const mode = getMode();
+
+    if (btnConnect) {
+      btnConnect.style.display = mode === "ble" ? "inline-flex" : "none";
+    }
+    if (!el) return;
+
+    el.classList.remove("is-ok", "is-err");
+    if (customMsg) {
+      el.textContent = customMsg;
+      if (level === "ok") el.classList.add("is-ok");
+      if (level === "err") el.classList.add("is-err");
+      return;
+    }
+
+    if (mode === "ble") {
+      if (bleChar && bleDevice) {
+        el.textContent = "Terhubung: " + (bleDevice.name || "XS80BT");
+        el.classList.add("is-ok");
+      } else {
+        el.textContent = "BLE belum konek";
+      }
+    } else if (mode === "rawbt") {
+      el.textContent = "Siap (RawBT 80mm)";
+      el.classList.add("is-ok");
+    } else {
+      el.textContent = "Siap (USB/Browser)";
+      el.classList.add("is-ok");
+    }
+  }
+
+  function cleanAscii(str) {
+    return String(str ?? "")
+      .replace(/[–—]/g, "-")
+      .replace(/[×]/g, "x")
+      .replace(/[•·]/g, "-")
+      .replace(/[^\x20-\x7E\n]/g, "");
+  }
+
+  function formatRp(n) {
+    return "Rp" + Math.round(Number(n || 0)).toLocaleString("id-ID");
+  }
+
+  function padLeftRight(left, right, width) {
+    const w = width || CONFIG.lebarKarakter;
+    let l = cleanAscii(left);
+    const r = cleanAscii(right);
+    const maxL = Math.max(1, w - r.length - 1);
+    if (l.length > maxL) l = l.slice(0, maxL);
+    const spaces = Math.max(1, w - l.length - r.length);
+    return l + " ".repeat(spaces) + r;
+  }
+
+  function wrapLines(text, width) {
+    const w = width || CONFIG.lebarKarakter;
+    const words = cleanAscii(text).split(/\s+/).filter(Boolean);
+    if (!words.length) return [""];
+    const lines = [];
+    let cur = "";
+    for (const word of words) {
+      if (!cur) {
+        cur = word.length > w ? word.slice(0, w) : word;
+      } else if (cur.length + 1 + word.length <= w) {
+        cur += " " + word;
+      } else {
+        lines.push(cur);
+        cur = word.length > w ? word.slice(0, w) : word;
+      }
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+
+  function formatWitaDateTime(dateStr, isoStr) {
+    const base = String(dateStr || "").trim();
+    let timeStr = "";
+    if (isoStr) {
+      const dt = new Date(isoStr);
+      if (!isNaN(dt.getTime())) {
+        try {
+          timeStr =
+            new Intl.DateTimeFormat("id-ID", {
+              timeZone: "Asia/Makassar",
+              hour: "2-digit",
+              minute: "2-digit",
+              hour12: false
+            }).format(dt) + " WITA";
+        } catch (e) {
+          timeStr = dt.toTimeString().slice(0, 5);
+        }
+      }
+    }
+    if (base && timeStr) return base + " " + timeStr;
+    if (base) return base;
+    return new Date().toLocaleString("id-ID");
+  }
+
+  function mapPaymentLabel(m) {
+    if (m === "Cash") return "Tunai";
+    if (m === "Split") return "Split";
+    if (m === "Bon") return "Bon";
+    return m || "Tunai";
+  }
+
+  // Normalisasi objek transaksi dari admin.js maupun format custom
+  function normalizeTx(raw) {
+    const tx = raw || {};
+    const noNota =
+      tx.noNota ||
+      (tx.id ? "TRX-" + String(tx.id).slice(-6).toUpperCase() : "TRX-TEST");
+
+    const tanggal =
+      tx.tanggal || formatWitaDateTime(tx.date, tx.createdAt);
+
+    const kasir = tx.kasir || tx.cashier || "Admin";
+    const pelanggan = tx.pelanggan || tx.customer || "Pelanggan Umum";
+    const metode = mapPaymentLabel(tx.metode || tx.paymentMethod || "Cash");
+    const catatanStruk = tx.catatanStruk || tx.note || "";
+    const dibatalkan = Boolean(tx.cancelledAt || tx.dibatalkan);
+
+    const rawItems = Array.isArray(tx.items) ? tx.items : [];
+    const items = rawItems.map((it) => {
+      const nama = it.nama || it.name || "Barang";
+      const varian = it.varian || "";
+      const qty = Number(it.qty || 1);
+      const harga = Number(it.harga ?? it.price ?? 0);
+      const subtotal = Number(it.subtotal ?? qty * harga);
+      const catatan = it.catatan || "";
+      return { nama, varian, qty, harga, subtotal, catatan };
+    });
+
+    const sumItems = items.reduce((s, it) => s + it.subtotal, 0);
+    const diskon = Number(tx.diskon ?? tx.discount ?? 0);
+    const total = Number(tx.total ?? tx.totalOmset ?? Math.max(0, sumItems - diskon));
+    const subtotal = Number(tx.subtotal ?? sumItems);
+    const bayar = Number(tx.bayar ?? tx.cashReceived ?? 0);
+    const kembali = Number(
+      tx.kembali ?? tx.cashChange ?? (bayar > 0 ? Math.max(0, bayar - total) : 0)
+    );
+    const sisaBon = Number(tx.sisaBon || 0);
+    const bukaLaci = tx.bukaLaci !== undefined ? Boolean(tx.bukaLaci) : isDrawerEnabled();
+    const cetakQr = tx.cetakQr !== undefined ? Boolean(tx.cetakQr) : isQrEnabled();
+
+    return {
+      noNota,
+      tanggal,
+      kasir,
+      pelanggan,
+      metode,
+      catatanStruk,
+      dibatalkan,
+      items,
+      subtotal,
+      diskon,
+      total,
+      bayar,
+      kembali,
+      sisaBon,
+      bukaLaci,
+      cetakQr
+    };
+  }
+
+  // Perintah ESC/POS Native QR Code (Model 2) untuk printer 80mm Iware XS80BT
+  function buildEscPosQrBytes(urlText) {
+    const enc = new TextEncoder();
+    const data = enc.encode(cleanAscii(urlText));
+    const storeLen = data.length + 3;
+    const pL = storeLen & 0xff;
+    const pH = (storeLen >> 8) & 0xff;
+    return [
+      // Select QR Model 2
+      0x1d, 0x28, 0x6b, 0x04, 0x00, 0x31, 0x41, 0x32, 0x00,
+      // Module size = 5 (tajam di kertas 80mm)
+      0x1d, 0x28, 0x6b, 0x03, 0x00, 0x31, 0x43, 0x05,
+      // Error correction level M (49)
+      0x1d, 0x28, 0x6b, 0x03, 0x00, 0x31, 0x45, 0x31,
+      // Store data in symbol storage area
+      0x1d, 0x28, 0x6b, pL, pH, 0x31, 0x50, 0x30,
+      ...data,
+      // Print QR symbol
+      0x1d, 0x28, 0x6b, 0x03, 0x00, 0x31, 0x51, 0x30
+    ];
+  }
+
+  function buatBytesEscPos(rawTx) {
+    const trx = normalizeTx(rawTx);
+    const enc = new TextEncoder();
+    const out = [];
+    const W = CONFIG.lebarKarakter;
+    const lineDash = "-".repeat(W) + "\n";
+    const lineEq = "=".repeat(W) + "\n";
+
+    const pushBytes = (...arr) => out.push(...arr);
+    const pushText = (str) => out.push(...enc.encode(cleanAscii(str)));
+
+    const INIT = [0x1b, 0x40];
+    const ALIGN_LEFT = [0x1b, 0x61, 0x00];
+    const ALIGN_CENTER = [0x1b, 0x61, 0x01];
+    const BOLD_ON = [0x1b, 0x45, 0x01];
+    const BOLD_OFF = [0x1b, 0x45, 0x00];
+    const SIZE_DOUBLE = [0x1d, 0x21, 0x11];
+    const SIZE_TALL = [0x1d, 0x21, 0x01];
+    const SIZE_NORMAL = [0x1d, 0x21, 0x00];
+    const CUT_PARTIAL = [0x1d, 0x56, 0x42, 0x00]; // Auto-cutter Iware XS80BT
+    const OPEN_DRAWER = [0x1b, 0x70, 0x00, 0x19, 0xfa];
+
+    pushBytes(...INIT);
+
+    if (trx.bukaLaci && trx.metode.toLowerCase().includes("tunai")) {
+      pushBytes(...OPEN_DRAWER);
+    }
+
+    // Header Toko
+    const shopTitle =
+      document.getElementById("shopNameDisplay")?.textContent?.trim() || CONFIG.nama;
+    pushBytes(...ALIGN_CENTER, ...BOLD_ON, ...SIZE_DOUBLE);
+    pushText(shopTitle.toUpperCase() + "\n");
+    pushBytes(...SIZE_NORMAL, ...BOLD_OFF);
+    pushText(CONFIG.subjudul + "\n");
+    pushText(CONFIG.alamat + "\n");
+    pushText(CONFIG.telp + "\n");
+    pushText(lineEq);
+
+    // Metadata Transaksi
+    pushBytes(...ALIGN_LEFT);
+    pushText(padLeftRight("No Nota : " + trx.noNota, trx.tanggal, W) + "\n");
+    pushText(padLeftRight("Kasir   : " + trx.kasir, "Bayar: " + trx.metode, W) + "\n");
+    pushText("Pembeli : " + cleanAscii(trx.pelanggan) + "\n");
+    if (trx.catatanStruk) {
+      for (const ln of wrapLines("Catatan : " + trx.catatanStruk, W)) {
+        pushText(ln + "\n");
+      }
+    }
+    if (trx.dibatalkan) {
+      pushBytes(...ALIGN_CENTER, ...BOLD_ON);
+      pushText("*** NOTA DIBATALKAN ***\n");
+      pushBytes(...BOLD_OFF, ...ALIGN_LEFT);
+    }
+    pushText(lineDash);
+
+    // Daftar Barang
+    let totalPcs = 0;
+    for (const item of trx.items) {
+      totalPcs += item.qty;
+      const fullName = item.varian ? `${item.nama} (${item.varian})` : item.nama;
+      for (const ln of wrapLines(fullName, W)) {
+        pushText(ln + "\n");
+      }
+      pushText(
+        padLeftRight(`  ${item.qty} x ${formatRp(item.harga)}`, formatRp(item.subtotal), W) + "\n"
+      );
+      if (item.catatan) {
+        for (const ln of wrapLines("  * " + item.catatan, W)) {
+          pushText(ln + "\n");
+        }
+      }
+    }
+    pushText(lineDash);
+
+    // Ringkasan Total
+    pushText(padLeftRight("Jumlah Item", totalPcs + " pcs", W) + "\n");
+    if (trx.diskon > 0) {
+      pushText(padLeftRight("Subtotal", formatRp(trx.subtotal), W) + "\n");
+      pushText(padLeftRight("Diskon", "-" + formatRp(trx.diskon), W) + "\n");
+    }
+
+    pushBytes(...BOLD_ON, ...SIZE_TALL);
+    pushText(padLeftRight("TOTAL BAYAR", formatRp(trx.total), W) + "\n");
+    pushBytes(...SIZE_NORMAL, ...BOLD_OFF);
+
+    if (trx.bayar > 0) {
+      pushText(padLeftRight("Bayar (" + trx.metode + ")", formatRp(trx.bayar), W) + "\n");
+      pushText(padLeftRight("Kembalian", formatRp(trx.kembali), W) + "\n");
+    } else {
+      pushText(padLeftRight("Dibayar (" + trx.metode + ")", formatRp(trx.total), W) + "\n");
+    }
+
+    if (trx.sisaBon > 0) {
+      pushBytes(...BOLD_ON);
+      pushText(padLeftRight("Sisa Bon", formatRp(trx.sisaBon), W) + "\n");
+      pushBytes(...BOLD_OFF);
+    }
+
+    pushText(lineDash);
+
+    // QR Code Katalog & WA Toko
+    if (trx.cetakQr) {
+      pushBytes(...ALIGN_CENTER);
+      pushText("Scan QR untuk cek katalog & WA toko:\n");
+      pushBytes(...buildEscPosQrBytes(CONFIG.qrUrl));
+      pushText("\n");
+    }
+
+    // Footer & Auto-Cut
+    pushBytes(...ALIGN_CENTER);
+    pushBytes(...BOLD_ON);
+    pushText(CONFIG.footer1 + "\n");
+    pushBytes(...BOLD_OFF);
+    pushText(CONFIG.footer2 + "\n");
+    pushText(CONFIG.footer3 + "\n");
+    pushText(CONFIG.website + "\n\n\n\n");
+    pushBytes(...CUT_PARTIAL);
+
+    return new Uint8Array(out);
+  }
+
+  async function hubungkanXS80BT() {
+    if (!navigator.bluetooth) {
+      notify("Browser ini belum mendukung Web Bluetooth. Gunakan mode RawBT atau USB.");
+      return false;
+    }
+
+    const commonServices = [
+      "000018f0-0000-1000-8000-00805f9b34fb",
+      "e7810a71-73ae-499d-8c15-faa9aef0c3f2",
+      "49535343-fe7d-4ae5-8fa9-9fafd205e455",
+      "0000ff00-0000-1000-8000-00805f9b34fb",
+      "0000fee7-0000-1000-8000-00805f9b34fb",
+      "0000ae30-0000-1000-8000-00805f9b34fb"
+    ];
+
+    try {
+      syncUiStatus("Mencari XS80BT...");
+      bleDevice = await navigator.bluetooth.requestDevice({
+        acceptAllDevices: true,
+        optionalServices: commonServices
+      });
+
+      const server = await bleDevice.gatt.connect();
+      const services = await server.getPrimaryServices();
+
+      bleChar = null;
+      for (const svc of services) {
+        const chars = await svc.getCharacteristics();
+        const writable = chars.find(
+          (c) => c.properties.writeWithoutResponse || c.properties.write
+        );
+        if (writable) {
+          bleChar = writable;
+          break;
+        }
+      }
+
+      if (!bleChar) {
+        throw new Error(
+          "Printer tidak punya layanan BLE tulis. Ganti mode ke 'Bluetooth Android (RawBT)'."
+        );
+      }
+
+      bleDevice.addEventListener("gattserverdisconnected", () => {
+        bleChar = null;
+        syncUiStatus("BLE terputus", "err");
+      });
+
+      setMode("ble");
+      syncUiStatus("Terhubung: " + (bleDevice.name || "XS80BT"), "ok");
+      notify("Terhubung ke " + (bleDevice.name || "Iware XS80BT"));
+      return true;
+    } catch (err) {
+      console.error("[XS80BT BLE]", err);
+      syncUiStatus("Gagal konek BLE", "err");
+      notify("Gagal konek BLE: " + (err.message || err));
+      return false;
+    }
+  }
+
+  async function kirimBleBertahap(bytes) {
+    const chunkSize = 100;
+    for (let i = 0; i < bytes.length; i += chunkSize) {
+      const chunk = bytes.slice(i, i + chunkSize);
+      if (bleChar.properties.writeWithoutResponse) {
+        await bleChar.writeValueWithoutResponse(chunk);
+      } else {
+        await bleChar.writeValue(chunk);
+      }
+      await new Promise((r) => setTimeout(r, 25));
+    }
+  }
+
+  function cetakViaRawBT(bytes) {
+    let bin = "";
+    for (let i = 0; i < bytes.length; i++) {
+      bin += String.fromCharCode(bytes[i]);
+    }
+    const base64 = btoa(bin);
+    window.location.href = "rawbt:base64," + base64;
+  }
+
+  function ensureBrowserPrintContainer() {
+    let el = document.getElementById("area-struk-80mm");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "area-struk-80mm";
+      document.body.appendChild(el);
+    }
+    return el;
+  }
+
+  function cetakViaBrowser80mm(rawTx) {
+    const trx = normalizeTx(rawTx);
+    const el = ensureBrowserPrintContainer();
+    const shopTitle =
+      document.getElementById("shopNameDisplay")?.textContent?.trim() || CONFIG.nama;
+
+    const escHtml = (s) =>
+      String(s ?? "").replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[c]));
+
+    const itemsHtml = trx.items
+      .map((it) => {
+        const nama = it.varian ? `${it.nama} (${it.varian})` : it.nama;
+        return `
+          <div style="margin-bottom:5px;">
+            <div style="font-weight:700;">${escHtml(nama)}</div>
+            <div style="display:flex; justify-content:space-between;">
+              <span>${it.qty} x ${escHtml(formatRp(it.harga))}</span>
+              <span>${escHtml(formatRp(it.subtotal))}</span>
+            </div>
+            ${it.catatan ? `<div style="font-size:10.5px;">* ${escHtml(it.catatan)}</div>` : ""}
+          </div>
+        `;
+      })
+      .join("");
+
+    el.innerHTML = `
+      <div style="text-align:center;">
+        <strong style="font-size:15px;">${escHtml(shopTitle.toUpperCase())}</strong><br>
+        ${escHtml(CONFIG.subjudul)}<br>
+        ${escHtml(CONFIG.alamat)}<br>
+        ${escHtml(CONFIG.telp)}
+      </div>
+      <hr style="border:none; border-top:1px dashed #000; margin:6px 0;">
+      <div style="font-size:11px;">
+        <div>No Nota : ${escHtml(trx.noNota)}</div>
+        <div>Tanggal : ${escHtml(trx.tanggal)}</div>
+        <div>Kasir   : ${escHtml(trx.kasir)}</div>
+        <div>Pembeli : ${escHtml(trx.pelanggan)}</div>
+        <div>Bayar   : ${escHtml(trx.metode)}</div>
+        ${trx.catatanStruk ? `<div>Catatan : ${escHtml(trx.catatanStruk)}</div>` : ""}
+      </div>
+      <hr style="border:none; border-top:1px dashed #000; margin:6px 0;">
+      ${itemsHtml}
+      <hr style="border:none; border-top:1px dashed #000; margin:6px 0;">
+      ${trx.diskon > 0 ? `<div style="display:flex; justify-content:space-between;"><span>Diskon</span><span>-${escHtml(formatRp(trx.diskon))}</span></div>` : ""}
+      <div style="display:flex; justify-content:space-between; font-weight:800; font-size:13px;">
+        <span>TOTAL BAYAR</span><span>${escHtml(formatRp(trx.total))}</span>
+      </div>
+      <div style="display:flex; justify-content:space-between;">
+        <span>Bayar (${escHtml(trx.metode)})</span><span>${escHtml(formatRp(trx.bayar > 0 ? trx.bayar : trx.total))}</span>
+      </div>
+      ${trx.bayar > 0 ? `<div style="display:flex; justify-content:space-between;"><span>Kembalian</span><span>${escHtml(formatRp(trx.kembali))}</span></div>` : ""}
+      <hr style="border:none; border-top:1px dashed #000; margin:6px 0;">
+      <div style="text-align:center; font-size:10.5px;">
+        <strong>${escHtml(CONFIG.footer1)}</strong><br>
+        ${escHtml(CONFIG.footer2)}<br>
+        ${escHtml(CONFIG.footer3)}<br>
+        ${escHtml(CONFIG.website)}
+      </div>
+    `;
+
+    document.body.dataset.print = "xs80-receipt";
+    const cleanup = () => {
+      delete document.body.dataset.print;
+      window.removeEventListener("afterprint", cleanup);
+    };
+    window.addEventListener("afterprint", cleanup);
+    setTimeout(() => window.print(), 80);
+  }
+
+  async function cetakStrukXS80BT(rawTx) {
+    const mode = getMode();
+    if (mode === "browser") {
+      cetakViaBrowser80mm(rawTx);
+      return true;
+    }
+
+    const bytes = buatBytesEscPos(rawTx);
+
+    if (mode === "rawbt") {
+      cetakViaRawBT(bytes);
+      notify("Struk dikirim ke Iware XS80BT (RawBT).");
+      return true;
+    }
+
+    if (mode === "ble") {
+      if (!bleChar) {
+        const ok = await hubungkanXS80BT();
+        if (!ok) return false;
+      }
+      try {
+        await kirimBleBertahap(bytes);
+        notify("Struk berhasil dicetak ke Iware XS80BT.");
+        return true;
+      } catch (err) {
+        console.error("[XS80BT Print BLE]", err);
+        syncUiStatus("Gagal cetak BLE", "err");
+        notify("Gagal mencetak via Bluetooth: " + (err.message || err));
+        return false;
+      }
+    }
+    return false;
+  }
+
+  function buatDataTesStruk() {
+    return {
+      noNota: "TEST-XS80BT",
+      tanggal: formatWitaDateTime(
+        new Date().toISOString().slice(0, 10),
+        new Date().toISOString()
+      ),
+      kasir: "Admin",
+      pelanggan: "Tes Printer 80mm",
+      metode: "Tunai",
+      items: [
+        { nama: "Hiqua Shuttlecock Silver", qty: 2, harga: 135000, subtotal: 270000 },
+        {
+          nama: "Jasa Pasang Senar BG66",
+          qty: 1,
+          harga: 35000,
+          subtotal: 35000,
+          catatan: "Tarikan 28 lbs"
+        }
+      ],
+      subtotal: 305000,
+      diskon: 5000,
+      total: 300000,
+      bayar: 350000,
+      kembali: 50000,
+      bukaLaci: isDrawerEnabled(),
+      cetakQr: isQrEnabled()
+    };
+  }
+
+  function tesCetakXS80BT() {
+    return cetakStrukXS80BT(buatDataTesStruk());
+  }
+
+  // Suntik otomatis toolbar printer di halaman Kasir admin.html & modal nota
+  function mountAdminIntegration() {
+    // 1. Suntik CSS jika belum dimuat via <link>
+    if (!document.getElementById("sjs-xs80-inline-css") && !document.querySelector('link[href*="iware-xs80bt-struk.css"]')) {
+      const style = document.createElement("style");
+      style.id = "sjs-xs80-inline-css";
+      style.textContent = `
+        .sjs-xs80-bar{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;padding:4px 8px;border-radius:12px;background:#0b1220;border:1px solid rgba(245,184,0,.45);color:#f8fafc;font-size:12px}
+        .sjs-xs80-select{height:30px;padding:0 8px;border-radius:8px;background:#020817;color:#f8fafc;border:1px solid #334155;font-size:12px!important;font-weight:700;cursor:pointer}
+        .sjs-xs80-btn{height:30px;padding:0 10px;border-radius:8px;border:1px solid #f5b800;background:#f5b800;color:#020817;font-size:11.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+        .sjs-xs80-btn-ghost{background:#151922;color:#facc15;border:1px solid rgba(250,204,21,.45)}
+        .sjs-xs80-status{font-size:11px;font-weight:700;color:#facc15;padding:0 4px}
+        .sjs-xs80-status.is-ok{color:#34d399}.sjs-xs80-status.is-err{color:#fb7185}
+        #area-struk-80mm{display:none}
+        @media print{
+          body[data-print="xs80-receipt"]>*:not(#area-struk-80mm){display:none!important}
+          body[data-print="xs80-receipt"] #area-struk-80mm{display:block!important;width:72mm!important;max-width:72mm!important;margin:0 auto!important;padding:2mm 1mm!important;font-family:"Courier New",Courier,monospace!important;font-size:11.5px!important;line-height:1.35!important;color:#000!important;background:#fff!important}
+        }
+      `;
+      document.head.appendChild(style);
+    }
+
+    // 2. Pasang toolbar di #posLiveStatsStrip (admin.html)
+    const statsStrip = document.getElementById("posLiveStatsStrip");
+    if (statsStrip && !document.getElementById("sjsPrinterBarXS80")) {
+      const bar = document.createElement("div");
+      bar.id = "sjsPrinterBarXS80";
+      bar.className = "sjs-xs80-bar";
+      bar.innerHTML = `
+        <span style="font-weight:800;color:#facc15;">XS80BT</span>
+        <select id="modePrinterXS80" class="sjs-xs80-select" aria-label="Mode printer Iware XS80BT">
+          <option value="rawbt">Bluetooth Android (RawBT)</option>
+          <option value="ble">Web Bluetooth (Langsung)</option>
+          <option value="browser">USB / Driver Windows</option>
+        </select>
+        <button type="button" id="btnHubungkanXS80" class="sjs-xs80-btn">Hubungkan</button>
+        <button type="button" id="btnTesCetakXS80" class="sjs-xs80-btn sjs-xs80-btn-ghost">Tes Cetak</button>
+        <label style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#e2e8f0;cursor:pointer;" title="Otomatis cetak ke XS80BT saat tekan Simpan & Cetak (Enter)"><input type="checkbox" id="chkAutoPrintXS80" style="width:14px;height:14px;accent-color:#f5b800;">Auto</label>
+        <span id="statusPrinterXS80" class="sjs-xs80-status"></span>
+      `;
+      statsStrip.appendChild(bar);
+    }
+
+    // 3. Pasang tombol Cetak Thermal XS80BT di modal Pratinjau Nota (#receiptPreviewModal)
+    const printBtn = document.getElementById("btnTriggerPrintReceipt");
+    if (printBtn && printBtn.parentElement && !document.getElementById("btnPrintXS80Modal")) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "btnPrintXS80Modal";
+      btn.className = "shop-button w-full !px-2 !text-xs";
+      btn.style.cssText =
+        "grid-column:1 / -1; background:#F5B800; color:#020817; border:1px solid #eab308; font-weight:800; margin-bottom:2px;";
+      btn.innerHTML = '<i class="fa-solid fa-receipt" aria-hidden="true"></i> Cetak Thermal Iware XS80BT (80mm)';
+      btn.addEventListener("click", () => {
+        if (global.__sjsLastReceiptTx) {
+          cetakStrukXS80BT(global.__sjsLastReceiptTx);
+        } else {
+          notify("Tambahkan 1 baris window.__sjsLastReceiptTx = tx; di admin.js (lihat CARA-PASANG.txt).");
+        }
+      });
+      printBtn.parentElement.prepend(btn);
+    }
+
+    // 4. Bind event kontrol toolbar
+    const sel = document.getElementById("modePrinterXS80");
+    if (sel) {
+      sel.value = localStorage.getItem(STORAGE_MODE) || "rawbt";
+      sel.addEventListener("change", () => setMode(sel.value));
+    }
+    const btnConn = document.getElementById("btnHubungkanXS80");
+    if (btnConn) btnConn.addEventListener("click", hubungkanXS80BT);
+
+    const btnTest = document.getElementById("btnTesCetakXS80");
+    if (btnTest) btnTest.addEventListener("click", tesCetakXS80BT);
+
+    const chkDrawer = document.getElementById("chkDrawerXS80");
+    if (chkDrawer) {
+      chkDrawer.checked = localStorage.getItem(STORAGE_DRAWER) === "1";
+      chkDrawer.addEventListener("change", () => {
+        localStorage.setItem(STORAGE_DRAWER, chkDrawer.checked ? "1" : "0");
+      });
+    }
+
+    const chkAuto = document.getElementById("chkAutoPrintXS80");
+    if (chkAuto) {
+      chkAuto.checked = localStorage.getItem(STORAGE_AUTO) !== "0";
+      chkAuto.addEventListener("change", () => {
+        localStorage.setItem(STORAGE_AUTO, chkAuto.checked ? "1" : "0");
+        notify(chkAuto.checked ? "Auto-Cetak XS80BT aktif." : "Auto-Cetak XS80BT nonaktif (cetak manual via Pratinjau Nota).");
+      });
+    }
+
+    const chkQr = document.getElementById("chkQrXS80");
+    if (chkQr) {
+      chkQr.checked = localStorage.getItem(STORAGE_QR) !== "0";
+      chkQr.addEventListener("change", () => {
+        localStorage.setItem(STORAGE_QR, chkQr.checked ? "1" : "0");
+      });
+    }
+
+    syncUiStatus();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", mountAdminIntegration);
+  } else {
+    mountAdminIntegration();
+  }
+
+  // Ekspor ke global window
+  global.hubungkanXS80BT = hubungkanXS80BT;
+  global.cetakStrukXS80BT = cetakStrukXS80BT;
+  global.tesCetakXS80BT = tesCetakXS80BT;
+  global.SjsPrinterXS80BT = {
+    config: CONFIG,
+    connectBLE: hubungkanXS80BT,
+    printReceipt: cetakStrukXS80BT,
+    testPrint: tesCetakXS80BT,
+    buildEscPosBytes: buatBytesEscPos,
+    getMode,
+    setMode,
+    isAutoPrintEnabled
+  };
+})(window);
+  </script>
 </body>
 </html>

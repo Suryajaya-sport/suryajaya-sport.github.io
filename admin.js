@@ -2128,7 +2128,12 @@
         document.getElementById("bookDatePicker").value = txDate;
         resetSaleDraft();
         showToast("Penjualan tersimpan. No. nota " + receiptNumber(saved));
-        if (printAfterSave) showReceiptPreview(saved);
+        if (printAfterSave) {
+          showReceiptPreview(saved);
+          if (window.SjsPrinterXS80BT?.isAutoPrintEnabled?.()) {
+            window.cetakStrukXS80BT(saved);
+          }
+        }
       } catch (err) {
         showToast(err.message || "Gagal menyimpan transaksi.");
       } finally {
@@ -2434,6 +2439,7 @@
     }
     function showReceiptPreview(tx, waBannerMsg = "") {
       lastPreviewedReceiptTx = tx;
+      window.__sjsLastReceiptTx = tx;
       const body = document.getElementById("receiptPreviewBody");
       const banner = document.getElementById("receiptWaHelpBanner");
       if (banner) {
