@@ -6119,15 +6119,232 @@
   const CONFIG = {
     nama: "SURYA JAYA SPORT",
     subjudul: "Toko Olahraga & Alat Musik",
-    alamat: "Jl. Ahmad Yani 37, Tanjung Redeb, Berau",
-    telp: "WA: 0823-200-33333",
+    alamat: "Jl. Ahmad Yani 37, Berau",
+    telp: "WA 0823-200-33333",
     website: "suryajaya-sport.github.io",
     qrUrl: "https://suryajaya-sport.github.io/",
-    footer1: "Terima kasih telah berbelanja!",
-    footer2: "Barang yg dibeli tidak dpt ditukar/kembali",
-    footer3: "kecuali salah toko / cacat produksi.",
+    footer1: "Terima kasih telah berbelanja",
+    footer2: "WA: 0823-200-33333",
+    footer3: "suryajaya-sport.github.io",
     lebarKarakter: 48 // Standar thermal 80mm Font A (Iware XS80BT)
   };
+
+  const Xs80QR = (() => {
+      // Version 1..15 for EC Level M: [totalCodewords, ecPerBlock, g1Blocks, g1Data, g2Blocks, g2Data]
+      const VER_M = [
+        null,
+        [26, 10, 1, 16, 0, 0],
+        [44, 16, 1, 28, 0, 0],
+        [70, 26, 1, 44, 0, 0],
+        [100, 18, 2, 32, 0, 0],
+        [134, 24, 2, 43, 0, 0],
+        [172, 16, 4, 27, 0, 0],
+        [196, 18, 4, 31, 0, 0],
+        [242, 22, 2, 38, 2, 39],
+        [292, 22, 3, 36, 2, 37],
+        [346, 26, 4, 43, 1, 44],
+        [404, 30, 1, 50, 4, 51],
+        [466, 22, 6, 36, 2, 37],
+        [532, 22, 8, 37, 1, 38],
+        [581, 24, 4, 40, 5, 41],
+        [655, 24, 5, 41, 5, 42]
+      ];
+      const ALIGN = [
+        null, [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34],
+        [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50],
+        [6, 30, 54], [6, 32, 58], [6, 34, 62], [6, 26, 46, 66], [6, 26, 48, 70]
+      ];
+      const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+      for (let i = 0, x = 1; i < 255; i++) {
+        EXP[i] = x; LOG[x] = i;
+        x = (x << 1) ^ (x & 0x80 ? 0x11d : 0);
+      }
+      for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+      const gfMul = (a, b) => (a && b) ? EXP[LOG[a] + LOG[b]] : 0;
+
+      function rsPoly(deg) {
+        let p = [1];
+        for (let i = 0; i < deg; i++) {
+          const next = new Array(p.length + 1).fill(0);
+          const root = EXP[i];
+          for (let j = 0; j < p.length; j++) {
+            next[j] ^= p[j];
+            next[j + 1] ^= gfMul(p[j], root);
+          }
+          p = next;
+        }
+        return p;
+      }
+      function rsEncode(data, ecLen) {
+        const gen = rsPoly(ecLen);
+        const rem = new Uint8Array(ecLen);
+        for (let i = 0; i < data.length; i++) {
+          const factor = data[i] ^ rem[0];
+          for (let j = 0; j < ecLen - 1; j++) rem[j] = rem[j + 1];
+          rem[ecLen - 1] = 0;
+          for (let j = 0; j < ecLen; j++) rem[j] ^= gfMul(gen[j + 1], factor);
+        }
+        return rem;
+      }
+
+      function encodeBytes(text) {
+        const bytes = new TextEncoder().encode(String(text || ""));
+        let ver = 0;
+        for (let v = 1; v <= 15; v++) {
+          const [, , b1, d1, b2, d2] = VER_M[v];
+          const dataCap = b1 * d1 + b2 * d2;
+          const countBits = v < 10 ? 8 : 16;
+          if (4 + countBits + bytes.length * 8 <= dataCap * 8) { ver = v; break; }
+        }
+        if (!ver) throw new Error("Teks QR terlalu panjang (" + bytes.length + " byte).");
+        const [, ecLen, b1, d1, b2, d2] = VER_M[ver];
+        const dataCap = b1 * d1 + b2 * d2;
+        const bits = [];
+        const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+        pushBits(0b0100, 4);
+        pushBits(bytes.length, ver < 10 ? 8 : 16);
+        for (const b of bytes) pushBits(b, 8);
+        const maxBits = dataCap * 8;
+        for (let i = 0; i < 4 && bits.length < maxBits; i++) bits.push(0);
+        while (bits.length % 8) bits.push(0);
+        const padBytes = [0xec, 0x11];
+        for (let i = 0; bits.length < maxBits; i++) pushBits(padBytes[i & 1], 8);
+
+        const dataCW = new Uint8Array(dataCap);
+        for (let i = 0; i < dataCap; i++) {
+          let v = 0;
+          for (let j = 0; j < 8; j++) v = (v << 1) | bits[i * 8 + j];
+          dataCW[i] = v;
+        }
+
+        const blocks = [], ecs = [];
+        let offset = 0;
+        for (let i = 0; i < b1; i++) {
+          const blk = dataCW.slice(offset, offset + d1); offset += d1;
+          blocks.push(blk); ecs.push(rsEncode(blk, ecLen));
+        }
+        for (let i = 0; i < b2; i++) {
+          const blk = dataCW.slice(offset, offset + d2); offset += d2;
+          blocks.push(blk); ecs.push(rsEncode(blk, ecLen));
+        }
+
+        const finalCW = [];
+        const maxD = Math.max(d1, d2);
+        for (let i = 0; i < maxD; i++) for (const blk of blocks) if (i < blk.length) finalCW.push(blk[i]);
+        for (let i = 0; i < ecLen; i++) for (const ec of ecs) finalCW.push(ec[i]);
+
+        const size = ver * 4 + 17;
+        const mod = Array.from({ length: size }, () => new Int8Array(size));
+        const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+        const setFunc = (r, c, dark) => {
+          if (r < 0 || c < 0 || r >= size || c >= size) return;
+          isFunc[r][c] = 1; mod[r][c] = dark ? 2 : 1;
+        };
+
+        for (const [fr, fc] of [[0, 0], [0, size - 7], [size - 7, 0]]) {
+          for (let dr = -1; dr <= 7; dr++) for (let dc = -1; dc <= 7; dc++) {
+            const dark = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6 &&
+              (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+            setFunc(fr + dr, fc + dc, dark);
+          }
+        }
+        for (let i = 8; i < size - 8; i++) {
+          setFunc(6, i, i % 2 === 0);
+          setFunc(i, 6, i % 2 === 0);
+        }
+        const pos = ALIGN[ver];
+        for (const r of pos) for (const c of pos) {
+          if ((r === 6 && c === 6) || (r === 6 && c === pos[pos.length - 1]) || (r === pos[pos.length - 1] && c === 6)) continue;
+          for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) {
+            setFunc(r + dr, c + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
+          }
+        }
+        for (let i = 0; i < 9; i++) { if (i !== 6) { setFunc(8, i, false); setFunc(i, 8, false); } }
+        for (let i = size - 8; i < size; i++) { setFunc(8, i, false); setFunc(i, 8, false); }
+        setFunc(size - 8, 8, true);
+
+        if (ver >= 7) {
+          let rem = ver << 12;
+          for (let i = 17; i >= 12; i--) if ((rem >> i) & 1) rem ^= 0x1f25 << (i - 12);
+          const vbits = (ver << 12) | rem;
+          for (let i = 0; i < 18; i++) {
+            const dark = ((vbits >> i) & 1) === 1;
+            const a = size - 11 + (i % 3), b = Math.floor(i / 3);
+            setFunc(a, b, dark);
+            setFunc(b, a, dark);
+          }
+        }
+
+        const allBits = [];
+        for (const cw of finalCW) for (let i = 7; i >= 0; i--) allBits.push((cw >> i) & 1);
+        let bi = 0;
+        for (let right = size - 1; right >= 1; right -= 2) {
+          if (right === 6) right = 5;
+          for (let vert = 0; vert < size; vert++) {
+            const r = ((right + 1) & 2) === 0 ? size - 1 - vert : vert;
+            for (let j = 0; j < 2; j++) {
+              const c = right - j;
+              if (!isFunc[r][c]) {
+                const bit = bi < allBits.length ? allBits[bi++] : 0;
+                mod[r][c] = bit ? 2 : 1;
+              }
+            }
+          }
+        }
+
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (!isFunc[r][c] && ((r + c) % 2 === 0)) {
+              mod[r][c] = mod[r][c] === 2 ? 1 : 2;
+            }
+          }
+        }
+        const fmt = 0x5412;
+        for (let i = 0; i <= 5; i++) setFunc(8, i, ((fmt >> (14 - i)) & 1) === 1);
+        setFunc(8, 7, ((fmt >> 8) & 1) === 1);
+        setFunc(8, 8, ((fmt >> 7) & 1) === 1);
+        setFunc(7, 8, ((fmt >> 6) & 1) === 1);
+        for (let i = 9; i < 15; i++) setFunc(14 - i, 8, ((fmt >> (14 - i)) & 1) === 1);
+        for (let i = 0; i < 7; i++) setFunc(size - 1 - i, 8, ((fmt >> (14 - i)) & 1) === 1);
+        for (let i = 0; i < 8; i++) setFunc(8, size - 8 + i, ((fmt >> (7 - i)) & 1) === 1);
+        setFunc(size - 8, 8, true);
+
+        return { size, mod };
+      }
+
+      function drawTo(ctx, text, x, y, boxSize, quiet = 2) {
+        const { size, mod } = encodeBytes(text);
+        const total = size + quiet * 2;
+        const scale = Math.max(1, Math.floor(boxSize / total));
+        const drawn = total * scale;
+        const ox = Math.floor(x + (boxSize - drawn) / 2);
+        const oy = Math.floor(y + (boxSize - drawn) / 2);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(x, y, boxSize, boxSize);
+        ctx.fillStyle = "#000000";
+        for (let r = 0; r < size; r++) {
+          for (let col = 0; col < size; col++) {
+            if (mod[r][col] === 2) {
+              ctx.fillRect(ox + (col + quiet) * scale, oy + (r + quiet) * scale, scale, scale);
+            }
+          }
+        }
+      }
+
+      function toSvg(text, px = 240, quiet = 3) {
+        const { size, mod } = encodeBytes(text);
+        const total = size + quiet * 2;
+        let paths = "";
+        for (let r = 0; r < size; r++) {
+          for (let col = 0; col < size; col++) {
+            if (mod[r][col] === 2) paths += `M${col + quiet},${r + quiet}h1v1h-1z`;
+          }
+        }
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" width="${px}" height="${px}" shape-rendering="crispEdges" role="img" aria-label="Kode QR"><rect width="${total}" height="${total}" fill="#ffffff"/><path d="${paths}" fill="#000000"/></svg>`;
+      }
+
+      return { drawTo, toSvg };
+    })();
 
   let bleDevice = null;
   let bleChar = null;
@@ -6472,11 +6689,28 @@
 
     // QR Code Katalog & WA Toko
     if (trx.cetakQr) {
+      pushBytes(...ALIGN_LEFT);
+      pushBytes(...BOLD_ON);
+      pushText("Scan QR:\n");
+      pushBytes(...BOLD_OFF);
+      pushText("- Cek keaslian nota\n");
+      pushText("- Hubungi WA toko\n");
+      pushText("- Lihat katalog terbaru\n");
       pushBytes(...ALIGN_CENTER);
-      pushText("Scan QR untuk cek katalog & WA toko:\n");
       pushBytes(...buildEscPosQrBytes(CONFIG.qrUrl));
       pushText("\n");
+      pushText(lineDash);
     }
+
+    // Catatan & Ketentuan
+    pushBytes(...ALIGN_LEFT);
+    pushBytes(...BOLD_ON);
+    pushText("CATATAN & KETENTUAN\n");
+    pushBytes(...BOLD_OFF);
+    for (const ln of wrapLines("- Periksa kembali barang dan jumlah pembelian sebelum meninggalkan toko.", W)) pushText(ln + "\n");
+    for (const ln of wrapLines("- Barang yang sudah dibeli tidak dapat ditukar atau dikembalikan, kecuali terdapat kesalahan toko atau cacat produksi.", W)) pushText(ln + "\n");
+    for (const ln of wrapLines("- Simpan nota ini sebagai bukti pembelian dan klaim garansi (jika berlaku).", W)) pushText(ln + "\n");
+    pushText(lineDash);
 
     // Footer & Auto-Cut
     pushBytes(...ALIGN_CENTER);
@@ -6484,8 +6718,7 @@
     pushText(CONFIG.footer1 + "\n");
     pushBytes(...BOLD_OFF);
     pushText(CONFIG.footer2 + "\n");
-    pushText(CONFIG.footer3 + "\n");
-    pushText(CONFIG.website + "\n\n\n\n");
+    pushText(CONFIG.footer3 + "\n\n\n\n");
     pushBytes(...CUT_PARTIAL);
 
     return new Uint8Array(out);
@@ -6598,55 +6831,91 @@
         "'": "&#39;"
       }[c]));
 
+    const fmtNum = (n) => Math.round(Number(n || 0)).toLocaleString("id-ID");
+    const totalPcs = trx.items.reduce((s, it) => s + Number(it.qty || 0), 0);
+
     const itemsHtml = trx.items
       .map((it) => {
         const nama = it.varian ? `${it.nama} (${it.varian})` : it.nama;
         return `
-          <div style="margin-bottom:5px;">
+          <div style="margin-bottom:6px;">
             <div style="font-weight:700;">${escHtml(nama)}</div>
             <div style="display:flex; justify-content:space-between;">
-              <span>${it.qty} x ${escHtml(formatRp(it.harga))}</span>
-              <span>${escHtml(formatRp(it.subtotal))}</span>
+              <span>${it.qty} x ${escHtml(fmtNum(it.harga))}</span>
+              <span style="font-weight:700;">${escHtml(fmtNum(it.subtotal))}</span>
             </div>
-            ${it.catatan ? `<div style="font-size:10.5px;">* ${escHtml(it.catatan)}</div>` : ""}
+            ${it.catatan ? `<div style="font-size:11px;">* ${escHtml(it.catatan)}</div>` : ""}
           </div>
         `;
       })
       .join("");
 
+    let qrSvg = "";
+    if (trx.cetakQr) {
+      try {
+        qrSvg = Xs80QR.toSvg(CONFIG.qrUrl, 132, 2);
+      } catch (e) {
+        console.error("[XS80BT QR]", e);
+      }
+    }
+
+    const paySummaryHtml =
+      trx.bayar > 0
+        ? `<div style="display:flex; justify-content:space-between;"><span>TUNAI</span><span>${escHtml(formatRp(trx.bayar))}</span></div>
+           <div style="display:flex; justify-content:space-between;"><span>KEMBALIAN</span><span>${escHtml(formatRp(trx.kembali))}</span></div>`
+        : `<div style="display:flex; justify-content:space-between;"><span>${escHtml(trx.metode.toUpperCase())}</span><span>${escHtml(formatRp(trx.total))}</span></div>`;
+
     el.innerHTML = `
       <div style="text-align:center;">
-        <strong style="font-size:17px;">${escHtml(shopTitle.toUpperCase())}</strong><br>
-        ${escHtml(CONFIG.subjudul)}<br>
-        ${escHtml(CONFIG.alamat)}<br>
-        ${escHtml(CONFIG.telp)}
+        <strong style="font-size:16px; letter-spacing:0.03em;">${escHtml(shopTitle.toUpperCase())}</strong><br>
+        <span style="font-size:12px;">${escHtml(CONFIG.subjudul)}</span><br>
+        <span style="font-size:12px;">${escHtml(CONFIG.alamat)}</span><br>
+        <span style="font-size:12px;">${escHtml(CONFIG.telp)}</span>
       </div>
-      <hr style="border:none; border-top:1px dashed #000; margin:6px 0;">
-      <div style="font-size:12.5px;">
-        <div>No Nota : ${escHtml(trx.noNota)}</div>
-        <div>Tanggal : ${escHtml(trx.tanggal)}</div>
-        <div>Kasir   : ${escHtml(trx.kasir)}</div>
-        <div>Pembeli : ${escHtml(trx.pelanggan)}</div>
-        <div>Bayar   : ${escHtml(trx.metode)}</div>
-        ${trx.catatanStruk ? `<div>Catatan : ${escHtml(trx.catatanStruk)}</div>` : ""}
+      <hr style="border:none; border-top:1px dashed #000; margin:7px 0;">
+      <table style="width:100%; border-collapse:collapse; font-size:12px;">
+        <tr><td style="width:92px; padding:1px 0;">No Nota</td><td style="padding:1px 0;">: <strong>${escHtml(trx.noNota)}</strong></td></tr>
+        <tr><td style="padding:1px 0;">Tanggal</td><td style="padding:1px 0;">: ${escHtml(trx.tanggal)}</td></tr>
+        <tr><td style="padding:1px 0;">Kasir</td><td style="padding:1px 0;">: ${escHtml(trx.kasir)}</td></tr>
+        <tr><td style="padding:1px 0;">Pembeli</td><td style="padding:1px 0;">: ${escHtml(trx.pelanggan)}</td></tr>
+        <tr><td style="padding:1px 0;">Pembayaran</td><td style="padding:1px 0;">: <strong>${escHtml(trx.metode)}</strong></td></tr>
+        ${trx.catatanStruk ? `<tr><td style="padding:1px 0; vertical-align:top;">Catatan</td><td style="padding:1px 0;">: ${escHtml(trx.catatanStruk)}</td></tr>` : ""}
+      </table>
+      ${trx.dibatalkan ? `<div style="text-align:center; font-weight:800; border:1px solid #000; padding:3px; margin:6px 0;">*** NOTA DIBATALKAN ***</div>` : ""}
+      <hr style="border:none; border-top:1px dashed #000; margin:7px 0;">
+      <div style="font-size:12px;">${itemsHtml}</div>
+      <hr style="border:none; border-top:1px dashed #000; margin:7px 0;">
+      <div style="font-size:12px;">
+        <div style="display:flex; justify-content:space-between;"><span>Item</span><span><strong>${totalPcs} pcs</strong></span></div>
+        ${trx.diskon > 0 ? `<div style="display:flex; justify-content:space-between;"><span>Diskon</span><span>-${escHtml(formatRp(trx.diskon))}</span></div>` : ""}
+        <div style="display:flex; justify-content:space-between; font-weight:900; font-size:14.5px; margin:4px 0;">
+          <span>TOTAL BAYAR</span><span>${escHtml(formatRp(trx.total))}</span>
+        </div>
+        ${paySummaryHtml}
+        ${trx.sisaBon > 0 ? `<div style="display:flex; justify-content:space-between; font-weight:700;"><span>SISA BON</span><span>${escHtml(formatRp(trx.sisaBon))}</span></div>` : ""}
       </div>
-      <hr style="border:none; border-top:1px dashed #000; margin:6px 0;">
-      ${itemsHtml}
-      <hr style="border:none; border-top:1px dashed #000; margin:6px 0;">
-      ${trx.diskon > 0 ? `<div style="display:flex; justify-content:space-between;"><span>Diskon</span><span>-${escHtml(formatRp(trx.diskon))}</span></div>` : ""}
-      <div style="display:flex; justify-content:space-between; font-weight:900; font-size:15px;">
-        <span>TOTAL BAYAR</span><span>${escHtml(formatRp(trx.total))}</span>
+      <hr style="border:none; border-top:1px dashed #000; margin:7px 0;">
+      ${qrSvg ? `
+        <div style="width:190px; margin:4px auto 0; font-size:11.5px; line-height:1.4; text-align:left;">
+          <div style="font-weight:800;">Scan QR:</div>
+          <div>- Cek keaslian nota</div>
+          <div>- Hubungi WA toko</div>
+          <div>- Lihat katalog terbaru</div>
+        </div>
+        <div style="text-align:center; margin:6px auto 4px; display:flex; justify-content:center;">${qrSvg}</div>
+        <hr style="border:none; border-top:1px dashed #000; margin:7px 0;">
+      ` : ""}
+      <div style="font-size:10.5px; line-height:1.38; text-align:left;">
+        <div style="font-weight:800; margin-bottom:3px;">CATATAN &amp; KETENTUAN</div>
+        <div>- Periksa kembali barang dan jumlah pembelian sebelum meninggalkan toko.</div>
+        <div>- Barang yang sudah dibeli tidak dapat ditukar atau dikembalikan, kecuali terdapat kesalahan toko atau cacat produksi.</div>
+        <div>- Simpan nota ini sebagai bukti pembelian dan klaim garansi (jika berlaku).</div>
       </div>
-      <div style="display:flex; justify-content:space-between;">
-        <span>Bayar (${escHtml(trx.metode)})</span><span>${escHtml(formatRp(trx.bayar > 0 ? trx.bayar : trx.total))}</span>
-      </div>
-      ${trx.bayar > 0 ? `<div style="display:flex; justify-content:space-between;"><span>Kembalian</span><span>${escHtml(formatRp(trx.kembali))}</span></div>` : ""}
-      <hr style="border:none; border-top:1px dashed #000; margin:6px 0;">
-      <div style="text-align:center; font-size:11.5px;">
+      <hr style="border:none; border-top:1px dashed #000; margin:7px 0;">
+      <div style="text-align:center; font-size:11.5px; line-height:1.4;">
         <strong>${escHtml(CONFIG.footer1)}</strong><br>
         ${escHtml(CONFIG.footer2)}<br>
-        ${escHtml(CONFIG.footer3)}<br>
-        ${escHtml(CONFIG.website)}
+        ${escHtml(CONFIG.footer3)}
       </div>
     `;
 
