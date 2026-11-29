@@ -2172,8 +2172,6 @@
         const qty = Number(it.qty || 0), price = Number(it.price || 0);
         return `<div class="rc-item"><div class="rc-name">${esc(it.name)}</div><div class="rc-line"><span>${qty} x ${Number(price).toLocaleString("id-ID")}</span><span>${Number(it.subtotal ?? price * qty).toLocaleString("id-ID")}</span></div></div>`;
       }).join("");
-      let qrSvg = "";
-      try { qrSvg = SjsQR.toSvg("https://suryajaya-sport.github.io/", 132, 2); } catch {}
       const paySummaryHtml = cashRec > 0
         ? `<div class="rc-line"><span>TUNAI</span><span>Rp${cashRec.toLocaleString("id-ID")}</span></div><div class="rc-line"><span>KEMBALIAN</span><span>Rp${cashChg.toLocaleString("id-ID")}</span></div>`
         : `<div class="rc-line"><span>${esc(payLabel.toUpperCase())}</span><span>Rp${totalOmset.toLocaleString("id-ID")}</span></div>`;
@@ -2203,14 +2201,6 @@
           <div class="rc-line rc-total" style="margin-top:4px"><span>TOTAL BAYAR</span><span>Rp${totalOmset.toLocaleString("id-ID")}</span></div>
           ${paySummaryHtml}
         </div>
-        <hr class="rc-hr">
-        <div class="rc-sub" style="text-align:left;max-width:210px;margin:6px auto 0;line-height:1.45">
-          <div style="font-weight:700;color:#000">Scan QR:</div>
-          <div>- Cek keaslian nota</div>
-          <div>- Hubungi WA toko</div>
-          <div>- Lihat katalog terbaru</div>
-        </div>
-        ${qrSvg ? `<div class="rc-center" style="margin:8px auto 4px;display:flex;justify-content:center">${qrSvg}</div>` : ""}
         <hr class="rc-hr">
         <div class="rc-footnote">
           <div class="rc-footnote-title">CATATAN &amp; KETENTUAN</div>
@@ -2296,7 +2286,7 @@
       H += 106; // Item + TOTAL BAYAR + 1 payment line + divider
       if (Number(tx.discount || 0) > 0) H += 30;
       if (cashRec > 0) H += 28; // extra line for KEMBALIAN
-      H += 396 + ketHeight; // QR section + CATATAN & KETENTUAN + compact footer + bottom pad
+      H += 128 + ketHeight; // CATATAN & KETENTUAN + compact footer + bottom pad
 
       const canvas = document.createElement("canvas");
       canvas.width = W; canvas.height = H;
@@ -2367,23 +2357,6 @@
       y += 4;
       dashRule(); y += 30;
 
-      const qrInfoX = Math.round((W - 310) / 2);
-      const qrInfo = (txt, font, color = "#334155") => {
-        ctx.font = font; ctx.fillStyle = color; ctx.textAlign = "left";
-        ctx.fillText(txt, qrInfoX, y);
-      };
-      qrInfo("Scan QR:", 'bold 20px ui-monospace, "Courier New", monospace', "#000000"); y += 24;
-      qrInfo("- Cek keaslian nota", fontSub); y += 22;
-      qrInfo("- Hubungi WA toko", fontSub); y += 22;
-      qrInfo("- Lihat katalog terbaru", fontSub); y += 14;
-
-      try {
-        const qSize = 136;
-        SjsQR.drawTo(ctx, "https://suryajaya-sport.github.io/", Math.round((W - qSize) / 2), y, qSize);
-        y += qSize + 22;
-      } catch { y += 22; }
-
-      dashRule(); y += 28;
       leftText("CATATAN & KETENTUAN", 'bold 19px ui-monospace, "Courier New", monospace', "#000000"); y += 26;
       for (const lines of ketWrapped) {
         for (const ln of lines) { leftText(ln, fontKet, "#334155"); y += 22; }
