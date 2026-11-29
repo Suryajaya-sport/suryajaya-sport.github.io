@@ -1,0 +1,100 @@
+--- /home/claude/sjs-storefront.orig.js	2026-11-29 06:13:51.037953301 +0000
++++ sjs-storefront.js	2026-11-29 06:36:47.712532547 +0000
+@@ -103,9 +103,33 @@
+   </div>`;
+ }
+ 
++const COLOR_HEX = {
++  hitam: "#1F2937", putih: "#F3F4F6", merah: "#D32F2F", biru: "#1E5FD0", "biru tua": "#003B7A", navy: "#003B7A",
++  hijau: "#2E9E5B", kuning: "#F4C20D", oranye: "#FF6B00", orange: "#FF6B00", abu: "#8A94A3", "abu-abu": "#8A94A3",
++  pink: "#EC6FA6", ungu: "#7E57C2", coklat: "#8B5A2B", cokelat: "#8B5A2B", emas: "#C9A227", silver: "#C0C6CF", perak: "#C0C6CF"
++};
++
++export function colorHex(name) {
++  return COLOR_HEX[String(name || "").trim().toLowerCase()] || "";
++}
++
++export function colorDotHtml(name, size = 16) {
++  const hex = colorHex(name);
++  if (!hex) return "";
++  const label = escHtml(name);
++  return `<span title="${label}" aria-hidden="true" style="display:inline-block;width:${size}px;height:${size}px;border-radius:50%;background:${hex};border:1px solid rgba(15,23,42,.28);flex:none"></span>`;
++}
++
++// Nama produk yang hanya beda warna di belakang nama (mis. "Memory Shuttlecock Merah"
++// dan "... Biru") digabung otomatis jika kolom warna terisi dan cocok dengan akhir nama.
+ export function variantGroupKey(item) {
+   if (item.variantGroup) return "g:" + String(item.variantGroup).trim();
+-  return "n:" + String(item.name || "").trim().toLowerCase();
++  const name = String(item.name || "").trim().toLowerCase();
++  const color = String(item.color || "").trim().toLowerCase();
++  if (color && name.length > color.length + 3 && name.endsWith(" " + color)) {
++    return "n:" + name.slice(0, -color.length).trim();
++  }
++  return "n:" + name;
+ }
+ 
+ export function variantShortLabel(item) {
+@@ -153,6 +177,25 @@
+   return `Halo Surya Jaya Sport, apakah ${product} tersedia?\nPilihan saya (ambil di toko / kirim): ...\nJika dikirim, kecamatan, kota/kabupaten, dan kode pos: ...\nMohon konfirmasi total dan ongkir jika dikirim.`;
+ }
+ 
++// Swatch varian: warna polos -> titik warna; motif/corak -> foto kecil varian itu sendiri.
++// Menyentuh swatch membuka detail produk pada varian tersebut.
++// Pakaian dan sepatu dibedakan oleh motif -> foto lebih dulu. Senar, grip, dll. dibedakan warna -> titik warna.
++function prefersPhotoSwatch(item) {
++  return /\b(baju|kaos|jersey|jaket|celana|rok|sepatu|sandal|topi|tas|kaos\s*kaki)\b/i.test(String(item?.name || ""));
++}
++
++function variantSwatchButton(v, size = 26, photoFirst = false) {
++  const label = escHtml(variantShortLabel(v));
++  const out = Number(v.stock || 0) <= 0;
++  const photo = catalogPhotoUrl(v);
++  const hex = photoFirst && photo ? "" : colorHex(v.color);
++  const base = `display:inline-flex;width:${size}px;height:${size}px;border-radius:${hex ? "50%" : "6px"};border:1px solid rgba(15,23,42,.28);overflow:hidden;padding:0;flex:none;background:${hex || "#fff"};${out ? "opacity:.45;" : ""}`;
++  const inner = !hex && photo
++    ? `<img src="${escHtml(thumbnailUrl(photo, size * 3))}" alt="" width="${size}" height="${size}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover">`
++    : "";
++  return `<button type="button" data-view-product="${escHtml(v.id)}" aria-label="${label}${out ? ", stok habis" : ""}" title="${label}" style="${base}">${inner}</button>`;
++}
++
+ export function buildCatalogCardHtml({ primary: item, variants, totalStock, minPrice, maxPrice }, index, { studio = false, compact = false } = {}) {
+   const hasVariants = variants.length > 1;
+   const outOfStock = totalStock <= 0;
+@@ -170,6 +213,11 @@
+   const details = [item.catalogSpec, item.shortDescription, item.description].map(value => String(value || "").trim()).find(Boolean);
+   const summary = details?.split(/\r?\n/)[0].trim();
+   const compactStock = outOfStock ? "Stok habis" : inquiry ? "Cek stok varian" : `Stok ${totalStock}`;
++  const photoFirst = prefersPhotoSwatch(item);
++  const swatchItems = hasVariants ? variants.filter(v => colorHex(v.color) || catalogPhotoUrl(v)) : [];
++  const swatchRow = swatchItems.length > 1
++    ? `<div class="flex items-center gap-1.5 mt-1.5" role="group" aria-label="Pilihan warna dan motif">${swatchItems.slice(0, 4).map(v => variantSwatchButton(v, 26, photoFirst)).join("")}${swatchItems.length > 4 ? `<span class="text-[11px] font-bold text-slate-500">+${swatchItems.length - 4}</span>` : ""}</div>`
++    : "";
+   const actions = `<div class="catalog-card-actions">
+     ${primaryActionBtn}
+     <a href="${CATALOG_WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener noreferrer" aria-label="Tanya ${escHtml(item.name)} via WhatsApp" title="Tanya via WhatsApp" class="shop-button shop-button-wa-icon"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+@@ -186,6 +234,7 @@
+     ${compact ? `<div class="catalog-card-body">
+       <h3 class="catalog-card-title" data-view-product="${escHtml(item.id)}">${escHtml(item.name)}</h3>
+       <p class="catalog-card-price">${priceLabel}</p>
++      ${swatchRow}
+       <p class="catalog-compact-stock">${compactStock}</p>
+       ${actions}
+     </div>` : `<div class="catalog-card-body">
+@@ -196,6 +245,7 @@
+       <h3 class="catalog-card-title" data-view-product="${escHtml(item.id)}">${escHtml(item.name)}</h3>
+       ${summary ? `<p class="catalog-card-description">${escHtml(summary)}</p>` : ""}
+       ${showSenarNote && !studio ? `<p class="senar-service-note"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>${SENAR_SERVICE_NOTE}</span></p>` : ""}
++      ${swatchRow}
+       <div class="catalog-card-facts">
+         <p class="catalog-card-price">${studio && showSenarNote && !inquiry ? '<span class="catalog-studio-price-label">Termasuk pasang</span>' : ""}${priceLabel}</p>
+         <button type="button" class="catalog-detail-link" data-view-product="${escHtml(item.id)}" aria-haspopup="dialog" aria-label="Lihat detail ${escHtml(item.name)}">Lihat detail <span aria-hidden="true">→</span></button>
+@@ -610,7 +660,7 @@
+           return `<button type="button" data-pick-variant="${escHtml(v.id)}" class="flex items-center gap-2 p-1.5 rounded-xl border-2 text-left transition ${active ? "border-blue-400 bg-slate-800" : "border-slate-700 bg-slate-900 hover:border-blue-400"} ${vOut ? "opacity-55" : ""}">
+             <div class="w-11 h-11 rounded-lg border border-slate-700 bg-white overflow-hidden shrink-0">${productImageMarkup(v, "w-full h-full object-contain", 140, true)}</div>
+             <div class="min-w-0 flex-1">
+-              <span class="block text-xs font-extrabold text-slate-900 truncate">${escHtml(variantShortLabel(v))}</span>
++              <span class="flex items-center gap-1.5 text-xs font-extrabold text-slate-900 min-w-0">${colorDotHtml(v.color, 14)}<span class="truncate">${escHtml(variantShortLabel(v))}</span></span>
+               <span class="block text-[11px] font-bold ${vOut ? "text-rose-600" : "catalog-variant-price"}">${vOut ? "Habis" : formatRp(v.price)}</span>
+             </div>
+           </button>`;
