@@ -1043,6 +1043,15 @@
     .catalog-card button:has(.fa-heart) {
       display: none !important;
     }
+
+    /* Sembunyikan section Koleksi Gitar & Musik */
+    #koleksi-gitar,
+    #homeGuitarGrid,
+    [data-home-section="gitar"],
+    [data-collection="gitar"],
+    [data-hidden-by-sjs="true"] {
+      display: none !important;
+    }
   </style>
   <link rel="stylesheet" href="/sjs-homepage.css?v=4">
   <style id="sjs-contrast-overrides">
@@ -1211,7 +1220,7 @@
       getProductVariants,
       normalizeCatalogProduct,
       handleCardVariantSelect
-    } from "./sjs-storefront.js?v=home-11";
+    } from "./sjs-storefront.js?v=home-12";
     import { setupHomepage } from "./sjs-homepage.js?v=4";
 
     const EMBEDDED_FIREBASE_CONFIG = {
@@ -1593,6 +1602,25 @@
       if (Array.isArray(cached) && cached.length) applyLoadedCatalog(cached, true);
     } catch {}
     loadPublicCatalog();
+
+    function hideUnwantedGuitarSections() {
+      document.querySelectorAll("section, article, div").forEach(el => {
+        if (el.id === "customerViewRoot" || el.id === "productCatalogGrid" || el.id === "publicProductCatalog") return;
+        const h = el.querySelector(":scope > div > h2, :scope > h2, :scope > div > div > h2");
+        if (h && /koleksi\s+gitar\s*&\s*musik/i.test(h.textContent || "")) {
+          const sec = el.closest("section") || el;
+          sec.setAttribute("data-hidden-by-sjs", "true");
+          sec.style.display = "none";
+        }
+      });
+    }
+    const _origRenderProductCatalog = renderProductCatalog;
+    renderProductCatalog = function() {
+      _origRenderProductCatalog();
+      hideUnwantedGuitarSections();
+    };
+    setTimeout(hideUnwantedGuitarSections, 100);
+
     const refreshVisibleCatalog = () => { if (!document.hidden) loadPublicCatalog(); };
     window.addEventListener("focus", refreshVisibleCatalog);
     document.addEventListener("visibilitychange", refreshVisibleCatalog);
