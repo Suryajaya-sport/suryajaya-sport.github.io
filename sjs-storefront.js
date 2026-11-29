@@ -1,7 +1,8 @@
 // ==================== SJS SHARED STOREFRONT RENDERER (FRONTPAGE & ADMIN MODE PELANGGAN) ====================
 export const LOW_STOCK_LIMIT = 5;
 export const CATALOG_WA = "https://wa.me/6282320033333";
-export const SENAR_SERVICE_NOTE = "Harga tercantum sudah termasuk jasa pasang senar.";
+export const SENAR_SERVICE_NOTE = "Harga sudah termasuk jasa pasang senar.";
+export const RAKET_UNSTRUNG_NOTE = "Harga belum termasuk senar.";
 
 export function escHtml(s) {
   return String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
@@ -89,6 +90,15 @@ export function isSenarBadminton(item) {
   if (hasSenarWord && (hasStringModel || hasBadmintonBrand)) return true;
   if (hasStringModel && !hasSenarWord && !NOT_STRING_ITEM_RE.test(name)) return true;
   return false;
+}
+
+
+export function isRaketBadminton(item) {
+  const name = String(item?.name || "").trim();
+  const txt = [name, item?.category].filter(Boolean).join(" ");
+  if (MUSIC_RE.test(txt) || BALL_ITEM_RE.test(txt)) return false;
+  if (/(grip|tas|cover|sarung|pelindung|grommet|mata\s*itik|senar|kok|shuttlecock|net|sepatu|baju|jersey|celana|kaos|piala|taping|pemasang)/i.test(name)) return false;
+  return /(raket|racket)/i.test(name);
 }
 
 export function matchesCatalogCategory(item, category) {
@@ -227,6 +237,7 @@ export function buildCatalogCardHtml({ primary: item, variants, totalStock, minP
   const priceLabel = inquiry ? "Tanya harga" : minPrice !== maxPrice ? `Mulai ${formatRp(minPrice)}` : formatRp(minPrice);
   const msg = productWhatsAppMessage(item, { soldOut: outOfStock, inquiry, includeVariant: !hasVariants });
   const showSenarNote = isSenarBadminton(item);
+  const showRaketNote = isRaketBadminton(item);
   const brand = detectProductBrand(item);
 
   // Badge kiri atas foto (adopsi gaya kartu modern referensi)
@@ -311,6 +322,7 @@ export function buildCatalogCardHtml({ primary: item, variants, totalStock, minP
       ${swatchRow}
       ${!compact && summary ? `<p class="catalog-card-description">${escHtml(summary)}</p>` : ""}
       ${showSenarNote && !studio ? `<p class="senar-service-note"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>${SENAR_SERVICE_NOTE}</span></p>` : ""}
+      ${showRaketNote && !studio ? `<p class="senar-service-note is-unstrung"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>${RAKET_UNSTRUNG_NOTE}</span></p>` : ""}
       <div class="catalog-card-facts">
         <div>
           ${studio && showSenarNote && !inquiry ? '<span class="catalog-studio-price-label">Termasuk pasang</span>' : ""}
@@ -747,6 +759,7 @@ export function openCustomerProductModal({ publicCatalog, id, onAddCart }) {
     ${item.catalogSpec ? `<p class="text-sm font-bold text-slate-700">${escHtml(item.catalogSpec)}</p>` : ""}
     ${item.description ? `<p class="text-sm text-slate-600 leading-relaxed">${escHtml(item.description)}</p>` : ""}
     ${showSenarNote ? `<p class="senar-service-note !text-xs !py-2 !px-3"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>${SENAR_SERVICE_NOTE}</span></p>` : ""}
+    ${showRaketNote ? `<p class="senar-service-note is-unstrung !text-xs !py-2 !px-3"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>${RAKET_UNSTRUNG_NOTE}</span></p>` : ""}
     <div class="flex items-center justify-between pt-2 border-t border-slate-100">
       <p class="text-2xl font-extrabold catalog-detail-price">${inquiry ? "Tanya harga" : formatRp(item.price)}</p>
       <span class="catalog-stock${stock > 0 && stock < LOW_STOCK_LIMIT ? " is-limited" : stock === 0 ? " is-out" : ""}">${stock === 1 ? "Stok terbatas · 1" : stock === 0 ? "Habis" : `Stok ${stock} pcs`}</span>

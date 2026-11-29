@@ -349,11 +349,11 @@
       cursor: pointer;
       background: var(--sj-dark-card) radial-gradient(ellipse at 50% 62%, #283D5D, transparent 75%);
       border-bottom: 1px solid var(--sj-dark-border);
-      padding: .65rem .8rem .8rem;
+      padding: .45rem .55rem .5rem;
     }
     .catalog-card-photo {
       width: 100%;
-      aspect-ratio: 1 / 1;
+      aspect-ratio: 1 / 1.12;
       background: transparent;
     }
     .catalog-card-photo:not(:has(img)) { background: transparent !important; }
@@ -364,7 +364,7 @@
       object-fit: contain;
     }
     .catalog-card-badge { display: inline-flex; letter-spacing: .01em; }
-    .catalog-card-body { padding: .85rem; display: flex; flex-direction: column; flex: 1; gap: .32rem; }
+    .catalog-card-body { padding: .62rem .8rem .8rem; display: flex; flex-direction: column; flex: 1; gap: .24rem; }
     .catalog-card-title {
       font: 800 1.2rem/1.15 'Barlow Condensed', 'Arial Narrow', sans-serif;
       text-transform: uppercase;
@@ -373,6 +373,8 @@
     }
     .senar-service-note { display: inline-flex; align-items: center; gap: .3rem; padding: .2rem .48rem; border-radius: .5rem; background: var(--store-blue-tint); border: 1px solid var(--sj-dark-border); color: var(--sj-text-light); font-size: .68rem; font-weight: 700; line-height: 1.25; }
     .senar-service-note i { color: var(--storefront-link); flex-shrink: 0; }
+    .senar-service-note.is-unstrung { background: rgba(250, 204, 21, 0.12); border-color: rgba(250, 204, 21, 0.35); color: #fef08a; }
+    .senar-service-note.is-unstrung i { color: var(--storefront-gold); }
     .catalog-card-facts {
       margin-top: auto;
       padding-top: .45rem;
@@ -425,17 +427,19 @@
 
     .sjs-photo-sku {
       position: absolute;
-      bottom: .45rem;
-      right: .55rem;
+      bottom: .35rem;
+      right: .45rem;
       z-index: 3;
-      padding: .14rem .42rem;
-      border-radius: .35rem;
-      background: rgba(15, 23, 42, .82);
-      border: 1px solid rgba(250, 204, 21, .45);
-      color: var(--storefront-gold);
+      padding: .1rem .35rem;
+      border-radius: .3rem;
+      background: rgba(15, 23, 42, .52);
+      border: 1px solid rgba(148, 163, 184, .18);
+      color: #94a3b8;
+      opacity: .62;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: .62rem;
-      font-weight: 700;
+      font-size: .56rem;
+      font-weight: 600;
+      letter-spacing: .02em;
       pointer-events: none;
     }
 
@@ -494,7 +498,7 @@
     .sjs-card-stock {
       font-size: .72rem;
       font-weight: 700;
-      color: #6ee7b7;
+      color: #15803d !important;
       margin-top: .15rem;
     }
     .sjs-card-stock.is-limited { color: #fbbf24; }
@@ -791,6 +795,32 @@
     }
     .testimonial-card .text-slate-200 { color: var(--storefront-muted); }
     noscript section { color: var(--sj-text-light); }
+
+    /* ====== PEMBEDA WARNA BANNER KATEGORI: GITAR (HANGAT) VS OLAHRAGA (DINGIN) ====== */
+    #koleksi-gitar,
+    [data-home-banner="gitar"],
+    .home-promo-banner-gitar {
+      background: linear-gradient(125deg, #27150a 0%, #451a03 48%, #78350f 100%) !important;
+      border-color: rgba(251, 146, 60, .45) !important;
+      box-shadow: 0 12px 28px rgba(180, 83, 9, .18);
+    }
+    #koleksi-gitar .catalog-heading h2,
+    [data-home-banner="gitar"] h2,
+    [data-home-banner="gitar"] h3 {
+      color: #fdba74 !important;
+    }
+    #koleksi-olahraga,
+    [data-home-banner="olahraga"],
+    .home-promo-banner-olahraga {
+      background: linear-gradient(125deg, #071326 0%, #0f2544 52%, #173763 100%) !important;
+      border-color: rgba(96, 165, 250, .4) !important;
+      box-shadow: 0 12px 28px rgba(29, 78, 216, .18);
+    }
+    #koleksi-olahraga .catalog-heading h2,
+    [data-home-banner="olahraga"] h2,
+    [data-home-banner="olahraga"] h3 {
+      color: #93c5fd !important;
+    }
   </style>
   <link rel="stylesheet" href="/sjs-homepage.css?v=4">
 </head>
@@ -944,7 +974,7 @@
       isCatalogAssortment,
       getProductVariants,
       normalizeCatalogProduct
-    } from "./sjs-storefront.js?v=home-3";
+    } from "./sjs-storefront.js?v=home-6";
     import { setupHomepage } from "./sjs-homepage.js?v=4";
 
     const EMBEDDED_FIREBASE_CONFIG = {
