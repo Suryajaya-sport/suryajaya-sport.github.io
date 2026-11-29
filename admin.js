@@ -777,7 +777,11 @@
         return showToast("Lengkapi kolom wajib yang bertanda merah.");
       }
       if (!code) code = nextAutoCode();
-      if (inventory.some(i => i.id !== editId && String(i.code || "").trim().toLowerCase() === code.toLowerCase())) return showToast("Kode barang sudah dipakai barang lain.");
+      if (inventory.some(i => i.id !== editId && String(i.code || "").trim().toLowerCase() === code.toLowerCase())) {
+        document.getElementById("invCodeDetails").open = true;
+        document.getElementById("invCode").focus();
+        return showToast("Kode barang sudah dipakai barang lain.");
+      }
       if (description.length > 400) return showToast("Deskripsi maksimal 400 karakter.");
 
       const sizeVal = document.getElementById("invSize").value.trim();
@@ -961,6 +965,7 @@
       a.click();
     }
     let removedVariantIds = [];
+    let invVariantPage = 0;
     function updateInvVariantCodes() {
       const base = document.getElementById("invCode")?.value.trim() || nextAutoCode();
       const rows = [...document.querySelectorAll("#invVariantsList .inv-variant-row")];
@@ -1054,12 +1059,22 @@
       mergeList("invSizeOptions", ["24 lbs","27 lbs","30 lbs","Size 4","Size 5","38","39","40","41","42","43","44","45","S","M","L","XL","XXL","Isi 6","Isi 12","Standar"], "size");
       mergeList("invColorOptions", ["Hitam","Putih","Biru","Navy","Merah","Kuning","Hijau","Abu-abu","Oranye","Ungu","Emas"], "color");
     }
-    function addInvVariantRow(prefill = null) {
-      const data = (prefill && !(prefill instanceof Event)) ? prefill : null;
+    function showInvVariantPage(page) {
+      const rows = [...document.querySelectorAll("#invVariantsList .inv-variant-row")];
+      invVariantPage = Math.max(0, Math.min(page, rows.length - 1));
+      rows.forEach((row, index) => { row.hidden = index !== invVariantPage; });
+      document.getElementById("invVariantPager").hidden = rows.length < 2;
+      document.getElementById("btnPrevInvVariant").disabled = invVariantPage === 0;
+      document.getElementById("btnNextInvVariant").disabled = invVariantPage >= rows.length - 1;
+      document.getElementById("invVariantPageStatus").textContent = rows.length ? `Varian ${invVariantPage + 1} dari ${rows.length}` : "";
+      return rows[invVariantPage];
+    }
+    function addInvVariantRow(data = null) {
       const list = document.getElementById("invVariantsList");
       if (!list) return;
       const row = document.createElement("div");
       row.className = "inv-variant-row";
+      row.hidden = true;
       row.dataset.varId = data?.id || "";
       row.dataset.existingCode = data?.code || "";
       row.dataset.existingImgUrl = data?.imageUrl || "";
@@ -1087,7 +1102,7 @@
         <div class="inv-editor-section-header">
           <div class="flex items-center gap-2 min-w-0">
             <img class="var-photo-thumb ${hasExistingPhoto ? "" : "hidden"} w-9 h-9 object-contain rounded-lg border border-slate-200 bg-white shrink-0" src="${hasExistingPhoto ? esc(data.imageUrl) : ""}" alt="Foto varian">
-            <span class="var-photo-label inv-editor-help">${hasExistingPhoto ? "Foto varian tersimpan" : "Foto varian (opsional, ikut foto utama jika kosong)"}</span>
+            <span class="var-photo-label inv-editor-help">${hasExistingPhoto ? "Foto varian tersimpan" : "Foto opsional · ikut foto utama"}</span>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <label class="inv-editor-button">
@@ -1139,10 +1154,16 @@
         row.remove();
         updateInvVariantCodes();
         updateInvVariantSummary();
+        const currentRow = showInvVariantPage(invVariantPage);
+        (currentRow?.querySelector(".var-size") || document.getElementById("btnAddInvVariant")).focus();
       });
       list.appendChild(row);
       updateInvVariantCodes();
       updateInvVariantSummary();
+      if (!data) {
+        showInvVariantPage(list.childElementCount - 1);
+        row.querySelector(".var-size").focus();
+      }
     }
     function setInvImagePreview(srcUrl, labelText) {
       const wrap = document.getElementById("invImagePreviewWrap");
@@ -1164,6 +1185,7 @@
     }
     function resetInvForm() {
       removedVariantIds = [];
+      document.getElementById("invCodeDetails").open = false;
       ["editInvId", "invName", "invCode", "invSize", "invColor", "invStock", "invCost", "invPrice", "invDescription"]
         .forEach(id => document.getElementById(id).value = "");
       document.getElementById("invImageFile").value = "";
@@ -1178,6 +1200,7 @@
       if (vSec) vSec.hidden = false;
       const vList = document.getElementById("invVariantsList");
       if (vList) vList.innerHTML = "";
+      showInvVariantPage(0);
       refreshInvOptionDatalists();
       setInvFieldError("invName", "invErrName", false);
       setInvFieldError("invStock", "invErrStock", false);
@@ -1185,6 +1208,10 @@
       updateInvQrPreview();
       updateInvProfitPreview();
       updateInvVariantSummary();
+    }
+    function openInventoryEditor() {
+      openDialog("invEntryCard");
+      document.querySelector("#invEntryCard .inv-editor-body").scrollTop = 0;
     }
     function editInventoryItem(id) {
       if (!isAdmin) return;
@@ -1215,10 +1242,11 @@
         )
       );
       for (const sib of siblings) addInvVariantRow(sib);
+      showInvVariantPage(0);
       updateInvQrPreview();
       updateInvProfitPreview();
       updateInvVariantSummary();
-      openDialog("invEntryCard");
+      openInventoryEditor();
     };
 
     // ==================== PENJUALAN ====================
@@ -6656,13 +6684,13 @@
         e.target.value = "";
       });
 
-      document.getElementById("btnOpenInventoryEntry").addEventListener("click", () => { if (isAdmin) { resetInvForm(); openDialog("invEntryCard"); } });
+      document.getElementById("btnOpenInventoryEntry").addEventListener("click", () => { if (isAdmin) { resetInvForm(); openInventoryEditor(); } });
       document.getElementById("btnOpenRestock").addEventListener("click", () => openRestockFor());
       document.getElementById("btnOpenStockOut").addEventListener("click", () => openStockOutFor());
       document.getElementById("btnRestockNewProduct").addEventListener("click", () => {
         document.getElementById("restockCard").close();
         resetInvForm();
-        openDialog("invEntryCard");
+        openInventoryEditor();
       });
       document.getElementById("restockSearch").addEventListener("input", e => {
         populateStockSelect("restockItem", e.target.value);
@@ -6735,7 +6763,15 @@
       document.getElementById("invStock")?.addEventListener("input", e => { e.target.value = String(e.target.value || "").replace(/[^\d]/g, "").slice(0, 6); if (e.target.value.trim() !== "") setInvFieldError("invStock", "invErrStock", false); updateInvVariantSummary(); });
       document.getElementById("invCost")?.addEventListener("input", e => { e.target.value = fmtIdrInput(e.target.value); updateInvProfitPreview(); });
       document.getElementById("invPrice")?.addEventListener("input", e => { e.target.value = fmtIdrInput(e.target.value); if (parseIdrNum(e.target.value) > 0) setInvFieldError("invPrice", "invErrPrice", false); updateInvProfitPreview(); });
-      document.getElementById("btnAddInvVariant")?.addEventListener("click", addInvVariantRow);
+      document.getElementById("btnAddInvVariant").addEventListener("click", () => addInvVariantRow());
+      const moveInvVariantPage = offset => event => {
+        showInvVariantPage(invVariantPage + offset);
+        if (event.currentTarget.disabled) {
+          document.getElementById("invVariantPageStatus").focus({ preventScroll: true });
+        }
+      };
+      document.getElementById("btnPrevInvVariant").addEventListener("click", moveInvVariantPage(-1));
+      document.getElementById("btnNextInvVariant").addEventListener("click", moveInvVariantPage(1));
       document.getElementById("btnInvDownloadQr")?.addEventListener("click", downloadInvQrPng);
       document.getElementById("btnInvPrintQr")?.addEventListener("click", () => {
         const code = document.getElementById("invCode")?.value.trim() || nextAutoCode();
