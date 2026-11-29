@@ -752,7 +752,6 @@
     .catalog-detail-link:hover { color: var(--sj-text-light); }
     .catalog-detail-link:focus-visible { outline: 2px solid var(--storefront-gold-hover); outline-offset: 2px; border-radius: .2rem; }
     .catalog-card-photo-wrap:focus-visible { outline: 2px solid var(--storefront-gold-hover); outline-offset: -3px; }
-    .catalog-card:focus-within { border-color: #93C5FD !important; }
     .catalog-detail-price, .catalog-variant-price, .catalog-cart-price { color: var(--storefront-gold); }
     #catalogCartCount { background: var(--storefront-gold); color: var(--sj-navy); }
     .catalog-detail-close,
@@ -894,41 +893,6 @@
 
     /* ====== TAHAP 1: FOTO 4:3 UTUH, VARIAN AKTIF, KARTU PADAT SEJAJAR, KONTRAS TOMBOL & DETAIL BERANDA ====== */
 
-    /* 1. Bingkai foto 4:3 konsisten & produk utuh tidak terpotong */
-    .catalog-card-photo-wrap {
-      padding: .45rem !important;
-      background: #ffffff !important;
-      border-bottom: 1px solid #e2e8f0 !important;
-    }
-    .catalog-card-photo {
-      width: 100% !important;
-      aspect-ratio: 4 / 3 !important;
-      background: #ffffff !important;
-      border-radius: .65rem;
-      overflow: hidden;
-    }
-    .catalog-card-photo {
-      width: 100% !important;
-      aspect-ratio: 4 / 3 !important;
-      min-height: 140px;
-      background: #ffffff !important;
-      border-radius: .65rem;
-      overflow: hidden;
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-    }
-    .catalog-card-photo img {
-      display: block !important;
-      visibility: visible !important;
-      width: auto !important;
-      height: auto !important;
-      max-width: 100% !important;
-      max-height: 100% !important;
-      object-fit: contain !important;
-      object-position: center center !important;
-      padding: 2px;
-    }
     /* Detail produk menampilkan poster lengkap tanpa terpotong */
     #catalogDetailBody > .bg-white > div,
     #catalogDetailBody .aspect-\[4\/3\] {
@@ -1076,33 +1040,8 @@
       display: none !important;
     }
 
-    /* ====== FIX BINGKAI FOTO 4:3 AGAR TIDAK MENYEMPIT KE SAMPING / ATAS ====== */
-    .catalog-card-photo {
-      position: relative !important;
-      width: 100% !important;
-      aspect-ratio: 4 / 3 !important;
-      height: auto !important;
-      min-height: 140px !important;
-      background: #ffffff !important;
-      border-radius: .65rem;
-      overflow: hidden !important;
-      display: block !important;
-    }
-    .catalog-card-photo img {
-      position: absolute !important;
-      inset: 0 !important;
-      width: 100% !important;
-      height: 100% !important;
-      max-width: 100% !important;
-      max-height: 100% !important;
-      object-fit: contain !important;
-      object-position: center center !important;
-      display: block !important;
-      visibility: visible !important;
-      padding: 4px !important;
-    }
   </style>
-  <link rel="stylesheet" href="/sjs-homepage.css?v=4">
+  <link rel="stylesheet" href="/sjs-homepage.css?v=5">
   <style id="sjs-contrast-overrides">
     /* Jika kartu memakai latar putih/terang dari palette.css, pastikan label merek & jumlah produk tetap gelap dan kontras */
     .catalog-card.bg-white .sjs-card-brand,
@@ -1115,9 +1054,6 @@
     }
     .catalog-card .catalog-card-photo-wrap {
       aspect-ratio: auto !important;
-    }
-    .catalog-card .catalog-card-photo {
-      aspect-ratio: 4 / 3 !important;
     }
   </style>
 </head>
@@ -1270,7 +1206,7 @@
       normalizeCatalogProduct,
       handleCardVariantSelect
     } from "./sjs-storefront.js?v=home-15";
-    import { setupHomepage } from "./sjs-homepage.js?v=4";
+    import { setupHomepage } from "./sjs-homepage.js?v=5";
 
     const EMBEDDED_FIREBASE_CONFIG = {
       apiKey: "AIzaSyBFtI_lwLU7cDcioDE1GpgC0AjKPZ1mHag",
@@ -1654,9 +1590,8 @@
 
     document.addEventListener("error", e => {
       const img = e.target;
-      if (!(img instanceof HTMLImageElement)) return;
-      const wrap = img.closest(".catalog-card-photo");
-      if (!wrap) return;
+      if (!(img instanceof HTMLImageElement) || !img.matches(".catalog-card-photo > img[data-orig-src]")) return;
+      const wrap = img.parentElement;
       if (img.dataset.retriedOrig !== "1" && img.dataset.origSrc && img.src !== img.dataset.origSrc) {
         img.dataset.retriedOrig = "1";
         img.src = img.dataset.origSrc;
