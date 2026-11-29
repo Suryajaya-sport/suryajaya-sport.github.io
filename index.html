@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Surya Jaya Sport | Toko Olahraga &amp; Alat Musik Tanjung Redeb, Berau</title>
   <meta name="description" content="Surya Jaya Sport — toko raket badminton Berau, jual bola futsal Tanjung Redeb, perlengkapan olahraga &amp; toko alat musik Berau. Jl. Ahmad Yani 37, Tanjung Redeb, Berau. Buka setiap hari 08.00–21.00 WITA.">
@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
-  <meta name="theme-color" content="#0B1120">
+  <meta name="theme-color" content="#0F172A">
   <link rel="stylesheet" href="/palette.css?v=20261129-2" media="screen">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -712,44 +712,50 @@
     .testimonial-card .text-slate-200 { color: var(--storefront-muted); }
     noscript section { color: var(--sj-text-light); }
   </style>
+  <link rel="stylesheet" href="/sjs-homepage.css?v=1">
+  <link rel="preload" href="/sjs-berau-hero.jpg" as="image" fetchpriority="high">
 </head>
-<body class="antialiased min-h-screen flex flex-col">
+<body id="beranda" class="antialiased min-h-screen flex flex-col">
 
   <header class="shop-header">
     <div class="shop-header-inner">
-      <a href="#top" class="shop-brand">
-        <img src="sjs-mark-192.png" alt="Logo Surya Jaya Sport" width="48" height="48">
-        <div>
-          <div class="shop-wordmark">
-            <h1>Surya Jaya Sport</h1>
-            <span class="shop-wordmark-tagline">Sport for a Better Life</span>
-          </div>
-          <p class="text-[11px] font-semibold text-slate-600">Jl. Ahmad Yani 37, Tanjung Redeb, Berau · Buka setiap hari 08.00–21.00 WITA</p>
+      <button type="button" class="home-menu-toggle home-icon-button" aria-controls="homeNavigation" aria-expanded="false" aria-label="Buka menu"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+      <a href="#beranda" class="shop-brand" aria-label="Surya Jaya Sport, beranda">
+        <img src="/sjs-home-mark.png" alt="" width="44" height="44">
+        <div class="home-wordmark">
+          <strong>SURYA JAYA <span>SPORT</span></strong>
+          <small>Olahraga &amp; Gitar untuk Berau</small>
         </div>
       </a>
-      <nav class="shop-links" aria-label="Navigasi toko">
-        <a href="#kategori-unggulan">Kategori</a>
-        <a href="#publicProductCatalog">Katalog</a>
-        <a href="#produk-unggulan">Promo</a>
-        <a href="#cara-pesan">Cara Pesan</a>
-        <a href="#lokasi-toko">Lokasi Toko</a>
-        <a href="#tentang-kami">Tentang Kami</a>
-      </nav>
+      <div id="homeSearchSlot"></div>
       <div class="shop-header-actions">
-        <button type="button" id="openCatalogCart" class="shop-button shop-button-secondary !min-h-10 !py-2 !px-3.5 !text-xs">
-          <i class="fa-solid fa-basket-shopping" aria-hidden="true"></i>
-          <span>Keranjang</span>
-          <span id="catalogCartCount" class="rounded-full bg-slate-700 px-2 py-0.5 text-xs font-extrabold text-white">0</span>
-        </button>
-        <a href="https://wa.me/6282320033333" target="_blank" rel="noopener noreferrer" class="shop-button shop-button-wa !min-h-10 !py-2 !px-3.5 !text-xs">
-          <i class="fa-brands fa-whatsapp text-base" aria-hidden="true"></i>
-          <span>0823-200-33333</span>
-        </a>
+        <button class="home-icon-button home-desktop-favorites" type="button" data-open-favorites aria-label="Lihat produk favorit"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
+        <a class="home-header-contact" href="https://wa.me/6282320033333" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Hubungi Toko</a>
+        <button type="button" id="openCatalogCart" class="home-icon-button" aria-label="Buka keranjang"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i><span id="catalogCartCount" aria-hidden="true">0</span></button>
       </div>
     </div>
+    <nav id="homeNavigation" class="shop-links" aria-label="Navigasi toko" data-open="false">
+      <a href="#beranda">Beranda</a>
+      <a href="#kategori-unggulan">Olahraga</a>
+      <a href="#koleksi-gitar">Gitar</a>
+      <a href="#promo-toko">Promo &amp; Layanan</a>
+      <a href="#tentang-kami">Tentang Kami</a>
+      <a href="#lokasi-toko">Lokasi Toko</a>
+    </nav>
   </header>
 
   <main id="top" class="shop-main flex-grow">
+    <section class="home-hero" aria-labelledby="catalogPageTitle">
+      <div class="home-hero-inner">
+        <h1 id="catalogPageTitle">Perlengkapan<br>Olahraga &amp; <span>Gitar</span><br><span>untuk Berau</span></h1>
+        <p>Raket, bola, perlengkapan olahraga, dan kebutuhan gitar.</p>
+        <div class="home-hero-actions">
+          <a class="shop-button shop-button-primary" href="#kategori-unggulan">Belanja Sekarang</a>
+          <a class="shop-button shop-button-outline" href="#promo-toko">Lihat Layanan</a>
+        </div>
+        <a class="home-hero-location" href="#lokasi-toko"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Tanjung Redeb, Berau, Kalimantan Timur</a>
+      </div>
+    </section>
     <noscript>
       <section class="rounded-3xl border border-slate-700 bg-slate-900 p-6 text-slate-100 space-y-3">
         <h2 class="text-xl font-extrabold">Surya Jaya Sport — Toko Olahraga &amp; Alat Musik Tanjung Redeb, Berau</h2>
@@ -765,7 +771,7 @@
   <footer id="tentang-kami" class="border-t border-slate-200 bg-white py-8 px-4 text-xs text-slate-500">
     <div style="max-width:82rem;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.5rem;text-align:left">
       <div class="space-y-1.5">
-        <p class="text-sm font-extrabold text-slate-700 uppercase">Surya Jaya Sport</p>
+        <a class="home-footer-brand" href="#beranda"><img src="/sjs-home-mark.png" alt="" width="38" height="38"><strong>Surya Jaya <span>Sport</span></strong></a>
         <p class="leading-relaxed">Perlengkapan olahraga &amp; alat musik Berau. Jl. Ahmad Yani 37, Tanjung Redeb, Kalimantan Timur.</p>
       </div>
       <div class="space-y-1.5">
@@ -793,6 +799,14 @@
       <p><a href="kebijakan-privasi.html" class="font-bold underline">Kebijakan Privasi</a></p>
     </div>
   </footer>
+
+  <nav class="home-bottom-nav" aria-label="Navigasi cepat">
+    <a href="#beranda"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Beranda</span></a>
+    <a href="#kategori-unggulan"><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i><span>Kategori</span></a>
+    <button data-open-favorites type="button"><i class="fa-regular fa-heart" aria-hidden="true"></i><span>Favorit</span></button>
+    <button id="openMobileCart" type="button" aria-label="Buka keranjang"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i><span>Keranjang</span><span id="mobileCartCount" class="home-cart-count" aria-hidden="true" hidden>0</span></button>
+    <a href="#lokasi-toko"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Lokasi</span></a>
+  </nav>
 
   <dialog id="catalogProductModal" aria-labelledby="catalogDetailTitle" class="m-auto max-h-[88dvh] w-11/12 max-w-lg rounded-3xl border p-5 shadow-2xl">
     <div class="mb-3 flex items-center justify-between gap-3">
@@ -834,7 +848,8 @@
       isCatalogAssortment,
       getProductVariants,
       normalizeCatalogProduct
-    } from "./sjs-storefront.js?v=20261129-3";
+    } from "./sjs-storefront.js?v=home-1";
+    import { setupHomepage } from "./sjs-homepage.js?v=1";
 
     const EMBEDDED_FIREBASE_CONFIG = {
       apiKey: "AIzaSyBFtI_lwLU7cDcioDE1GpgC0AjKPZ1mHag",
@@ -846,7 +861,8 @@
     };
     const CART_KEY = "sjs-public-cart-v1";
 
-    renderCustomerViewTemplate(document.getElementById("customerViewRoot"), { isAdminPreview: false });
+    renderCustomerViewTemplate(document.getElementById("customerViewRoot"), { homepage: true });
+    const homepage = setupHomepage({ rerender: () => renderProductCatalog() });
 
     function decodeFsVal(v) {
       if (!v || typeof v !== "object") return "";
@@ -948,7 +964,13 @@
 
     function updateCartSummary() {
       const lines = cartProducts();
-      document.getElementById("catalogCartCount").textContent = lines.length;
+      const cartCount = document.getElementById("catalogCartCount");
+      cartCount.textContent = lines.length;
+      document.getElementById("openCatalogCart").setAttribute("aria-label", "Buka keranjang, " + lines.length + " produk");
+      const mobileCount = document.getElementById("mobileCartCount");
+      mobileCount.textContent = lines.length;
+      mobileCount.hidden = !lines.length;
+      document.getElementById("openMobileCart").setAttribute("aria-label", "Buka keranjang, " + lines.length + " produk");
       const total = lines.reduce((s, { item, line }) => s + (Number(item?.price) || 0) * line.qty, 0);
       document.getElementById("catalogCartTotal").hidden = lines.length === 0;
       document.getElementById("catalogCartTotalValue").textContent = lines.length ? rp(total) : "";
@@ -1061,11 +1083,13 @@
     function renderProductCatalog() {
       renderCustomerCatalogState({
         studioCards: true,
+        featuredLimit: 4,
         publicCatalog,
         catalogLoadState,
         onRetry: () => loadPublicCatalog(true),
         onRendered: grouped => updateCatalogSchema(grouped.map(g => g.primary))
       });
+      homepage.renderCollections(publicCatalog);
       updateFloatingWhatsApp();
     }
 
@@ -1078,7 +1102,11 @@
 
     restoreCart();
     document.getElementById("catalogSearch").addEventListener("input", renderProductCatalog);
-    document.getElementById("catalogSearchForm")?.addEventListener("submit", e => e.preventDefault());
+    document.getElementById("catalogSearchForm").addEventListener("submit", e => {
+      e.preventDefault();
+      document.getElementById("catalogSearch").blur();
+      document.getElementById("publicProductCatalog").scrollIntoView();
+    });
     document.getElementById("btnClearCatalogSearch").addEventListener("click", () => {
       document.getElementById("catalogSearch").value = "";
       renderProductCatalog();
@@ -1113,6 +1141,8 @@
     }
     bindCatalogGridInteractions(document.getElementById("productCatalogGrid"));
     bindCatalogGridInteractions(document.getElementById("featuredProductsGrid"));
+    bindCatalogGridInteractions(document.getElementById("homeGuitarGrid"));
+    bindCatalogGridInteractions(document.getElementById("homeFavoriteGrid"));
 
     document.getElementById("openCatalogCart").addEventListener("click", () => {
       renderCart();
