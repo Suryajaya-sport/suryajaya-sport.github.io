@@ -1,0 +1,498 @@
+/* Palet storefront untuk ruang kerja pemilik. */
+@layer sjs-admin-theme {
+  @media screen {
+    body.sjs-admin,
+    #adminAuthModal {
+      --admin-navy: #0b1324;
+      --admin-ink: #0f172a;
+      --admin-paper: #f8fafc;
+      --admin-white: #fff;
+      --admin-subtle: #f1f5f9;
+      --admin-line: #e2e8f0;
+      --admin-control-line: #94a3b8;
+      --admin-muted: #475569;
+      --admin-accent: #f97316;
+      --admin-accent-hover: #fb923c;
+      --admin-accent-ink: #9a3412;
+      --admin-accent-soft: #fff7ed;
+      --admin-accent-ring: #fdba74;
+      --admin-info: #1e40af;
+      --admin-info-soft: #eff6ff;
+      --admin-good: #166534;
+      --admin-good-soft: #f0fdf4;
+      --admin-warn: #92400e;
+      --admin-warn-soft: #fffbeb;
+      --admin-bad: #9f1239;
+      --admin-bad-soft: #fff1f2;
+    }
+
+    body.sjs-admin {
+      background-color: var(--admin-paper) !important;
+      background-image: none !important;
+      color: var(--admin-ink) !important;
+      color-scheme: light;
+    }
+
+    body.sjs-admin .shop-main {
+      --bg: var(--admin-paper);
+      --card: var(--admin-white);
+      --line: var(--admin-line);
+      --text: var(--admin-ink);
+      --muted: var(--admin-muted);
+      --brand: var(--admin-accent-ink);
+      --info: var(--admin-info);
+      --good: var(--admin-good);
+      --warn: var(--admin-warn);
+      --bad: var(--admin-bad);
+      --blue-info: var(--admin-info);
+      --green-vivid: var(--admin-good);
+      --green-soft: var(--admin-good);
+      --red-danger: var(--admin-bad);
+      --gold-brand: var(--admin-accent-ink);
+      --gold-deep: var(--admin-accent-hover);
+      --gold: var(--admin-accent-ink);
+      --sj-dark-bg: var(--admin-paper);
+      --sj-dark-card: var(--admin-white);
+      --sj-dark-border: var(--admin-line);
+      --sj-text-light: var(--admin-ink);
+      --sj-text-dim: var(--admin-muted);
+      --dark-bg: var(--admin-paper);
+      --dark-surface: var(--admin-white);
+      --dark-card: var(--admin-white);
+      --dark-elev: var(--admin-subtle);
+      --dark-hover: var(--admin-subtle);
+      --dark-border: var(--admin-line);
+      --dark-border-strong: var(--admin-control-line);
+      --dark-text: var(--admin-ink);
+      --dark-muted: var(--admin-muted);
+      --admin-chart-navy: #1e3a5f;
+      --admin-chart-ink: #0f172a;
+      --admin-chart-blue: #496c91;
+      --admin-chart-blue-light: #7399bd;
+      --admin-chart-teal: #0e7490;
+      --admin-chart-orange: #c2410c;
+      --admin-chart-purple: #6b46a1;
+      --admin-chart-green: #15803d;
+      --admin-chart-red: #be123c;
+      --admin-chart-slate: #64748b;
+    }
+
+    body.sjs-admin .shop-header {
+      background-color: var(--admin-navy) !important;
+      background-image: none !important;
+      border-bottom-color: #273447 !important;
+    }
+
+    body.sjs-admin .shop-brand h1 {
+      color: var(--admin-white) !important;
+    }
+    body.sjs-admin .shop-brand p { color: #cbd5e1 !important; }
+    body.sjs-admin .shop-header :is(.shop-owner-button, .shop-status, .shop-date, .tablet-toggle-btn) {
+      background-color: #172337 !important;
+      background-image: none !important;
+      color: #f8fafc !important;
+      border-color: #425168 !important;
+    }
+    body.sjs-admin .shop-header .shop-owner-button { color: #86efac !important; }
+    body.sjs-admin .shop-header #btnToggleTabletMode[aria-pressed="true"] {
+      background-color: var(--admin-accent) !important;
+      background-image: none !important;
+      color: var(--admin-navy) !important;
+      border-color: var(--admin-accent) !important;
+    }
+    body.sjs-admin .shop-footer { background-color: var(--admin-navy) !important; background-image: none !important; color: #cbd5e1 !important; }
+
+    body.sjs-admin #mainNavigation:not([hidden]) {
+      background-color: var(--admin-navy) !important;
+      background-image: none !important;
+      border-color: #273447 !important;
+    }
+    body.sjs-admin #mainNavigation [data-workspace] {
+      background-color: transparent !important;
+      background-image: none !important;
+      border-color: transparent !important;
+      color: #e2e8f0 !important;
+    }
+    body.sjs-admin #mainNavigation [data-workspace]:hover { background-color: #23314a !important; background-image: none !important; }
+    body.sjs-admin #mainNavigation [data-workspace][aria-current="page"] {
+      background-color: var(--admin-accent) !important;
+      background-image: none !important;
+      border-color: var(--admin-accent) !important;
+      color: var(--admin-navy) !important;
+    }
+    body.sjs-admin #mainNavigation [data-workspace][aria-current="page"] > :is(i, span:not(#navStockBadge)) {
+      color: inherit !important;
+      background-color: transparent !important;
+      background-image: none !important;
+    }
+    body.sjs-admin #mainNavigation #navStockBadge {
+      background-color: #fed7aa !important;
+      background-image: none !important;
+      color: #7c2d12 !important;
+    }
+    body.sjs-admin #mainNavigation [aria-current="page"] #navStockBadge {
+      background-color: var(--admin-navy) !important;
+      background-image: none !important;
+      color: #fff7ed !important;
+    }
+
+    body.sjs-admin .shop-main :where(
+      .workspace-heading, .workspace-record, .sjs-chart-card, .kledo-card,
+      .bento-pastel-card, .sjs-ratio-card, .pos-catalog-pane, .pos-card, .pos-cart-sticky,
+      .sjs-pos-cart, #posLiveStatsStrip, #posRecentTxCard, #posSaveActionsSticky,
+      #inventoryCatalogPanel, #inventoryListPanel, .uikit-row
+    ),
+    body.sjs-admin .shop-main :is(#viewInventory, #salesHistoryWorkspace) > .workspace-metrics > div {
+      background-color: var(--admin-white) !important;
+      background-image: none !important;
+      color: var(--admin-ink) !important;
+      border-color: var(--admin-line) !important;
+    }
+    body.sjs-admin .shop-main .workspace-heading {
+      border-inline-start-color: var(--admin-accent) !important;
+    }
+    body.sjs-admin .shop-main :is(.workspace-heading h2, .workspace-section-title) {
+      color: var(--admin-ink) !important;
+    }
+    body.sjs-admin .shop-main :is(.text-slate-950, .text-slate-900, .text-slate-800, .text-slate-700) {
+      color: var(--admin-ink) !important;
+    }
+    body.sjs-admin .shop-main :is(.text-slate-600, .text-slate-500, .text-slate-400, #inventoryResultCount, #inventoryCatalogStatus, .sjs-chart-sub) {
+      color: var(--admin-muted) !important;
+    }
+    body.sjs-admin .shop-main :is(.text-blue-800, .text-blue-700, .sjs-chart-pill) { color: var(--admin-info) !important; }
+    body.sjs-admin .shop-main :is(.text-emerald-800, .text-emerald-700, .tx-profit-highlight) { color: var(--admin-good) !important; }
+    body.sjs-admin .shop-main :is(.text-amber-800, .text-amber-700) { color: var(--admin-warn) !important; }
+    body.sjs-admin .shop-main #totalModal { color: var(--admin-ink) !important; }
+    body.sjs-admin .shop-main #salesHistoryWorkspace .workspace-metrics > div :is(p, span):not([id]) { color: var(--admin-ink) !important; }
+    body.sjs-admin .shop-main :is(#countCash, #activeBookBadge, #btnExportCSV) {
+      background-color: var(--admin-good-soft) !important;
+      background-image: none !important;
+      color: var(--admin-good) !important;
+    }
+    body.sjs-admin .shop-main :is(#countQris, #badgeTopCustomersSales, #badgeSalesTrend, #badgeTopProducts) {
+      background-color: var(--admin-info-soft) !important;
+      background-image: none !important;
+      color: var(--admin-info) !important;
+    }
+    body.sjs-admin .shop-main #countCard { background-color: var(--admin-accent-soft) !important; background-image: none !important; color: var(--admin-accent-ink) !important; }
+    body.sjs-admin .shop-main #countTransfer { background-color: #f5f3ff !important; background-image: none !important; color: #5b21b6 !important; }
+    body.sjs-admin .shop-main #viewInventory label:has(#invMissingPhotoOnly) {
+      background-color: var(--admin-paper) !important;
+      background-image: none !important;
+      color: var(--admin-ink) !important;
+      border-color: var(--admin-line) !important;
+    }
+    body.sjs-admin .shop-main :is(#viewInventory, #viewBooks, #viewAllReports, #viewBackup, #salesHistoryWorkspace) :is(.bg-slate-50, .bg-slate-100) {
+      background-color: var(--admin-paper) !important;
+      background-image: none !important;
+      color: var(--admin-ink) !important;
+      border-color: var(--admin-line) !important;
+    }
+
+    body.sjs-admin .shop-main :is(table, tbody, tbody tr, tbody td) {
+      background-color: var(--admin-white) !important;
+      background-image: none !important;
+      border-color: var(--admin-line) !important;
+      color: var(--admin-ink) !important;
+    }
+    body.sjs-admin .shop-main table thead th {
+      background-color: var(--admin-subtle) !important;
+      background-image: none !important;
+      border-color: var(--admin-line) !important;
+      color: var(--admin-muted) !important;
+    }
+    body.sjs-admin .shop-main table tbody tr:hover > td { background-color: var(--admin-paper) !important; background-image: none !important; }
+    body.sjs-admin .shop-main :is(input:not([type="checkbox"], [type="radio"], [type="file"], [type="range"], [type="hidden"], [type="color"]), select, textarea),
+    #adminAuthModal input:is([type="email"], [type="password"]) {
+      background-color: var(--admin-white) !important;
+      background-image: none !important;
+      color: var(--admin-ink) !important;
+      border-color: var(--admin-control-line) !important;
+      color-scheme: light !important;
+    }
+    body.sjs-admin :is(button, a, input, select, textarea, summary):focus-visible,
+    #adminAuthModal :is(button, input):focus-visible {
+      outline-color: var(--admin-accent-ink) !important;
+    }
+    body.sjs-admin :is(.shop-header, #mainNavigation) :focus-visible { outline-color: var(--admin-accent-ring) !important; }
+    body.sjs-admin .shop-main :is(input, textarea)::placeholder { color: var(--admin-muted) !important; }
+
+    body.sjs-admin .shop-main :is(.shop-button-primary, #btnTodayMode, #btnSaveInventory, #btnSaveAndPrintTx):not(:disabled, .is-disabled),
+    #adminLoginPanel button[type="submit"],
+    #adminLoginPanel button:not([type]) {
+      background-color: var(--admin-accent) !important;
+      background-image: none !important;
+      border-color: var(--admin-accent) !important;
+      color: var(--admin-navy) !important;
+    }
+    body.sjs-admin .shop-main :is(.shop-button-primary, #btnTodayMode, #btnSaveInventory, #btnSaveAndPrintTx):not(:disabled, .is-disabled):hover,
+    #adminLoginPanel button:hover {
+      background-color: var(--admin-accent-hover) !important;
+      background-image: none !important;
+      border-color: var(--admin-accent-hover) !important;
+    }
+    body.sjs-admin .shop-main :is(.shop-button-primary, #btnSaveInventory, #btnSaveAndPrintTx, #btnSaveTx):is(:disabled, .is-disabled) {
+      background-color: var(--admin-subtle) !important;
+      background-image: none !important;
+      border-color: var(--admin-line) !important;
+      color: var(--admin-muted) !important;
+    }
+    body.sjs-admin .shop-main :is(.shop-button-primary, #btnSaveAndPrintTx) i { color: inherit !important; }
+    body.sjs-admin .shop-main :where(
+      .shop-button-secondary, #btnSaveTx, #btnHoldSale, #btnToggleStaffPrivacy, #btnPosQuickClosing,
+      #btnPosShortcutHelp, #btnOpenScanner, #btnAddItemRow, #btnPrintReport, .pos-num-btn, .pos-cash-pill, .pos-cat-tab,
+      .pay-option-btn, .inv-more-btn, #btnOpenRecap
+    ):where(:not(:disabled, .is-disabled)) {
+      background-color: var(--admin-white) !important;
+      background-image: none !important;
+      border-color: var(--admin-control-line) !important;
+      color: var(--admin-ink) !important;
+    }
+    body.sjs-admin .shop-main :where(
+      .shop-button-secondary, #btnSaveTx, #btnHoldSale, #btnToggleStaffPrivacy, #btnPosQuickClosing,
+      #btnPosShortcutHelp, #btnOpenScanner, #btnAddItemRow, #btnPrintReport, .pos-num-btn, .pos-cash-pill, .pos-cat-tab,
+      .pay-option-btn, .inv-more-btn, #btnOpenRecap
+    ):where(:not(:disabled, .is-disabled):hover) {
+      background-color: var(--admin-paper) !important;
+      background-image: none !important;
+      border-color: var(--admin-accent-ink) !important;
+    }
+    body.sjs-admin .shop-main :is(.pos-cat-tab.is-active, .biz-tab-btn.is-active, .pay-option-btn[aria-pressed="true"], .inv-more-btn[aria-expanded="true"]) {
+      background-color: var(--admin-accent-soft) !important;
+      background-image: none !important;
+      border-color: var(--admin-accent-ink) !important;
+      color: var(--admin-accent-ink) !important;
+    }
+    body.sjs-admin .shop-main .pay-option-btn[aria-pressed="true"] i { color: inherit !important; }
+
+    body.sjs-admin .shop-main #posTotalPayHeroBox {
+      background-color: var(--admin-navy) !important;
+      background-image: none !important;
+      border-color: #273447 !important;
+      border-top-color: var(--admin-accent) !important;
+      color: #fff !important;
+    }
+    body.sjs-admin .shop-main #posTotalPayHeroBox #previewTotalOmsetRight { color: #fff !important; }
+    body.sjs-admin .shop-main #posTotalPayHeroBox > div > span:first-child { color: var(--admin-accent-ring) !important; }
+    body.sjs-admin .shop-main :where(.pos-fav-pro-card, #posInstantDropdown, #posCartEmptyHint, .pos-received-frame) {
+      background-color: var(--admin-paper) !important;
+      background-image: none !important;
+      border-color: var(--admin-line) !important;
+      color: var(--admin-ink) !important;
+    }
+    body.sjs-admin .shop-main :is(.pos-fav-pro-card:hover, .pos-received-frame:focus-within, .pos-received-frame.filled) {
+      background-color: var(--admin-accent-soft) !important;
+      background-image: none !important;
+      border-color: var(--admin-accent-ink) !important;
+    }
+    body.sjs-admin .shop-main .pos-received-legend { background-color: var(--admin-white) !important; background-image: none !important; color: var(--admin-muted) !important; }
+    body.sjs-admin .shop-main :is(.pos-fav-pro-price, .pos-card-price) { color: var(--admin-accent-ink) !important; }
+    body.sjs-admin .shop-main :is(.pos-fav-pro-name, #posCashChangeBox.is-idle strong) { color: var(--admin-ink) !important; }
+    body.sjs-admin .shop-main :is(.sjs-pos-divider, #posRecentTxList > :not([hidden]) ~ :not([hidden])) { border-color: var(--admin-line) !important; }
+
+    body.sjs-admin .shop-main :is(.sjs-status.is-good, #posCashChangeBox.is-change, .pos-received-frame.enough, [data-pos-wa-rcpt], [data-quick-in], .pos-cash-pill[data-cash-exact]) {
+      background-color: var(--admin-good-soft) !important;
+      background-image: none !important;
+      border-color: #86efac !important;
+      color: var(--admin-good) !important;
+    }
+    body.sjs-admin .shop-main :is(.sjs-status.is-warning, .pos-hdr-warn, #btnHoldSale, [data-pay="Bon"]) {
+      background-color: var(--admin-warn-soft) !important;
+      background-image: none !important;
+      border-color: #f59e0b !important;
+      color: var(--admin-warn) !important;
+    }
+    body.sjs-admin .shop-main :is(.sjs-status.is-danger, #posCashChangeBox.is-short, .pos-received-frame.short, [data-pos-void], [data-quick-out], .pos-num-btn[data-numpad="C"], #listDeadStockWrap > div) {
+      background-color: var(--admin-bad-soft) !important;
+      background-image: none !important;
+      border-color: #fda4af !important;
+      color: var(--admin-bad) !important;
+    }
+    body.sjs-admin .shop-main #posCashChangeBox:is(.is-change, .is-short) :is(span, strong) { color: inherit !important; }
+    body.sjs-admin .shop-main #listDeadStockWrap :is(.text-rose-950, .text-rose-800) { color: var(--admin-bad) !important; }
+    body.sjs-admin .shop-main :is(.sjs-status.is-info, [data-pos-reprint], #btnShowQrisPay) {
+      background-color: var(--admin-info-soft) !important;
+      background-image: none !important;
+      border-color: #93c5fd !important;
+      color: var(--admin-info) !important;
+    }
+    body.sjs-admin .shop-main .sjs-status.is-neutral {
+      background-color: var(--admin-subtle) !important;
+      background-image: none !important;
+      border-color: var(--admin-line) !important;
+      color: var(--admin-muted) !important;
+    }
+    body.sjs-admin .shop-main :is([data-pos-reprint], #btnShowQrisPay) i { color: inherit !important; }
+    body.sjs-admin .shop-main #posPaySectionBox .pay-option-btn[data-pay="Bon"][aria-pressed="true"] {
+      background-color: #fde68a !important;
+      background-image: none !important;
+      border-color: var(--admin-warn) !important;
+    }
+
+    body.sjs-admin .shop-main :is(.inv-more-menu, .workspace-dialog) {
+      background-color: var(--admin-white) !important;
+      background-image: none !important;
+      color: var(--admin-ink) !important;
+      border-color: var(--admin-line) !important;
+    }
+    body.sjs-admin .shop-main .workspace-dialog-heading { background-color: var(--admin-navy) !important; background-image: none !important; color: #fff !important; }
+    body.sjs-admin .shop-main .inv-more-menu button { color: var(--admin-ink) !important; }
+    body.sjs-admin .shop-main .inv-more-menu button:hover { background-color: var(--admin-subtle) !important; background-image: none !important; }
+    body.sjs-admin .shop-main .inv-more-menu button.is-danger { color: var(--admin-bad) !important; }
+
+    body.sjs-admin .shop-main .sjs-book-waterfall .is-revenue {
+      --step-color: var(--admin-chart-navy) !important;
+      --step-fill: var(--admin-chart-navy) !important;
+    }
+    body.sjs-admin .shop-main .sjs-book-waterfall .is-cost {
+      --step-color: var(--admin-muted) !important;
+      --step-fill: var(--admin-chart-slate) !important;
+    }
+    body.sjs-admin .shop-main .sjs-book-waterfall .is-expense {
+      --step-color: var(--admin-accent-ink) !important;
+      --step-fill: var(--admin-chart-orange) !important;
+    }
+    body.sjs-admin .shop-main .sjs-book-waterfall .is-profit {
+      --step-color: var(--admin-good) !important;
+      --step-fill: var(--admin-chart-green) !important;
+    }
+    body.sjs-admin .shop-main .sjs-book-waterfall .is-loss {
+      --step-color: var(--admin-bad) !important;
+      --step-fill: var(--admin-chart-red) !important;
+    }
+    body.sjs-admin .shop-main .sjs-daily-chart {
+      --daily-omzet: var(--admin-chart-navy) !important;
+      --daily-laba: var(--admin-accent-ink) !important;
+    }
+
+    #adminAuthModal > .bg-white {
+      background-color: var(--admin-white) !important;
+      background-image: none !important;
+      color: var(--admin-ink) !important;
+    }
+    #adminAuthModal > div > .bg-slate-900,
+    body.sjs-admin :is(#scannerModal, #qrisPayModal) > div > div:first-child {
+      background-color: var(--admin-navy) !important;
+      background-image: none !important;
+      color: #fff !important;
+    }
+    #adminAuthModal > div > .bg-slate-900 h3 i,
+    body.sjs-admin #scannerModal > div > div:first-child h3 i { color: var(--admin-accent-ring) !important; }
+
+    /* Grafik yang dirender aplikasi, termasuk legenda dan seri gabungan. */
+    body.sjs-admin .shop-main :where(.sjs-chart-card, .sjs-ratio-card, .bento-pastel-card, .kledo-card, #salesCharts, #booksCharts, #inventoryCharts, #bizAnalyticsSection) svg :is(circle, path, rect, polygon):is([fill="#1d4ed8" i], [fill="#2f6bff" i], [fill="#2563eb" i], [fill="#3b78ed" i]) {
+      fill: var(--admin-chart-navy) !important;
+    }
+    body.sjs-admin .shop-main :where(.sjs-chart-card, .sjs-ratio-card, .bento-pastel-card, .kledo-card, #salesCharts, #booksCharts, #inventoryCharts, #bizAnalyticsSection) svg :is(line, circle, path, rect, polyline):is([stroke="#1d4ed8" i], [stroke="#2f6bff" i], [stroke="#2563eb" i], [stroke="#3b78ed" i]) {
+      stroke: var(--admin-chart-navy) !important;
+    }
+    body.sjs-admin .shop-main :is(.uikit-bar-fill, .uikit-row span[style^="background:"], .sjs-chart-card [style*="height:"][style*="background:"], .bento-pastel-card [style*="height:"][style*="background:"], .kledo-card [style*="height:"][style*="background:"]):is([style*="background:#1d4ed8" i], [style*="background:#2f6bff" i], [style*="background:#2563eb" i], [style*="background:#3b78ed" i]) {
+      background-color: var(--admin-chart-navy) !important;
+    }
+
+    body.sjs-admin .shop-main :where(.sjs-chart-card, .sjs-ratio-card, .bento-pastel-card, .kledo-card, #salesCharts, #booksCharts, #inventoryCharts, #bizAnalyticsSection) svg :is(circle, path, rect, polygon):is([fill="#0f2557" i], [fill="#0f172a" i], [fill="#1e3a8a" i]) {
+      fill: var(--admin-chart-ink) !important;
+    }
+    body.sjs-admin .shop-main :where(.sjs-chart-card, .sjs-ratio-card, .bento-pastel-card, .kledo-card, #salesCharts, #booksCharts, #inventoryCharts, #bizAnalyticsSection) svg :is(line, circle, path, rect, polyline):is([stroke="#0f2557" i], [stroke="#0f172a" i], [stroke="#1e3a8a" i]) {
+      stroke: var(--admin-chart-ink) !important;
+    }
+    body.sjs-admin .shop-main :is(.uikit-bar-fill, .uikit-row span[style^="background:"], .sjs-chart-card [style*="height:"][style*="background:"], .bento-pastel-card [style*="height:"][style*="background:"], .kledo-card [style*="height:"][style*="background:"]):is([style*="background:#0f2557" i], [style*="background:#0f172a" i], [style*="background:#1e3a8a" i]) {
+      background-color: var(--admin-chart-ink) !important;
+    }
+
+    body.sjs-admin .shop-main :where(.sjs-chart-card, .sjs-ratio-card, .bento-pastel-card, .kledo-card, #salesCharts, #booksCharts, #inventoryCharts, #bizAnalyticsSection) svg :is(circle, path, rect, polygon):is([fill="#3b82f6" i], [fill="#4d8dff" i]) {
+      fill: var(--admin-chart-blue) !important;
+    }
+    body.sjs-admin .shop-main :where(.sjs-chart-card, .sjs-ratio-card, .bento-pastel-card, .kledo-card, #salesCharts, #booksCharts, #inventoryCharts, #bizAnalyticsSection) svg :is(line, circle, path, rect, polyline):is([stroke="#3b82f6" i], [stroke="#4d8dff" i]) {
+      stroke: var(--admin-chart-blue) !important;
+    }
+    body.sjs-admin .shop-main :is(.uikit-bar-fill, .uikit-row span[style^="background:"], .sjs-chart-card [style*="height:"][style*="background:"], .bento-pastel-card [style*="height:"][style*="background:"], .kledo-card [style*="height:"][style*="background:"]):is([style*="background:#3b82f6" i], [style*="background:#4d8dff" i]) {
+      background-color: var(--admin-chart-blue) !important;
+    }
+
+    body.sjs-admin .shop-main :where(.sjs-chart-card, .sjs-ratio-card, .bento-pastel-card, .kledo-card, #salesCharts, #booksCharts, #inventoryCharts, #bizAnalyticsSection) svg :is(circle, path, rect, polygon):is([fill="#93c5fd" i], [fill="#60a5fa" i], [fill="#8dc3ff" i], [fill="#86bcff" i]) {
+      fill: var(--admin-chart-blue-light) !important;
+    }
+    body.sjs-admin .shop-main :where(.sjs-chart-card, .sjs-ratio-card, .bento-pastel-card, .kledo-card, #salesCharts, #booksCharts, #inventoryCharts, #bizAnalyticsSection) svg :is(line, circle, path, rect, polyline):is([stroke="#93c5fd" i], [stroke="#60a5fa" i], [stroke="#8dc3ff" i], [stroke="#86bcff" i]) {
+      stroke: var(--admin-chart-blue-light) !important;
+    }
+    body.sjs-admin .shop-main :is(.uikit-bar-fill, .uikit-row span[style^="background:"], .sjs-chart-card [style*="height:"][style*="background:"], .bento-pastel-card [style*="height:"][style*="background:"], .kledo-card [style*="height:"][style*="background:"]):is([style*="background:#93c5fd" i], [style*="background:#60a5fa" i], [style*="background:#8dc3ff" i], [style*="background:#86bcff" i]) {
+      background-color: var(--admin-chart-blue-light) !important;
+    }
+
+    body.sjs-admin .shop-main :where(.sjs-chart-card, .sjs-ratio-card, .bento-pastel-card, .kledo-card, #salesCharts, #booksCharts, #inventoryCharts, #bizAnalyticsSection) svg :is(circle, path, rect, polygon):is([fill="#38bdf8" i], [fill="#0ea5e9" i]) {
+      fill: var(--admin-chart-teal) !important;
+    }
+    body.sjs-admin .shop-main :where(.sjs-chart-card, .sjs-ratio-card, .bento-pastel-card, .kledo-card, #salesCharts, #booksCharts, #inventoryCharts, #bizAnalyticsSection) svg :is(line, circle, path, rect, polyline):is([stroke="#38bdf8" i], [stroke="#0ea5e9" i]) {
+      stroke: var(--admin-chart-teal) !important;
+    }
+    body.sjs-admin .shop-main :is(.uikit-bar-fill, .uikit-row span[style^="background:"], .sjs-chart-card [style*="height:"][style*="background:"], .bento-pastel-card [style*="height:"][style*="background:"], .kledo-card [style*="height:"][style*="background:"]):is([style*="background:#38bdf8" i], [style*="background:#0ea5e9" i]) {
+      background-color: var(--admin-chart-teal) !important;
+    }
+
+    body.sjs-admin .shop-main :where(.sjs-chart-card, .sjs-ratio-card, .bento-pastel-card, .kledo-card, #salesCharts, #booksCharts, #inventoryCharts, #bizAnalyticsSection) svg :is(circle, path, rect, polygon):is([fill="#eab308" i], [fill="#facc15" i], [fill="#f5b700" i], [fill="#fb923c" i], [fill="#f97316" i]) {
+      fill: var(--admin-chart-orange) !important;
+    }
+    body.sjs-admin .shop-main :where(.sjs-chart-card, .sjs-ratio-card, .bento-pastel-card, .kledo-card, #salesCharts, #booksCharts, #inventoryCharts, #bizAnalyticsSection) svg :is(line, circle, path, rect, polyline):is([stroke="#eab308" i], [stroke="#facc15" i], [stroke="#f5b700" i], [stroke="#fb923c" i], [stroke="#f97316" i]) {
+      stroke: var(--admin-chart-orange) !important;
+    }
+    body.sjs-admin .shop-main :is(.uikit-bar-fill, .uikit-row span[style^="background:"], .sjs-chart-card [style*="height:"][style*="background:"], .bento-pastel-card [style*="height:"][style*="background:"], .kledo-card [style*="height:"][style*="background:"]):is([style*="background:#eab308" i], [style*="background:#facc15" i], [style*="background:#f5b700" i], [style*="background:#fb923c" i], [style*="background:#f97316" i]) {
+      background-color: var(--admin-chart-orange) !important;
+    }
+
+    body.sjs-admin .shop-main :where(.sjs-chart-card, .sjs-ratio-card, .bento-pastel-card, .kledo-card, #salesCharts, #booksCharts, #inventoryCharts, #bizAnalyticsSection) svg :is(circle, path, rect, polygon):is([fill="#a78bfa" i], [fill="#a855f7" i], [fill="#c084fc" i]) {
+      fill: var(--admin-chart-purple) !important;
+    }
+    body.sjs-admin .shop-main :where(.sjs-chart-card, .sjs-ratio-card, .bento-pastel-card, .kledo-card, #salesCharts, #booksCharts, #inventoryCharts, #bizAnalyticsSection) svg :is(line, circle, path, rect, polyline):is([stroke="#a78bfa" i], [stroke="#a855f7" i], [stroke="#c084fc" i]) {
+      stroke: var(--admin-chart-purple) !important;
+    }
+    body.sjs-admin .shop-main :is(.uikit-bar-fill, .uikit-row span[style^="background:"], .sjs-chart-card [style*="height:"][style*="background:"], .bento-pastel-card [style*="height:"][style*="background:"], .kledo-card [style*="height:"][style*="background:"]):is([style*="background:#a78bfa" i], [style*="background:#a855f7" i], [style*="background:#c084fc" i]) {
+      background-color: var(--admin-chart-purple) !important;
+    }
+
+    body.sjs-admin .shop-main :where(.sjs-chart-card, .sjs-ratio-card, .bento-pastel-card, .kledo-card, #salesCharts, #booksCharts, #inventoryCharts, #bizAnalyticsSection) svg :is(circle, path, rect, polygon):is([fill="#10b981" i], [fill="#22b878" i], [fill="#34d399" i], [fill="#22c55e" i], [fill="#16a34a" i]) {
+      fill: var(--admin-chart-green) !important;
+    }
+    body.sjs-admin .shop-main :where(.sjs-chart-card, .sjs-ratio-card, .bento-pastel-card, .kledo-card, #salesCharts, #booksCharts, #inventoryCharts, #bizAnalyticsSection) svg :is(line, circle, path, rect, polyline):is([stroke="#10b981" i], [stroke="#22b878" i], [stroke="#34d399" i], [stroke="#22c55e" i], [stroke="#16a34a" i]) {
+      stroke: var(--admin-chart-green) !important;
+    }
+    body.sjs-admin .shop-main :is(.uikit-bar-fill, .uikit-row span[style^="background:"], .sjs-chart-card [style*="height:"][style*="background:"], .bento-pastel-card [style*="height:"][style*="background:"], .kledo-card [style*="height:"][style*="background:"]):is([style*="background:#10b981" i], [style*="background:#22b878" i], [style*="background:#34d399" i], [style*="background:#22c55e" i], [style*="background:#16a34a" i]) {
+      background-color: var(--admin-chart-green) !important;
+    }
+
+    body.sjs-admin .shop-main :where(.sjs-chart-card, .sjs-ratio-card, .bento-pastel-card, .kledo-card, #salesCharts, #booksCharts, #inventoryCharts, #bizAnalyticsSection) svg :is(circle, path, rect, polygon):is([fill="#e11d48" i], [fill="#ef4444" i], [fill="#f46580" i], [fill="#f87171" i]) {
+      fill: var(--admin-chart-red) !important;
+    }
+    body.sjs-admin .shop-main :where(.sjs-chart-card, .sjs-ratio-card, .bento-pastel-card, .kledo-card, #salesCharts, #booksCharts, #inventoryCharts, #bizAnalyticsSection) svg :is(line, circle, path, rect, polyline):is([stroke="#e11d48" i], [stroke="#ef4444" i], [stroke="#f46580" i], [stroke="#f87171" i]) {
+      stroke: var(--admin-chart-red) !important;
+    }
+    body.sjs-admin .shop-main :is(.uikit-bar-fill, .uikit-row span[style^="background:"], .sjs-chart-card [style*="height:"][style*="background:"], .bento-pastel-card [style*="height:"][style*="background:"], .kledo-card [style*="height:"][style*="background:"]):is([style*="background:#e11d48" i], [style*="background:#ef4444" i], [style*="background:#f46580" i], [style*="background:#f87171" i]) {
+      background-color: var(--admin-chart-red) !important;
+    }
+
+    body.sjs-admin .shop-main :where(.sjs-chart-card, .sjs-ratio-card, .bento-pastel-card, .kledo-card, #salesCharts, #booksCharts, #inventoryCharts, #bizAnalyticsSection) svg :is(circle, path, rect, polygon):is([fill="#64748b" i], [fill="#8494ae" i], [fill="#94a3b8" i]) {
+      fill: var(--admin-chart-slate) !important;
+    }
+    body.sjs-admin .shop-main :where(.sjs-chart-card, .sjs-ratio-card, .bento-pastel-card, .kledo-card, #salesCharts, #booksCharts, #inventoryCharts, #bizAnalyticsSection) svg :is(line, circle, path, rect, polyline):is([stroke="#64748b" i], [stroke="#8494ae" i], [stroke="#94a3b8" i]) {
+      stroke: var(--admin-chart-slate) !important;
+    }
+    body.sjs-admin .shop-main :is(.uikit-bar-fill, .uikit-row span[style^="background:"], .sjs-chart-card [style*="height:"][style*="background:"], .bento-pastel-card [style*="height:"][style*="background:"], .kledo-card [style*="height:"][style*="background:"]):is([style*="background:#64748b" i], [style*="background:#8494ae" i], [style*="background:#94a3b8" i]) {
+      background-color: var(--admin-chart-slate) !important;
+    }
+
+    body.sjs-admin .shop-main :where(.sjs-chart-card, .sjs-ratio-card, .bento-pastel-card, .kledo-card, #salesCharts, #booksCharts, #inventoryCharts, #bizAnalyticsSection) svg stop:is([stop-color="#1d4ed8" i], [stop-color="#2563eb" i]) { stop-color: var(--admin-chart-navy) !important; }
+    body.sjs-admin .shop-main :where(.sjs-chart-card, .sjs-ratio-card, .bento-pastel-card, .kledo-card, #salesCharts, #booksCharts, #inventoryCharts, #bizAnalyticsSection) svg text:is([fill="#94a3b8" i], [fill="#64748b" i], [fill="#334155" i]) { fill: var(--admin-muted) !important; }
+    body.sjs-admin .shop-main :where(.sjs-chart-card, .sjs-ratio-card, .bento-pastel-card, .kledo-card, #salesCharts, #booksCharts, #inventoryCharts, #bizAnalyticsSection) svg text:is([fill="#0f2557" i], [fill="#1d4ed8" i]) { fill: var(--admin-ink) !important; }
+    body.sjs-admin .shop-main :where(.sjs-chart-card, .sjs-ratio-card, .bento-pastel-card, .kledo-card, #salesCharts, #booksCharts, #inventoryCharts, #bizAnalyticsSection) svg text[fill="#b45309" i] { fill: var(--admin-accent-ink) !important; }
+    body.sjs-admin .shop-main :where(.sjs-chart-card, .sjs-ratio-card, .bento-pastel-card, .kledo-card, #salesCharts, #booksCharts, #inventoryCharts, #bizAnalyticsSection) svg text[fill="#facc15" i] { fill: var(--admin-accent-ring) !important; }
+    body.sjs-admin .shop-main :where(.sjs-chart-card, .sjs-ratio-card, .bento-pastel-card, .kledo-card, #salesCharts, #booksCharts, #inventoryCharts, #bizAnalyticsSection) svg line:is([stroke="#e2e8f0" i], [stroke="#f1f5f9" i], [stroke="#cbd5e1" i]) {
+      stroke: var(--admin-line) !important;
+    }
+    body.sjs-admin .shop-main :where(.sjs-chart-card, .sjs-ratio-card, .bento-pastel-card, .kledo-card, #salesCharts, #booksCharts, #inventoryCharts, #bizAnalyticsSection) svg :is(.sjs-donut-track, .sjs-donut-guide, .sjs-daily-grid, .sjs-waterfall-link) { stroke: var(--admin-line) !important; }
+    body.sjs-admin .shop-main :where(.sjs-chart-card, .sjs-ratio-card, .bento-pastel-card, .kledo-card, #salesCharts, #booksCharts, #inventoryCharts, #bizAnalyticsSection) svg :is(.sjs-daily-zero, .sjs-waterfall-zero) { stroke: var(--admin-control-line) !important; }
+    body.sjs-admin .shop-main .sjs-ratio-card :is(.sjs-ratio-dot, .sjs-ratio-seg).bg-blue-600 { background-color: var(--admin-chart-navy) !important; }
+    body.sjs-admin .shop-main .sjs-ratio-card :is(.sjs-ratio-dot, .sjs-ratio-seg).bg-amber-400 { background-color: var(--admin-chart-orange) !important; }
+    body.sjs-admin .shop-main .sjs-ratio-card .sjs-ratio-dot.bg-rose-500 { background-color: var(--admin-chart-red) !important; }
+  }
+}
