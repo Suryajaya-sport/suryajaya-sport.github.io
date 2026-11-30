@@ -94,6 +94,25 @@
   padding: .65rem;
 }
 
+.inv-editor-code-details > summary {
+  padding: .4rem .65rem;
+  border: 1px solid var(--sj-dark-border);
+  border-radius: .55rem;
+  color: var(--sj-text-light);
+  font-size: .875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.inv-editor-code-details[open] > summary {
+  margin-bottom: .45rem;
+}
+
+.inv-editor-code-details > summary:focus-visible {
+  outline: 2px solid var(--sj-gold-bright);
+  outline-offset: 2px;
+}
+
 .inv-editor-code {
   display: flex;
   align-items: start;
@@ -183,6 +202,27 @@
   gap: .6rem;
 }
 
+.inv-variant-row[hidden],
+.inv-editor-variant-pager[hidden] {
+  display: none;
+}
+
+.inv-editor-variant-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .35rem;
+  color: var(--sj-text-light);
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+.inv-editor-variant-pager button:disabled {
+  opacity: .55;
+  cursor: default;
+}
+
 .inv-variant-row .inv-editor-label input {
   display: block;
   margin-top: .18rem;
@@ -222,6 +262,20 @@
   gap: .5rem;
   padding: .65rem clamp(.7rem, 2vw, 1.25rem);
   border-top: 1px solid var(--sj-dark-border);
+}
+
+.inv-editor-footer #btnAddInvVariant {
+  margin-inline-end: auto;
+}
+
+@media (min-width: 960px) {
+  .inv-editor-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .inv-editor-column--stock-and-variants {
+    display: contents;
+  }
 }
 
 body.sjs-admin #invEntryCard #btnSaveInventory {
@@ -356,6 +410,17 @@ body.sjs-admin #invEntryCard #btnSaveInventory:hover:not(:disabled) {
 
 @media (max-width: 760px) {
   .inv-editor-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (min-width: 761px) and (max-height: 720px) {
+  .inv-editor-body { padding: .75rem; }
+
+  .inv-editor-column,
+  .inv-editor-section {
+    gap: .55rem;
+  }
+
+  .inv-editor-section { padding: .65rem; }
 }
 
 @media (max-width: 390px) {
