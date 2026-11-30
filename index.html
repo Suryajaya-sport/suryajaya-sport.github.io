@@ -70,8 +70,8 @@
     gtag('js', new Date());
     gtag('config', 'G-ZS9T9ZJXBK');
   </script>
-  <link rel="stylesheet" href="/sjs-preview-layout.css?v=6">
-  <script type="module" src="/sjs-preview-store.js?v=6"></script>
+  <link rel="stylesheet" href="/sjs-preview-layout.css?v=8">
+  <script type="module" src="/sjs-preview-store.js?v=8"></script>
 </head>
 <body>
   <!-- 1. PROMO BAR (36px, kuning) -->
@@ -106,12 +106,12 @@
         <p class="place">TANJUNG REDEB, BERAU · SEJAK 1984</p>
         <h1>Perlengkapan<br>Olahraga &amp; Gitar<br>Terlengkap di Berau</h1>
         <ul class="hero-trust" aria-label="Keunggulan toko">
-          <li>✓ Toko Fisik</li>
-          <li>✓ Stok Ready</li>
-          <li>✓ WhatsApp</li>
+          <li>✓ Sejak 1984</li>
+          <li>✓ Toko Fisik Berau</li>
+          <li>✓ Konsultasi Produk</li>
         </ul>
         <div class="actions">
-          <a class="btn primary" href="#katalog">Lihat Katalog</a>
+          <a class="btn primary" href="#katalog">Jelajahi Produk</a>
         </div>
       </div>
     </section>
@@ -123,11 +123,11 @@
       </div>
       <div class="qcat-grid">
         <button type="button" class="qcat-card" data-qcat="Badminton"><span class="qcat-ico" aria-hidden="true">🏸</span><strong>Badminton</strong></button>
-        <button type="button" class="qcat-card" data-qsearch="bola"><span class="qcat-ico" aria-hidden="true">⚽</span><strong>Bola</strong></button>
+        <button type="button" class="qcat-card" data-qcat="Bola"><span class="qcat-ico" aria-hidden="true">⚽</span><strong>Bola</strong></button>
         <button type="button" class="qcat-card" data-qcat="Sepatu"><span class="qcat-ico" aria-hidden="true">👟</span><strong>Sepatu</strong></button>
         <button type="button" class="qcat-card" data-qcat="Jersey"><span class="qcat-ico" aria-hidden="true">👕</span><strong>Jersey</strong></button>
         <button type="button" class="qcat-card" data-qcat="Gitar &amp; Aksesori"><span class="qcat-ico" aria-hidden="true">🎸</span><strong>Gitar</strong></button>
-        <button type="button" class="qcat-card" data-qsearch="catur"><span class="qcat-ico" aria-hidden="true">♟️</span><strong>Catur</strong></button>
+        <button type="button" class="qcat-card" data-qcat="Catur"><span class="qcat-ico" aria-hidden="true">♟️</span><strong>Catur</strong></button>
       </div>
     </section>
 
@@ -144,7 +144,7 @@
     <section class="wrap routine" id="rutin" aria-labelledby="routine-title" hidden>
       <div class="section-head-row">
         <div>
-          <h2 id="routine-title">Kebutuhan Rutin</h2>
+          <h2 id="routine-title">🏸 Kebutuhan Badminton</h2>
           <p class="section-sub">Grip, senar, dan shuttlecock siap tambah cepat ke keranjang.</p>
         </div>
       </div>
@@ -158,6 +158,12 @@
           <h2 id="catalog-title">Semua Produk</h2>
           <p id="catalog-note" role="status"></p>
         </div>
+        <span id="catalog-count" class="catalog-count" aria-live="polite"></span>
+      </div>
+      <nav class="categories" id="categories" aria-label="Kategori produk"></nav>
+      <div class="subfilters" id="subfilters" aria-label="Sub-kategori Badminton" hidden></div>
+      <div class="catalog-toolbar">
+        <div class="filters" id="filters"></div>
         <select id="sort" aria-label="Urutkan produk">
           <option value="">Urutkan</option>
           <option value="low">Harga terendah</option>
@@ -165,8 +171,6 @@
           <option value="name">Nama A–Z</option>
         </select>
       </div>
-      <nav class="categories" id="categories" aria-label="Kategori produk"></nav>
-      <div class="filters" id="filters"></div>
       <div class="grid" id="products" aria-busy="true"><p>Memuat katalog…</p></div>
     </section>
 
@@ -233,11 +237,11 @@
         <h3>Kategori</h3>
         <nav class="footer-cat-links" aria-label="Kategori footer">
           <a href="#katalog" data-cat="Badminton">Badminton</a>
-          <a href="#katalog" data-qsearch="bola">Bola &amp; Futsal</a>
+          <a href="#katalog" data-qcat="Bola">Bola &amp; Futsal</a>
           <a href="#katalog" data-cat="Sepatu">Sepatu</a>
           <a href="#katalog" data-cat="Jersey">Jersey</a>
           <a href="#katalog" data-cat="Gitar &amp; Aksesori">Gitar &amp; Musik</a>
-          <a href="#katalog" data-qsearch="catur">Catur</a>
+          <a href="#katalog" data-qcat="Catur">Catur</a>
         </nav>
         <div class="footer-links-inline" style="margin-top:.9rem">
           <a href="/kebijakan-privasi.html">Kebijakan Privasi</a>

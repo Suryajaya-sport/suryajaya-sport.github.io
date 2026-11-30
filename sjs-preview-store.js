@@ -1,4 +1,4 @@
-import { readLegacyCatalog, publicCatalogKey } from "./sjs-preview-catalog.js?v=4";
+import { readLegacyCatalog, publicCatalogKey } from "./sjs-preview-catalog.js?v=8";
 import { renderGoogleMapsReviews } from "./sjs-storefront.js?v=home-21";
 
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -9,7 +9,7 @@ const money = amount => 'Rp ' + new Intl.NumberFormat('id-ID').format(amount);
 const e = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const wa = text => 'https://wa.me/6282320033333?text='+encodeURIComponent(text);
 const cartKey = 'sjs-public-cart-v1';
-const catalogKey = 'sjs-preview-public-catalog-v4';
+const catalogKey = 'sjs-preview-public-catalog-v8';
 const getForm = form => Object.fromEntries(new FormData(form));
 const cartNotes = new Map();
 const cart = Object.create(null);
@@ -25,6 +25,7 @@ try {
 
 let products = [];
 let selected = 'Semua';
+let subFilter = '';
 let filterSize = '';
 let stockOnly = false;
 let toastTimer;
@@ -133,7 +134,7 @@ function cardHtml(p) {
       '<span class="product-cat">'+e(p.category)+'</span>' +
       '<strong class="product-name">'+e(p.name)+'</strong>' +
       '<span class="product-price">'+priceLabel+'</span>' +
-      '<span class="stock '+(!live?'empty-stock':'')+'">'+(live?'Tersedia':'Habis')+'</span>' +
+      '<span class="stock '+(!live?'empty-stock':'')+'">'+(live?'✅ Tersedia':'Habis')+'</span>' +
     '</button></article>';
 }
 function bestSellerCardHtml(p) {
@@ -203,10 +204,29 @@ function renderRoutineSlider() {
     notify('Masuk keranjang: '+btn.dataset.routineName);
   });
 }
+const badmintonSubfilters = [
+  { id: '', label: 'Semua Badminton', test: () => true },
+  { id: 'raket', label: 'Raket', test: p => /\braket\b|astrox|nanoflare|arcsaber|windstorm|tectonic|halbertec|aeronaut|thruster|auraspeed/i.test(p.name) && !/\bgrip\b|\bsenar\b|\btas\b/i.test(p.name) },
+  { id: 'senar', label: 'Senar', test: p => /\bsenar\b|bg66|bg65|exbolt|aerobite|n65|n68|ap64|ap66|vbs/i.test(p.name) },
+  { id: 'grip', label: 'Grip', test: p => /\bgrip\b|ac102|overgrip/i.test(p.name) },
+  { id: 'shuttlecock', label: 'Shuttlecock', test: p => /shuttle?cock|shutlecock|\bkok\b/i.test(p.name) },
+  { id: 'tas', label: 'Tas', test: p => /\btas\b|\bbag\b|ransel|thermo/i.test(p.name) }
+];
+
 function pickCategory(category) {
-  selected=category; filterSize=''; $('#search').value='';
+  const allCats = [...new Set([...categories, ...products.map(p => p.category)])];
+  const matched = allCats.find(c => c.toLowerCase() === String(category || '').toLowerCase());
+  subFilter = '';
+  filterSize = '';
+  if (matched) {
+    selected = matched;
+    $('#search').value = '';
+  } else {
+    selected = 'Semua';
+    $('#search').value = category || '';
+  }
   renderCatalog();
-  $('#katalog').scrollIntoView();
+  $('#katalog').scrollIntoView({ behavior: 'smooth' });
 }
 
 function renderCatalog() {
@@ -216,13 +236,38 @@ function renderCatalog() {
   tabs.innerHTML = catalogCategories.map(category=>'<button type="button" aria-pressed="'+(category===selected)+'">'+e(category)+'</button>').join('');
   buttonHandler(tabs,'button',btn=>{
     selected=btn.textContent;
+    subFilter='';
     filterSize='';
     $('#search').value='';
     renderCatalog();
     [...tabs.querySelectorAll('button')].find(button=>button.textContent===selected)?.focus({preventScroll:true});
   });
   const scoped = products.filter(p=>selected==='Semua'||p.category===selected);
-  const sizes = [...new Set(scoped.flatMap(p=>p.variants.map(v=>v.size)))].sort((a,b)=>a.localeCompare(b,'id',{numeric:true}));
+  const subBox = $('#subfilters');
+  if (subBox) {
+    if (selected === 'Badminton') {
+      const availableSubs = badmintonSubfilters.filter(sf => !sf.id || scoped.some(p => p.variants.length && sf.test(p)));
+      if (availableSubs.length > 2) {
+        if (!availableSubs.some(sf => sf.id === subFilter)) subFilter = '';
+        subBox.hidden = false;
+        subBox.innerHTML = availableSubs.map(sf => '<button type="button" data-subfilter="'+e(sf.id)+'" aria-pressed="'+(sf.id===subFilter)+'">'+e(sf.label)+'</button>').join('');
+        buttonHandler(subBox, '[data-subfilter]', btn => {
+          subFilter = btn.dataset.subfilter;
+          filterSize = '';
+          renderCatalog();
+        });
+      } else {
+        subFilter = '';
+        subBox.hidden = true;
+      }
+    } else {
+      subFilter = '';
+      subBox.hidden = true;
+    }
+  }
+  const activeSub = badmintonSubfilters.find(sf => sf.id === subFilter) || badmintonSubfilters[0];
+  const subScoped = selected === 'Badminton' && subFilter ? scoped.filter(activeSub.test) : scoped;
+  const sizes = [...new Set(subScoped.flatMap(p=>p.variants.map(v=>v.size)))].sort((a,b)=>a.localeCompare(b,'id',{numeric:true}));
   const filters = $('#filters');
   filters.innerHTML = (selected!=='Semua'&&sizes.length>1 ? '<select id="size-filter" aria-label="Filter ukuran atau varian"><option value="">Semua ukuran</option>'+sizes.map(size=>'<option'+(filterSize===size?' selected':'')+'>'+e(size)+'</option>').join('')+'</select>' : '')+'<button type="button" id="in-stock" aria-pressed="'+stockOnly+'">Stok tersedia</button>';
   if ($('#size-filter')) $('#size-filter').onchange = event=>{filterSize=event.target.value;renderCatalog();};
@@ -230,7 +275,7 @@ function renderCatalog() {
   const text = $('#search').value.toLowerCase().trim();
   const prices = product => product.variants.filter(v=>v.price!==null).map(v=>v.price);
   const price = product => Math.min(...prices(product));
-  let candidates = scoped.filter(p=>p.variants.length&&productMatches(p,text)&&p.variants.some(v=>(!filterSize||v.size===filterSize)&&(!stockOnly||v.available>0)));
+  let candidates = subScoped.filter(p=>p.variants.length&&productMatches(p,text)&&p.variants.some(v=>(!filterSize||v.size===filterSize)&&(!stockOnly||v.available>0)));
   const sort = $('#sort').value;
   if (sort==='name') candidates.sort((a,b)=>a.name.localeCompare(b.name,'id'));
   else if (sort==='new') candidates.sort((a,b)=>(Date.parse(b.created)||0)-(Date.parse(a.created)||0));
@@ -239,6 +284,14 @@ function renderCatalog() {
     if (!Number.isFinite(aPrice) || !Number.isFinite(bPrice)) return Number(!Number.isFinite(aPrice))-Number(!Number.isFinite(bPrice));
     return (aPrice-bPrice)*(sort==='high'?-1:1);
   });
+  const countEl = $('#catalog-count');
+  if (countEl) {
+    const label = text ? candidates.length + ' hasil' :
+      selected === 'Semua' ? candidates.length + ' produk' :
+      subFilter ? candidates.length + ' produk · ' + activeSub.label :
+      candidates.length + ' produk · ' + selected;
+    countEl.textContent = label;
+  }
   const grid = $('#products');
   grid.setAttribute('aria-busy','false');
   grid.innerHTML = candidates.length ? candidates.map(cardHtml).join('') : '<p>Belum ada produk yang cocok.</p>';
@@ -408,7 +461,7 @@ function service() {
 saveCart();
 if ($('#store-reviews')) $('#store-reviews').innerHTML=renderGoogleMapsReviews();
 $('#sort').onchange=renderCatalog;
-$('#search').oninput=()=>{if(selected!=='Semua'){selected='Semua';filterSize='';}renderCatalog();};
+$('#search').oninput=()=>{if(selected!=='Semua'||subFilter){selected='Semua';subFilter='';filterSize='';}renderCatalog();};
 $('#search').onkeydown=event=>{if(event.key==='Enter')$('#katalog').scrollIntoView();};
 $('#cart-open').onclick=async()=>{
   try { await fetchCatalog(); openCart(); } catch (reason) { notify(reason.message); }

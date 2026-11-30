@@ -24,10 +24,23 @@ function publicImage(value) {
   }
 }
 
-function legacyCategory(name) {
-  const label = name.toLowerCase();
+const shoeExcludeRe = /\b((kaos|kaus)\s*kaki|tali\s*sepatu|insol|insole|tas\s*sepatu|semir|raket|senar|grip|shuttle?cock|shutlecock|kok|jersey|baju|celana|jaket|gitar|guitar|bola|catur)\b/i;
+const shoeKeywordRe = /\b(sepatu|sandal|shoes?|sneakers?|hy-?ultra|power\s*cushion|shb|aerus|eclipsion|comfort\s*z|strider|cascade|akayu|veloce|sonicage|metasala|lightspeed|accelerator|jogosala|catalyst|forte|barricade|court\s*ace|blade\s*pro|ultra\s*pro|ranger|halberd|saga|shadow\s*tour|cloud\s*stride)\b/i;
+const shoeSizeRe = /^(?:eu\s*|uk\s*)?(?:3[5-9]|4[0-7])(?:\.5)?(?:\s*[-–/]\s*(?:3[5-9]|4[0-7]))?$/i;
+
+function isShoeProduct(name, description = '', size = '', rawCategory = '') {
+  if (/^sepatu$/i.test(String(rawCategory || '').trim())) return true;
+  const text = (String(name || '') + ' ' + String(description || '')).toLowerCase();
+  if (/\b((kaos|kaus)\s*kaki|tali\s*sepatu|insol|insole|tas\s*sepatu|semir)\b/.test(text)) return false;
+  if (shoeKeywordRe.test(text)) return true;
+  if (size && shoeSizeRe.test(String(size).trim()) && !shoeExcludeRe.test(text)) return true;
+  return false;
+}
+
+function legacyCategory(name, description = '', size = '', rawCategory = '') {
+  const label = String(name || '').toLowerCase();
+  if (isShoeProduct(name, description, size, rawCategory)) return 'Sepatu';
   if (/\b(gitar|guitar|ukulele|capo|kapo|plektrum|musik|akustik|biola|drum|harmonika)\b/.test(label)) return 'Gitar & Aksesori';
-  if (/\b(sepatu|sandal)\b/.test(label) && !/\b(kaos|kaus) kaki\b/.test(label)) return 'Sepatu';
   if (/\b(jersey|baju|kaos|kaus|celana|jaket)\b/.test(label)) return 'Jersey';
   if (/\b(catur|chess)\b/.test(label)) return 'Catur';
   if (/\b(voli|volley|basket|futsal|bola|sepak)\b/.test(label)) return 'Bola';
@@ -54,7 +67,7 @@ function publicProduct(doc) {
   const spec = get('size');
   return {
     id, name, group, groupName, code:get('code'), description:get('description'),
-    category:legacyCategory(name), color:color || 'Standar', size:spec || 'Standar',
+    category:legacyCategory(name, get('description'), spec, get('category')), color:color || 'Standar', size:spec || 'Standar',
     swatch:catalogColors[color.toLowerCase()] || '', image:publicImage(get('imageUrl')),
     available:Number.isSafeInteger(stock) && stock>0 ? stock : 0,
     price:Number.isSafeInteger(price) && price>0 ? price : null,
@@ -78,7 +91,7 @@ export function normalizeLegacyCatalog(documents) {
     const id = primary.group || [...items].sort((a,b)=>a.id.localeCompare(b.id))[0].id;
     const inquiry = isCatalogAssortment(primary,items);
     return {
-      id, name:primary.groupName, category:primary.category, image:primary.image,
+      id, name:primary.groupName, category:items.some(v=>v.category==='Sepatu') ? 'Sepatu' : primary.category, image:primary.image,
       description:primary.description, active:1,
       created:items.map(v=>v.created).filter(Boolean).sort().pop() || '',
       variants:items.map(({id,name,code,color,size,swatch,image,available,price})=>({id,name,code,color,size,swatch,image,available,price:inquiry?null:price}))
