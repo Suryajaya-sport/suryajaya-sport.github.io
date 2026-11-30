@@ -1,4 +1,4 @@
-import { normalizeCatalogProduct, isCatalogAssortment } from "./sjs-storefront.js?v=home-20";
+import { normalizeCatalogProduct, isCatalogAssortment } from "./sjs-storefront.js?v=home-21";
 
 const FIREBASE_PROJECT = 'suryajayasport-3fd5e';
 const FIREBASE_CATALOG = 'https://firestore.googleapis.com/v1/projects/'+FIREBASE_PROJECT+'/databases/(default)/documents/publicCatalog';

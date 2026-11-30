@@ -1,4 +1,4 @@
-import { buildCatalogCardHtml, groupCatalogProducts, matchesCatalogCategory, safeHttpsUrl } from "./sjs-storefront.js?v=home-20";
+import { buildCatalogCardHtml, groupCatalogProducts, matchesCatalogCategory, safeHttpsUrl } from "./sjs-storefront.js?v=home-21";
 
 const FAVORITES_KEY = "sjs-home-favorites-v1";
 

@@ -1,5 +1,5 @@
 import { readLegacyCatalog, publicCatalogKey } from "./sjs-preview-catalog.js?v=1";
-import { renderGoogleMapsReviews } from "./sjs-storefront.js?v=home-20";
+import { renderGoogleMapsReviews } from "./sjs-storefront.js?v=home-21";
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const dialog = $('#dialog');
@@ -148,7 +148,7 @@ function openProduct(id) {
   let variant = product.variants.find(v=>v.id===requestedVariant || (id!==product.id && v.id===id)) ||
     product.variants.find(v=>v.available&&(!filterSize||v.size===filterSize)) || product.variants[0];
   const colors = [...new Map(product.variants.map(v=>[v.color,v])).values()];
-  showDialog(product.name,'<div class="detail"><div><img id="detail-photo" alt="'+e(product.name)+'"><p id="detail-placeholder" class="photo-placeholder" hidden>Foto belum tersedia</p></div><div><p>'+e(product.description)+'</p><p class="detail-price" id="detail-price"></p><p class="stock" id="detail-stock" aria-live="polite"></p><fieldset><legend id="color-label">Warna</legend><div class="swatches" id="colors"></div></fieldset><fieldset><legend id="size-label">Ukuran / varian</legend><div class="sizes" id="sizes"></div></fieldset><div class="actions"><button id="add" type="button" class="primary">Masukkan Keranjang</button><a class="btn wa" id="detail-wa" target="_blank" rel="noopener">'+(product.category==='Gitar & Aksesori'?'Tanya untuk Coba di Toko':'Tanya via WhatsApp')+'</a><button id="copy-product" type="button">Salin Link Produk</button></div></div></div>');
+  showDialog(product.name,'<div class="detail"><div><img id="detail-photo" alt="'+e(product.name)+'"><p id="detail-placeholder" class="photo-placeholder" hidden>Foto belum tersedia</p></div><div><p>'+e(product.description)+'</p><p class="detail-price" id="detail-price"></p><p class="stock" id="detail-stock" aria-live="polite"></p><fieldset><legend id="color-label">Warna</legend><div class="swatches" id="colors"></div></fieldset><fieldset><legend id="size-label">Ukuran / varian</legend><div class="sizes" id="sizes"></div></fieldset><p class="spec-line" id="spec-line" hidden></p><div class="actions detail-actions"><button id="add" type="button" class="primary">Masukkan Keranjang</button><a class="btn wa" id="detail-wa" target="_blank" rel="noopener">'+(product.category==='Gitar & Aksesori'?'Tanya untuk Coba di Toko':'Tanya via WhatsApp')+'</a><button id="copy-product" type="button">Salin Link Produk</button></div></div></div>');
   const colorBox=$('#colors');
   const sizeBox=$('#sizes');
   colorBox.innerHTML=colors.map(v=>{
@@ -156,7 +156,7 @@ function openProduct(id) {
       v.image ? '<img class="swatch-photo" src="'+e(v.image)+'" alt="">' : '';
     return '<button type="button" class="swatch" data-color="'+e(v.color)+'">'+dot+e(v.color)+'</button>';
   }).join('');
-  if (colors.length===1 && colors[0].color==='Standar') colorBox.closest('fieldset').hidden=true;
+  if (colors.length===1) colorBox.closest('fieldset').hidden=true;
   let renderedColor;
   function link() {
     const url = new URL('/',location.origin);
@@ -177,6 +177,10 @@ function openProduct(id) {
     stock.textContent=variant.available ? 'Stok Tanjung Redeb '+variant.available : 'Varian ini habis';
     stock.classList.toggle('empty-stock',!variant.available);
     $('#color-label').textContent='Warna · '+variant.color;
+    const specParts=[];
+    if (colors.length===1&&variant.color!=='Standar') specParts.push('Warna '+variant.color);
+    if (product.variants.filter(v=>v.color===variant.color).length===1&&variant.size!=='Standar') specParts.push('Ukuran '+variant.size);
+    const specLine=$('#spec-line'); specLine.textContent=specParts.join(' · '); specLine.hidden=!specParts.length;
     $('#size-label').textContent='Ukuran / varian · '+variant.size;
     $('#detail-wa').href=wa('Halo Surya Jaya Sport, saya mau tanya '+cartLabel(variant,product)+'. '+link());
     $('#add').hidden=variant.price===null;
@@ -185,7 +189,7 @@ function openProduct(id) {
     if (renderedColor!==variant.color) {
       renderedColor=variant.color;
       const matching=product.variants.filter(v=>v.color===variant.color);
-      sizeBox.closest('fieldset').hidden=matching.length===1&&matching[0].size==='Standar';
+      sizeBox.closest('fieldset').hidden=matching.length===1;
       sizeBox.innerHTML=matching.map(v=>'<button type="button" data-id="'+e(v.id)+'" data-sold="'+!v.available+'" aria-label="'+e(v.size+(v.available?' tersedia':' habis'))+'">'+e(v.size)+'</button>').join('');
       buttonHandler(sizeBox,'button',btn=>{ variant=product.variants.find(v=>v.id===btn.dataset.id); update(); });
     }

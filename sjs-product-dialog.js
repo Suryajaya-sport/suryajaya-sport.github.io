@@ -2,7 +2,7 @@ import {
   CATALOG_WA, formatRp, productImageMarkup, getProductVariants,
   isCatalogAssortment, colorHex, isSenarBadminton, isRaketBadminton,
   SENAR_SERVICE_NOTE, RAKET_UNSTRUNG_NOTE, variantShortLabel
-} from "./sjs-storefront.js?v=home-20";
+} from "./sjs-storefront.js?v=home-21";
 
 const colorKey = item => String(item.color || "").trim().toLocaleLowerCase("id");
 const sizeLabel = item => String(item.size || "").trim();

@@ -849,6 +849,9 @@ export function openCustomerProductModal({ publicCatalog, id, onAddCart }) {
 
 const GOOGLE_MAPS_REVIEWS_URL = "https://www.google.com/maps/place/Surya+Jaya+Sport/@2.1598127,117.4957366,17z/data=!4m8!3m7!1s0x320df5a43d97083f:0x925ad0c3539d4de0!8m2!3d2.1598127!4d117.4957366!9m1!1b1!16s%2Fg%2F11g6pyj1xm?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D";
 
+// Isi dengan angka asli dari Google Maps, contoh: { rating: 4.8, count: 120 }. Biarkan null jika belum ada.
+const GOOGLE_MAPS_RATING = null;
+
 const GOOGLE_MAPS_REVIEWS = [
   { author: "Efendy", rating: 5, summary: "Pelayanan bagus dan mendapat diskon saat membeli gitar." },
   { author: "sunarya", rating: 5, summary: "Harga terjangkau, kualitas barang bagus, dan pilihan perlengkapan renang cukup lengkap." },
@@ -862,6 +865,7 @@ export function renderGoogleMapsReviews() {
       <div class="catalog-heading">
         <div>
           <h2 id="testimonialsTitle">Ulasan Google Maps</h2>
+          ${GOOGLE_MAPS_RATING ? `<p class="reviews-summary"><span class="testimonial-stars" aria-hidden="true">★</span>${escHtml(String(GOOGLE_MAPS_RATING.rating))}/5 <span class="quiet">· ${escHtml(String(GOOGLE_MAPS_RATING.count))} ulasan di Google</span></p>` : ''}
           <p class="text-xs font-bold text-slate-500">Ringkasan ulasan pilihan berbintang 4–5</p>
         </div>
         <a class="shop-button shop-button-secondary" href="${escHtml(GOOGLE_MAPS_REVIEWS_URL)}" target="_blank" rel="noopener noreferrer">Baca semua ulasan di Google Maps</a>
