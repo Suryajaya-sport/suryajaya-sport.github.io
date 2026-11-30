@@ -529,19 +529,37 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.05rem); font-weight: 800; }
   font-size: .86rem;
   text-align: center;
 }
-.badge-new {
+.card-badges {
   position: absolute;
   top: .55rem;
   left: .55rem;
   z-index: 1;
-  background: var(--orange-brand);
-  color: var(--white);
-  font-size: .65rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .28rem;
+  pointer-events: none;
+}
+.badge-new,
+.badge-promo,
+.badge-best {
+  font-size: .64rem;
   font-weight: 800;
   letter-spacing: .05em;
   padding: .16rem .5rem;
   border-radius: 999px;
-  pointer-events: none;
+  line-height: 1.2;
+}
+.badge-new {
+  background: var(--orange-brand);
+  color: var(--white);
+}
+.badge-promo {
+  background: #DC2626;
+  color: var(--white);
+}
+.badge-best {
+  background: var(--navy);
+  color: var(--yellow-energy);
 }
 
 /* Card Body */
@@ -724,10 +742,27 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.05rem); font-weight: 800; }
   flex: none;
 }
 .stock.low-stock {
-  color: var(--orange-deep);
+  background: #FEF3C7;
+  color: #B45309;
+  border: 1px solid #FDE68A;
+  padding: .12rem .42rem;
+  border-radius: 999px;
+}
+.stock.low-stock svg {
+  color: #D97706;
 }
 .stock.empty-stock {
   color: #DC2626;
+}
+
+/* Kartu Stok Habis: redupkan foto & harga */
+.product.is-out-of-stock .product-hit img {
+  opacity: .52;
+  filter: grayscale(.35);
+}
+.product.is-out-of-stock .product-price {
+  background: #F1F5F9;
+  color: #64748B;
 }
 
 /* 3 Tombol Sejajar di Bawah Kartu: Detail | + Keranjang (Navy) | Ikon WA (Hijau) */
