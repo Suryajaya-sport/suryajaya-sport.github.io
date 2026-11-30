@@ -211,7 +211,7 @@ let catalogRequest;
 let lastRefresh=0;
 function applyCatalog(next, cached) {
   if (!Array.isArray(next)) return;
-  products = next.filter(p => p && typeof p === 'object').map(p => {
+  const normalizedList = next.filter(p => p && typeof p === 'object').map(p => {
     const safeVariants = Array.isArray(p.variants) ? p.variants : [];
     const rawName = String(p.name || '').trim();
     const rawCat = String(p.category || '').trim();
@@ -219,13 +219,13 @@ function applyCatalog(next, cached) {
     const codes = safeVariants.map(v => [v.code, v.name, v.model].filter(Boolean).join(' ')).join(' ');
     const fullContext = (rawName + ' ' + desc + ' ' + codes).toLowerCase();
 
-    // Poin 4: Perbaiki kategori Kaos Kaki (jangan dilabeli Jersey)
+    // Perbaiki kategori Kaos Kaki (jangan dilabeli Jersey)
     let fixedCategory = rawCat;
-    if (/kaos\s*kaki|sock|avo/i.test(rawName)) {
+    if (/kaos\s*kaki|sock|avo /i.test(rawName)) {
       fixedCategory = 'Kaos Kaki';
     }
 
-    // Poin 5: Lengkapi nama produk yang terlalu umum (misal "Bola Basket" -> "Bola Basket Molten GR7")
+    // Lengkapi nama produk yang terlalu umum (misal "Bola Basket" -> "Bola Basket Molten GR7")
     let fixedName = rawName;
     if (/^bola basket$/i.test(rawName)) {
       if (/gr7/i.test(fullContext)) fixedName = 'Bola Basket Molten GR7';
@@ -237,6 +237,38 @@ function applyCatalog(next, cached) {
 
     return { ...p, name: fixedName, category: fixedCategory, variants: safeVariants };
   });
+
+  // Gabungkan produk duplikat (nama, kategori, dan harga sama, misal SJS-033-B & SJS-033-C) ke dalam 1 kartu multi-varian
+  const mergedMap = new Map();
+  for (const item of normalizedList) {
+    const validPrices = item.variants.map(v => Number(v.price)).filter(n => Number.isFinite(n) && n > 0);
+    const basePrice = validPrices.length ? Math.min(...validPrices) : '';
+    const normName = item.name.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    const normCat = item.category.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    const mergeKey = [normName, normCat, basePrice].join('||');
+
+    if (!mergedMap.has(mergeKey)) {
+      mergedMap.set(mergeKey, {
+        ...item,
+        variants: item.variants.map(v => ({ ...v, image: v.image || item.image }))
+      });
+    } else {
+      const existing = mergedMap.get(mergeKey);
+      const seenVariantIds = new Set(existing.variants.map(v => v.id));
+      for (const v of item.variants) {
+        if (!seenVariantIds.has(v.id)) {
+          existing.variants.push({ ...v, image: v.image || item.image || existing.image });
+          seenVariantIds.add(v.id);
+        }
+      }
+      if (!existing.image && item.image) existing.image = item.image;
+      if (!existing.description && item.description) existing.description = item.description;
+      if (item.created && (!existing.created || Date.parse(item.created) > Date.parse(existing.created))) {
+        existing.created = item.created;
+      }
+    }
+  }
+  products = [...mergedMap.values()];
 
   catalogLoaded=true;
   $('#catalog-note').textContent=cached ? 'Menampilkan katalog tersimpan. Stok perlu dikonfirmasi.' : '';
