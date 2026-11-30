@@ -57,7 +57,8 @@ function publicProduct(doc) {
     category:legacyCategory(name), color:color || 'Standar', size:spec || 'Standar',
     swatch:catalogColors[color.toLowerCase()] || '', image:publicImage(get('imageUrl')),
     available:Number.isSafeInteger(stock) && stock>0 ? stock : 0,
-    price:Number.isSafeInteger(price) && price>0 ? price : null
+    price:Number.isSafeInteger(price) && price>0 ? price : null,
+    created:String(doc.createTime || '')
   };
 }
 
@@ -79,6 +80,7 @@ export function normalizeLegacyCatalog(documents) {
     return {
       id, name:primary.groupName, category:primary.category, image:primary.image,
       description:primary.description, active:1,
+      created:items.map(v=>v.created).filter(Boolean).sort().pop() || '',
       variants:items.map(({id,name,code,color,size,swatch,image,available,price})=>({id,name,code,color,size,swatch,image,available,price:inquiry?null:price}))
     };
   }).sort((a,b)=>a.name.localeCompare(b.name,'id'));
