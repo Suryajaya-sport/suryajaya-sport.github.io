@@ -113,18 +113,28 @@ function computeNew() {
 function cardHtml(p) {
   const prices=p.variants.filter(v=>v.price!==null).map(v=>v.price);
   const low=Math.min(...prices);
-  const live=p.variants.some(v=>v.available>0);
+  const firstAvail=p.variants.find(v=>v.available>0);
+  const live=Boolean(firstAvail);
   const prefix=prices.some(value=>value!==low)?'Mulai ':'';
   const priceLabel=Number.isFinite(low)?prefix+money(low):'Tanya harga';
   const photo=p.image?'<img src="'+e(p.image)+'" alt="" loading="lazy">':'<span class="photo-placeholder">Foto belum tersedia</span>';
   const badge=newIds.has(p.id)?'<span class="badge-new">NEW</span>':'';
-  return '<button class="product" type="button" data-product="'+e(p.id)+'">'+badge+photo+
-    '<span class="product-text">' +
-    '<span class="product-cat">'+e(p.category)+'</span>' +
-    '<strong class="product-name">'+e(p.name)+'</strong>' +
-    '<span class="product-price">'+priceLabel+'</span>' +
-    '<span class="stock '+(!live?'empty-stock':'')+'">'+(live?'Tersedia':'Habis')+'</span>' +
-    '</span></button>';
+  const canQuickAdd=live && firstAvail.price!==null;
+  const hoverBar='<div class="product-hover-bar">' +
+    '<button type="button" class="ph-detail" data-product="'+e(p.id)+'">Lihat Detail</button>' +
+    (canQuickAdd ? '<button type="button" class="ph-cart" data-quick-add="'+e(firstAvail.id)+'" data-quick-name="'+e(p.name)+'">+ Keranjang</button>' : '') +
+    '</div>';
+  return '<article class="product">' +
+    '<div class="product-media">' +
+      '<button type="button" class="product-hit" data-product="'+e(p.id)+'" aria-label="Lihat '+e(p.name)+'">'+badge+photo+'</button>' +
+      hoverBar +
+    '</div>' +
+    '<button type="button" class="product-text" data-product="'+e(p.id)+'">' +
+      '<span class="product-cat">'+e(p.category)+'</span>' +
+      '<strong class="product-name">'+e(p.name)+'</strong>' +
+      '<span class="product-price">'+priceLabel+'</span>' +
+      '<span class="stock '+(!live?'empty-stock':'')+'">'+(live?'Tersedia':'Habis')+'</span>' +
+    '</button></article>';
 }
 function bestSellerCardHtml(p) {
   const prices=p.variants.filter(v=>v.price!==null).map(v=>v.price);
@@ -233,6 +243,17 @@ function renderCatalog() {
   grid.setAttribute('aria-busy','false');
   grid.innerHTML = candidates.length ? candidates.map(cardHtml).join('') : '<p>Belum ada produk yang cocok.</p>';
   buttonHandler(grid,'[data-product]',btn=>openProduct(btn.dataset.product));
+  buttonHandler(grid,'[data-quick-add]',btn=>{
+    const vid = btn.dataset.quickAdd;
+    const v = allVariants().find(x => x.id === vid);
+    if (!v || !v.available) return notify('Stok sedang habis.');
+    const max = Math.min(v.available, 99);
+    const have = cart[vid] || 0;
+    if (have >= max) return notify('Stok '+btn.dataset.quickName+' sudah maksimal di keranjang.');
+    cart[vid] = have + 1;
+    saveCart();
+    notify('Masuk keranjang: '+btn.dataset.quickName);
+  });
 }
 
 function openProduct(id) {
@@ -394,12 +415,6 @@ $('#cart-open').onclick=async()=>{
 };
 $('#service-open').onclick=service;
 
-for (const btn of document.querySelectorAll('[data-brand]')) btn.onclick=()=>{
-  selected='Semua'; filterSize='';
-  $('#search').value=btn.dataset.brand;
-  renderCatalog();
-  $('#katalog').scrollIntoView();
-};
 for (const link of document.querySelectorAll('[data-cat],[data-qcat]')) link.onclick=event=>{ event.preventDefault(); pickCategory(link.dataset.cat || link.dataset.qcat); };
 for (const btn of document.querySelectorAll('[data-qsearch]')) btn.onclick=event=>{
   event.preventDefault();

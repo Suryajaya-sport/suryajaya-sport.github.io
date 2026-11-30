@@ -689,3 +689,124 @@ body {
 .product .stock.empty-stock {
   color: #B91C1C !important;
 }
+
+
+/* === V6: HERO GABUNGAN TANPA OVERLAY LAMA + WHITE CUTOUT FRAME + HOVER RINGAN DESKTOP === */
+.hero::before {
+  display: none !important;
+  content: none !important;
+}
+.hero {
+  background:
+    linear-gradient(90deg, #08265E 0%, #08265E 32%, rgba(8,38,94,.72) 48%, rgba(8,38,94,.04) 76%),
+    url('/assets/hero-sjs-sport-guitar.webp') right center / cover no-repeat,
+    #08265E !important;
+}
+.bs-photo {
+  background: #FFFFFF !important;
+  border-bottom: 1px solid #F1F5F9;
+}
+.product {
+  padding: 0 !important;
+  background: #FFFFFF !important;
+  border: 1px solid #E5E7EB !important;
+  border-radius: 14px !important;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.product:hover {
+  border-color: #CBD5E1 !important;
+  box-shadow: 0 12px 26px rgba(15, 23, 42, .08) !important;
+  transform: translateY(-2px);
+}
+.product-media {
+  position: relative;
+  background: #FFFFFF;
+  border-bottom: 1px solid #F1F5F9;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+.product-hit {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.product-hit img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: #FFFFFF;
+  transition: transform .28s ease;
+}
+.product:hover .product-hit img {
+  transform: scale(1.03);
+}
+.product .product-text {
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+}
+.product-hover-bar {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .product-hover-bar {
+    position: absolute;
+    left: .55rem;
+    right: .55rem;
+    bottom: .55rem;
+    display: flex;
+    gap: .4rem;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity .18s ease, transform .18s ease;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .product:hover .product-hover-bar,
+  .product:focus-within .product-hover-bar {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .product-hover-bar button {
+    flex: 1;
+    min-height: 34px;
+    padding: .35rem .5rem;
+    border-radius: 9px;
+    font-size: .75rem;
+    font-weight: 700;
+    line-height: 1.1;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(8, 38, 94, .18);
+  }
+  .ph-detail {
+    background: rgba(8, 38, 94, .95);
+    border: 1px solid #08265E;
+    color: #FFFFFF;
+  }
+  .ph-detail:hover { background: #10357A; }
+  .ph-cart {
+    background: #FACC15;
+    border: 1px solid #FACC15;
+    color: #08265E;
+  }
+  .ph-cart:hover { background: #FDE047; }
+}
