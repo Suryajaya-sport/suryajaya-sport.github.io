@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.webmanifest">
-  <meta name="theme-color" content="#0B1120">
+  <meta name="theme-color" content="#08265E">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Surya Jaya Sport">
@@ -70,11 +70,11 @@
     gtag('js', new Date());
     gtag('config', 'G-ZS9T9ZJXBK');
   </script>
-  <link rel="stylesheet" href="/sjs-preview-layout.css?v=14">
-  <script type="module" src="/sjs-preview-store.js?v=8"></script>
+  <link rel="stylesheet" href="/sjs-preview-layout.css?v=15">
+  <script type="module" src="/sjs-preview-store.js?v=9"></script>
 </head>
 <body>
-  <!-- 1. PROMO BAR (36px, kuning) -->
+  <!-- 1. PROMO BAR -->
   <div class="promo-bar" role="region" aria-label="Info layanan toko">
     <p class="promo-msg is-on">🎾 Gratis jasa pasang untuk pembelian senar badminton</p>
   </div>
@@ -82,7 +82,7 @@
   <!-- 2. HEADER STICKY -->
   <header class="top" id="top">
     <div class="wrap top-inner">
-      <a class="brand" href="/" aria-label="Surya Jaya Sport, beranda">
+      <a class="brand" href="#top" aria-label="Surya Jaya Sport, beranda">
         <img src="/sjs-home-mark.png" alt="" width="40" height="40">
         <span class="brand-wordmark">
           <strong>SURYA JAYA SPORT</strong>
@@ -100,11 +100,11 @@
   <main id="store">
     <noscript><p class="wrap">Aktifkan JavaScript untuk memuat katalog, atau <a href="https://wa.me/6282320033333">hubungi toko lewat WhatsApp</a>.</p></noscript>
 
-    <!-- 3. HERO (maks 450px, raket + bola + gitar) -->
-    <section class="hero">
+    <!-- 3. HERO COMPACT -->
+    <section class="hero hero-compact">
       <div class="wrap hero-inner">
         <p class="place">TANJUNG REDEB, BERAU · SEJAK 1984</p>
-        <h1>Perlengkapan<br>Olahraga &amp; Gitar<br>Terlengkap di Berau</h1>
+        <h1>Perlengkapan Olahraga &amp; Gitar Terlengkap di Berau</h1>
         <ul class="hero-trust" aria-label="Keunggulan toko">
           <li>✓ Sejak 1984</li>
           <li>✓ Toko Fisik Berau</li>
@@ -116,7 +116,7 @@
       </div>
     </section>
 
-    <!-- 4. KATEGORI CEPAT (Icon Card gaya Decathlon) -->
+    <!-- 4. KATEGORI CEPAT -->
     <section class="wrap quick-cats" id="kategori-cepat" aria-labelledby="qcat-title">
       <div class="section-head-row">
         <h2 id="qcat-title">Kategori Cepat</h2>
@@ -131,7 +131,19 @@
       </div>
     </section>
 
-    <!-- 6. PRODUK TERLARIS (Card besar) -->
+    <!-- 5. BANNER SERVICE COMPACT (Pasang Senar) -->
+    <section class="wrap service-wrap" id="promo-toko" aria-labelledby="service-banner-title">
+      <div class="service-banner service-banner-compact">
+        <div>
+          <span class="service-eyebrow">LAYANAN TOKO</span>
+          <h2 id="service-banner-title">Gratis Pasang Senar</h2>
+          <p>Untuk pembelian senar badminton di toko — tarikan rapi sesuai permintaan.</p>
+        </div>
+        <button class="primary service-cta" id="service-open" type="button">Pesan Sekarang</button>
+      </div>
+    </section>
+
+    <!-- 6. PRODUK TERLARIS -->
     <section class="wrap bestsellers" id="terlaris" aria-labelledby="bestseller-title" hidden>
       <div class="section-head-row">
         <h2 id="bestseller-title">Produk Terlaris</h2>
@@ -140,18 +152,7 @@
       <div class="grid grid-bestsellers" id="bestseller-products"></div>
     </section>
 
-    <!-- 7. KEBUTUHAN RUTIN (Horizontal Slider gaya Tokopedia, tanpa [-][1][+]) -->
-    <section class="wrap routine" id="rutin" aria-labelledby="routine-title" hidden>
-      <div class="section-head-row">
-        <div>
-          <h2 id="routine-title">🏸 Kebutuhan Badminton</h2>
-          <p class="section-sub">Grip, senar, dan shuttlecock siap tambah cepat ke keranjang.</p>
-        </div>
-      </div>
-      <div class="routine-slider" id="routine-slider"></div>
-    </section>
-
-    <!-- 8. SEMUA PRODUK (Grid 4 / 3 / 2 kolom gaya Apple Store) -->
+    <!-- 7. SEMUA PRODUK -->
     <section class="catalog wrap" id="katalog" aria-labelledby="catalog-title">
       <div class="catalog-heading" id="publicProductCatalog">
         <div id="produk-unggulan">
@@ -174,21 +175,9 @@
       <div class="grid" id="products" aria-busy="true"><p>Memuat katalog…</p></div>
     </section>
 
-    <!-- 9. BANNER SERVICE TUNGGAL (Pasang Senar) -->
-    <section class="wrap service-wrap" id="promo-toko" aria-labelledby="service-banner-title">
-      <div class="service-banner">
-        <div>
-          <span class="service-eyebrow">LAYANAN TOKO</span>
-          <h2 id="service-banner-title">Gratis Pasang Senar</h2>
-          <p>Untuk pembelian senar badminton di toko — tarikan rapi sesuai permintaan.</p>
-        </div>
-        <button class="primary service-cta" id="service-open" type="button">Pesan Sekarang</button>
-      </div>
-    </section>
-
-    <!-- 10. GOOGLE REVIEW MODERN -->
+    <!-- 8. GOOGLE REVIEW COMPACT -->
     <section class="wrap reviews-wrap" id="ulasan" aria-labelledby="review-title">
-      <div class="review-box">
+      <div class="review-box review-box-compact">
         <div class="review-stars" aria-label="Rating 4,8 dari 5">★★★★★</div>
         <h2 id="review-title">4,8 dari Google Maps</h2>
         <div class="review-quotes">
@@ -201,7 +190,7 @@
     </section>
   </main>
 
-  <!-- 11. FOOTER TERSTRUKTUR -->
+  <!-- 9. FOOTER TERSTRUKTUR -->
   <footer class="bottom" id="toko">
     <div class="wrap footer-grid">
       <div class="footer-col">
@@ -253,7 +242,13 @@
   </footer>
 
   <a class="wa-float" href="https://wa.me/6282320033333?text=Halo%20Surya%20Jaya%20Sport%2C%20saya%20ingin%20tanya%20stok%20produk." target="_blank" rel="noopener" aria-label="Chat WhatsApp Surya Jaya Sport">💬 Tanya Produk</a>
-  <nav class="mobile-nav" id="mobile-nav" aria-label="Navigasi belanja"><a href="#katalog">Katalog</a><a href="#toko">Lokasi</a><a class="wa" href="https://wa.me/6282320033333" target="_blank" rel="noopener">WhatsApp</a></nav>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Navigasi belanja">
+    <a href="#top">Beranda</a>
+    <a href="#kategori-cepat">Kategori</a>
+    <a href="#katalog">Katalog</a>
+    <a href="#toko">Lokasi</a>
+    <button type="button" id="mobile-cart-open" aria-label="Buka keranjang">Keranjang (<span id="mobile-cart-count">0</span>)</button>
+  </nav>
   <dialog id="dialog" aria-labelledby="dialog-title"><div id="dialog-content"></div></dialog>
   <div id="toast" class="toast" role="status" hidden></div>
 </body>
