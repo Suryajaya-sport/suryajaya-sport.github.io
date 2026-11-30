@@ -4347,96 +4347,6 @@
 }
   </style>
   <link rel="stylesheet" href="./sjs-admin-theme.css?v=3" media="screen">
-  <style id="sjs-navy-contrast-fix">
-    @media screen {
-      /* 1. Seragamkan Navy #0F172A di Header, Sidebar & Header Modal */
-      body.sjs-admin .shop-header,
-      .workspace-dialog-heading {
-        background: #0F172A !important;
-        border-bottom: 2px solid #FACC15 !important;
-        color: #FFFFFF !important;
-      }
-      @media (min-width: 768px) {
-        body.sjs-admin #mainNavigation:not([hidden]) {
-          background: #0F172A !important;
-          border-right: 2px solid #FACC15 !important;
-        }
-      }
-
-      /* 2. Lencana Tabel versi Terang (selaras di latar putih #viewInventory) */
-      #viewInventory #inventoryTableBody .inv-publication-badge.is-published,
-      #viewInventory #inventoryMobileList .inv-publication-badge.is-published {
-        background-color: #DCFCE7 !important;
-        color: #166534 !important;
-        border: 1px solid #86EFAC !important;
-        font-weight: 800 !important;
-      }
-      #viewInventory #inventoryTableBody .inv-stock-badge,
-      #viewInventory #inventoryMobileList .inv-stock-badge {
-        background-color: #F1F5F9 !important;
-        color: #0F172A !important;
-        border: 1px solid #CBD5E1 !important;
-        font-weight: 800 !important;
-      }
-      #viewInventory #inventoryTableBody .inv-stock-badge.is-low,
-      #viewInventory #inventoryMobileList .inv-stock-badge.is-low {
-        background-color: #FEF3C7 !important;
-        color: #78350F !important;
-        border: 1px solid #FCD34D !important;
-      }
-      #viewInventory #inventoryTableBody .inv-stock-badge.is-empty,
-      #viewInventory #inventoryMobileList .inv-stock-badge.is-empty {
-        background-color: #FEE2E2 !important;
-        color: #991B1B !important;
-        border: 1px solid #FCA5A5 !important;
-      }
-
-      /* 3. Chip Kategori & Kode Varian di Tabel */
-      #viewInventory .sjs-cat-badge {
-        background-color: #DBEAFE !important;
-        color: #1E3A8A !important;
-        border: 1px solid #93C5FD !important;
-        font-weight: 700 !important;
-      }
-      #viewInventory .inv-list-meta {
-        color: #475569 !important;
-        font-weight: 600 !important;
-      }
-
-      /* 4. Kontras Tombol "Hapus", "Unduh QR" Hover, Teks Bantuan & Thumbnail Foto Utama */
-      #invEntryCard .inv-editor-help {
-        color: #475569 !important;
-      }
-      #invEntryCard .inv-editor-button:hover:not(:disabled) {
-        background-color: #0F172A !important;
-        border-color: #0F172A !important;
-        color: #FFFFFF !important;
-      }
-      #invEntryCard .inv-editor-button-danger:not(:disabled) {
-        background-color: #FEF2F2 !important;
-        border: 1.5px solid #FCA5A5 !important;
-        color: #B91C1C !important;
-        font-weight: 700 !important;
-      }
-      #invEntryCard .inv-editor-button-danger:not(:disabled):hover {
-        background-color: #DC2626 !important;
-        border-color: #DC2626 !important;
-        color: #FFFFFF !important;
-      }
-      #invEntryCard .inv-editor-button-danger:disabled {
-        background-color: #F8FAFC !important;
-        border: 1px solid #E2E8F0 !important;
-        color: #94A3B8 !important;
-        opacity: 0.75 !important;
-      }
-      #invImagePreview:not(.hidden) {
-        display: block !important;
-        width: 56px !important;
-        height: 56px !important;
-        object-fit: contain !important;
-      }
-    }
-  </style>
 </head>
 <body class="antialiased min-h-screen flex flex-col">
 
@@ -5881,7 +5791,6 @@
             <select id="inventoryCategoryFilter" aria-label="Filter kategori stok" class="min-h-11 rounded-xl border border-slate-200 px-3 text-sm font-bold">
               <option value="all">Semua kategori</option>
               <option value="badminton">Badminton</option>
-              <option value="shoes">Sepatu</option>
               <option value="ball">Futsal &amp; bola</option>
               <option value="chess">Catur</option>
               <option value="music">Musik</option>
