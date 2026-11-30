@@ -118,7 +118,28 @@ function cardHtml(p) {
   const priceLabel=Number.isFinite(low)?prefix+money(low):'Tanya harga';
   const photo=p.image?'<img src="'+e(p.image)+'" alt="" loading="lazy">':'<span class="photo-placeholder">Foto belum tersedia</span>';
   const badge=newIds.has(p.id)?'<span class="badge-new">NEW</span>':'';
-  return '<button class="product" type="button" data-product="'+e(p.id)+'">'+badge+photo+'<span class="product-text"><span class="product-cat">'+e(p.category)+'</span><strong>'+e(p.name)+'</strong><span class="product-price">'+priceLabel+'</span><span class="stock '+(!live?'empty-stock':'')+'">'+(live?'Tersedia':'Habis')+'</span></span></button>';
+  return '<button class="product" type="button" data-product="'+e(p.id)+'">'+badge+photo+
+    '<span class="product-text">' +
+    '<span class="product-cat">'+e(p.category)+'</span>' +
+    '<strong class="product-name">'+e(p.name)+'</strong>' +
+    '<span class="product-price">'+priceLabel+'</span>' +
+    '<span class="stock '+(!live?'empty-stock':'')+'">'+(live?'Tersedia':'Habis')+'</span>' +
+    '</span></button>';
+}
+function bestSellerCardHtml(p) {
+  const prices=p.variants.filter(v=>v.price!==null).map(v=>v.price);
+  const low=Math.min(...prices);
+  const prefix=prices.some(value=>value!==low)?'Mulai ':'';
+  const priceLabel=Number.isFinite(low)?prefix+money(low):'Tanya harga';
+  const photo=p.image?'<img src="'+e(p.image)+'" alt="" loading="lazy">':'<span class="photo-placeholder">Foto belum tersedia</span>';
+  return '<article class="bestseller-card">' +
+    '<div class="bs-photo" data-product="'+e(p.id)+'" role="button" tabindex="0">'+photo+'</div>' +
+    '<div class="bs-body">' +
+      '<span class="product-cat">'+e(p.category)+'</span>' +
+      '<strong class="bs-name">'+e(p.name)+'</strong>' +
+      '<span class="bs-price">'+priceLabel+'</span>' +
+      '<button type="button" class="bs-detail-btn" data-product="'+e(p.id)+'">Lihat Detail</button>' +
+    '</div></article>';
 }
 function renderBestSellers() {
   const box=$('#terlaris'), grid=$('#bestseller-products');
@@ -135,7 +156,7 @@ function renderBestSellers() {
     .sort((a, b) => score(b) - score(a))
     .slice(0, 4);
   box.hidden = !top.length;
-  grid.innerHTML = top.map(cardHtml).join('');
+  grid.innerHTML = top.map(bestSellerCardHtml).join('');
   buttonHandler(grid, '[data-product]', btn => openProduct(btn.dataset.product));
 }
 
