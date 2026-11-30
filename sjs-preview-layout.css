@@ -255,6 +255,11 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.05rem); font-weight: 800; }
   margin-bottom: .85rem;
 }
 .actions { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
+button svg, .btn svg {
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
+}
 .primary {
   background: var(--navy);
   border-color: var(--navy);
@@ -262,8 +267,14 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.05rem); font-weight: 800; }
   border-radius: 999px;
   padding: .66rem 1.45rem;
   font-weight: 700;
+  transition: all .2s ease;
 }
-.primary:hover { background: var(--orange-brand); border-color: var(--orange-brand); }
+.primary:hover:not(:disabled) {
+  background: #F97316;
+  border-color: #F97316;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(249, 115, 22, .25);
+}
 .hero-cta-btn {
   background: #F97316;
   border-color: #F97316;
@@ -900,6 +911,7 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.05rem); font-weight: 800; }
   border: 1px solid var(--navy);
   color: var(--white);
   gap: .3rem;
+  transition: all .2s ease;
 }
 .btn-card-cart svg {
   width: 14px;
@@ -907,8 +919,10 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.05rem); font-weight: 800; }
   flex: none;
 }
 .btn-card-cart:hover:not(:disabled) {
-  background: var(--navy-hover);
-  border-color: var(--navy-hover);
+  background: #F97316;
+  border-color: #F97316;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(249, 115, 22, .24);
 }
 .btn-card-cart:active:not(:disabled) {
   transform: scale(0.98);
@@ -1081,6 +1095,22 @@ dialog::backdrop { background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(4px
 .spec-line { color: var(--slate-text); font-size: .88rem; margin: .4rem 0 0; }
 .detail-actions { display: flex; flex-direction: column; align-items: stretch; gap: .55rem; margin-top: 1rem; }
 .detail-actions > * { width: 100%; }
+.detail-actions #add {
+  gap: .5rem;
+  border-radius: 10px;
+  transition: all .2s ease;
+}
+.detail-actions #add svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.detail-actions #add:hover:not(:disabled) {
+  background: #F97316;
+  border-color: #F97316;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(249, 115, 22, .25);
+}
 .detail-actions #copy-product {
   border: 0;
   background: none;
