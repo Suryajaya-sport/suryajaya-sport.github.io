@@ -1,13 +1,18 @@
 /* ==========================================================================
-   SURYA JAYA SPORT — PRO SPORT 2026 DESIGN SYSTEM (V20)
-   Palette: Deep Navy (#0F172A) + Sport Blue (#2563EB) + Energy Yellow (#FACC15) + Pure White (#FFFFFF) + Soft Slate (#F8FAFC)
+   SURYA JAYA SPORT — PRO SPORT 2026 DESIGN SYSTEM (V22)
+   Palette: Deep Navy (#0F172A) + Sport Orange (#EA580C / #FFF7ED) + WA Green (#16A34A) + Pure White (#FFFFFF)
    ========================================================================== */
 
 :root {
   color-scheme: light;
   --navy: #0F172A;
+  --navy-hover: #1E293B;
   --blue-sport: #2563EB;
   --blue-hover: #1D4ED8;
+  --orange-brand: #EA580C;
+  --orange-deep: #C2410C;
+  --orange-soft: #FFF7ED;
+  --orange-border: #FDBA74;
   --yellow-energy: #FACC15;
   --white: #FFFFFF;
   --slate-bg: #F8FAFC;
@@ -17,6 +22,7 @@
   --muted: #64748B;
   --line: #E5E7EB;
   --green: #16A34A;
+  --green-hover: #15803D;
   --width: 1200px;
   font: 16px/1.5 "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
@@ -49,7 +55,7 @@ button, .btn {
 }
 button:disabled { opacity: .45; cursor: not-allowed; }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-  outline: 3px solid var(--blue-sport);
+  outline: 3px solid var(--orange-brand);
   outline-offset: 2px;
 }
 img { display: block; width: 100%; }
@@ -132,7 +138,7 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.05rem); font-weight: 800; }
   display: flex;
   align-items: center;
   gap: .28rem;
-  color: var(--blue-sport);
+  color: var(--orange-brand);
   font: 700 clamp(.62rem, 2.4vw, .78rem)/1.1 "Plus Jakarta Sans", sans-serif;
 }
 .brand-wordmark small::after {
@@ -161,8 +167,8 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.05rem); font-weight: 800; }
 }
 .search:focus-within {
   background: var(--white);
-  border-color: var(--blue-sport);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  border-color: var(--orange-brand);
+  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.12);
 }
 .search span { font-size: 1.4rem; line-height: 1; color: var(--muted); }
 .search input { background: transparent; border: 0; width: 100%; min-height: 40px; color: var(--navy); outline: none; }
@@ -191,10 +197,10 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.05rem); font-weight: 800; }
   padding-inline: 1.05rem;
   font-weight: 700;
 }
-#cart-open:hover { background: var(--blue-sport); border-color: var(--blue-sport); }
+#cart-open:hover { background: var(--navy-hover); border-color: var(--navy-hover); }
 #cart-count {
-  background: var(--yellow-energy);
-  color: var(--navy);
+  background: var(--orange-brand);
+  color: var(--white);
   border-radius: 999px;
   min-width: 1.45rem;
   font-size: .78rem;
@@ -219,9 +225,9 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.05rem); font-weight: 800; }
 .hero-inner { position: relative; z-index: 1; padding-block: clamp(2rem, 4.2vw, 3.2rem); }
 .place {
   display: inline-block;
-  background: #EFF6FF;
-  color: var(--blue-sport);
-  border: 1px solid #BFDBFE;
+  background: var(--orange-soft);
+  color: var(--orange-deep);
+  border: 1px solid var(--orange-border);
   padding: .28rem .75rem;
   border-radius: 999px;
   font-size: .75rem;
@@ -257,14 +263,14 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.05rem); font-weight: 800; }
 }
 .actions { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
 .primary {
-  background: var(--blue-sport);
-  border-color: var(--blue-sport);
+  background: var(--navy);
+  border-color: var(--navy);
   color: var(--white);
   border-radius: 999px;
   padding: .72rem 1.55rem;
   font-weight: 700;
 }
-.primary:hover { background: var(--blue-hover); border-color: var(--blue-hover); }
+.primary:hover { background: var(--orange-brand); border-color: var(--orange-brand); }
 .wa { color: #15803D; background: #F0FDF4; border: 1.5px solid #86EFAC; }
 .wa:hover { background: #16A34A; border-color: #16A34A; color: #FFFFFF; }
 
@@ -277,7 +283,7 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.05rem); font-weight: 800; }
   margin-bottom: .9rem;
 }
 .section-head-row h2 { margin: 0; font-size: clamp(1.35rem, 2.4vw, 1.75rem); color: var(--navy); }
-.section-link { font-size: .88rem; font-weight: 700; color: var(--blue-sport); }
+.section-link { font-size: .88rem; font-weight: 700; color: var(--orange-brand); }
 .section-link:hover { text-decoration: underline; }
 .quick-cats, .bestsellers, .service-wrap, .reviews-wrap { padding-top: 2.15rem; }
 
@@ -313,12 +319,12 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.05rem); font-weight: 800; }
 .qcat-ico { font-size: 1.75rem; line-height: 1; }
 .qcat-card strong { font-size: .88rem; font-weight: 700; color: inherit; }
 
-/* 5. Service Banner (Navy + Sport Blue + Energy Yellow) */
+/* 5. Service Banner (Navy + Sport Orange) */
 .service-banner {
   background: var(--slate-bg);
   color: var(--navy);
   border: 1px solid var(--line);
-  border-left: 5px solid var(--blue-sport);
+  border-left: 5px solid var(--orange-brand);
   border-radius: 16px;
   box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
   padding: clamp(1.25rem, 2.8vw, 1.8rem);
@@ -330,8 +336,9 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.05rem); font-weight: 800; }
 }
 .service-eyebrow {
   display: inline-block;
-  background: var(--yellow-energy);
-  color: var(--navy);
+  background: var(--orange-soft);
+  color: var(--orange-deep);
+  border: 1px solid var(--orange-border);
   padding: .2rem .6rem;
   border-radius: 6px;
   font-size: .72rem;
@@ -349,7 +356,7 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.05rem); font-weight: 800; }
   padding: .68rem 1.4rem;
   font-weight: 700;
 }
-.service-cta:hover { background: var(--blue-sport); border-color: var(--blue-sport); }
+.service-cta:hover { background: var(--orange-brand); border-color: var(--orange-brand); }
 
 /* 6 & 7. Katalog & Filter */
 .catalog { padding-bottom: 2.75rem; }
@@ -414,8 +421,8 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.05rem); font-weight: 800; }
 }
 .subfilters button:hover { background: #E2E8F0; color: var(--navy); }
 .subfilters button[aria-pressed="true"] {
-  background: var(--blue-sport);
-  border-color: var(--blue-sport);
+  background: var(--orange-brand);
+  border-color: var(--orange-brand);
   color: var(--white);
   font-weight: 700;
 }
@@ -454,7 +461,7 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.05rem); font-weight: 800; }
 }
 
 /* ==========================================================================
-   PRO SPORT 2026 PRODUCT CARDS (Refined Proportions, Soft Border, Clean Focus)
+   PRO SPORT 2026 PRODUCT CARDS (V22 — Universal Variant Support: Color / Model / Size)
    ========================================================================== */
 .grid {
   display: grid;
@@ -463,7 +470,6 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.05rem); font-weight: 800; }
   min-height: 8rem;
 }
 
-/* 4. Border card tipis & elegan (1px #E5E7EB + soft elevation shadow) */
 .product {
   position: relative;
   padding: 0;
@@ -476,16 +482,16 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.05rem); font-weight: 800; }
   align-items: stretch;
   justify-content: flex-start;
   text-align: left;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
   transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
 }
 .product:hover {
   border-color: #CBD5E1;
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.09);
   transform: translateY(-2px);
 }
 
-/* Photo Area: 100% Unobstructed */
+/* Photo Area: 100% Unobstructed (No Overlay Buttons) */
 .product-media {
   position: relative;
   background: var(--white);
@@ -528,38 +534,23 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.05rem); font-weight: 800; }
   top: .55rem;
   left: .55rem;
   z-index: 1;
-  background: var(--blue-sport);
+  background: var(--orange-brand);
   color: var(--white);
-  font-size: .66rem;
+  font-size: .65rem;
   font-weight: 800;
   letter-spacing: .05em;
   padding: .16rem .5rem;
   border-radius: 999px;
   pointer-events: none;
 }
-.badge-variants {
-  position: absolute;
-  top: .55rem;
-  right: .55rem;
-  z-index: 1;
-  background: rgba(255, 255, 255, 0.96);
-  color: var(--navy);
-  border: 1px solid #E2E8F0;
-  font-size: .66rem;
-  font-weight: 700;
-  padding: .16rem .5rem;
-  border-radius: 999px;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
-  pointer-events: none;
-}
 
-/* 2. Card lebih ringkas & rapat (tidak ada area kosong berlebihan) */
+/* Card Body */
 .product-body {
   display: flex;
   flex-direction: column;
   flex: 1;
   padding: .72rem .8rem .78rem;
-  gap: .26rem;
+  gap: .28rem;
 }
 .product-text {
   width: 100%;
@@ -575,20 +566,26 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.05rem); font-weight: 800; }
   gap: .24rem;
 }
 
-/* 5. Category Chip Modern (abu-abu kebiruan + ikon) */
+/* Seragam: Category Chip dengan Ikon SVG */
 .product-cat-chip {
   display: inline-flex;
   align-items: center;
-  gap: .26rem;
-  padding: .16rem .52rem;
+  gap: .28rem;
+  padding: .18rem .54rem;
   background: #F1F5F9;
-  color: #475569;
+  color: #334155;
   border: 1px solid #E2E8F0;
   border-radius: 999px;
   font-size: .66rem;
   font-weight: 700;
-  letter-spacing: .02em;
+  letter-spacing: .01em;
   line-height: 1.2;
+}
+.product-cat-chip svg {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  color: var(--navy);
 }
 
 .product-name {
@@ -602,34 +599,43 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.05rem); font-weight: 800; }
   overflow: hidden;
 }
 
-/* Interactive Variant Selector inside every card */
+/* 1 baris spesifikasi singkat untuk mengisi celah di bawah judul pendek */
+.product-spec-hint {
+  margin: 0;
+  font-size: .72rem;
+  font-weight: 500;
+  color: var(--muted);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* Universal Interactive Variant Chips (Warna, Model/Tipe, Ukuran, atau 1 Varian Aktif) */
 .card-variant-picker {
   display: flex;
   flex-direction: column;
   gap: .26rem;
-  margin-top: .12rem;
+  margin-top: .16rem;
 }
-.card-variant-label {
-  font-size: .7rem;
-  font-weight: 600;
-  color: var(--muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.card-variant-label strong {
-  color: var(--navy);
-  font-weight: 700;
-}
-.card-var-list {
+.card-var-group {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: .25rem;
+  gap: .24rem;
+}
+.card-var-type {
+  font-size: .65rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  margin-right: .1rem;
 }
 .card-var-btn {
   min-height: 24px;
-  padding: .1rem .42rem;
+  padding: .12rem .44rem;
   border-radius: 6px;
   border: 1px solid #CBD5E1;
   background: var(--white);
@@ -638,12 +644,24 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.05rem); font-weight: 800; }
   font-weight: 700;
   gap: .26rem;
   line-height: 1.1;
+  max-width: 100%;
 }
-.card-var-btn:hover { border-color: var(--blue-sport); }
+.card-var-btn span.var-txt {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.card-var-btn:hover { border-color: var(--navy); }
 .card-var-btn.is-selected {
-  background: var(--blue-sport);
-  border-color: var(--blue-sport);
+  background: var(--navy);
+  border-color: var(--navy);
   color: var(--white);
+}
+.card-var-btn.is-single {
+  background: var(--slate-bg);
+  border-color: #E2E8F0;
+  color: var(--slate-text);
+  cursor: default;
 }
 .card-var-btn.is-soldout {
   opacity: .45;
@@ -659,87 +677,128 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.05rem); font-weight: 800; }
 .card-var-btn.is-selected .card-var-dot { border-color: var(--white); }
 .card-var-more-btn {
   min-height: 24px;
-  padding: .1rem .4rem;
+  padding: .12rem .42rem;
   border-radius: 6px;
   border: 1px dashed #94A3B8;
   background: var(--slate-bg);
-  color: var(--blue-sport);
+  color: var(--navy);
   font-size: .68rem;
   font-weight: 700;
 }
 
-/* 3. Price Badge & Stock sejajar rapat */
+/* Harga (Non-tombol: latar oranye sangat muda + teks oranye tua) & Stok */
 .card-price-row {
   margin-top: auto;
-  padding-top: .28rem;
+  padding-top: .34rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: .3rem .45rem;
 }
-/* Opsi B (Sport Blue #2563EB / #1E40AF) untuk kesan sport modern */
 .product-price {
   display: inline-block;
-  padding: .2rem .54rem;
-  background: var(--blue-sport);
-  color: var(--white);
+  padding: .18rem .5rem;
+  background: var(--orange-soft);
+  color: var(--orange-deep);
   border-radius: 6px;
   font-size: .96rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   letter-spacing: -.01em;
   line-height: 1.2;
+  user-select: text;
 }
 .stock {
-  font-size: .73rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .22rem;
+  font-size: .72rem;
   font-weight: 700;
-  color: #16A34A;
+  color: #15803D;
   white-space: nowrap;
 }
-.stock.empty-stock { color: #DC2626; }
+.stock svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+.stock.low-stock {
+  color: var(--orange-deep);
+}
+.stock.empty-stock {
+  color: #DC2626;
+}
 
-/* 1 & 6. Tombol lebih ramping (-15% tinggi), jarak lega dari foto, dan lebih hidup */
+/* 3 Tombol Sejajar di Bawah Kartu: Detail | + Keranjang (Navy) | Ikon WA (Hijau) */
 .product-card-actions {
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: .38rem;
-  margin-top: .55rem;
-  padding-top: .5rem;
+  grid-template-columns: auto 1fr 34px;
+  gap: .34rem;
+  margin-top: .52rem;
+  padding-top: .48rem;
   border-top: 1px solid #F1F5F9;
 }
-.product-card-actions button {
+.product-card-actions button,
+.product-card-actions .btn-card-wa {
   min-height: 32px;
-  padding: .26rem .56rem;
+  height: 32px;
+  padding: .24rem .52rem;
   border-radius: 8px;
-  font-size: .74rem;
+  font-size: .73rem;
   font-weight: 700;
   line-height: 1.1;
   white-space: nowrap;
 }
 .btn-card-detail {
-  background: var(--slate-bg);
-  border: 1px solid #E2E8F0;
-  color: var(--slate-text);
+  background: var(--white);
+  border: 1px solid #CBD5E1;
+  color: var(--navy);
 }
 .btn-card-detail:hover {
-  background: #E2E8F0;
-  border-color: #CBD5E1;
-  color: var(--navy);
+  background: var(--slate-chip);
+  border-color: #94A3B8;
 }
 .btn-card-cart {
   background: var(--navy);
   border: 1px solid var(--navy);
   color: var(--white);
-  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.14);
+  gap: .3rem;
+}
+.btn-card-cart svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
 }
 .btn-card-cart:hover:not(:disabled) {
-  background: var(--blue-sport);
-  border-color: var(--blue-sport);
-  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+  background: var(--navy-hover);
+  border-color: var(--navy-hover);
 }
 .btn-card-cart:active:not(:disabled) {
   transform: scale(0.98);
+}
+.btn-card-wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  padding: 0;
+  background: #16A34A;
+  border: 1px solid #16A34A;
+  color: var(--white);
+  transition: background-color .16s ease, transform .16s ease;
+}
+.btn-card-wa svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.btn-card-wa:hover {
+  background: #15803D;
+  border-color: #15803D;
+}
+.btn-card-wa:active {
+  transform: scale(0.96);
 }
 
 /* 8. Google Review Box */
@@ -776,7 +835,7 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.05rem); font-weight: 800; }
   color: var(--white);
   border-radius: 999px;
 }
-.review-btn:hover { background: var(--blue-sport); border-color: var(--blue-sport); }
+.review-btn:hover { background: var(--orange-brand); border-color: var(--orange-brand); }
 
 /* 9. Footer */
 .bottom {
@@ -790,7 +849,7 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.05rem); font-weight: 800; }
 .footer-col h3 { color: var(--navy); font-size: .95rem; font-weight: 800; margin-bottom: .75rem; }
 .footer-text { color: var(--slate-text); font-size: .88rem; margin: 0 0 .35rem; }
 .footer-links-inline { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-top: .65rem; font-size: .86rem; }
-.footer-links-inline a { color: var(--blue-sport); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.footer-links-inline a { color: var(--orange-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .pay-badges { display: flex; flex-wrap: wrap; gap: .45rem; }
 .pay-badges span {
   padding: .3rem .65rem;
@@ -802,9 +861,9 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.05rem); font-weight: 800; }
   font-weight: 800;
 }
 .footer-cat-links { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem .8rem; font-size: .88rem; }
-.footer-cat-links a { color: var(--blue-sport); font-weight: 600; }
+.footer-cat-links a { color: var(--orange-deep); font-weight: 600; }
 
-/* Modal Detail Produk & Variant Swatches/Sizes */
+/* Modal Detail Produk & Variant Swatches/Models/Sizes */
 dialog {
   position: fixed;
   padding: 0;
@@ -838,8 +897,8 @@ dialog::backdrop { background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(4px
 }
 .detail-price {
   display: inline-block;
-  background: var(--blue-sport);
-  color: var(--white);
+  background: var(--orange-soft);
+  color: var(--orange-deep);
   padding: .24rem .68rem;
   border-radius: 8px;
   font-size: 1.28rem;
@@ -861,8 +920,8 @@ dialog::backdrop { background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(4px
 .swatch i { width: 1.05rem; height: 1.05rem; border-radius: 50%; border: 1px solid rgba(15, 23, 42, 0.25); }
 .detail .swatch-photo { width: 1.35rem; height: 1.35rem; border-radius: .3rem; object-fit: cover; }
 .swatch[aria-pressed="true"], .sizes [aria-pressed="true"] {
-  background: var(--blue-sport);
-  border-color: var(--blue-sport);
+  background: var(--navy);
+  border-color: var(--navy);
   color: var(--white);
 }
 .sizes button[data-sold="true"] { text-decoration: line-through; color: #94A3B8; }
@@ -939,9 +998,11 @@ textarea { min-height: 5rem; }
   #cart-open { font-size: .84rem; padding: .35rem .7rem; min-height: 36px; }
   .hero { max-height: none; min-height: 290px; }
   .hero-inner { padding-block: 1.75rem; }
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .product-body { padding: .62rem .66rem .68rem; font-size: .9rem; }
-  .product-card-actions { grid-template-columns: 1fr; gap: .3rem; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
+  .product-body { padding: .58rem .6rem .64rem; font-size: .9rem; }
+  .product-card-actions { grid-template-columns: auto 1fr 32px; gap: .25rem; }
+  .product-card-actions button { padding: .22rem .36rem; font-size: .69rem; }
+  .btn-card-wa { width: 32px; }
   .wa-float { display: none; }
   .mobile-nav {
     position: fixed;
