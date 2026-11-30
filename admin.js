@@ -16,6 +16,15 @@
     const APP_ID = "suryajayasport-3fd5e-app";
     const OWNER_UID = "ijWilxxrxRabwOX7KcndkuqrBOw1";
     const LOW_STOCK_LIMIT = 5;
+    // Keluarga varian: sama dengan aturan katalog publik (variantGroup, atau nama yang sama tanpa akhiran warna).
+    const invOpenGroups = new Set();
+    function inventoryFamilyKey(item) {
+      if (item.variantGroup) return "g:" + item.variantGroup;
+      const name = String(item.name || "").trim().toLocaleLowerCase("id");
+      const suffix = " " + String(item.color || "").trim().toLocaleLowerCase("id");
+      const base = suffix.length > 1 && name.length > suffix.length + 2 && name.endsWith(suffix) ? name.slice(0, -suffix.length) : name;
+      return "n:" + base;
+    }
     const CLOUDINARY_CLOUD = "mhfuwzby";
     const CLOUDINARY_PRESET = "sjs_product_images";
     const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
@@ -1208,10 +1217,12 @@
       document.getElementById("invStockHelp").textContent = "Isi 0 jika stok habis.";
       const vSec = document.getElementById("invVariantsSection");
       if (vSec) vSec.hidden = false;
+      const familyKey = inventoryFamilyKey(item);
       const siblings = activeInventory().filter(i =>
         i.id !== item.id && (
           (item.variantGroup && i.variantGroup === item.variantGroup) ||
-          i.variantGroup === item.id
+          i.variantGroup === item.id ||
+          inventoryFamilyKey(i) === familyKey
         )
       );
       for (const sib of siblings) addInvVariantRow(sib);
@@ -3018,7 +3029,9 @@
       const cards = document.getElementById("inventoryMobileList");
       tbody.innerHTML = "";
       cards.innerHTML = "";
-      for (const item of filtered) {
+      const buildItem = (item, groupKey, open) => {
+        const vLabel = [item.color, item.size].filter(v => v && v !== "Standar").join(" / ");
+        const titleText = groupKey ? (vLabel || item.code || item.name) : item.name;
         const stock = Number(item.stock || 0);
         const cost = Number(item.cost || 0), price = Number(item.price || 0);
         const badge = stock <= 0 ? "is-empty" : stock < LOW_STOCK_LIMIT ? "is-low" : "";
@@ -3049,14 +3062,15 @@
           </div>` : "";
 
         const row = document.createElement("tr");
-        row.className = "hover:bg-blue-50/50 transition-colors";
+        row.className = "hover:bg-blue-50/50 transition-colors" + (groupKey ? " inv-child-row" + (open ? "" : " hidden") : "");
+        if (groupKey) { row.dataset.invChildOf = groupKey; row.style.background = "rgba(148,163,184,.08)"; }
         row.innerHTML = `
-          <td class="py-3 px-3">
+          <td class="py-3 px-3" ${groupKey ? 'style="padding-left:2.25rem"' : ""}>
             <div class="flex items-center gap-2.5">
               <div class="flex flex-col items-center gap-1 shrink-0"><input type="checkbox" data-qr-select="${id}" ${selectedQrQty.has(item.id) ? "checked" : ""} aria-label="Pilih ${esc(item.name)} untuk cetak QR" class="h-4 w-4 rounded border-slate-300 cursor-pointer">${selectedQrQty.has(item.id) ? `<input type="number" min="1" max="50" value="${selectedQrQty.get(item.id)}" data-qr-qty="${id}" title="Jumlah label QR" class="w-11 px-1 py-0.5 text-[11px] font-extrabold text-center border border-blue-300 rounded-md bg-blue-50">` : ""}</div>
               ${productImageMarkup(item, "w-12 h-12 rounded-xl border border-slate-200 shrink-0", 140)}
               <div class="min-w-0">
-                <p class="font-extrabold text-slate-900 leading-snug">${esc(item.name)}</p>
+                <p class="font-extrabold text-slate-900 leading-snug">${esc(titleText)}</p>
                 <p class="inv-list-meta">${esc(item.code || "Tanpa SKU")}</p>
                 <div class="inv-list-badges">${catalogBadges}</div>
               </div>
@@ -3075,13 +3089,14 @@
         tbody.appendChild(row);
 
         const card = document.createElement("div");
-        card.className = "workspace-record inv-list-card";
+        card.className = "workspace-record inv-list-card" + (groupKey && !open ? " hidden" : "");
+        if (groupKey) { card.dataset.invChildOf = groupKey; card.style.marginLeft = "1rem"; }
         card.innerHTML = `
           <div class="inv-list-card-heading">
             <div class="flex flex-col items-center gap-1 shrink-0"><input type="checkbox" data-qr-select="${id}" ${selectedQrQty.has(item.id) ? "checked" : ""} aria-label="Pilih ${esc(item.name)} untuk cetak QR" class="h-4 w-4 rounded border-slate-300 cursor-pointer">${selectedQrQty.has(item.id) ? `<input type="number" min="1" max="50" value="${selectedQrQty.get(item.id)}" data-qr-qty="${id}" title="Jumlah label QR" class="w-11 px-1 py-0.5 text-[11px] font-extrabold text-center border border-blue-300 rounded-md bg-blue-50">` : ""}</div>
             ${productImageMarkup(item, "w-14 h-14 rounded-2xl border border-slate-200 shrink-0", 140)}
             <div class="min-w-0 flex-1">
-              <p class="font-extrabold break-words leading-snug">${esc(item.name)}</p>
+              <p class="font-extrabold break-words leading-snug">${esc(titleText)}</p>
               <p class="inv-list-meta">${esc(item.code || "Tanpa SKU")} · ${esc(cat.label)}</p>
               <div class="inv-list-badges">${catalogBadges}</div>
             </div>
@@ -3094,6 +3109,96 @@
           </div>
           <div class="flex flex-wrap items-center gap-1.5">${quickMove}${editBtns}</div>`;
         cards.appendChild(card);
+      };
+
+      const buildGroupHead = (members, key, open) => {
+        const primary = members.find(m => m.id === m.variantGroup) || members[0];
+        const id = esc(primary.id);
+        const totalStock = members.reduce((sum, m) => sum + Math.max(0, Number(m.stock || 0)), 0);
+        const prices = members.map(m => Number(m.price || 0));
+        const costs = members.map(m => Number(m.cost || 0));
+        const same = list => list.every(v => v === list[0]);
+        const priceTxt = same(prices) ? rp(prices[0]) : "Mulai " + rp(Math.min(...prices));
+        const costTxt = same(costs) ? rp(costs[0]) : "Mulai " + rp(Math.min(...costs));
+        const profitTxt = same(prices) && same(costs) ? rp(prices[0] - costs[0]) : "Beragam";
+        const lowCount = members.filter(m => Number(m.stock || 0) < LOW_STOCK_LIMIT).length;
+        const badge = totalStock <= 0 ? "is-empty" : lowCount ? "is-low" : "";
+        const stockTxt = totalStock <= 0 ? "Habis · 0 pcs" : `${totalStock} pcs`;
+        const stockTitle = lowCount ? `${lowCount} varian menipis atau habis` : "Total semua varian";
+        const status = published.has(primary.id) ? "Terbit" : "Belum terbit";
+        const statusCls = published.has(primary.id) ? "is-published" : "is-draft";
+        const cat = detectProductCategoryLabel(primary);
+        const toggle = `<button type="button" data-inv-group-toggle="${esc(key)}" aria-expanded="${open}" class="inv-editor-button" style="min-height:0;padding:.2rem .55rem"><span class="inv-caret" aria-hidden="true">${open ? "▾" : "▸"}</span> ${members.length} varian</button>`;
+        const editBtn = isAdmin ? `<button type="button" data-edit-item="${id}" class="inv-editor-button" aria-label="Ubah ${esc(primary.name)} dan variannya"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Ubah</button>` : "";
+        const row = document.createElement("tr");
+        row.className = "hover:bg-blue-50/50 transition-colors";
+        row.innerHTML = `
+          <td class="py-3 px-3">
+            <div class="flex items-center gap-2.5">
+              ${productImageMarkup(primary, "w-12 h-12 rounded-xl border border-slate-200 shrink-0", 140)}
+              <div class="min-w-0">
+                <p class="font-extrabold text-slate-900 leading-snug">${esc(primary.name)}</p>
+                <p class="inv-list-meta">${esc(primary.code || "Tanpa SKU")} · ${members.length} varian</p>
+                <div class="inv-list-badges"><span class="inv-publication-badge ${statusCls}">${status}</span> ${toggle}</div>
+              </div>
+            </div>
+          </td>
+          <td class="py-3 px-3 whitespace-nowrap"><span class="${cat.cls}">${esc(cat.label)}</span></td>
+          <td class="py-3 px-3 text-right tabular-nums text-slate-600 whitespace-nowrap">${costTxt}</td>
+          <td class="py-3 px-3 text-right font-extrabold inv-list-price tabular-nums whitespace-nowrap">${priceTxt}</td>
+          <td class="py-3 px-3 text-center whitespace-nowrap"><span class="inv-stock-badge stock-indicator ${badge}" title="${stockTitle}">${stockTxt}</span></td>
+          <td class="py-3 px-3 text-right tabular-nums whitespace-nowrap">${profitTxt}</td>
+          <td class="py-3 px-3 text-center whitespace-nowrap"><div class="inline-flex items-center gap-1">${editBtn}</div></td>`;
+        tbody.appendChild(row);
+        const card = document.createElement("div");
+        card.className = "workspace-record inv-list-card";
+        card.innerHTML = `
+          <div class="inv-list-card-heading">
+            ${productImageMarkup(primary, "w-14 h-14 rounded-2xl border border-slate-200 shrink-0", 140)}
+            <div class="min-w-0 flex-1">
+              <p class="font-extrabold break-words leading-snug">${esc(primary.name)}</p>
+              <p class="inv-list-meta">${esc(primary.code || "Tanpa SKU")} · ${esc(cat.label)}</p>
+              <div class="inv-list-badges"><span class="inv-publication-badge ${statusCls}">${status}</span></div>
+            </div>
+            <span class="inv-stock-badge stock-indicator ${badge} inv-list-card-stock" title="${stockTitle}">${stockTxt}</span>
+          </div>
+          <div class="inv-list-prices">
+            <div>Modal<br><strong class="tabular-nums">${costTxt}</strong></div>
+            <div>Jual<br><strong class="inv-list-price tabular-nums">${priceTxt}</strong></div>
+            <div>Untung<br><strong class="tabular-nums">${profitTxt}</strong></div>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">${toggle}${editBtn}</div>`;
+        cards.appendChild(card);
+      };
+
+      const famMap = new Map();
+      for (const it of filtered) {
+        const k = inventoryFamilyKey(it);
+        if (!famMap.has(k)) famMap.set(k, []);
+        famMap.get(k).push(it);
+      }
+      const doneFam = new Set();
+      for (const it of filtered) {
+        const key = inventoryFamilyKey(it);
+        const members = famMap.get(key);
+        if (members.length < 2) { buildItem(it); continue; }
+        if (doneFam.has(key)) continue;
+        doneFam.add(key);
+        const open = Boolean(q) || invOpenGroups.has(key);
+        buildGroupHead(members, key, open);
+        for (const m of members) buildItem(m, key, open);
+      }
+      for (const btn of document.querySelectorAll("[data-inv-group-toggle]")) {
+        btn.onclick = () => {
+          const key = btn.dataset.invGroupToggle;
+          const open = btn.getAttribute("aria-expanded") !== "true";
+          if (open) invOpenGroups.add(key); else invOpenGroups.delete(key);
+          for (const el of document.querySelectorAll("[data-inv-child-of]")) if (el.dataset.invChildOf === key) el.classList.toggle("hidden", !open);
+          for (const b of document.querySelectorAll("[data-inv-group-toggle]")) if (b.dataset.invGroupToggle === key) {
+            b.setAttribute("aria-expanded", String(open));
+            const caret = b.querySelector(".inv-caret"); if (caret) caret.textContent = open ? "▾" : "▸";
+          }
+        };
       }
     }
 
