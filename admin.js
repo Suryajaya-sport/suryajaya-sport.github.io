@@ -3083,8 +3083,8 @@
             <button type="button" data-stock-card="${id}" title="Lihat Kartu Stok" class="inv-stock-badge stock-indicator ${badge} cursor-pointer hover:ring-2 hover:ring-amber-400 transition">${stockLabelText} <i class="fa-solid fa-clock-rotate-left ml-1 text-[10px] opacity-75"></i></button>
           </td>
           <td class="py-3 px-3 text-right tabular-nums whitespace-nowrap ${profitClass}">${rp(profitVal)}</td>
-          <td class="py-3 px-3 text-center whitespace-nowrap">
-            <div class="inline-flex items-center gap-1">${quickMove}${editBtns}</div>
+          <td class="py-2.5 px-2 text-right whitespace-nowrap">
+            <div class="inline-flex items-center justify-end gap-1">${quickMove}${editBtns}</div>
           </td>`;
         tbody.appendChild(row);
 
