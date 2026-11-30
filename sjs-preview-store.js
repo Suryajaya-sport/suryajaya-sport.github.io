@@ -1,4 +1,4 @@
-import { readLegacyCatalog, publicCatalogKey } from "./sjs-preview-catalog.js?v=8";
+import { readLegacyCatalog, publicCatalogKey } from "./sjs-preview-catalog.js?v=9";
 import { renderGoogleMapsReviews } from "./sjs-storefront.js?v=home-21";
 
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -9,7 +9,7 @@ const money = amount => 'Rp ' + new Intl.NumberFormat('id-ID').format(amount);
 const e = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const wa = text => 'https://wa.me/6282320033333?text='+encodeURIComponent(text);
 const cartKey = 'sjs-public-cart-v1';
-const catalogKey = 'sjs-preview-public-catalog-v8';
+const catalogKey = 'sjs-preview-public-catalog-v9';
 const getForm = form => Object.fromEntries(new FormData(form));
 const cartNotes = new Map();
 const cart = Object.create(null);
@@ -111,31 +111,96 @@ function computeNew() {
   // Jika banyak barang tercatat baru sekaligus (mis. impor data), anggap tanggalnya tidak bermakna.
   newIds = recent.length && recent.length <= Math.max(12, products.length*0.25) ? new Set(recent.map(p=>p.id)) : new Set();
 }
+function cardColorOptions(p) {
+  const map = new Map();
+  for (const v of p.variants) {
+    const key = String(v.color || 'Standar').trim();
+    const existing = map.get(key);
+    if (!existing) {
+      map.set(key, {
+        color: key,
+        rep: v,
+        available: v.available > 0,
+        swatch: v.swatch,
+        image: v.image
+      });
+    } else {
+      if (v.available > 0) existing.available = true;
+      if ((!existing.rep.available && v.available > 0) || (!existing.rep.image && v.image)) {
+        existing.rep = v;
+      }
+      if (!existing.swatch && v.swatch) existing.swatch = v.swatch;
+      if (!existing.image && v.image) existing.image = v.image;
+    }
+  }
+  return [...map.values()];
+}
 function cardHtml(p) {
-  const prices=p.variants.filter(v=>v.price!==null).map(v=>v.price);
-  const low=Math.min(...prices);
-  const firstAvail=p.variants.find(v=>v.available>0);
-  const live=Boolean(firstAvail);
-  const prefix=prices.some(value=>value!==low)?'Mulai ':'';
-  const priceLabel=Number.isFinite(low)?prefix+money(low):'Tanya harga';
-  const photo=p.image?'<img src="'+e(p.image)+'" alt="" loading="lazy">':'<span class="photo-placeholder">Foto belum tersedia</span>';
-  const badge=newIds.has(p.id)?'<span class="badge-new">NEW</span>':'';
-  const canQuickAdd=live && firstAvail.price!==null;
-  const hoverBar='<div class="product-hover-bar">' +
-    '<button type="button" class="ph-detail" data-product="'+e(p.id)+'">Lihat Detail</button>' +
-    (canQuickAdd ? '<button type="button" class="ph-cart" data-quick-add="'+e(firstAvail.id)+'" data-quick-name="'+e(p.name)+'">+ Keranjang</button>' : '') +
+  const prices = p.variants.filter(v => v.price !== null).map(v => v.price);
+  const low = Math.min(...prices);
+  const firstAvail = p.variants.find(v => v.available > 0 && v.image) || p.variants.find(v => v.available > 0) || p.variants[0];
+  const live = p.variants.some(v => v.available > 0);
+  const prefix = prices.some(value => value !== low) ? 'Mulai ' : '';
+  const priceLabel = Number.isFinite(low) ? prefix + money(low) : 'Tanya harga';
+  const activeVariant = firstAvail || p.variants[0];
+  const activeImg = (activeVariant && activeVariant.image) || p.image;
+  const photo = activeImg
+    ? '<img class="product-card-img" src="' + e(activeImg) + '" alt="' + e(p.name) + '" loading="lazy">'
+    : '<span class="photo-placeholder">Foto belum tersedia</span>';
+  const badge = newIds.has(p.id) ? '<span class="badge-new">NEW</span>' : '';
+
+  const colorOptions = cardColorOptions(p);
+  const hasRealColors = colorOptions.length > 1 || (colorOptions.length === 1 && colorOptions[0].color !== 'Standar' && Boolean(colorOptions[0].swatch));
+  const activeColor = activeVariant ? String(activeVariant.color || 'Standar').trim() : 'Standar';
+  let swatchesHtml = '';
+  if (hasRealColors) {
+    const shown = colorOptions.slice(0, 5);
+    const extra = colorOptions.length > 5 ? '<span class="card-swatch-more">+' + (colorOptions.length - 5) + '</span>' : '';
+    const dots = shown.map(opt => {
+      const isAct = opt.color === activeColor;
+      const isLight = /^#(f[0-9a-f]{5}|e[0-9a-f]{5}|ffffff)$/i.test(opt.swatch || '');
+      const styleAttr = /^#[0-9a-f]{6}$/i.test(opt.swatch || '')
+        ? ' style="background:' + opt.swatch + '"'
+        : '';
+      const inner = !styleAttr && opt.image
+        ? '<img src="' + e(opt.image) + '" alt="" loading="lazy">'
+        : (!styleAttr ? '<span class="card-swatch-fallback">' + e(opt.color.slice(0, 1).toUpperCase()) + '</span>' : '');
+      return '<button type="button" class="card-swatch' + (isAct ? ' is-active' : '') + (!opt.available ? ' is-oos' : '') + (isLight ? ' is-light' : '') + '"' +
+        ' data-swatch-product="' + e(p.id) + '" data-swatch-variant="' + e(opt.rep.id) + '" data-swatch-color="' + e(opt.color) + '"' +
+        ' aria-label="Pilih warna ' + e(opt.color) + '" aria-pressed="' + (isAct ? 'true' : 'false') + '" title="' + e(opt.color) + '"' +
+        styleAttr + '>' + inner + '</button>';
+    }).join('');
+    swatchesHtml = '<div class="product-swatches" role="group" aria-label="Pilihan warna">' +
+      '<div class="product-swatch-dots">' + dots + extra + '</div>' +
+      '<span class="product-swatch-label">' + e(activeColor) + '</span>' +
     '</div>';
-  return '<article class="product">' +
+  }
+
+  const activeAvail = Boolean(activeVariant && activeVariant.available > 0);
+  const activeHasPrice = Boolean(activeVariant && activeVariant.price !== null);
+  const quickCartBtn = activeHasPrice
+    ? '<button type="button" class="ph-cart" data-quick-add="' + e(activeVariant.id) + '" data-quick-name="' + e(p.name + (activeColor !== 'Standar' ? ' (' + activeColor + ')' : '')) + '"' + (!activeAvail ? ' disabled' : '') + '>' + (activeAvail ? '+ Keranjang' : 'Stok Habis') + '</button>'
+    : '';
+
+  return '<article class="product" data-card-product="' + e(p.id) + '">' +
     '<div class="product-media">' +
-      '<button type="button" class="product-hit" data-product="'+e(p.id)+'" aria-label="Lihat '+e(p.name)+'">'+badge+photo+'</button>' +
-      hoverBar +
+      '<button type="button" class="product-hit" data-product="' + e(p.id) + '" data-variant="' + e(activeVariant ? activeVariant.id : '') + '" aria-label="Lihat ' + e(p.name) + '">' + badge + photo + '</button>' +
     '</div>' +
-    '<button type="button" class="product-text" data-product="'+e(p.id)+'">' +
-      '<span class="product-cat">'+e(p.category)+'</span>' +
-      '<strong class="product-name">'+e(p.name)+'</strong>' +
-      '<span class="product-price">'+priceLabel+'</span>' +
-      '<span class="stock '+(!live?'empty-stock':'')+'">'+(live?'✅ Tersedia':'Habis')+'</span>' +
-    '</button></article>';
+    '<div class="product-body">' +
+      '<div class="product-meta-row">' +
+        '<span class="product-cat">' + e(p.category) + '</span>' +
+        '<span class="stock ' + (!activeAvail ? 'empty-stock' : '') + '">' + (activeAvail ? '✓ Tersedia' : 'Habis') + '</span>' +
+      '</div>' +
+      '<button type="button" class="product-title-btn" data-product="' + e(p.id) + '" data-variant="' + e(activeVariant ? activeVariant.id : '') + '">' +
+        '<strong class="product-name">' + e(p.name) + '</strong>' +
+      '</button>' +
+      swatchesHtml +
+      '<span class="product-price">' + priceLabel + '</span>' +
+      '<div class="product-actions">' +
+        '<button type="button" class="ph-detail" data-product="' + e(p.id) + '" data-variant="' + e(activeVariant ? activeVariant.id : '') + '">Lihat Detail</button>' +
+        quickCartBtn +
+      '</div>' +
+    '</div></article>';
 }
 function bestSellerCardHtml(p) {
   const prices=p.variants.filter(v=>v.price!==null).map(v=>v.price);
@@ -295,7 +360,62 @@ function renderCatalog() {
   const grid = $('#products');
   grid.setAttribute('aria-busy','false');
   grid.innerHTML = candidates.length ? candidates.map(cardHtml).join('') : '<p>Belum ada produk yang cocok.</p>';
-  buttonHandler(grid,'[data-product]',btn=>openProduct(btn.dataset.product));
+  buttonHandler(grid,'[data-product]',btn=>openProduct(btn.dataset.product, btn.dataset.variant || ''));
+  buttonHandler(grid,'[data-swatch-variant]',btn=>{
+    const card = btn.closest('.product');
+    const pid = btn.dataset.swatchProduct;
+    const vid = btn.dataset.swatchVariant;
+    const pickedColor = btn.dataset.swatchColor || '';
+    const product = products.find(item => item.id === pid);
+    const variant = product?.variants.find(v => v.id === vid);
+    if (!card || !product || !variant) return;
+
+    // 1. Update status aktif pada swatch
+    for (const b of card.querySelectorAll('[data-swatch-variant]')) {
+      const act = b.dataset.swatchVariant === vid;
+      b.classList.toggle('is-active', act);
+      b.setAttribute('aria-pressed', act ? 'true' : 'false');
+    }
+    const labelEl = card.querySelector('.product-swatch-label');
+    if (labelEl) labelEl.textContent = pickedColor;
+
+    // 2. Ganti foto kartu sesuai varian terpilih
+    const matchingPhoto = variant.image || product.variants.find(v => v.color === variant.color && v.image)?.image || product.image;
+    const hitBtn = card.querySelector('.product-hit');
+    if (hitBtn && matchingPhoto) {
+      let imgEl = hitBtn.querySelector('img.product-card-img');
+      if (imgEl) {
+        imgEl.src = matchingPhoto;
+        imgEl.alt = product.name + ' - ' + pickedColor;
+      } else {
+        const ph = hitBtn.querySelector('.photo-placeholder');
+        if (ph) ph.remove();
+        hitBtn.insertAdjacentHTML('beforeend', '<img class="product-card-img" src="' + e(matchingPhoto) + '" alt="' + e(product.name + ' - ' + pickedColor) + '" loading="lazy">');
+      }
+    }
+
+    // 3. Perbarui harga & status stok
+    const priceEl = card.querySelector('.product-price');
+    if (priceEl) priceEl.textContent = variant.price === null ? 'Tanya harga' : money(variant.price);
+    const stockEl = card.querySelector('.stock');
+    const isAvail = variant.available > 0;
+    if (stockEl) {
+      stockEl.textContent = isAvail ? '✓ Tersedia' : 'Habis';
+      stockEl.classList.toggle('empty-stock', !isAvail);
+    }
+
+    // 4. Sinkronkan target tombol Lihat Detail & + Keranjang ke varian terpilih
+    for (const trigger of card.querySelectorAll('[data-product]')) {
+      trigger.dataset.variant = variant.id;
+    }
+    const cartBtn = card.querySelector('[data-quick-add]');
+    if (cartBtn) {
+      cartBtn.dataset.quickAdd = variant.id;
+      cartBtn.dataset.quickName = product.name + (pickedColor && pickedColor !== 'Standar' ? ' (' + pickedColor + ')' : '');
+      cartBtn.disabled = !isAvail || variant.price === null;
+      cartBtn.textContent = isAvail ? '+ Keranjang' : 'Stok Habis';
+    }
+  });
   buttonHandler(grid,'[data-quick-add]',btn=>{
     const vid = btn.dataset.quickAdd;
     const v = allVariants().find(x => x.id === vid);
@@ -309,11 +429,11 @@ function renderCatalog() {
   });
 }
 
-function openProduct(id) {
+function openProduct(id, preferredVariantId = '') {
   const product = products.find(item=>item.id===id||item.variants.some(v=>v.id===id));
   if (!product?.variants.length) return;
   const params = new URLSearchParams(location.search);
-  const requestedVariant = id===params.get('produk') ? params.get('varian') : id===params.get('id') ? id : '';
+  const requestedVariant = preferredVariantId || (id===params.get('produk') ? params.get('varian') : id===params.get('id') ? id : '');
   let variant = product.variants.find(v=>v.id===requestedVariant || (id!==product.id && v.id===id)) ||
     product.variants.find(v=>v.available&&(!filterSize||v.size===filterSize)) || product.variants[0];
   const colors = [...new Map(product.variants.map(v=>[v.color,v])).values()];
