@@ -157,11 +157,13 @@ function variantChipLabel(ev) {
 let catalogRequest;
 let lastRefresh=0;
 function applyCatalog(next, cached) {
-  products = next.map(p => {
+  if (!Array.isArray(next)) return;
+  products = next.filter(p => p && typeof p === 'object').map(p => {
+    const safeVariants = Array.isArray(p.variants) ? p.variants : [];
     const rawName = String(p.name || '').trim();
     const rawCat = String(p.category || '').trim();
     const desc = String(p.description || '').trim();
-    const codes = (p.variants || []).map(v => [v.code, v.name, v.model].filter(Boolean).join(' ')).join(' ');
+    const codes = safeVariants.map(v => [v.code, v.name, v.model].filter(Boolean).join(' ')).join(' ');
     const fullContext = (rawName + ' ' + desc + ' ' + codes).toLowerCase();
 
     // Poin 4: Perbaiki kategori Kaos Kaki (jangan dilabeli Jersey)
@@ -180,7 +182,7 @@ function applyCatalog(next, cached) {
       else if (/molten/i.test(fullContext)) fixedName = 'Bola Basket Molten';
     }
 
-    return { ...p, name: fixedName, category: fixedCategory };
+    return { ...p, name: fixedName, category: fixedCategory, variants: safeVariants };
   });
 
   catalogLoaded=true;
@@ -717,18 +719,32 @@ function openRequestedProduct() {
   if (id) openProduct(id);
 }
 
-try {
-  const cached=JSON.parse(localStorage.getItem(catalogKey)||'null');
-  if (Array.isArray(cached) && cached.length) applyCatalog(cached,true);
-} catch {}
+async function initStorefront() {
+  try {
+    const cached = JSON.parse(localStorage.getItem(catalogKey) || 'null');
+    if (Array.isArray(cached) && cached.length) applyCatalog(cached, true);
+  } catch {
+    try { localStorage.removeItem(catalogKey); } catch {}
+  }
 
-try {
-  await fetchCatalog();
-  openRequestedProduct();
-} catch (reason) {
-  const grid=$('#products');
-  grid.setAttribute('aria-busy','false');
-  grid.innerHTML='<p class="error">'+e(reason.message)+'</p>';
+  try {
+    await fetchCatalog(true);
+    openRequestedProduct();
+  } catch (reason) {
+    if (!catalogLoaded) {
+      const grid = $('#products');
+      if (grid) {
+        grid.setAttribute('aria-busy', 'false');
+        grid.innerHTML = '<p class="error">' + e(reason?.message || 'Katalog gagal dimuat. Silakan muat ulang halaman.') + '</p>';
+      }
+    }
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initStorefront, { once: true });
+} else {
+  initStorefront();
 }
 
 document.addEventListener('visibilitychange',()=>{
