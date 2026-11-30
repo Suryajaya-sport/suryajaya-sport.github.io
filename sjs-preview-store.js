@@ -1,4 +1,4 @@
-import { readLegacyCatalog, publicCatalogKey } from "./sjs-preview-catalog.js?v=1";
+import { readLegacyCatalog, publicCatalogKey } from "./sjs-preview-catalog.js?v=2";
 import { renderGoogleMapsReviews } from "./sjs-storefront.js?v=home-21";
 
 const $ = (selector, root = document) => root.querySelector(selector);

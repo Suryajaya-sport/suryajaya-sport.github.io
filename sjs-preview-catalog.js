@@ -61,27 +61,21 @@ function publicProduct(doc) {
   };
 }
 
+// Setiap barang di publicCatalog menjadi produk tersendiri (satu kartu, satu varian).
+// Varian tidak lagi digabung berdasarkan nama atau variantGroup.
 export function normalizeLegacyCatalog(documents) {
-  const groups = new Map();
+  const products = [];
   for (const document of documents) {
     const item = publicProduct(document);
     if (!item) continue;
-    const key = item.group ? 'g:'+item.group : 'n:'+item.groupName.toLowerCase();
-    if (!groups.has(key)) groups.set(key,[]);
-    groups.get(key).push(item);
+    const inquiry = isCatalogAssortment(item,[item]);
+    products.push({
+      id:item.id, name:item.name, category:item.category, image:item.image,
+      description:item.description, active:1,
+      variants:[{id:item.id,name:item.name,code:item.code,color:item.color,size:item.size,swatch:item.swatch,image:item.image,available:item.available,price:inquiry?null:item.price}]
+    });
   }
-  return [...groups.values()].map(items => {
-    const primary = items.find(v=>v.id===v.group && v.available && v.image)
-      || items.find(v=>v.available && v.image)
-      || items.find(v=>v.image) || items.find(v=>v.available) || items[0];
-    const id = primary.group || [...items].sort((a,b)=>a.id.localeCompare(b.id))[0].id;
-    const inquiry = isCatalogAssortment(primary,items);
-    return {
-      id, name:primary.groupName, category:primary.category, image:primary.image,
-      description:primary.description, active:1,
-      variants:items.map(({id,name,code,color,size,swatch,image,available,price})=>({id,name,code,color,size,swatch,image,available,price:inquiry?null:price}))
-    };
-  }).sort((a,b)=>a.name.localeCompare(b.name,'id'));
+  return products.sort((a,b)=>a.name.localeCompare(b.name,'id') || a.variants[0].code.localeCompare(b.variants[0].code,'id'));
 }
 
 export async function readLegacyCatalog(apiKey, get = fetch) {
