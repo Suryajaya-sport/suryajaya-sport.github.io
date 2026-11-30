@@ -317,18 +317,20 @@ export function buildCatalogCardHtml({ primary: item, variants, totalStock, minP
     : (String(activeItem.size || "").trim() && !isJunkVariantLabel(activeItem.size) ? [activeItem] : []);
 
   const sizeChipsHtml = textVariants.length > 0
-    ? `<div class="sjs-variant-chips" role="group" aria-label="Pilihan ukuran atau tipe">${textVariants.slice(0, 4).map(v => {
-        const lbl = escHtml(String(v.size || variantShortLabel(v)).trim());
+    ? `<div class="sjs-variant-chips" role="group" aria-label="Pilihan ukuran atau tipe">${textVariants.slice(0, 6).map(v => {
+        const rawSz = String(v.size || variantShortLabel(v)).trim();
+        const lbl = escHtml(rawSz);
+        const fullTitle = escHtml(variantShortLabel(v));
         const vOut = Number(v.stock || 0) <= 0;
         const isAct = v.id === activeItem.id;
-        return `<button type="button" data-select-variant="${escHtml(v.id)}" aria-pressed="${isAct}" class="sjs-variant-chip${isAct ? " is-active" : ""}${vOut ? " is-out" : ""}" title="${lbl}${vOut ? " (Habis)" : ""}">${lbl}</button>`;
-      }).join("")}${textVariants.length > 4 ? `<button type="button" data-view-product="${escHtml(activeItem.id)}" class="sjs-variant-chip">+${textVariants.length - 4}</button>` : ""}</div>`
+        return `<button type="button" data-select-variant="${escHtml(v.id)}" aria-pressed="${isAct}" class="sjs-variant-chip${isAct ? " is-active" : ""}${vOut ? " is-out" : ""}" title="${fullTitle}${vOut ? " (Habis)" : ""}">${lbl}</button>`;
+      }).join("")}${textVariants.length > 6 ? `<button type="button" data-view-product="${escHtml(activeItem.id)}" class="sjs-variant-chip">+${textVariants.length - 6}</button>` : ""}</div>`
     : "";
 
   const photoFirst = prefersPhotoSwatch(activeItem);
-  const swatchItems = hasVariants ? variants.filter(v => Boolean(String(v.color || "").trim()) || Boolean(catalogPhotoUrl(v)) || Boolean(String(v.size || "").trim())) : [];
-  const swatchRow = swatchItems.length > 1
-    ? `<div class="sjs-swatch-row" role="group" aria-label="Pilihan warna dan motif">${swatchItems.slice(0, 5).map(v => variantSwatchButton(v, 22, photoFirst, activeItem.id)).join("")}${swatchItems.length > 5 ? `<span class="text-[11px] font-bold text-slate-500">+${swatchItems.length - 5}</span>` : ""}</div>`
+  const distinctColors = hasVariants ? variants.filter(v => Boolean(String(v.color || "").trim()) || Boolean(catalogPhotoUrl(v))) : [];
+  const swatchRow = distinctColors.length > 1 && textVariants.length === 0
+    ? `<div class="sjs-swatch-row" role="group" aria-label="Pilihan warna dan motif">${distinctColors.slice(0, 6).map(v => variantSwatchButton(v, 22, photoFirst, activeItem.id)).join("")}${distinctColors.length > 6 ? `<span class="text-[11px] font-bold text-slate-500">+${distinctColors.length - 6}</span>` : ""}</div>`
     : "";
 
   const hasVariantRow = Boolean(sizeChipsHtml || swatchRow);
