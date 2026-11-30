@@ -4,23 +4,11 @@ const FIREBASE_PROJECT = 'suryajayasport-3fd5e';
 const FIREBASE_CATALOG = 'https://firestore.googleapis.com/v1/projects/'+FIREBASE_PROJECT+'/databases/(default)/documents/publicCatalog';
 
 const catalogColors = {
-  hitam:'#1f2937', black:'#1f2937',
-  putih:'#f3f4f6', white:'#f3f4f6',
-  merah:'#d32f2f', red:'#d32f2f', maroon:'#7f1d1d', marun:'#7f1d1d',
-  biru:'#1e5fd0', blue:'#1e5fd0',
-  'biru tua':'#003b7a', 'dark blue':'#003b7a', navy:'#003b7a',
-  'biru muda':'#38bdf8', 'light blue':'#38bdf8', cyan:'#06b6d4', tosca:'#14b8a6', teal:'#0d9488',
-  hijau:'#2e9e5b', green:'#2e9e5b', stabilo:'#a3e635', lime:'#84cc16',
-  kuning:'#f4c20d', yellow:'#f4c20d',
-  oranye:'#ff6b00', orange:'#ff6b00',
-  abu:'#8a94a3', 'abu-abu':'#8a94a3', grey:'#8a94a3', gray:'#8a94a3',
-  pink:'#ec6fa6', magenta:'#d946ef',
-  ungu:'#7e57c2', purple:'#7e57c2',
-  coklat:'#8b5a2b', cokelat:'#8b5a2b', brown:'#8b5a2b',
-  krem:'#e7d7c1', cream:'#e7d7c1', beige:'#e7d7c1',
-  emas:'#c9a227', gold:'#c9a227',
-  silver:'#c0c6cf', perak:'#c0c6cf',
-  natural:'#b5804e'
+  hitam:'#1f2937', putih:'#f3f4f6', merah:'#d32f2f', biru:'#1e5fd0',
+  'biru tua':'#003b7a', navy:'#003b7a', hijau:'#2e9e5b', kuning:'#f4c20d',
+  oranye:'#ff6b00', orange:'#ff6b00', abu:'#8a94a3', 'abu-abu':'#8a94a3',
+  pink:'#ec6fa6', ungu:'#7e57c2', coklat:'#8b5a2b', cokelat:'#8b5a2b',
+  emas:'#c9a227', silver:'#c0c6cf', perak:'#c0c6cf', natural:'#b5804e'
 };
 
 function publicValue(value) {
@@ -51,28 +39,13 @@ function isShoeProduct(name, description = '', size = '', rawCategory = '') {
 
 function legacyCategory(name, description = '', size = '', rawCategory = '') {
   const label = String(name || '').toLowerCase();
-  const rawCat = String(rawCategory || '').toLowerCase();
-  const isSock = /\b(kaos|kaus)\s*kaki\b/.test(label);
   if (isShoeProduct(name, description, size, rawCategory)) return 'Sepatu';
   if (/\b(gitar|guitar|ukulele|capo|kapo|plektrum|musik|akustik|biola|drum|harmonika)\b/.test(label)) return 'Gitar & Aksesori';
-  if (/\b(jersey|baju|kaos|kaus|celana|jaket)\b/.test(label) && !isSock) return 'Jersey';
+  if (/\b(jersey|baju|kaos|kaus|celana|jaket)\b/.test(label)) return 'Jersey';
   if (/\b(catur|chess)\b/.test(label)) return 'Catur';
-  if (/\b(voli|volley|basket|futsal|bola|sepak)\b/.test(label) || /\b(futsal|bola|sepak|voli|basket)\b/.test(rawCat)) return 'Bola';
-  if (/\b(raket|badminton|bulutangkis|shuttlecock|shutlecock|kok|grip|senar|yonex)\b/.test(label) || /\b(badminton|bulutangkis)\b/.test(rawCat)) return 'Badminton';
+  if (/\b(voli|volley|basket|futsal|bola|sepak)\b/.test(label)) return 'Bola';
+  if (/\b(raket|badminton|bulutangkis|shuttlecock|shutlecock|kok|grip|senar|yonex)\b/.test(label)) return 'Badminton';
   return 'Aksesori';
-}
-
-function normalizeGroupName(name, color) {
-  const clean = String(name || '').replace(/\s+/g, ' ').trim();
-  const lower = clean.toLowerCase();
-  const c = String(color || '').trim().toLowerCase();
-  if (c && c !== 'standar') {
-    const suffix = ' ' + c;
-    if (lower.length > suffix.length + 2 && lower.endsWith(suffix)) {
-      return clean.slice(0, -suffix.length).replace(/[\s\-–/]+$/, '').trim();
-    }
-  }
-  return clean;
 }
 
 function publicProduct(doc) {
@@ -85,7 +58,10 @@ function publicProduct(doc) {
   if (!id || !name) return null;
   const color = get('color');
   const group = get('variantGroup');
-  const groupName = normalizeGroupName(name, color);
+  const lower = name.toLowerCase();
+  const colorSuffix = ' '+color.toLowerCase();
+  const groupName = color && lower.length > colorSuffix.length+2 && lower.endsWith(colorSuffix)
+    ? name.slice(0,-colorSuffix.length) : name;
   const price = Number(get('price'));
   const stock = Number(get('stock'));
   const spec = get('size');
@@ -100,43 +76,14 @@ function publicProduct(doc) {
 }
 
 export function normalizeLegacyCatalog(documents) {
-  const rawItems = [];
+  const groups = new Map();
   for (const document of documents) {
     const item = publicProduct(document);
-    if (item) rawItems.push(item);
+    if (!item) continue;
+    const key = item.group ? 'g:'+item.group : 'n:'+item.groupName.toLowerCase();
+    if (!groups.has(key)) groups.set(key,[]);
+    groups.get(key).push(item);
   }
-
-  // Union-Find: gabungkan item yang berbagi variantGroup ATAU memiliki groupName yang sama persis
-  // agar varian tidak pecah menjadi kartu terpisah di halaman depan.
-  const parent = rawItems.map((_, idx) => idx);
-  const find = x => (parent[x] === x ? x : (parent[x] = find(parent[x])));
-  const unite = (a, b) => {
-    const ra = find(a), rb = find(b);
-    if (ra !== rb) parent[rb] = ra;
-  };
-
-  const byGroupId = new Map();
-  const byNameKey = new Map();
-  rawItems.forEach((item, idx) => {
-    if (item.group) {
-      const gk = item.group.toLowerCase();
-      if (byGroupId.has(gk)) unite(byGroupId.get(gk), idx);
-      else byGroupId.set(gk, idx);
-    }
-    const nk = item.groupName.replace(/\s+/g, ' ').trim().toLowerCase();
-    if (nk.length >= 4) {
-      if (byNameKey.has(nk)) unite(byNameKey.get(nk), idx);
-      else byNameKey.set(nk, idx);
-    }
-  });
-
-  const groups = new Map();
-  rawItems.forEach((item, idx) => {
-    const root = find(idx);
-    if (!groups.has(root)) groups.set(root, []);
-    groups.get(root).push(item);
-  });
-
   return [...groups.values()].map(items => {
     const primary = items.find(v=>v.id===v.group && v.available && v.image)
       || items.find(v=>v.available && v.image)

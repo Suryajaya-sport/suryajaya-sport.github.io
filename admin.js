@@ -5337,24 +5337,24 @@
 
 // ==================== GENERATOR QR MANDIRI v2 (TANPA CDN, V1-V15, SVG & DIRECT DRAW) ====================
     const SjsQR = (() => {
-      // Version 1..15 for EC Level M: [totalCodewords, ecPerBlock, g1Blocks, g1Data, g2Blocks, g2Data]
-      const VER_M = [
+      // QR Code Byte-mode encoder (Versions 1..15, EC Level L) with penalty mask selection.
+      const VER_L = [
         null,
-        [26, 10, 1, 16, 0, 0],
-        [44, 16, 1, 28, 0, 0],
-        [70, 26, 1, 44, 0, 0],
-        [100, 18, 2, 32, 0, 0],
-        [134, 24, 2, 43, 0, 0],
-        [172, 16, 4, 27, 0, 0],
-        [196, 18, 4, 31, 0, 0],
-        [242, 22, 2, 38, 2, 39],
-        [292, 22, 3, 36, 2, 37],
-        [346, 26, 4, 43, 1, 44],
-        [404, 30, 1, 50, 4, 51],
-        [466, 22, 6, 36, 2, 37],
-        [532, 22, 8, 37, 1, 38],
-        [581, 24, 4, 40, 5, 41],
-        [655, 24, 5, 41, 5, 42]
+        [26, 7, 1, 19, 0, 0],
+        [44, 10, 1, 34, 0, 0],
+        [70, 15, 1, 55, 0, 0],
+        [100, 20, 1, 80, 0, 0],
+        [134, 26, 1, 108, 0, 0],
+        [172, 18, 2, 68, 0, 0],
+        [196, 20, 2, 78, 0, 0],
+        [242, 24, 2, 97, 0, 0],
+        [292, 30, 2, 116, 0, 0],
+        [346, 18, 2, 68, 2, 69],
+        [404, 20, 4, 81, 0, 0],
+        [466, 24, 2, 92, 2, 93],
+        [532, 26, 4, 107, 0, 0],
+        [581, 30, 3, 115, 1, 116],
+        [655, 22, 5, 87, 1, 88]
       ];
       const ALIGN = [
         null, [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34],
@@ -5394,17 +5394,79 @@
         return rem;
       }
 
+      const FMT_L = [0x77c4, 0x72f3, 0x7daa, 0x789d, 0x662f, 0x6318, 0x6c41, 0x6976];
+
+      function maskCondition(maskId, r, c) {
+        switch (maskId) {
+          case 0: return ((r + c) & 1) === 0;
+          case 1: return (r & 1) === 0;
+          case 2: return (c % 3) === 0;
+          case 3: return ((r + c) % 3) === 0;
+          case 4: return (((r >> 1) + Math.floor(c / 3)) & 1) === 0;
+          case 5: return (((r * c) & 1) + ((r * c) % 3)) === 0;
+          case 6: return ((((r * c) & 1) + ((r * c) % 3)) & 1) === 0;
+          case 7: return ((((r + c) & 1) + ((r * c) % 3)) & 1) === 0;
+          default: return ((r + c) & 1) === 0;
+        }
+      }
+
+      function applyFormatBits(mod, size, fmt) {
+        for (let i = 0; i <= 5; i++) mod[8][i] = ((fmt >> (14 - i)) & 1) ? 2 : 1;
+        mod[8][7] = ((fmt >> 8) & 1) ? 2 : 1;
+        mod[8][8] = ((fmt >> 7) & 1) ? 2 : 1;
+        mod[7][8] = ((fmt >> 6) & 1) ? 2 : 1;
+        for (let i = 9; i < 15; i++) mod[14 - i][8] = ((fmt >> (14 - i)) & 1) ? 2 : 1;
+        for (let i = 0; i < 7; i++) mod[size - 1 - i][8] = ((fmt >> (14 - i)) & 1) ? 2 : 1;
+        for (let i = 0; i < 8; i++) mod[8][size - 8 + i] = ((fmt >> (7 - i)) & 1) ? 2 : 1;
+        mod[size - 8][8] = 2;
+      }
+
+      function calcPenalty(mod, size) {
+        let penalty = 0;
+        for (let r = 0; r < size; r++) {
+          let run = 1;
+          for (let c = 1; c < size; c++) {
+            const cur = mod[r][c] === 2, prev = mod[r][c - 1] === 2;
+            if (cur === prev) { run++; if (run === 5) penalty += 3; else if (run > 5) penalty += 1; }
+            else run = 1;
+          }
+        }
+        for (let c = 0; c < size; c++) {
+          let run = 1;
+          for (let r = 1; r < size; r++) {
+            const cur = mod[r][c] === 2, prev = mod[r - 1][c] === 2;
+            if (cur === prev) { run++; if (run === 5) penalty += 3; else if (run > 5) penalty += 1; }
+            else run = 1;
+          }
+        }
+        for (let r = 0; r < size - 1; r++) {
+          for (let c = 0; c < size - 1; c++) {
+            const v = mod[r][c] === 2;
+            if (v === (mod[r][c + 1] === 2) && v === (mod[r + 1][c] === 2) && v === (mod[r + 1][c + 1] === 2)) {
+              penalty += 3;
+            }
+          }
+        }
+        let darkCount = 0;
+        for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) if (mod[r][c] === 2) darkCount++;
+        const pct = (darkCount * 100) / (size * size);
+        penalty += Math.abs(Math.floor(pct / 5) * 5 - 50) * 2;
+        return penalty;
+      }
+
       function encodeBytes(text) {
-        const bytes = new TextEncoder().encode(String(text || ""));
+        const cleanText = String(text ?? "").trim();
+        if (!cleanText) throw new Error("Teks QR kosong.");
+        const bytes = new TextEncoder().encode(cleanText);
         let ver = 0;
         for (let v = 1; v <= 15; v++) {
-          const [, , b1, d1, b2, d2] = VER_M[v];
+          const [, , b1, d1, b2, d2] = VER_L[v];
           const dataCap = b1 * d1 + b2 * d2;
           const countBits = v < 10 ? 8 : 16;
           if (4 + countBits + bytes.length * 8 <= dataCap * 8) { ver = v; break; }
         }
         if (!ver) throw new Error("Teks QR terlalu panjang (" + bytes.length + " byte).");
-        const [, ecLen, b1, d1, b2, d2] = VER_M[ver];
+        const [, ecLen, b1, d1, b2, d2] = VER_L[ver];
         const dataCap = b1 * d1 + b2 * d2;
         const bits = [];
         const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
@@ -5441,11 +5503,11 @@
         for (let i = 0; i < ecLen; i++) for (const ec of ecs) finalCW.push(ec[i]);
 
         const size = ver * 4 + 17;
-        const mod = Array.from({ length: size }, () => new Int8Array(size));
+        const baseMod = Array.from({ length: size }, () => new Int8Array(size));
         const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
         const setFunc = (r, c, dark) => {
           if (r < 0 || c < 0 || r >= size || c >= size) return;
-          isFunc[r][c] = 1; mod[r][c] = dark ? 2 : 1;
+          isFunc[r][c] = 1; baseMod[r][c] = dark ? 2 : 1;
         };
 
         for (const [fr, fc] of [[0, 0], [0, size - 7], [size - 7, 0]]) {
@@ -5493,30 +5555,28 @@
               const c = right - j;
               if (!isFunc[r][c]) {
                 const bit = bi < allBits.length ? allBits[bi++] : 0;
-                mod[r][c] = bit ? 2 : 1;
+                baseMod[r][c] = bit ? 2 : 1;
               }
             }
           }
         }
 
-        for (let r = 0; r < size; r++) {
-          for (let c = 0; c < size; c++) {
-            if (!isFunc[r][c] && ((r + c) % 2 === 0)) {
-              mod[r][c] = mod[r][c] === 2 ? 1 : 2;
+        let bestMod = null, bestScore = Infinity;
+        for (let m = 0; m < 8; m++) {
+          const cand = baseMod.map(row => row.slice());
+          for (let r = 0; r < size; r++) {
+            for (let c = 0; c < size; c++) {
+              if (!isFunc[r][c] && maskCondition(m, r, c)) {
+                cand[r][c] = cand[r][c] === 2 ? 1 : 2;
+              }
             }
           }
+          applyFormatBits(cand, size, FMT_L[m]);
+          const sc = calcPenalty(cand, size);
+          if (sc < bestScore) { bestScore = sc; bestMod = cand; }
         }
-        const fmt = 0x5412;
-        for (let i = 0; i <= 5; i++) setFunc(8, i, ((fmt >> (14 - i)) & 1) === 1);
-        setFunc(8, 7, ((fmt >> 8) & 1) === 1);
-        setFunc(8, 8, ((fmt >> 7) & 1) === 1);
-        setFunc(7, 8, ((fmt >> 6) & 1) === 1);
-        for (let i = 9; i < 15; i++) setFunc(14 - i, 8, ((fmt >> (14 - i)) & 1) === 1);
-        for (let i = 0; i < 7; i++) setFunc(size - 1 - i, 8, ((fmt >> (14 - i)) & 1) === 1);
-        for (let i = 0; i < 8; i++) setFunc(8, size - 8 + i, ((fmt >> (7 - i)) & 1) === 1);
-        setFunc(size - 8, 8, true);
 
-        return { size, mod };
+        return { size, mod: bestMod };
       }
 
       function drawTo(ctx, text, x, y, boxSize, quiet = 2) {
