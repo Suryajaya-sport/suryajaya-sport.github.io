@@ -937,34 +937,47 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.05rem); font-weight: 800; }
   transform: scale(0.96);
 }
 
-/* 8. Google Review Box */
-.reviews-wrap { padding-top: 1.4rem; padding-bottom: 2rem; }
+/* 8. Google Review Box (White bg, thin border, zero wasted whitespace) */
+.reviews-wrap { padding-top: 1.25rem; padding-bottom: 1.75rem; }
 .review-box {
-  background: var(--slate-bg);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 1.25rem 1rem;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: .5rem;
-}
-.review-stars { color: #F59E0B; font-size: 1.15rem; letter-spacing: .08em; }
-.review-box h2 { margin: 0; font-size: 1.25rem; }
-.review-quotes { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin: .15rem 0 .25rem; }
-.review-quotes span {
   background: var(--white);
   border: 1px solid var(--line);
-  padding: .28rem .75rem;
+  border-radius: 14px;
+  padding: .95rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .85rem 1.25rem;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+}
+.review-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .12rem;
+}
+.review-score-row {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+.review-stars { color: #F59E0B; font-size: 1.15rem; letter-spacing: .06em; line-height: 1; }
+.review-score-num { font-size: 1.15rem; font-weight: 900; color: var(--navy); line-height: 1; }
+.review-box h2 { margin: 0; font-size: .88rem; font-weight: 700; color: var(--muted); }
+.review-quotes { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin: 0; }
+.review-quotes span {
+  background: var(--slate-bg);
+  border: 1px solid var(--line);
+  padding: .26rem .72rem;
   border-radius: 999px;
-  font-size: .8rem;
+  font-size: .79rem;
   font-weight: 600;
   color: var(--navy);
 }
 .review-btn {
   min-height: 36px;
-  padding: .42rem 1rem;
+  padding: .42rem 1.05rem;
   font-size: .82rem;
   background: var(--navy);
   border-color: var(--navy);
@@ -972,6 +985,10 @@ h2 { font-size: clamp(1.5rem, 3vw, 2.05rem); font-weight: 800; }
   border-radius: 999px;
 }
 .review-btn:hover { background: var(--orange-brand); border-color: var(--orange-brand); }
+@media (max-width: 760px) {
+  .review-box { justify-content: center; text-align: center; }
+  .review-summary { align-items: center; }
+}
 
 /* 9. Footer */
 .bottom {

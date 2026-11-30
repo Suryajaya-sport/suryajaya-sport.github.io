@@ -367,7 +367,7 @@ function formatCategoryBadge(p) {
   if (low === 'badminton') return SVG_TAG + '<span>Badminton</span>';
   if (low === 'sepatu') return SVG_SHOE + '<span>Sepatu</span>';
   if (low === 'jersey') return SVG_SHIRT + '<span>Jersey</span>';
-  if (/gitar/.test(low)) return SVG_MUSIC + '<span>Gitar & Musik</span>';
+  if (/gitar/.test(low)) return SVG_MUSIC + '<span>Gitar &amp; Aksesori</span>';
   if (/catur/.test(low) || /catur/.test(name)) return SVG_TAG + '<span>Catur</span>';
   return SVG_TAG + '<span>' + e(cat || 'Olahraga') + '</span>';
 }
@@ -548,11 +548,11 @@ function bindGridEvents(grid) {
 
 const badmintonSubfilters = [
   { id: '', label: 'Semua Badminton', test: () => true },
-  { id: 'raket', label: 'Raket', test: p => /raket|astrox|nanoflare|arcsaber|windstorm|tectonic|halbertec|aeronaut|thruster|auraspeed/i.test(p.name) && !/grip|senar|tas/i.test(p.name) },
-  { id: 'senar', label: 'Senar', test: p => /senar|bg66|bg65|exbolt|aerobite|n65|n68|ap64|ap66|vbs/i.test(p.name) },
-  { id: 'grip', label: 'Grip', test: p => /grip|ac102|overgrip/i.test(p.name) },
-  { id: 'shuttlecock', label: 'Shuttlecock', test: p => /shuttle?cock|shutlecock|kok/i.test(p.name) },
-  { id: 'tas', label: 'Tas', test: p => /tas|bag|ransel|thermo/i.test(p.name) }
+  { id: 'raket', label: 'Raket', test: p => /\braket\b|astrox|nanoflare|arcsaber|windstorm|tectonic|halbertec|aeronaut|thruster|auraspeed/i.test(p.name) && !/\bgrip\b|\bsenar\b|\btas\b/i.test(p.name) },
+  { id: 'senar', label: 'Senar', test: p => /\bsenar\b|bg66|bg65|exbolt|aerobite|n65|n68|ap64|ap66|vbs/i.test(p.name) },
+  { id: 'grip', label: 'Grip', test: p => /\bgrip\b|ac102|overgrip/i.test(p.name) },
+  { id: 'shuttlecock', label: 'Shuttlecock', test: p => /shuttle?cock|shutlecock|\bkok\b/i.test(p.name) },
+  { id: 'tas', label: 'Tas', test: p => /\btas\b|\bbag\b|ransel|thermo/i.test(p.name) }
 ];
 
 function pickCategory(category) {
