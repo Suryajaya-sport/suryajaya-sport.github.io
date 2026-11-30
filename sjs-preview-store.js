@@ -349,11 +349,11 @@ function cardHtml(p) {
 
   const canAdd = live && activeVar.price !== null;
   const specHint = formatSpecHint(p, activeVar);
-  const waItemText = 'Halo Surya Jaya Sport, saya mau pesan / tanya stok:
-' +
-    '- ' + cartLabel(activeVar, p) + (activeVar?.price !== null ? ' (' + money(activeVar.price) + ')' : '') + '
-' +
-    'Apakah stoknya ready di toko?';
+  const waItemText = [
+    'Halo Surya Jaya Sport, saya mau pesan / tanya stok:',
+    '- ' + cartLabel(activeVar, p) + (activeVar?.price !== null ? ' (' + money(activeVar.price) + ')' : ''),
+    'Apakah stoknya ready di toko?'
+  ].join('\n');
 
   return '<article class="product" data-card-id="' + e(p.id) + '">' +
     '<div class="product-media">' +
