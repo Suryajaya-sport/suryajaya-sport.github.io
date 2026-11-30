@@ -115,6 +115,8 @@ export function setupHomepage({ rerender }) {
   const categories = document.getElementById("kategori-unggulan");
   const featured = document.getElementById("produk-unggulan");
   featured.hidden = true;
+  featured.style.display = 'none';
+  featured.remove();
   featured.before(categories);
   categories.querySelector(".catalog-heading").remove();
 
@@ -179,10 +181,7 @@ export function setupHomepage({ rerender }) {
       </div>
     </section>`);
 
-  // Produk Unggulan -> Dual Banner -> Koleksi -> Favorit
-  featured.querySelector(".catalog-heading").innerHTML =
-    '<h2 id="featuredProductsTitle">Produk Terlaris &amp; Unggulan</h2><a class="home-section-link" href="#publicProductCatalog">Lihat Semua <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>';
-  featured.querySelector(":scope > .flex.justify-center")?.remove();
+
   featured.insertAdjacentHTML("afterend", `
     <section id="koleksi-highlight" class="home-dual-banners" aria-label="Sorotan koleksi utama">
       <article class="home-feature-banner is-guitar">
@@ -223,8 +222,8 @@ export function setupHomepage({ rerender }) {
   const featuredHeading = featured.querySelector("#featuredProductsTitle");
   featuredHeading.classList.remove("!text-[#facc15]");
   featuredHeading.textContent = "Pilihan Produk";
-  categories.after(featured, trust, document.getElementById("promo-toko"));
-  featured.insertAdjacentHTML("afterend", `
+  categories.after(trust, document.getElementById("promo-toko"));
+  document.getElementById("promo-toko").insertAdjacentHTML("afterend", `
     <nav class="home-service-strip" aria-label="Layanan toko">
       <a href="#lokasi-toko"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Toko Tanjung Redeb</a>
       <a href="#cara-pesan"><i class="fa-solid fa-store" aria-hidden="true"></i>Ambil di Toko</a>
@@ -347,13 +346,7 @@ export function setupHomepage({ rerender }) {
       if (card.querySelector("[data-favorite-product]")) continue;
       const target = card.querySelector(".catalog-card-photo-wrap");
 
-      // Badge "Terlaris" di bagian Produk Unggulan
-      if (isFeaturedGrid || card.closest("#featuredProductsGrid")) {
-        const pill = document.createElement("span");
-        pill.className = "home-featured-pill";
-        pill.textContent = "Terlaris";
-        target.prepend(pill);
-      }
+
 
       // Label tombol keranjang ringkas & jelas
       const addBtn = card.querySelector("button[data-add-cart]:not([disabled])");

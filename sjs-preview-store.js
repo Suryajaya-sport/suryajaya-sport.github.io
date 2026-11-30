@@ -81,8 +81,8 @@ function applyCatalog(next, cached) {
   $('#catalog-note').textContent=cached ? 'Menampilkan katalog tersimpan. Stok perlu dikonfirmasi.' : '';
   computeNew();
   renderCatalog();
-  renderBestSellers();
-  renderRoutineSlider();
+  if ($('#terlaris')) { $('#terlaris').hidden = true; $('#terlaris').remove(); }
+  if ($('#rutin')) { $('#rutin').hidden = true; $('#rutin').remove(); }
 }
 
 function fetchCatalog(force=false) {
