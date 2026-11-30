@@ -73,8 +73,8 @@
     gtag('js', new Date());
     gtag('config', 'G-ZS9T9ZJXBK');
   </script>
-  <link rel="stylesheet" href="/sjs-preview-layout.css?v=24">
-  <script type="module" src="/sjs-preview-store.js?v=20"></script>
+  <link rel="stylesheet" href="/sjs-preview-layout.css?v=26">
+  <script type="module" src="/sjs-preview-store.js?v=22"></script>
 </head>
 <body>
   <!-- 1. PROMO BAR -->
@@ -103,46 +103,78 @@
   <main id="store">
     <noscript><p class="wrap">Aktifkan JavaScript untuk memuat katalog, atau <a href="https://wa.me/6282320033333">hubungi toko lewat WhatsApp</a>.</p></noscript>
 
-    <!-- 3. HERO COMPACT -->
+    <!-- 3. HERO SPLIT-LAYOUT COMPACT -->
     <section class="hero hero-compact">
       <div class="wrap hero-inner">
-        <p class="place">TANJUNG REDEB, BERAU · SEJAK 1984</p>
-        <h1>Perlengkapan Olahraga &amp; Gitar Terlengkap di Berau</h1>
-        <ul class="hero-trust" aria-label="Keunggulan toko">
-          <li>✓ Sejak 1984</li>
-          <li>✓ Toko Fisik Berau</li>
-          <li>✓ Gratis Pasang Senar</li>
-        </ul>
-        <div class="actions">
-          <a class="btn primary" href="#katalog">Jelajahi Produk</a>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="place">TANJUNG REDEB, BERAU · SEJAK 1984</p>
+            <h1>Perlengkapan Olahraga &amp; Gitar Terlengkap di Berau</h1>
+            <div class="actions">
+              <a class="btn primary hero-cta-btn" href="#katalog">Jelajahi Produk</a>
+            </div>
+            <ul class="hero-trust" aria-label="Keunggulan toko">
+              <li>✓ Sejak 1984</li>
+              <li id="hero-stat-count">✓ 59+ Produk</li>
+              <li>✓ Toko Fisik Berau</li>
+              <li>✓ Gratis Pasang Senar</li>
+            </ul>
+          </div>
+          <div class="hero-featured" id="hero-featured" aria-label="Produk pilihan toko"></div>
         </div>
       </div>
     </section>
 
-    <!-- 4. KATEGORI CEPAT -->
+    <!-- 4. KATEGORI CEPAT (8 Kategori + Ikon SVG Seragam 38px) -->
     <section class="wrap quick-cats" id="kategori-cepat" aria-labelledby="qcat-title">
       <div class="section-head-row">
         <h2 id="qcat-title">Kategori Cepat</h2>
       </div>
       <div class="qcat-grid">
-        <button type="button" class="qcat-card" data-qcat="Badminton"><span class="qcat-ico" aria-hidden="true">🏸</span><strong>Badminton</strong></button>
-        <button type="button" class="qcat-card" data-qcat="Bola"><span class="qcat-ico" aria-hidden="true">⚽</span><strong>Bola</strong></button>
-        <button type="button" class="qcat-card" data-qcat="Sepatu"><span class="qcat-ico" aria-hidden="true">👟</span><strong>Sepatu</strong></button>
-        <button type="button" class="qcat-card" data-qcat="Jersey"><span class="qcat-ico" aria-hidden="true">👕</span><strong>Jersey</strong></button>
-        <button type="button" class="qcat-card" data-qcat="Gitar &amp; Aksesori"><span class="qcat-ico" aria-hidden="true">🎸</span><strong>Gitar</strong></button>
-        <button type="button" class="qcat-card" data-qcat="Catur"><span class="qcat-ico" aria-hidden="true">♟️</span><strong>Catur</strong></button>
+        <button type="button" class="qcat-card" data-qcat="Badminton">
+          <svg class="qcat-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="14.5" cy="9.5" rx="5.5" ry="7" transform="rotate(45 14.5 9.5)"/><path d="M9.5 14.5L4 20"/><path d="M12 7l5 5"/><path d="M9.5 9.5l5 5"/></svg>
+          <strong>Badminton</strong>
+        </button>
+        <button type="button" class="qcat-card" data-qcat="Bola">
+          <svg class="qcat-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="12 8 15.5 10.5 14 14.5 10 14.5 8.5 10.5"/><path d="M12 3v5"/><path d="M19.5 9l-4 1.5"/><path d="M17 18.5l-3-4"/><path d="M7 18.5l3-4"/><path d="M4.5 9l4 1.5"/></svg>
+          <strong>Bola</strong>
+        </button>
+        <button type="button" class="qcat-card" data-qcat="Sepatu">
+          <svg class="qcat-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.5V19a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-1.5c0-1.5-1.2-2.5-2.8-2.8l-4.2-.8-3-4.9H7.5L6 12.5c-1.8.6-3 2.1-3 4z"/><path d="M3 17h18"/></svg>
+          <strong>Sepatu</strong>
+        </button>
+        <button type="button" class="qcat-card" data-qcat="Jersey">
+          <svg class="qcat-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
+          <strong>Jersey</strong>
+        </button>
+        <button type="button" class="qcat-card" data-qcat="Kaos Kaki">
+          <svg class="qcat-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v8.5a4.5 4.5 0 0 1-1.6 3.4l-3.2 2.7a2.5 2.5 0 0 1-3.4-.3 2.5 2.5 0 0 1 .2-3.5L9 12V3z"/><path d="M9 6h6"/></svg>
+          <strong>Kaos Kaki</strong>
+        </button>
+        <button type="button" class="qcat-card" data-qcat="Gitar &amp; Aksesori">
+          <svg class="qcat-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11.9 12.1 4.5-4.5"/><path d="m18 2 4 4-2.5 2.5-4-4Z"/><path d="M12.5 11.5c-1.8-1.2-4.2-.8-5.5.8-1.1 1.4-1.1 3.3-.2 4.8l-1.5 1.5c-1.4 1.4-1.4 3.7 0 5.1s3.7 1.4 5.1 0l1.5-1.5c1.5.9 3.4.9 4.8-.2 1.6-1.3 2-3.7.8-5.5"/></svg>
+          <strong>Gitar</strong>
+        </button>
+        <button type="button" class="qcat-card" data-qcat="Catur">
+          <svg class="qcat-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16l-1.447.724a1 1 0 0 0-.553.894V20h12v-2.382a1 1 0 0 0-.553-.894L16 16"/><path d="M8.5 16h7l-1-7h-5l-1 7z"/><circle cx="12" cy="5.5" r="2.5"/></svg>
+          <strong>Catur</strong>
+        </button>
+        <button type="button" class="qcat-card" data-qcat="Aksesori">
+          <svg class="qcat-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4"/><path d="M12 18v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="m16.24 16.24 2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="m4.93 19.07 2.83-2.83"/><path d="m16.24 7.76 2.83-2.83"/></svg>
+          <strong>Aksesori</strong>
+        </button>
       </div>
     </section>
 
-    <!-- 5. BANNER SERVICE COMPACT -->
+    <!-- 5. BANNER SERVICE COMPACT (Dipadatkan ~25%) -->
     <section class="wrap service-wrap" id="promo-toko" aria-labelledby="service-banner-title">
       <div class="service-banner service-banner-compact">
-        <div>
-          <span class="service-eyebrow">LAYANAN PRO-SHOP</span>
-          <h2 id="service-banner-title">Gratis Pasang Senar</h2>
-          <p>Untuk pembelian senar badminton di toko — tarikan mesin digital rapi sesuai permintaan.</p>
+        <div class="service-copy">
+          <span class="service-eyebrow">GRATIS PASANG SENAR</span>
+          <h2 id="service-banner-title" class="sr-only-heading">Gratis Pasang Senar Badminton</h2>
+          <p>Untuk setiap pembelian senar badminton di toko — tarikan mesin digital rapi sesuai permintaan.</p>
         </div>
-        <button class="primary service-cta" id="service-open" type="button">Pesan Sekarang</button>
+        <button class="primary service-cta" id="service-open" type="button">Pesan</button>
       </div>
     </section>
 

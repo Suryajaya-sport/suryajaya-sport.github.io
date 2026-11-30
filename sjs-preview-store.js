@@ -88,6 +88,57 @@ function allVariants() {
   return products.flatMap(product=>product.variants.map(variant=>({...variant,product})));
 }
 
+
+const COLOR_DICT = {
+  'white': { label: 'Putih', hex: '#FFFFFF' },
+  'putih': { label: 'Putih', hex: '#FFFFFF' },
+  'black': { label: 'Hitam', hex: '#0F172A' },
+  'hitam': { label: 'Hitam', hex: '#0F172A' },
+  'red': { label: 'Merah', hex: '#DC2626' },
+  'merah': { label: 'Merah', hex: '#DC2626' },
+  'blue': { label: 'Biru', hex: '#2563EB' },
+  'biru': { label: 'Biru', hex: '#2563EB' },
+  'navy': { label: 'Navy', hex: '#1E3A8A' },
+  'navy blue': { label: 'Navy', hex: '#1E3A8A' },
+  'sky blue': { label: 'Biru Muda', hex: '#38BDF8' },
+  'biru muda': { label: 'Biru Muda', hex: '#38BDF8' },
+  'yellow': { label: 'Kuning', hex: '#FACC15' },
+  'kuning': { label: 'Kuning', hex: '#FACC15' },
+  'neon yellow': { label: 'Kuning Stabilo', hex: '#D9F99D' },
+  'stabilo': { label: 'Stabilo', hex: '#A3E635' },
+  'green': { label: 'Hijau', hex: '#16A34A' },
+  'hijau': { label: 'Hijau', hex: '#16A34A' },
+  'tosca': { label: 'Tosca', hex: '#14B8A6' },
+  'orange': { label: 'Oranye', hex: '#F97316' },
+  'oranye': { label: 'Oranye', hex: '#F97316' },
+  'grey': { label: 'Abu-abu', hex: '#94A3B8' },
+  'gray': { label: 'Abu-abu', hex: '#94A3B8' },
+  'abu': { label: 'Abu-abu', hex: '#94A3B8' },
+  'abu-abu': { label: 'Abu-abu', hex: '#94A3B8' },
+  'silver': { label: 'Silver', hex: '#CBD5E1' },
+  'gold': { label: 'Emas', hex: '#EAB308' },
+  'emas': { label: 'Emas', hex: '#EAB308' },
+  'purple': { label: 'Ungu', hex: '#9333EA' },
+  'ungu': { label: 'Ungu', hex: '#9333EA' },
+  'pink': { label: 'Pink', hex: '#EC4899' },
+  'maroon': { label: 'Marun', hex: '#881337' },
+  'marun': { label: 'Marun', hex: '#881337' },
+  'brown': { label: 'Cokelat', hex: '#78350F' },
+  'coklat': { label: 'Cokelat', hex: '#78350F' },
+  'cokelat': { label: 'Cokelat', hex: '#78350F' }
+};
+
+function normalizeColorMeta(rawColor, rawSwatch) {
+  const clean = String(rawColor || '').trim();
+  if (!clean || clean === 'Standar') return { label: '', hex: '' };
+  const key = clean.toLowerCase();
+  const mapped = COLOR_DICT[key];
+  const label = mapped ? mapped.label : clean;
+  const validRawHex = /^#[0-9a-f]{6}$/i.test(rawSwatch || '') ? rawSwatch : '';
+  const hex = validRawHex || (mapped ? mapped.hex : '');
+  return { label, hex };
+}
+
 // ==========================================================================
 // NORMALISASI VARIAN UNIVERSAL (Mendukung Varian Model, Varian Warna, & Ukuran)
 // ==========================================================================
@@ -114,12 +165,14 @@ function extractVariantModel(v, p) {
 function getVariantAxisInfo(p) {
   const vars = p.variants || [];
   const enriched = vars.map(v => {
-    const color = v.color && v.color !== 'Standar' ? String(v.color).trim() : '';
+    const colorMeta = normalizeColorMeta(v.color, v.swatch);
+    const color = colorMeta.label;
     const model = extractVariantModel(v, p);
     const size = v.size && v.size !== 'Standar' ? String(v.size).trim() : '';
     const code = v.code && v.code !== 'Standar' ? String(v.code).trim() : '';
-    const hasSwatch = /^#[0-9a-f]{6}$/i.test(v.swatch || '');
-    return { ...v, _color: color, _model: model, _size: size, _code: code, _hasSwatch: hasSwatch };
+    const swatchHex = colorMeta.hex;
+    const hasSwatch = Boolean(swatchHex);
+    return { ...v, _color: color, _model: model, _size: size, _code: code, _swatchHex: swatchHex, _hasSwatch: hasSwatch };
   });
 
   const uniqueColors = [...new Set(enriched.map(v => v._color).filter(Boolean))];
@@ -187,10 +240,55 @@ function applyCatalog(next, cached) {
 
   catalogLoaded=true;
   $('#catalog-note').textContent=cached ? 'Menampilkan katalog tersimpan. Stok perlu dikonfirmasi.' : '';
+  const statCountEl = $('#hero-stat-count');
+  if (statCountEl && products.length) {
+    statCountEl.textContent = '✓ ' + products.length + '+ Produk';
+  }
+  renderHeroFeatured();
   computeNew();
   renderCatalog();
   if ($('#terlaris')) { $('#terlaris').hidden = true; $('#terlaris').remove(); }
   if ($('#rutin')) { $('#rutin').hidden = true; $('#rutin').remove(); }
+}
+
+function renderHeroFeatured() {
+  const box = $('#hero-featured');
+  if (!box) return;
+  const withPhoto = products.filter(p => (p.image || p.variants?.some(v => v.image)) && p.variants?.some(v => v.available > 0));
+  if (!withPhoto.length) return;
+
+  const picks = [];
+  const tagLabels = ['TERLARIS', 'POPULER', 'READY STOK'];
+  const matchers = [
+    p => /raket|astrox|ezone|nanoflare|windstorm|badminton/i.test(p.name + ' ' + p.category),
+    p => /sepatu/i.test(p.category + ' ' + p.name),
+    p => /shuttle?cock|kok|bola/i.test(p.name + ' ' + p.category)
+  ];
+
+  for (const fn of matchers) {
+    const found = withPhoto.find(p => !picks.includes(p) && fn(p));
+    if (found) picks.push(found);
+  }
+  for (const p of withPhoto) {
+    if (picks.length >= 3) break;
+    if (!picks.includes(p)) picks.push(p);
+  }
+
+  box.innerHTML = picks.slice(0, 3).map((p, idx) => {
+    const v = getActiveVariant(p);
+    const img = v?.image || p.image;
+    const priceText = v?.price !== null && v?.price !== undefined ? money(v.price) : 'Cek Harga →';
+    return '<button type="button" class="hero-feat-card" data-hero-product="' + e(p.id) + '" data-hero-variant="' + e(v?.id || '') + '">' +
+      '<img src="' + e(img) + '" alt="' + e(p.name) + '" loading="eager">' +
+      '<div>' +
+        '<span class="hero-feat-tag">' + tagLabels[idx] + '</span>' +
+        '<div class="hero-feat-title">' + e(p.name) + '</div>' +
+        '<div class="hero-feat-price">' + e(priceText) + '</div>' +
+      '</div>' +
+    '</button>';
+  }).join('');
+
+  buttonHandler(box, '[data-hero-product]', btn => openProduct(btn.dataset.heroProduct, btn.dataset.heroVariant));
 }
 
 function fetchCatalog(force=false) {
@@ -288,7 +386,7 @@ function cardVariantSelectorHtml(p, activeVar) {
   if (enriched.length === 1) {
     const single = enriched[0];
     const dot = single._hasSwatch
-      ? '<span class="card-var-dot" style="background:' + single.swatch + '"></span>'
+      ? '<span class="card-var-dot" style="background:' + single._swatchHex + '"></span>'
       : '';
     const label = variantChipLabel(single);
     return '<div class="card-variant-picker">' +
@@ -308,7 +406,7 @@ function cardVariantSelectorHtml(p, activeVar) {
     const isSel = ev.id === activeVar.id;
     const isSold = !ev.available || ev.available <= 0;
     const dot = ev._hasSwatch
-      ? '<span class="card-var-dot" style="background:' + ev.swatch + '"></span>'
+      ? '<span class="card-var-dot" style="background:' + ev._swatchHex + '"></span>'
       : '';
     const label = variantChipLabel(ev);
     return '<button type="button" class="card-var-btn' + (isSel ? ' is-selected' : '') + (isSold ? ' is-soldout' : '') + '" data-pick-product="' + e(p.id) + '" data-pick-variant="' + e(ev.id) + '" title="' + e(label) + '">' + dot + '<span class="var-txt">' + e(label) + '</span></button>';
@@ -537,9 +635,10 @@ function openProduct(id, preselectedVariantId = '') {
   }
 
   colorBox.innerHTML=colors.map(v=>{
-    const dot=/^#[0-9a-f]{6}$/i.test(v.swatch) ? '<i style="background:'+v.swatch+'" aria-hidden="true"></i>' :
+    const cm = normalizeColorMeta(v.color, v.swatch);
+    const dot=cm.hex ? '<i style="background:'+cm.hex+'" aria-hidden="true"></i>' :
       v.image ? '<img class="swatch-photo" src="'+e(v.image)+'" alt="">' : '';
-    return '<button type="button" class="swatch" data-color="'+e(v.color)+'">'+dot+e(v.color)+'</button>';
+    return '<button type="button" class="swatch" data-color="'+e(v.color)+'">'+dot+e(cm.label || v.color)+'</button>';
   }).join('');
   if (colors.length===1 && (colors[0].color === 'Standar' || models.length > 1)) colorBox.closest('fieldset').hidden=true;
 
@@ -566,7 +665,7 @@ function openProduct(id, preselectedVariantId = '') {
     stock.classList.toggle('empty-stock',!variant.available);
     stock.classList.toggle('low-stock',variant.available > 0 && variant.available <= 5);
     if (activeEnriched._model) $('#model-label').textContent='Model / Tipe · '+activeEnriched._model;
-    $('#color-label').textContent='Warna · '+variant.color;
+    $('#color-label').textContent='Warna · '+(normalizeColorMeta(variant.color, variant.swatch).label || variant.color);
     const specParts=[];
     if (activeEnriched._model) specParts.push('Model '+activeEnriched._model);
     if (colors.length===1&&variant.color!=='Standar') specParts.push('Warna '+variant.color);
@@ -624,7 +723,8 @@ function openProduct(id, preselectedVariantId = '') {
 function cartLabel(variant,product) {
   if (!variant) return product?.name || '';
   const model = extractVariantModel(variant, product || {});
-  const details=[model,variant.color,variant.size,variant.code].filter((value, idx, arr)=>value&&value!=='Standar'&&arr.indexOf(value)===idx);
+  const colorLabel = normalizeColorMeta(variant.color, variant.swatch).label || variant.color;
+  const details=[model,colorLabel,variant.size,variant.code].filter((value, idx, arr)=>value&&value!=='Standar'&&arr.indexOf(value)===idx);
   return (variant.name||product.name)+(details.length?' ('+details.join(' / ')+')':'');
 }
 
