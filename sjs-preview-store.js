@@ -276,51 +276,10 @@ function applyCatalog(next, cached) {
   if (statCountEl && products.length) {
     statCountEl.textContent = '✓ ' + products.length + '+ Produk';
   }
-  renderHeroFeatured();
   computeNew();
   renderCatalog();
   if ($('#terlaris')) { $('#terlaris').hidden = true; $('#terlaris').remove(); }
   if ($('#rutin')) { $('#rutin').hidden = true; $('#rutin').remove(); }
-}
-
-function renderHeroFeatured() {
-  const box = $('#hero-featured');
-  if (!box) return;
-  const withPhoto = products.filter(p => (p.image || p.variants?.some(v => v.image)) && p.variants?.some(v => v.available > 0));
-  if (!withPhoto.length) return;
-
-  const picks = [];
-  const tagLabels = ['TERLARIS', 'POPULER', 'READY STOK'];
-  const matchers = [
-    p => /raket|astrox|ezone|nanoflare|windstorm|badminton/i.test(p.name + ' ' + p.category),
-    p => /sepatu/i.test(p.category + ' ' + p.name),
-    p => /shuttle?cock|kok|bola/i.test(p.name + ' ' + p.category)
-  ];
-
-  for (const fn of matchers) {
-    const found = withPhoto.find(p => !picks.includes(p) && fn(p));
-    if (found) picks.push(found);
-  }
-  for (const p of withPhoto) {
-    if (picks.length >= 3) break;
-    if (!picks.includes(p)) picks.push(p);
-  }
-
-  box.innerHTML = picks.slice(0, 3).map((p, idx) => {
-    const v = getActiveVariant(p);
-    const img = v?.image || p.image;
-    const priceText = v?.price !== null && v?.price !== undefined ? money(v.price) : 'Cek Harga →';
-    return '<button type="button" class="hero-feat-card" data-hero-product="' + e(p.id) + '" data-hero-variant="' + e(v?.id || '') + '">' +
-      '<img src="' + e(img) + '" alt="' + e(p.name) + '" loading="eager">' +
-      '<div>' +
-        '<span class="hero-feat-tag">' + tagLabels[idx] + '</span>' +
-        '<div class="hero-feat-title">' + e(p.name) + '</div>' +
-        '<div class="hero-feat-price">' + e(priceText) + '</div>' +
-      '</div>' +
-    '</button>';
-  }).join('');
-
-  buttonHandler(box, '[data-hero-product]', btn => openProduct(btn.dataset.heroProduct, btn.dataset.heroVariant));
 }
 
 function fetchCatalog(force=false) {
