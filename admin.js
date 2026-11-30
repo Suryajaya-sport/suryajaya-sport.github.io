@@ -25,6 +25,16 @@
       const base = suffix.length > 1 && name.length > suffix.length + 2 && name.endsWith(suffix) ? name.slice(0, -suffix.length) : name;
       return "n:" + base;
     }
+    function compareVariantMembers(a, b) {
+      const aPrimary = (a.variantGroup && a.id === a.variantGroup) || !/-[A-Z0-9]+$/i.test(String(a.code || "").trim());
+      const bPrimary = (b.variantGroup && b.id === b.variantGroup) || !/-[A-Z0-9]+$/i.test(String(b.code || "").trim());
+      if (aPrimary !== bPrimary) return aPrimary ? -1 : 1;
+      const codeCmp = String(a.code || "").localeCompare(String(b.code || ""), "id", { numeric: true, sensitivity: "base" });
+      if (codeCmp !== 0) return codeCmp;
+      const sizeCmp = String(a.size || "").localeCompare(String(b.size || ""), "id", { numeric: true, sensitivity: "base" });
+      if (sizeCmp !== 0) return sizeCmp;
+      return String(a.color || "").localeCompare(String(b.color || ""), "id", { sensitivity: "base" });
+    }
     const CLOUDINARY_CLOUD = "mhfuwzby";
     const CLOUDINARY_PRESET = "sjs_product_images";
     const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
@@ -790,7 +800,26 @@
       if (description.length > 400) return showToast("Deskripsi maksimal 400 karakter.");
 
       const sizeVal = document.getElementById("invSize").value.trim();
-      const colorVal = document.getElementById("invColor").value.trim();
+      const colorVal = titleCase(document.getElementById("invColor").value);
+      const isShoeProduct = /\b(sepatu|shoes|sneaker)\b/i.test(name);
+      const preVarRows = [...document.querySelectorAll("#invVariantsList .inv-variant-row")].filter(vr => {
+        const hasSz = Boolean(vr.querySelector(".var-size")?.value.trim());
+        const hasCl = Boolean(vr.querySelector(".var-color")?.value.trim());
+        const hasSt = Number(vr.querySelector(".var-stock")?.value || 0) > 0;
+        const hasPr = parseIdrNum(vr.querySelector(".var-price")?.value) > 0;
+        return hasSz || hasCl || hasSt || hasPr;
+      });
+      if (isShoeProduct && preVarRows.length > 0) {
+        if (!sizeVal) {
+          document.getElementById("invSize")?.focus();
+          return showToast("Isi ukuran sepatu pada barang utama sebelum menyimpan.");
+        }
+        const emptyVarSizeRow = preVarRows.find(vr => !vr.querySelector(".var-size")?.value.trim());
+        if (emptyVarSizeRow) {
+          emptyVarSizeRow.querySelector(".var-size")?.focus();
+          return showToast("Semua varian sepatu wajib memiliki ukuran (mis. 40, 41, 42).");
+        }
+      }
       const autoDesc = description;
 
       const itemId = editId || doc(collection(db, ...paths("inventory"))).id;
@@ -872,7 +901,7 @@
             const vId = existingId || doc(collection(db, ...paths("inventory"))).id;
             const vCode = vr.dataset.existingCode || allocCode(vi);
             const vSize = vr.querySelector(".var-size")?.value.trim() || "";
-            const vColor = vr.querySelector(".var-color")?.value.trim() || "";
+            const vColor = titleCase(vr.querySelector(".var-color")?.value || "");
             const vStock = Math.max(0, Math.trunc(Number(vr.querySelector(".var-stock")?.value) || 0));
             const vPrice = parseIdrNum(vr.querySelector(".var-price")?.value) || price;
 
@@ -1134,6 +1163,9 @@
       });
       row.querySelector(".var-price")?.addEventListener("input", e => { e.target.value = fmtIdrInput(e.target.value); });
       row.querySelector(".var-stock")?.addEventListener("input", updateInvVariantSummary);
+      row.querySelector(".var-color")?.addEventListener("blur", e => {
+        if (e.target.value.trim()) e.target.value = titleCase(e.target.value);
+      });
       row.querySelector(".btn-var-qr")?.addEventListener("click", () => {
         const vCode = row.dataset.varCode || "SJS-VAR";
         const baseName = document.getElementById("invName")?.value.trim() || "Barang";
@@ -1224,7 +1256,7 @@
           i.variantGroup === item.id ||
           inventoryFamilyKey(i) === familyKey
         )
-      );
+      ).sort(compareVariantMembers);
       for (const sib of siblings) addInvVariantRow(sib);
       updateInvQrPreview();
       updateInvProfitPreview();
@@ -2576,16 +2608,18 @@
     function matchesCatalogCategory(item, category) {
       if (category === "all") return true;
       const name = String(item?.name || "");
+      const isShoe = /\b(sepatu|shoes|sneaker)\b/i.test(name);
       const isPingpong = /\b(pingpong|tenis\s*meja)\b/i.test(name);
-      const ball = !MUSIC_RE.test(name) && BALL_ITEM_RE.test(name);
-      const badminton = !isPingpong && !ball && !MUSIC_RE.test(name) && (isSenarBadminton(item) || /\b(badminton|bulutangkis|raket|shuttlecock|kok|yonex|lining|li-ning|victor|felet|hi-?qua|maxbolt|hundred|kizuna|toalson|apacs|power\s*max|tectonic|flypower|mizuno|astec|hart|ebox|prochamps|ashaway|gosen|bg\s*\d{1,2}m?(?!\d)|nbg\s*\d{2,3}(?!\d)|exbolt|nanogy)\b/i.test(name));
-      const music = MUSIC_RE.test(name) || (!badminton && !ball && /\bsenar\b/i.test(name));
+      const ball = !MUSIC_RE.test(name) && !isShoe && BALL_ITEM_RE.test(name);
+      const badminton = !isShoe && !isPingpong && !ball && !MUSIC_RE.test(name) && (isSenarBadminton(item) || /\b(badminton|bulutangkis|raket|shuttlecock|kok|yonex|lining|li-ning|victor|felet|hi-?qua|maxbolt|hundred|kizuna|toalson|apacs|power\s*max|tectonic|flypower|mizuno|astec|hart|ebox|prochamps|ashaway|gosen|bg\s*\d{1,2}m?(?!\d)|nbg\s*\d{2,3}(?!\d)|exbolt|nanogy)\b/i.test(name));
+      const music = MUSIC_RE.test(name) || (!badminton && !ball && !isShoe && /\bsenar\b/i.test(name));
       const chess = /\b(catur|chess)\b/i.test(name);
+      if (category === "shoes") return isShoe;
       if (category === "music") return music;
       if (category === "badminton") return badminton;
       if (category === "ball") return ball;
       if (category === "chess") return chess;
-      if (category === "sport") return !music && !badminton && !ball && !chess;
+      if (category === "sport") return !isShoe && !music && !badminton && !ball && !chess;
       return false;
     }
     const SENAR_SERVICE_NOTE = "Harga tercantum sudah termasuk jasa pasang senar.";
@@ -2712,6 +2746,7 @@
     }
 
     function detectProductCategoryLabel(item) {
+      if (matchesCatalogCategory(item, "shoes")) return { key: "shoes", label: "Sepatu", cls: "sjs-cat-badge is-sport" };
       if (matchesCatalogCategory(item, "badminton")) return { key: "badminton", label: "Badminton", cls: "sjs-cat-badge is-badminton" };
       if (matchesCatalogCategory(item, "ball")) return { key: "ball", label: "Futsal & Bola", cls: "sjs-cat-badge is-ball" };
       if (matchesCatalogCategory(item, "chess")) return { key: "chess", label: "Catur", cls: "sjs-cat-badge is-chess" };
@@ -3176,6 +3211,9 @@
         const k = inventoryFamilyKey(it);
         if (!famMap.has(k)) famMap.set(k, []);
         famMap.get(k).push(it);
+      }
+      for (const members of famMap.values()) {
+        if (members.length > 1) members.sort(compareVariantMembers);
       }
       const doneFam = new Set();
       for (const it of filtered) {
@@ -6846,6 +6884,9 @@
       document.getElementById("stockOutItem").addEventListener("change", syncStockOutBadge);
       document.getElementById("btnSaveStockOut").addEventListener("click", saveStockOut);
       document.getElementById("inventoryCategoryFilter").addEventListener("change", renderInventory);
+      document.getElementById("invColor")?.addEventListener("blur", e => {
+        if (e.target.value.trim()) e.target.value = titleCase(e.target.value);
+      });
       document.getElementById("btnSaveInventory").addEventListener("click", saveInventoryItem);
       document.getElementById("btnCancelInvEdit").addEventListener("click", () => { resetInvForm(); document.getElementById("invEntryCard").close(); });
       function currentInvPosterOpts() {
