@@ -953,3 +953,29 @@ body {
   color: #15803D !important;
   opacity: .92;
 }
+
+
+/* === V9: BRANDING FINAL SURYA JAYA SPORT (PHOTO STAGE #F5F7FA) === */
+:root {
+  --navy: #08265E;
+  --gold: #FACC15;
+  --bg: #F8FAFC;
+  --surface: #F8FAFC;
+  --photo-bg: #F5F7FA;
+}
+body {
+  background: #F8FAFC !important;
+}
+.product,
+.bestseller-card,
+.routine-card {
+  background: #FFFFFF !important;
+}
+.product-media,
+.product-hit img,
+.bs-photo,
+.bs-photo img,
+.routine-open img,
+#detail-photo {
+  background: #F5F7FA !important;
+}
