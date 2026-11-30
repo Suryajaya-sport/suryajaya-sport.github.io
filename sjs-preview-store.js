@@ -80,8 +80,8 @@ function applyCatalog(next, cached) {
   $('#catalog-note').textContent=cached ? 'Menampilkan katalog tersimpan. Stok perlu dikonfirmasi.' : '';
   computeNew();
   renderCatalog();
-  renderNew();
-  renderRestock();
+  renderBestSellers();
+  renderRoutineSlider();
 }
 
 function fetchCatalog(force=false) {
@@ -120,64 +120,57 @@ function cardHtml(p) {
   const badge=newIds.has(p.id)?'<span class="badge-new">NEW</span>':'';
   return '<button class="product" type="button" data-product="'+e(p.id)+'">'+badge+photo+'<span class="product-text"><span class="product-cat">'+e(p.category)+'</span><strong>'+e(p.name)+'</strong><span class="product-price">'+priceLabel+'</span><span class="stock '+(!live?'empty-stock':'')+'">'+(live?'Tersedia':'Habis')+'</span></span></button>';
 }
-function renderNew() {
-  const box=$('#terbaru'), grid=$('#new-products');
-  const fresh=products.filter(p=>newIds.has(p.id)&&p.variants.some(v=>v.available>0)).sort((a,b)=>Date.parse(b.created)-Date.parse(a.created)).slice(0,8);
-  box.hidden=!fresh.length;
-  grid.innerHTML=fresh.map(cardHtml).join('');
-  buttonHandler(grid,'[data-product]',btn=>openProduct(btn.dataset.product));
+function renderBestSellers() {
+  const box=$('#terlaris'), grid=$('#bestseller-products');
+  if (!box || !grid) return;
+  const score = p => {
+    let s = 0;
+    if (p.image) s += 50;
+    if (/yonex|victor|li-?ning|molten|mikasa|indocock|hi-?qua|memory|hundred/i.test(p.name)) s += 30;
+    if (p.variants.length > 1) s += 15;
+    s += Math.min(20, p.variants.reduce((a, v) => a + (v.available || 0), 0));
+    return s;
+  };
+  const top = products.filter(p => p.variants.some(v => v.available > 0))
+    .sort((a, b) => score(b) - score(a))
+    .slice(0, 4);
+  box.hidden = !top.length;
+  grid.innerHTML = top.map(cardHtml).join('');
+  buttonHandler(grid, '[data-product]', btn => openProduct(btn.dataset.product));
 }
-const restockKinds={Grip:/\bgrip\b/i,Senar:/\bsenar\b/i,Shuttlecock:/shuttle?cock|shutlecock|\bkok\b/i};
-let restockTab='Semua';
-function restockKind(p) {
-  if (p.category!=='Badminton') return '';
-  return Object.keys(restockKinds).find(kind=>restockKinds[kind].test(p.name)) || '';
-}
-function variantText(v) {
-  return [v.color,v.size].filter(x=>x&&x!=='Standar').join(' · ') || v.code || 'Standar';
-}
-function renderRestock() {
-  const box=$('#restock'), tabs=$('#restock-tabs'), list=$('#restock-list');
-  const items=products.map(p=>({p,kind:restockKind(p)})).filter(x=>x.kind&&x.p.variants.some(v=>v.available>0));
-  box.hidden=!items.length;
+
+const routineRe = /\bgrip\b|\bsenar\b|shuttle?cock|shutlecock|\bkok\b/i;
+function renderRoutineSlider() {
+  const box=$('#rutin'), slider=$('#routine-slider');
+  if (!box || !slider) return;
+  const items = products.filter(p => routineRe.test(p.name) && p.variants.some(v => v.available > 0))
+    .sort((a, b) => (b.image ? 1 : 0) - (a.image ? 1 : 0) || a.name.localeCompare(b.name, 'id'))
+    .slice(0, 14);
+  box.hidden = !items.length;
   if (!items.length) return;
-  const kinds=['Semua',...Object.keys(restockKinds).filter(k=>items.some(x=>x.kind===k))];
-  if (!kinds.includes(restockTab)) restockTab='Semua';
-  tabs.innerHTML=kinds.map(k=>'<button type="button" aria-pressed="'+(k===restockTab)+'">'+e(k)+'</button>').join('');
-  buttonHandler(tabs,'button',btn=>{ restockTab=btn.textContent; renderRestock(); });
-  const shown=items.filter(x=>restockTab==='Semua'||x.kind===restockTab).sort((a,b)=>a.p.name.localeCompare(b.p.name,'id'));
-  list.innerHTML=shown.map(({p,kind})=>{
-    const first=p.variants.find(v=>v.available>0)||p.variants[0];
-    const opts=p.variants.length>1 ? '<select class="rs-var" aria-label="Varian '+e(p.name)+'">'+p.variants.map(v=>'<option value="'+e(v.id)+'"'+(v.id===first.id?' selected':'')+(v.available?'':' disabled')+'>'+e(variantText(v))+(v.available?'':' (habis)')+'</option>').join('')+'</select>' : '<span class="rs-var rs-single">'+e(variantText(first))+'</span>';
-    const photo=p.image?'<img src="'+e(p.image)+'" alt="" loading="lazy">':'<span class="rs-noimg" aria-hidden="true"></span>';
-    return '<div class="rs-row" data-rs="'+e(p.id)+'">'+photo+'<div class="rs-main"><strong>'+e(p.name)+'</strong><small>'+e(kind)+'</small></div>'+opts+
-      '<span class="rs-price"></span><div class="qty" role="group" aria-label="Jumlah"><button type="button" class="rs-minus" aria-label="Kurangi">−</button><input class="rs-qty" type="number" inputmode="numeric" min="1" value="1" aria-label="Jumlah"><button type="button" class="rs-plus" aria-label="Tambah">+</button></div>'+
-      '<button type="button" class="primary rs-add">+ Keranjang</button></div>';
+  slider.innerHTML = items.map(p => {
+    const first = p.variants.find(v => v.available > 0) || p.variants[0];
+    const priceLabel = first && first.price !== null ? money(first.price) : 'Tanya harga';
+    const photo = p.image ? '<img src="'+e(p.image)+'" alt="" loading="lazy">' : '<span class="photo-placeholder">Foto</span>';
+    return '<article class="routine-card">' +
+      '<button type="button" class="routine-open" data-product="'+e(p.id)+'">' + photo +
+      '<strong class="routine-name">'+e(p.name)+'</strong>' +
+      '<span class="routine-price">'+priceLabel+'</span></button>' +
+      '<button type="button" class="routine-add" data-routine-add="'+e(first.id)+'" data-routine-name="'+e(p.name)+'" '+(first.price===null?'disabled':'')+'>+ Tambah</button>' +
+      '</article>';
   }).join('');
-  for (const row of list.querySelectorAll('.rs-row')) {
-    const p=products.find(x=>x.id===row.dataset.rs);
-    const sel=$('.rs-var',row), qty=$('.rs-qty',row), price=$('.rs-price',row), add=$('.rs-add',row);
-    const current=()=>p.variants.find(v=>v.id===(sel.value||first(p).id));
-    const first=prod=>prod.variants.find(v=>v.available>0)||prod.variants[0];
-    const sync=()=>{
-      const v=current(), max=Math.max(1,Math.min(v.available,99));
-      qty.max=max; qty.value=Math.min(Math.max(1,parseInt(qty.value,10)||1),max);
-      price.textContent=v.price===null?'Tanya harga':money(v.price);
-      add.disabled=v.price===null||!v.available;
-    };
-    if (sel.tagName==='SELECT') sel.onchange=sync;
-    qty.onchange=sync;
-    $('.rs-minus',row).onclick=()=>{ qty.value=Math.max(1,(parseInt(qty.value,10)||1)-1); sync(); };
-    $('.rs-plus',row).onclick=()=>{ qty.value=(parseInt(qty.value,10)||1)+1; sync(); };
-    add.onclick=()=>{
-      const v=current(), max=Math.min(v.available,99), have=cart[v.id]||0, want=Math.max(1,parseInt(qty.value,10)||1);
-      if (have>=max) { notify('Stok '+p.name+' sudah semua di keranjang.'); return; }
-      cart[v.id]=Math.min(max,have+want);
-      saveCart();
-      notify('Masuk keranjang: '+p.name+' ('+variantText(v)+') × '+(cart[v.id]-have));
-    };
-    sync();
-  }
+  buttonHandler(slider, '[data-product]', btn => openProduct(btn.dataset.product));
+  buttonHandler(slider, '[data-routine-add]', btn => {
+    const vid = btn.dataset.routineAdd;
+    const v = allVariants().find(x => x.id === vid);
+    if (!v || !v.available) return notify('Stok sedang habis.');
+    const max = Math.min(v.available, 99);
+    const have = cart[vid] || 0;
+    if (have >= max) return notify('Stok '+btn.dataset.routineName+' sudah maksimal di keranjang.');
+    cart[vid] = have + 1;
+    saveCart();
+    notify('Masuk keranjang: '+btn.dataset.routineName);
+  });
 }
 function pickCategory(category) {
   selected=category; filterSize=''; $('#search').value='';
@@ -371,7 +364,7 @@ function service() {
 }
 
 saveCart();
-$('#store-reviews').innerHTML=renderGoogleMapsReviews();
+if ($('#store-reviews')) $('#store-reviews').innerHTML=renderGoogleMapsReviews();
 $('#sort').onchange=renderCatalog;
 $('#search').oninput=()=>{if(selected!=='Semua'){selected='Semua';filterSize='';}renderCatalog();};
 $('#search').onkeydown=event=>{if(event.key==='Enter')$('#katalog').scrollIntoView();};
@@ -386,7 +379,14 @@ for (const btn of document.querySelectorAll('[data-brand]')) btn.onclick=()=>{
   renderCatalog();
   $('#katalog').scrollIntoView();
 };
-for (const link of document.querySelectorAll('[data-cat]')) link.onclick=event=>{ event.preventDefault(); pickCategory(link.dataset.cat); };
+for (const link of document.querySelectorAll('[data-cat],[data-qcat]')) link.onclick=event=>{ event.preventDefault(); pickCategory(link.dataset.cat || link.dataset.qcat); };
+for (const btn of document.querySelectorAll('[data-qsearch]')) btn.onclick=event=>{
+  event.preventDefault();
+  selected='Semua'; filterSize='';
+  $('#search').value=btn.dataset.qsearch;
+  renderCatalog();
+  $('#katalog').scrollIntoView();
+};
 {
   const msgs=[...document.querySelectorAll('.promo-msg')];
   if (msgs.length>1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
