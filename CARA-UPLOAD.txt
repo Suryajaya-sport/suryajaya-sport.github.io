@@ -1,0 +1,29 @@
+====================================================================
+UPDATE WEBSITE SURYA JAYA SPORT — PRO SPORT 2026 DESIGN SYSTEM (V20)
+====================================================================
+
+Semua 6 penyempurnaan visual sudah diterapkan:
+1. Palet Warna Sport Modern 2026:
+   - Deep Navy (#0F172A) untuk header, tombol utama, & announcement bar
+   - Sport Blue (#2563EB) untuk badge harga, aksen aktif, & fokus
+   - Energy Yellow (#FACC15) untuk aksen energi & badge promo
+   - Pure White (#FFFFFF) + Soft Slate (#F8FAFC) untuk latar & chip
+2. Kartu Ringkas & Proporsional:
+   - Spacing dirapatkan sehingga tidak ada ruang kosong berlebih
+   - Harga & status "✓ Tersedia" sejajar rapi
+3. Border Tipis & Elegan:
+   - Menggunakan border: 1px solid #E5E7EB + box-shadow: 0 4px 12px rgba(0,0,0,0.06)
+4. Category Chip Modern:
+   - Menggunakan chip abu-abu kebiruan dengan ikon otomatis (🏀 Basket, ⚽ Futsal, 🏸 Badminton, 🎸 Gitar, dll.)
+5. Tombol Ramping & Hidup:
+   - Tinggi tombol dikurangi ~15% (min-height: 32px) agar foto produk tetap jadi bintang utama
+   - Tombol "🛒 + Keranjang" tampil lebih kontras dan responsif saat diklik
+6. Pemilih Varian Interaktif di Setiap Kartu Produk:
+   - Produk dengan banyak varian menampilkan tombol varian langsung di kartu
+
+Cara Upload ke GitHub (suryajaya-sport.github.io):
+1. Ekstrak ZIP ini, lalu timpa ketiga file berikut di repository GitHub Anda:
+   - index.html
+   - sjs-preview-layout.css
+   - sjs-preview-store.js
+2. Tunggu 1-2 menit, lalu refresh halaman suryajaya-sport.github.io.
