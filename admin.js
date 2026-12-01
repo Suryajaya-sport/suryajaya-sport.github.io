@@ -1875,14 +1875,29 @@
             <span class="ml-1.5 font-extrabold text-blue-900 tabular-nums">${esc(shortRpTick(tx.totalOmset))}</span>
             <span class="ml-1 text-[10px] font-semibold text-slate-400">${esc(receiptNumber(tx))}${tm ? " · " + esc(tm) : ""} · ${esc(paymentMethodLabel(tx.paymentMethod || "Cash"))}</span>
           </div>
-          <div class="flex items-center gap-1 shrink-0">
-            <button type="button" data-pos-reprint="${id}" class="px-2 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-800 font-extrabold text-[11px]"><i class="fa-solid fa-print mr-1" aria-hidden="true"></i>Nota</button>
-            <button type="button" data-pos-wa-rcpt="${id}" class="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-extrabold text-[11px]"><i class="fa-brands fa-whatsapp mr-1" aria-hidden="true"></i>WA</button>
-            <button type="button" data-pos-void="${id}" title="Hapus / Batalkan transaksi ini (stok otomatis kembali)" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-extrabold text-[11px] inline-flex items-center gap-1"><i class="fa-regular fa-trash-can" aria-hidden="true"></i>Hapus</button>
+          <div class="tx-actions shrink-0">
+            <button type="button" class="tx-actions-btn" data-tx-menu="${id}" aria-label="Aksi transaksi" aria-expanded="false" aria-haspopup="true">⋮</button>
+            <div class="tx-actions-menu" hidden>
+              <button type="button" data-pos-reprint="${id}" class="px-2 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-800 font-extrabold text-[11px]"><i class="fa-solid fa-print mr-1" aria-hidden="true"></i>Nota</button>
+              <button type="button" data-pos-wa-rcpt="${id}" class="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-extrabold text-[11px]"><i class="fa-brands fa-whatsapp mr-1" aria-hidden="true"></i>WA</button>
+              <button type="button" data-pos-void="${id}" title="Hapus / Batalkan transaksi ini (stok otomatis kembali)" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-extrabold text-[11px] inline-flex items-center gap-1"><i class="fa-regular fa-trash-can" aria-hidden="true"></i>Hapus</button>
+            </div>
           </div>
         </div>`;
       }).join("");
     }
+
+    document.addEventListener("click", (e) => {
+      const el = e.target instanceof Element ? e.target : null;
+      const toggle = el ? el.closest("[data-tx-menu]") : null;
+      const menus = document.querySelectorAll(".tx-actions-menu");
+      if (!toggle) { menus.forEach((m) => { m.hidden = true; }); return; }
+      const menu = toggle.parentElement ? toggle.parentElement.querySelector(".tx-actions-menu") : null;
+      const willOpen = !!(menu && menu.hidden);
+      menus.forEach((m) => { m.hidden = true; });
+      if (menu && willOpen) menu.hidden = false;
+      toggle.setAttribute("aria-expanded", String(willOpen));
+    });
 
     function selectSalePayment(method) {
       selectedPaymentMethod = salePaymentMethods.has(method) ? method : "";

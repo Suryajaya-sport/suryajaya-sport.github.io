@@ -721,7 +721,7 @@
       min-width: 98px; min-height: 66px; padding: .6rem .9rem;
       border-radius: 1.15rem; font-size: .92rem; font-weight: 800;
     }
-    body.sjs-tablet-mode #mainNavigation [data-workspace] i { font-size: 1.5rem; }
+    body.sjs-tablet-mode #mainNavigation [data-workspace] i { font-size: 1.75rem; }
     body.sjs-tablet-mode .shop-button { min-height: 52px; padding: .75rem 1.25rem; font-size: .98rem; border-radius: 1.05rem; }
     body.sjs-tablet-mode .shop-button i { font-size: 1.15rem; }
     body.sjs-tablet-mode .pay-option-btn { flex-direction: column; gap: .28rem; min-height: 64px !important; padding: .65rem .5rem !important; font-size: .92rem !important; border-radius: 1.05rem !important; }
@@ -1039,7 +1039,7 @@
         border-radius: 1.05rem !important;
         font-size: .78rem !important;
       }
-      body.sjs-admin.sjs-tablet-mode #mainNavigation [data-workspace] i { font-size: 1.5rem !important; }
+      body.sjs-admin.sjs-tablet-mode #mainNavigation [data-workspace] i { font-size: 1.75rem !important; }
       body.sjs-admin #mainNavigation [data-workspace]:hover {
         background: rgba(255, 255, 255, .20) !important;
         color: #ffffff !important;
@@ -1998,17 +1998,17 @@
       border-bottom: 1.5px solid #F5B700 !important;
     }
     .pos-fav-pro-card {
-      height: 72px !important;
+      height: 110px !important;
       min-width: 172px;
       max-width: 216px !important;
-      justify-content: flex-start !important;
+      justify-content: center !important;
       align-items: center !important;
-      gap: .6rem !important;
-      padding: .5rem .65rem !important;
+      gap: .4rem !important;
+      padding: .4rem .65rem !important;
       text-align: left !important;
     }
     .pos-fav-pro-thumb {
-      width: 46px; height: 46px; flex-shrink: 0;
+      width: 40px; height: 40px; flex-shrink: 0;
       border-radius: 10px; object-fit: contain; background: #ffffff;
       border: 1px solid #e2e8f0;
     }
@@ -4368,6 +4368,65 @@
 }
   </style>
   <link rel="stylesheet" href="./sjs-admin-theme.css?v=6" media="screen">
+  <style id="sjs-pos-refinements">
+    /* POS refinements 2026-12-01: metode bayar berkode warna + menu aksi transaksi terakhir */
+    body.sjs-admin #posPaySectionBox .pay-option-btn {
+      display: inline-flex !important; align-items: center !important; justify-content: center !important;
+      gap: .35rem !important; min-height: 52px !important;
+    }
+    body.sjs-admin #posPaySectionBox .pay-option-btn .pay-ic { font-size: 1.05rem; line-height: 1; }
+    body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Cash"] {
+      background: #dcfce7 !important; border: 1.5px solid #86efac !important; color: #15803d !important;
+    }
+    body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Cash"][aria-pressed="true"] {
+      background: #16a34a !important; border-color: #16a34a !important; color: #ffffff !important;
+    }
+    body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="QRIS"] {
+      background: #dbeafe !important; border: 1.5px solid #93c5fd !important; color: #1d4ed8 !important;
+    }
+    body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="QRIS"][aria-pressed="true"] {
+      background: #2563eb !important; border-color: #2563eb !important; color: #ffffff !important;
+    }
+    body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Kartu"] {
+      background: #f3e8ff !important; border: 1.5px solid #d8b4fe !important; color: #7e22ce !important;
+    }
+    body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Kartu"][aria-pressed="true"] {
+      background: #9333ea !important; border-color: #9333ea !important; color: #ffffff !important;
+    }
+    body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Transfer"] {
+      background: #ffedd5 !important; border: 1.5px solid #fdba74 !important; color: #c2410c !important;
+    }
+    body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Transfer"][aria-pressed="true"] {
+      background: #ea580c !important; border-color: #ea580c !important; color: #ffffff !important;
+    }
+    body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Split"] {
+      background: #f1f5f9 !important; border: 1.5px solid #cbd5e1 !important; color: #475569 !important;
+    }
+    body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Split"][aria-pressed="true"] {
+      background: #475569 !important; border-color: #475569 !important; color: #ffffff !important;
+    }
+    body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Bon"] {
+      background: #fef3c7 !important; border: 1.5px solid #fcd34d !important; color: #b45309 !important;
+    }
+    body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Bon"][aria-pressed="true"] {
+      background: #d97706 !important; border-color: #d97706 !important; color: #ffffff !important;
+    }
+    .tx-actions { position: relative; }
+    .tx-actions-btn {
+      width: 34px; height: 34px; border-radius: 10px; border: 1px solid #e2e8f0;
+      background: #ffffff; color: #334155; font-size: 1.15rem; font-weight: 800; line-height: 1;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .tx-actions-btn:hover { background: #f1f5f9; }
+    .tx-actions-menu {
+      position: absolute; right: 0; top: calc(100% + 4px); z-index: 30; min-width: 150px;
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, .16); padding: 4px;
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .tx-actions-menu[hidden] { display: none; }
+    .tx-actions-menu button { width: 100% !important; text-align: left !important; justify-content: flex-start !important; }
+  </style>
 </head>
 <body class="antialiased min-h-screen flex flex-col">
 
@@ -5118,15 +5177,15 @@
               <!-- 2. METODE BAYAR (4 UTAMA + SPLIT/BON/QRIS MIN 40PX) -->
               <div id="posPaySectionBox" class="space-y-2">
                 <div class="pos-exact-seg" role="group" aria-label="Cara bayar utama">
-                  <button type="button" data-pay="Cash" aria-pressed="true" class="pay-option-btn">TUNAI</button>
-                  <button type="button" data-pay="QRIS" aria-pressed="false" class="pay-option-btn">QRIS</button>
-                  <button type="button" data-pay="Kartu" aria-pressed="false" class="pay-option-btn">KARTU</button>
-                  <button type="button" data-pay="Transfer" aria-pressed="false" class="pay-option-btn">TRANSFER</button>
+                  <button type="button" data-pay="Cash" aria-pressed="true" class="pay-option-btn"><span class="pay-ic" aria-hidden="true">💵</span>TUNAI</button>
+                  <button type="button" data-pay="QRIS" aria-pressed="false" class="pay-option-btn"><span class="pay-ic" aria-hidden="true">📱</span>QRIS</button>
+                  <button type="button" data-pay="Kartu" aria-pressed="false" class="pay-option-btn"><span class="pay-ic" aria-hidden="true">💳</span>KARTU</button>
+                  <button type="button" data-pay="Transfer" aria-pressed="false" class="pay-option-btn"><span class="pay-ic" aria-hidden="true">🏦</span>TRANSFER</button>
                 </div>
                 <div class="flex items-center justify-between gap-2 text-xs">
                   <div class="flex items-center gap-1.5">
-                    <button type="button" data-pay="Split" aria-pressed="false" class="pay-option-btn min-h-[40px] px-3.5 rounded-xl border border-slate-200 bg-slate-50 font-bold text-slate-700 text-xs">Split</button>
-                    <button type="button" data-pay="Bon" aria-pressed="false" class="pay-option-btn min-h-[40px] px-3.5 rounded-xl border border-slate-200 bg-slate-50 font-bold text-slate-700 text-xs">Bon</button>
+                    <button type="button" data-pay="Split" aria-pressed="false" class="pay-option-btn min-h-[40px] px-3.5 rounded-xl border border-slate-200 bg-slate-50 font-bold text-slate-700 text-xs"><span class="pay-ic" aria-hidden="true">🔀</span>Split</button>
+                    <button type="button" data-pay="Bon" aria-pressed="false" class="pay-option-btn min-h-[40px] px-3.5 rounded-xl border border-slate-200 bg-slate-50 font-bold text-slate-700 text-xs"><span class="pay-ic" aria-hidden="true">📝</span>Bon</button>
                     <span id="salePaymentTopBadge" class="hidden px-2 py-0.5 rounded-full bg-slate-100 text-slate-800 text-[10px] font-extrabold">Tunai</span>
                   </div>
                   <button type="button" id="btnShowQrisPay" class="min-h-[40px] px-3.5 rounded-xl bg-slate-100 hover:bg-blue-50 border border-slate-200 text-slate-800 font-bold text-xs inline-flex items-center gap-1.5"><i class="fa-solid fa-qrcode text-sm" aria-hidden="true"></i> Tampilkan QR</button>
@@ -6130,7 +6189,7 @@
     </form>
   </section>
 
-  <script type="module" src="./admin.js?v=20261201-3"></script>
+  <script type="module" src="./admin.js?v=20261201-4"></script>
   <script id="sjs-iware-xs80bt-js">
 /* =========================================================================
    SURYA JAYA SPORT — DRIVER WEB ESC/POS IWARE XS80BT (80mm / 48 Kolom)
