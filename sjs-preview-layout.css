@@ -1725,3 +1725,12 @@ body {
   color: #C2410C !important;
   border: 1px solid #FDBA74 !important;
 }
+
+/* v24: Hilangkan transform translateY pada kartu saat hover agar teks tetap tajam (anti-buram di Windows/Firefox/Chrome) */
+.product:hover,
+.bestseller-card:hover {
+  transform: none !important;
+}
+.product {
+  -webkit-font-smoothing: antialiased;
+}

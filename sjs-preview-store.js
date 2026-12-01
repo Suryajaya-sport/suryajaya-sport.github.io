@@ -172,7 +172,7 @@ function cardHtml(p) {
     swatches +
     '<button type="button" class="product-text" data-product="'+e(p.id)+'">' +
       '<span class="product-cat">'+e(p.category)+'</span>' +
-      '<strong class="product-name">'+e(p.name)+'</strong>' +
+      '<strong class="product-name">'+e(formatDisplayTitle(p.name))+'</strong>' +
       badge +
       discountHtml +
       '<span class="stock '+(!live?'empty-stock':'')+'">'+(live?'✅ Tersedia':'Habis')+'</span>' +
@@ -190,7 +190,7 @@ function bestSellerCardHtml(p) {
     '<div class="bs-photo" data-product="'+e(p.id)+'" role="button" tabindex="0">'+photo+'</div>' +
     '<div class="bs-body">' +
       '<span class="product-cat">'+e(p.category)+'</span>' +
-      '<strong class="bs-name">'+e(p.name)+'</strong>' +
+      '<strong class="bs-name">'+e(formatDisplayTitle(p.name))+'</strong>' +
       '<span class="bs-price">'+priceLabel+'</span>' +
       '<button type="button" class="bs-detail-btn" data-product="'+e(p.id)+'">Lihat Detail</button>' +
     '</div></article>';
@@ -565,7 +565,7 @@ try {
 } catch (reason) {
   const grid=$('#products');
   grid.setAttribute('aria-busy','false');
-  grid.innerHTML='<div id="catalog-fallback"><p class="error">'+e(reason.message)+'</p><p><strong>Katalog tidak bisa dimuat saat ini.</strong></p><p>Katalog utama sedang tidak bisa dijangkau. Kamu tetap bisa melihat semua produk di daftar berikut:</p><p><a href="/daftar-produk.html">Lihat daftar 60 produk</a> &middot; <a href="https://wa.me/6282320033333?text=Halo%20Surya%20Jaya%20Sport%2C%20saya%20mau%20tanya%20stok%20produk." target="_blank" rel="noopener">Chat WhatsApp</a></p><p><button type="button" onclick="location.reload()">Coba muat ulang</button></p></div>';
+  grid.innerHTML='<p class="error">'+e(reason.message)+'</p>';
 }
 
 document.addEventListener('visibilitychange',()=>{

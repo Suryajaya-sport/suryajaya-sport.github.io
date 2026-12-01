@@ -3096,7 +3096,7 @@
     function renderInventory() {
       try { updatePosLiveStats(); } catch (e) { console.error("updatePosLiveStats", e); }
       try { renderInventoryCharts(); } catch (e) { console.error("renderInventoryCharts", e); }
-      try { updateBackupSummaryCards(); renderBackupVolumeChart(); } catch (e) { console.error("renderBackupVolumeChart", e); }
+      try { updateBackupSummaryCards(); } catch (e) { console.error("updateBackupSummaryCards", e); }
       try { updateInventorySortUI(); } catch (e) { console.error("updateInventorySortUI", e); }
       const q = document.getElementById("invSearchInput").value.trim().toLocaleLowerCase("id");
       const missingOnly = document.getElementById("invMissingPhotoOnly").checked;
@@ -6260,7 +6260,7 @@
         requestAnimationFrame(() => Object.values(charts).forEach(c => c.resize()));
       }
       if (target === "reports") renderAllReportsView();
-      if (target === "backup") renderBackupVolumeChart();
+      if (target === "backup") updateBackupSummaryCards();
       if (target === "inventory") { renderInventory(); requestAnimationFrame(() => Object.values(charts).forEach(c => c.resize())); }
     }
     function openDialog(id) {
