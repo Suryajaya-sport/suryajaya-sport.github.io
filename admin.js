@@ -1779,7 +1779,7 @@
     function renderPosQuickFavorites() {
       const bar = document.getElementById("posQuickFavBar");
       const wrap = document.getElementById("posQuickFavWrap");
-      if (!bar || !wrap) return;
+      if (!bar || !wrap) { renderPosQuickAccess(); return; }
       const active = activeInventory().filter(i => Number(i.stock || 0) > 0);
       if (!active.length) { wrap.hidden = true; return; }
       wrap.hidden = false;
@@ -1924,7 +1924,7 @@
           <div class="min-w-0 flex-1 flex items-baseline gap-1.5">
             <span class="font-extrabold text-slate-800 truncate min-w-0">✅ ${esc(firstName)}</span>
             <span class="shrink-0 font-extrabold text-blue-900 tabular-nums">${esc(shortRpTick(tx.totalOmset))}</span>
-            <span class="shrink-0 text-[11px] font-semibold text-slate-500">${esc(receiptNumber(tx))}${tm ? " · " + esc(tm) : ""} · ${esc(paymentMethodLabel(tx.paymentMethod || "Cash"))}</span>
+            <span class="shrink-0 text-[12px] font-semibold text-slate-500">${esc(receiptNumber(tx))}${tm ? " · " + esc(tm) : ""} · ${esc(paymentMethodLabel(tx.paymentMethod || "Cash"))}</span>
           </div>
           <div class="tx-actions shrink-0">
             <button type="button" class="tx-actions-btn" data-tx-menu="${id}" aria-label="Aksi transaksi" aria-expanded="false" aria-haspopup="true">⋮</button>
@@ -1989,6 +1989,9 @@
       return { enabled: true, message: "" };
     }
     function renderSalePayment() {
+      const hasAnyRowPre = [...document.querySelectorAll("#saleItemsContainer > div")].some(r => r.dataset.draft !== "1");
+      if (!hasAnyRowPre) selectedPaymentMethod = "";
+      else if (!salePaymentMethods.has(selectedPaymentMethod)) selectedPaymentMethod = "Cash";
       const okPay = salePaymentMethods.has(selectedPaymentMethod);
       for (const b of document.querySelectorAll(".pay-option-btn")) {
         b.setAttribute("aria-pressed", String(b.dataset.pay === selectedPaymentMethod));
@@ -2001,7 +2004,7 @@
         hintEl.hidden = !hasAnyRow || saveState.enabled;
       }
       const topBadge = document.getElementById("salePaymentTopBadge");
-      if (topBadge) topBadge.hidden = okPay;
+      if (topBadge) topBadge.hidden = okPay || !hasAnyRow;
       const payBox = document.getElementById("posPaySectionBox");
       if (payBox) payBox.classList.toggle("border-amber-300", !okPay);
       const canSave = saveState.enabled && !saleFormSaving;
@@ -2038,6 +2041,7 @@
       };
       const cashWrap = document.getElementById("posCashOnlyWrap");
       if (cashWrap) cashWrap.hidden = (selectedPaymentMethod !== "Cash");
+      if (cashWrap) setSectionDisabled(cashWrap, !hasAnyRow);
       const paySec = document.getElementById("posPaySectionBox");
       if (paySec) setSectionDisabled(paySec, !hasAnyRow);
       const saveActs = document.getElementById("posSaveActionsSticky");
@@ -3104,7 +3108,7 @@
         if (stock < LOW_STOCK_LIMIT) low++;
       }
       const navBadge = document.getElementById("navStockBadge");
-      if (navBadge) { navBadge.textContent = activeInventory().length; navBadge.title = activeInventory().length + " produk aktif di katalog"; }
+      if (navBadge) { navBadge.textContent = activeInventory().length + " aktif"; navBadge.title = activeInventory().length + " produk aktif di katalog · " + low + " menipis"; }
       document.getElementById("invTotalTypes").textContent = activeInventory().length + " Aktif";
       document.getElementById("invTotalUnits").textContent = units + " Pcs";
       document.getElementById("invTotalAsset").textContent = rp(asset);
@@ -7658,6 +7662,7 @@
         e.preventDefault();
         if (!isAdmin) return;
         const snap = cashSnapshot(e.target);
+        if (!confirm(`Tutup kas ${snap.date}?\nDihitung: ${rp(snap.counted)} · Seharusnya: ${rp(snap.expected)} · Selisih: ${rp(snap.difference)}`)) return;
         await setDoc(doc(db, ...paths("cashClosings", snap.date)),
           { ...snap, closedAt: new Date().toISOString(), closedBy: ownerActor() }, { merge: true });
         showToast("Tutup kas tersimpan.");

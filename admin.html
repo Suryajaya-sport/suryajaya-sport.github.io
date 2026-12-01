@@ -1037,7 +1037,7 @@
         min-height: 74px !important;
         padding: .6rem .35rem !important;
         border-radius: 1.05rem !important;
-        font-size: .78rem !important;
+        font-size: .85rem !important;
       }
       body.sjs-admin.sjs-tablet-mode #mainNavigation [data-workspace] i { font-size: 1.75rem !important; }
       body.sjs-admin #mainNavigation [data-workspace]:hover {
@@ -4393,42 +4393,55 @@
     }
     body.sjs-admin #posPaySectionBox .pay-option-btn .pay-ic { font-size: 1.05rem; line-height: 1; }
     body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Cash"] {
-      background: #dcfce7 !important; border: 1.5px solid #86efac !important; color: #15803d !important;
+      background: #ffffff !important; border: 1.5px solid #cbd5e1 !important; color: #0f172a !important;
     }
     body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Cash"][aria-pressed="true"] {
       background: #16a34a !important; border-color: #16a34a !important; color: #ffffff !important;
     }
     body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="QRIS"] {
-      background: #dbeafe !important; border: 1.5px solid #93c5fd !important; color: #1d4ed8 !important;
+      background: #ffffff !important; border: 1.5px solid #cbd5e1 !important; color: #0f172a !important;
     }
     body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="QRIS"][aria-pressed="true"] {
       background: #2563eb !important; border-color: #2563eb !important; color: #ffffff !important;
     }
     body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Kartu"] {
-      background: #f3e8ff !important; border: 1.5px solid #d8b4fe !important; color: #7e22ce !important;
+      background: #ffffff !important; border: 1.5px solid #cbd5e1 !important; color: #0f172a !important;
     }
     body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Kartu"][aria-pressed="true"] {
       background: #9333ea !important; border-color: #9333ea !important; color: #ffffff !important;
     }
     body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Transfer"] {
-      background: #ffedd5 !important; border: 1.5px solid #fdba74 !important; color: #c2410c !important;
+      background: #ffffff !important; border: 1.5px solid #cbd5e1 !important; color: #0f172a !important;
     }
     body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Transfer"][aria-pressed="true"] {
       background: #ea580c !important; border-color: #ea580c !important; color: #ffffff !important;
     }
     body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Split"] {
-      background: #f1f5f9 !important; border: 1.5px solid #cbd5e1 !important; color: #475569 !important;
+      background: #ffffff !important; border: 1.5px solid #cbd5e1 !important; color: #0f172a !important;
     }
     body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Split"][aria-pressed="true"] {
       background: #475569 !important; border-color: #475569 !important; color: #ffffff !important;
     }
     body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Bon"] {
-      background: #fef3c7 !important; border: 1.5px solid #fcd34d !important; color: #b45309 !important;
+      background: #ffffff !important; border: 1.5px solid #cbd5e1 !important; color: #0f172a !important;
     }
     body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Bon"][aria-pressed="true"] {
       background: #d97706 !important; border-color: #d97706 !important; color: #ffffff !important;
     }
-    .tx-actions { position: relative; }
+
+        /* Kosong: kontrol bayar/simpan/keypad abu-abu seragam tapi tetap terbaca */
+        body.sjs-admin #posPaySectionBox .pay-option-btn:disabled,
+        body.sjs-admin #posCashOnlyWrap .pos-num-btn:disabled,
+        body.sjs-admin #posCashOnlyWrap .pos-cash-pill:disabled,
+        body.sjs-admin #posCashOnlyWrap button:disabled,
+        body.sjs-admin #posSaveActionsSticky button:disabled,
+        body.sjs-admin #posSaveActionsSticky button.is-disabled {
+          background: #f1f5f9 !important;
+          color: #94a3b8 !important;
+          border-color: #e2e8f0 !important;
+          opacity: 1 !important;
+          box-shadow: none !important;
+        }    .tx-actions { position: relative; }
     .tx-actions-btn {
       width: 34px; height: 34px; border-radius: 10px; border: 1px solid #e2e8f0;
       background: #ffffff; color: #334155; font-size: 1.15rem; font-weight: 800; line-height: 1;
@@ -4515,7 +4528,7 @@
       <p class="workspace-nav-title">Panel Toko</p>
       <button type="button" id="tabBtnKasir" data-workspace="kasir" aria-controls="cashierWorkspace"><i class="fa-solid fa-cash-register" aria-hidden="true"></i><span>Kasir</span></button>
       <button type="button" id="tabBtnSales" data-workspace="sales" aria-controls="salesHistoryWorkspace"><i class="fa-solid fa-chart-column" aria-hidden="true"></i><span>Penjualan</span></button>
-      <button type="button" id="tabBtnInventory" data-workspace="inventory" aria-controls="viewInventory"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i><span>Stok &amp; QR</span><span id="navStockBadge" title="Produk aktif di katalog">0</span></button>
+      <button type="button" id="tabBtnInventory" data-workspace="inventory" aria-controls="viewInventory"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i><span>Stok &amp; QR</span><span id="navStockBadge" title="0 produk aktif di katalog · 0 menipis">0 aktif</span></button>
       <button type="button" id="tabBtnBooks" data-workspace="books" aria-controls="viewBooks"><i class="fa-solid fa-book" aria-hidden="true"></i><span>Pembukuan</span></button>
       <button type="button" id="tabBtnAllReports" data-workspace="reports" aria-controls="viewAllReports"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i><span>Semua Laporan</span></button>
       <button type="button" id="tabBtnBackup" data-workspace="backup" aria-controls="viewBackup"><i class="fa-solid fa-database" aria-hidden="true"></i><span>Cadangan data</span></button>
@@ -5090,7 +5103,7 @@
             <div class="flex flex-wrap items-center gap-1.5">
               <button type="button" id="btnToggleStaffPrivacy" aria-pressed="false" class="min-h-[32px] px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-amber-50 border border-slate-200 text-xs font-bold text-slate-700"><i class="fa-regular fa-eye-slash mr-1" aria-hidden="true"></i><span>Sembunyi Omzet</span></button>
               <button type="button" id="btnPosQuickClosing" class="min-h-[32px] px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 border border-slate-200 text-xs font-bold text-slate-800"><i class="fa-solid fa-vault text-slate-700 mr-1" aria-hidden="true"></i>Tutup Kas</button>
-              <button type="button" id="btnPosShortcutHelp" class="hidden xl:inline-flex items-center gap-1 min-h-[32px] px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-[11.5px] font-semibold text-slate-600">F2 Scan · F3 Hold · Enter Cetak · F4 Simpan</button>
+              <button type="button" id="btnPosShortcutHelp" class="hidden xl:inline-flex items-center gap-1 min-h-[32px] px-2.5 py-1 bg-transparent border-0 text-[11.5px] font-medium text-slate-400">F2 Scan · F3 Hold · Enter Cetak · F4 Simpan</button>
             </div>
           </div>
 
@@ -5109,11 +5122,6 @@
                 <button type="button" id="btnAddItemRow" class="shrink-0 min-h-[56px] px-5 rounded-2xl font-extrabold text-sm inline-flex items-center gap-1.5 transition"><i class="fa-solid fa-plus" aria-hidden="true"></i><span>Barang Manual</span></button>
               </div>
 
-              <!-- Favorit Cepat (Pill Bersih 1 Baris) -->
-              <div id="posQuickFavWrap" class="flex flex-wrap items-center gap-2">
-                <span class="text-xs font-extrabold text-slate-800 mr-0.5">⭐ Favorit Cepat</span>
-                <div id="posQuickFavBar" class="flex flex-wrap gap-1.5"></div>
-              </div>
 
               <!-- KARTU KERANJANG BELANJA (PUTIH BERSIH SEPERTI DESAIN) -->
               <div class="sjs-pos-cart bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
@@ -6220,7 +6228,7 @@
     </form>
   </section>
 
-  <script type="module" src="./admin.js?v=20261201-7"></script>
+  <script type="module" src="./admin.js?v=20261201-8"></script>
   <script id="sjs-iware-xs80bt-js">
 /* =========================================================================
    SURYA JAYA SPORT — DRIVER WEB ESC/POS IWARE XS80BT (80mm / 48 Kolom)
