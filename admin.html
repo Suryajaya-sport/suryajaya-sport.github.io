@@ -4552,7 +4552,7 @@
       margin-left: .25rem;
     }
     .tx-pay-chip.is-tunai { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
-    .tx-pay-chip.is-qris { background: #DBEAFE; color: #1D4ED8; border: 1px solid #93C5FD; }
+    .tx-pay-chip.is-qris { background: #EDE9FE; color: #6D28D9; border: 1px solid #C4B5FD; }
     .tx-pay-chip.is-transfer { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
     .tx-pay-chip.is-kartu { background: #EDE9FE; color: #5B21B6; border: 1px solid #DDD6FE; }
     .tx-pay-chip.is-other { background: #E2E8F0; color: #334155; border: 1px solid #CBD5E1; }
@@ -6186,20 +6186,20 @@
   <!-- MODAL: QRIS -->
   <div id="qrisPayModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-4 no-print">
     <div class="bg-white rounded-3xl max-w-md w-full max-h-[92vh] overflow-y-auto text-center">
-      <div class="bg-gradient-to-r from-red-600 to-orange-500 px-5 py-4 text-white flex items-center justify-between">
+      <div class="bg-gradient-to-r from-teal-700 to-teal-500 px-5 py-4 text-white flex items-center justify-between">
         <h3 class="font-extrabold text-base">Layar Pembayaran QRIS</h3>
         <button type="button" id="btnCloseQrisModal" class="px-3 py-1.5 rounded-xl bg-white/20 font-extrabold text-sm">Tutup</button>
       </div>
       <div class="p-5 space-y-3.5">
         <p id="qrisShopLabel" class="text-base font-extrabold"></p>
         <p id="qrisNmidLabel" class="text-xs font-mono font-bold text-slate-600"></p>
-        <div><p class="text-xs font-bold text-slate-500 uppercase">Total tagihan pembeli</p><p id="qrisAmountLabel" class="text-2xl font-extrabold text-sky-700 tabular-nums">Rp 0</p></div>
+        <div><p class="text-xs font-bold text-slate-500 uppercase">Total tagihan pembeli</p><p id="qrisAmountLabel" class="text-2xl font-extrabold text-teal-700 tabular-nums">Rp 0</p></div>
           <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer mt-1"><input type="checkbox" id="qrisDynamicToggle" checked class="h-4 w-4 rounded border-slate-300"> Sertakan nominal otomatis (QRIS Dinamis)</label>
           <p id="qrisValidNote" class="text-[11px] font-bold text-emerald-700"></p>
-        <div id="qrisCodeCanvas" class="mx-auto p-4 bg-white border-4 border-red-500 rounded-2xl flex items-center justify-center min-h-[240px] min-w-[240px]"></div>
+        <div id="qrisCodeCanvas" class="mx-auto p-4 bg-white border-4 border-teal-600 rounded-2xl flex items-center justify-center min-h-[240px] min-w-[240px]"></div>
         <div id="qrisTempDecoderBox" class="hidden"></div>
         <div class="pt-3 border-t border-slate-100 space-y-2.5 text-left">
-          <label class="w-full py-3 px-4 rounded-2xl bg-sky-600 text-white font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer">
+          <label class="w-full py-3 px-4 rounded-2xl bg-teal-600 text-white font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer">
             <i class="fa-solid fa-camera"></i><span>Scan / Pilih Foto Standee QRIS</span>
             <input type="file" id="qrisStandeePhotoInput" accept="image/*" class="hidden">
           </label>
@@ -6328,7 +6328,7 @@
     </form>
   </section>
 
-  <script type="module" src="./admin.js?v=20261201-13"></script>
+  <script type="module" src="./admin.js?v=20261201-14"></script>
   <script id="sjs-iware-xs80bt-js">
 /* =========================================================================
    SURYA JAYA SPORT — DRIVER WEB ESC/POS IWARE XS80BT (80mm / 48 Kolom)

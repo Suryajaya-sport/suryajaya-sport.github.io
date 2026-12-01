@@ -3372,7 +3372,7 @@
       mobile.innerHTML = "";
       const payBadgeStyle = {
         Cash: "bg-emerald-100 text-emerald-900 border border-emerald-200",
-        QRIS: "bg-sky-100 text-sky-900 border border-sky-200",
+        QRIS: "bg-violet-100 text-violet-900 border border-violet-200",
         Kartu: "bg-amber-100 text-amber-900 border border-amber-200",
         Transfer: "bg-teal-100 text-teal-900 border border-teal-200"
       };
@@ -4292,9 +4292,9 @@
           <div class="flex flex-wrap items-center justify-between gap-2 pb-1">
             <span class="text-xs font-bold text-slate-500">Diurutkan dari kategori yang paling butuh perhatian restok</span>
             <div class="flex items-center gap-3 text-[11px] font-bold text-slate-600">
-              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#2F6BFF]"></span>Aman (stok &ge;5)</span>
-              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#F5B700]"></span>Menipis (stok 1–4)</span>
-              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#EF4444]"></span>Habis (stok 0)</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#0D423F]"></span>Aman (stok &ge;5)</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#D97706]"></span>Menipis (stok 1–4)</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#BE123C]"></span>Habis (stok 0)</span>
             </div>
           </div>
           ${sortedCats.map(([k, v]) => {
@@ -4308,9 +4308,9 @@
                 <span class="text-xs font-extrabold text-slate-800 tabular-nums shrink-0">${v.ok} aman · <span class="text-amber-700">${v.low} menipis</span> · <span class="text-rose-700">${v.out} habis</span></span>
               </div>
               <div class="w-full h-3.5 rounded-full bg-slate-200 overflow-hidden flex gap-px">
-                ${v.ok > 0 ? `<div style="flex:${v.ok} 0 0%;min-width:6px;background:#2F6BFF" title="${v.ok} aman (${Math.round(wOk)}%)"></div>` : ""}
-                ${v.low > 0 ? `<div style="flex:${v.low} 0 0%;min-width:6px;background:#F5B700" title="${v.low} menipis (${Math.round(wLow)}%)"></div>` : ""}
-                ${v.out > 0 ? `<div style="flex:${v.out} 0 0%;min-width:6px;background:#EF4444" title="${v.out} habis (${Math.round(wOut)}%)"></div>` : ""}
+                ${v.ok > 0 ? `<div style="flex:${v.ok} 0 0%;min-width:6px;background:#0D423F" title="${v.ok} aman (${Math.round(wOk)}%)"></div>` : ""}
+                ${v.low > 0 ? `<div style="flex:${v.low} 0 0%;min-width:6px;background:#D97706" title="${v.low} menipis (${Math.round(wLow)}%)"></div>` : ""}
+                ${v.out > 0 ? `<div style="flex:${v.out} 0 0%;min-width:6px;background:#BE123C" title="${v.out} habis (${Math.round(wOut)}%)"></div>` : ""}
               </div>
             </div>`;
           }).join("")}`;
@@ -4320,9 +4320,9 @@
       const healthWrap = document.getElementById("svgStockHealthWrap");
       if (healthWrap) {
         healthWrap.innerHTML = buildSvgDonut([
-          { label: "Stok Aman (≥5)", value: okCount, color: "#2F6BFF", display: `${okCount} item` },
-          { label: "Menipis (1–4)", value: lowCount, color: "#F5B700", display: `${lowCount} item` },
-          { label: "Habis (stok 0)", value: outCount, color: "#EF4444", display: `${outCount} item` }
+          { label: "Stok Aman (≥5)", value: okCount, color: "#0D423F", display: `${okCount} item` },
+          { label: "Menipis (1–4)", value: lowCount, color: "#D97706", display: `${lowCount} item` },
+          { label: "Habis (stok 0)", value: outCount, color: "#BE123C", display: `${outCount} item` }
         ], "AMAN", `${okPct}%`);
       }
 
@@ -5090,9 +5090,9 @@
       const sdW = document.getElementById("repStockDonutWrap");
       if (sdW) {
         sdW.innerHTML = buildSvgDonut([
-          { label: "Stok Aman (≥5)", value: okC, color: "#2F6BFF", display: `${okC} item` },
-          { label: "Menipis (1–4)", value: lowC, color: "#F5B700", display: `${lowC} item` },
-          { label: "Habis (0)", value: outC, color: "#EF4444", display: `${outC} item` }
+          { label: "Stok Aman (≥5)", value: okC, color: "#0D423F", display: `${okC} item` },
+          { label: "Menipis (1–4)", value: lowC, color: "#D97706", display: `${lowC} item` },
+          { label: "Habis (0)", value: outC, color: "#BE123C", display: `${outC} item` }
         ], "AMAN", `${okPct}%`);
       }
 
@@ -5251,7 +5251,7 @@
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
             <div class="rounded-xl bg-white border border-blue-100 p-3"><span class="text-[11px] font-bold text-slate-500">Kas Masuk Tunai</span><strong class="block text-base font-extrabold text-slate-900 mt-0.5 tabular-nums">${rp(cashIn)}</strong><span class="text-[10px] font-semibold text-slate-500">Keluar laci: ${shortRpTick(cashExp + cashRestock + cashDeposits)}</span></div>
-            <div class="rounded-xl bg-white border border-sky-200 p-3"><span class="text-[11px] font-bold text-sky-800">Saldo Non-Tunai (Rek/QRIS)</span><strong class="block text-base font-extrabold text-sky-900 mt-0.5 tabular-nums">${rp(nonCashIn)}</strong><span class="text-[10px] font-semibold text-slate-500">QRIS + Transfer + Kartu</span></div>
+            <div class="rounded-xl bg-white border border-violet-200 p-3"><span class="text-[11px] font-bold text-violet-800">Saldo Non-Tunai (Rek/QRIS)</span><strong class="block text-base font-extrabold text-violet-900 mt-0.5 tabular-nums">${rp(nonCashIn)}</strong><span class="text-[10px] font-semibold text-slate-500">QRIS + Transfer + Kartu</span></div>
             <div class="rounded-xl bg-white border border-blue-100 p-3"><span class="text-[11px] font-bold text-slate-500">Arus Kas Tunai Laci</span><strong class="block text-base font-extrabold ${netPhysicalCash < 0 ? "text-rose-700" : "text-emerald-700"} mt-0.5 tabular-nums">${rp(netPhysicalCash)}</strong><span class="text-[10px] font-semibold text-slate-500">Tunai &minus; Biaya(${shortRpTick(cashExp)}) &minus; Restok(${shortRpTick(cashRestock)}) &minus; Setor(${shortRpTick(cashDeposits)})</span></div>
             <div class="rounded-xl bg-white border border-emerald-200 p-3"><span class="text-[11px] font-bold text-emerald-800">Saldo Akhir Kas Fisik</span><strong class="block text-base font-extrabold text-emerald-900 mt-0.5 tabular-nums">${rp(closingVal)}</strong><span class="text-[10px] font-semibold text-slate-500">${esc(closingInfo)}</span></div>
           </div>`;
