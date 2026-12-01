@@ -2035,10 +2035,9 @@
       const setSectionDisabled = (el, disabled) => {
         if (!el) return;
         el.querySelectorAll("button, input, select").forEach(c => { c.disabled = disabled; });
-        el.style.opacity = disabled ? "0.6" : "";
       };
       const cashWrap = document.getElementById("posCashOnlyWrap");
-      if (cashWrap) { cashWrap.hidden = (selectedPaymentMethod !== "Cash"); setSectionDisabled(cashWrap, !hasAnyRow); }
+      if (cashWrap) cashWrap.hidden = (selectedPaymentMethod !== "Cash");
       const paySec = document.getElementById("posPaySectionBox");
       if (paySec) setSectionDisabled(paySec, !hasAnyRow);
       const saveActs = document.getElementById("posSaveActionsSticky");
