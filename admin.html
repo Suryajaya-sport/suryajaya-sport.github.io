@@ -1664,21 +1664,26 @@
     }
     .pos-fav-pro-card:hover {
       border-color: #F5B700;
-      box-shadow: 0 6px 14px rgba(15, 23, 42, .09);
-      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, .14);
+      transform: translateY(-2px);
     }
     .pos-fav-pro-card:active { transform: scale(.97); }
     .pos-fav-pro-name {
-      font-size: 12.5px;
-      font-weight: 600;
+      font-size: 13px;
+      font-weight: 700;
       color: #0F172A;
       line-height: 1.25;
       white-space: nowrap;
     }
-    .pos-fav-pro-price {
-      font-size: 15px;
-      font-weight: 800;
-      color: #C58F00;
+    body.sjs-admin .pos-fav-pro-card .pos-fav-pro-price {
+      display: inline-block !important;
+      align-self: center !important;
+      background: #facc15 !important;
+      color: #0f172a !important;
+      font-size: 14px !important;
+      font-weight: 800 !important;
+      padding: 2px 10px !important;
+      border-radius: 9999px !important;
       letter-spacing: -.01em;
     }
     /* Panel Pembayaran Kanan */
@@ -2004,7 +2009,7 @@
       border-bottom: 1.5px solid #F5B700 !important;
     }
     .pos-fav-pro-card {
-      height: 110px !important;
+      height: 132px !important;
       width: 190px !important;
       min-width: 190px;
       max-width: 190px !important;
@@ -2013,17 +2018,20 @@
       justify-content: center !important;
       align-items: center !important;
       gap: .4rem !important;
-      padding: .4rem .65rem !important;
+      padding: .55rem .65rem !important;
       text-align: left !important;
+      border-radius: 16px !important;
+      border-top: 3px solid #facc15 !important;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, .10) !important;
     }
     .pos-fav-pro-thumb {
-      width: 40px; height: 40px; flex-shrink: 0;
-      border-radius: 10px; object-fit: contain; background: #ffffff;
+      width: 48px; height: 48px; flex-shrink: 0;
+      border-radius: 12px; object-fit: contain; background: #f8fafc;
       border: 1px solid #e2e8f0;
     }
     .pos-fav-pro-thumb--emoji {
       display: inline-flex; align-items: center; justify-content: center;
-      font-size: 1.4rem;
+      font-size: 1.6rem;
     }
     .pos-fav-pro-text {
       display: flex; flex-direction: column; gap: .15rem;
@@ -5103,7 +5111,7 @@
 
               <!-- Favorit Cepat (Pill Bersih 1 Baris) -->
               <div id="posQuickFavWrap" class="flex flex-wrap items-center gap-2">
-                <span class="text-xs font-extrabold text-slate-800 mr-0.5">Favorit Cepat</span>
+                <span class="text-xs font-extrabold text-slate-800 mr-0.5">⭐ Favorit Cepat</span>
                 <div id="posQuickFavBar" class="flex flex-wrap gap-1.5"></div>
               </div>
 
