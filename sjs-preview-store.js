@@ -142,6 +142,13 @@ function singleCardBadge(p, live) {
   return '';
 }
 
+const KEEP_UPPER_WORDS = new Set(['PRO','XL','XXL','XXXL','2U','3U','4U','5U','SHB','BWF','PVC','PU','LED','USB','QRIS','EVA','TPE','TPU','JP','ID','BG','EX','NF','AX','JS','TK','DX','SL','SE','LT','V2','V3','II','III','IV','NR','VT','ARC']);
+function formatDisplayTitle(name) {
+  return String(name || '').replace(/\b([A-Z]{3,})\b/g, (w) => {
+    if (KEEP_UPPER_WORDS.has(w)) return w;
+    return w.charAt(0) + w.slice(1).toLowerCase();
+  });
+}
 function cardHtml(p) {
   const pricedVars=p.variants.filter(v=>v.price!==null);
   const prices=pricedVars.map(v=>v.price);

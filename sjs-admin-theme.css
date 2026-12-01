@@ -599,11 +599,11 @@
 
 @layer sjs-admin-layout {
   @media screen {
-    body { --panel-ink: #101931; --panel-navy: #0b1120; --panel-paper: #f5f7fa; --panel-gold: #facc15; }
+    body { --panel-ink: #0F2928; --panel-navy: #0D423F; --panel-paper: #EEF5F3; --panel-gold: #5FA69C; }
     body .shop-header {
-      background: var(--panel-navy) !important;
-      border-color: #253147 !important;
-      color: white !important;
+      background: linear-gradient(120deg, #0D423F 0%, #17534E 65%, #2B7069 100%) !important;
+      border-color: #2A645E !important;
+      color: #FFFFFF !important;
     }
     body .shop-header .shop-header-inner {
       width: min(calc(100% - 2rem), 1440px) !important;
@@ -1577,6 +1577,143 @@ body.sjs-admin #mainNavigation [data-workspace]:not([aria-current="page"]) > :is
     }
     body.sjs-admin #posInstantDropdown button:hover {
       background-color: #eef5f3 !important;
+    }
+
+    /* === V14: PENYELARASAN WARNA STOK & QR + HEADER + BADGE PASTEL MINT-TEAL-LAVENDER === */
+    body.sjs-admin .shop-main {
+      --admin-chart-navy: #0D423F;
+      --admin-chart-ink: #0F2928;
+      --admin-chart-teal: #5FA69C;
+      --admin-chart-blue: #8B5CF6;
+      --admin-chart-blue-light: #C4B5FD;
+      --admin-chart-orange: #D97706;
+      --admin-chart-green: #15803D;
+      --admin-chart-red: #BE123C;
+    }
+
+    /* Footer ikut Deep Pine Teal selaras header & sidebar */
+    body.sjs-admin .shop-footer {
+      background-color: #0D423F !important;
+      color: #D2E8E3 !important;
+      border-top-color: #1F5B56 !important;
+    }
+
+    /* Badge Sisa Stok di Daftar Produk: pastel bersih (tidak lagi hitam pekat) */
+    body.sjs-admin .shop-main .inv-stock-badge,
+    body.sjs-admin .shop-main .stock-indicator {
+      background-color: #E6F4F0 !important;
+      background-image: none !important;
+      color: #0D423F !important;
+      border: 1px solid #A7D7CC !important;
+      box-shadow: none !important;
+    }
+    body.sjs-admin .shop-main .inv-stock-badge.is-low,
+    body.sjs-admin .shop-main .stock-indicator.is-low {
+      background-color: #FFFBEB !important;
+      color: #B45309 !important;
+      border: 1px solid #FDE68A !important;
+    }
+    body.sjs-admin .shop-main .inv-stock-badge.is-empty,
+    body.sjs-admin .shop-main .stock-indicator.is-empty {
+      background-color: #FFF1F2 !important;
+      color: #BE123C !important;
+      border: 1px solid #FECDD3 !important;
+    }
+
+    /* Badge Status Terbit / Draft / Varian */
+    body.sjs-admin .shop-main .inv-publication-badge.is-published {
+      background-color: #E2EFEA !important;
+      color: #0D423F !important;
+      border: 1px solid #A8C5BE !important;
+    }
+    body.sjs-admin .shop-main .inv-publication-badge.is-draft,
+    body.sjs-admin .shop-main .inv-publication-badge.is-archived {
+      background-color: #F1F5F9 !important;
+      color: #475569 !important;
+      border: 1px solid #CBD5E1 !important;
+    }
+
+    /* Tombol Cetak QR (.sjs-quick-print) & tombol prioritas QR: putih bersih beraksen Deep Pine Teal */
+    body.sjs-admin .shop-main .sjs-quick-print {
+      background-color: #FFFFFF !important;
+      background-image: none !important;
+      border: 1px solid #A8C5BE !important;
+      color: #0D423F !important;
+    }
+    body.sjs-admin .shop-main .sjs-quick-print:hover {
+      background-color: #E6F1EE !important;
+      border-color: #0D423F !important;
+      color: #0D423F !important;
+    }
+    body.sjs-admin .shop-main #btnPrioPrintQr {
+      background-color: #0D423F !important;
+      border-color: #0D423F !important;
+      color: #FFFFFF !important;
+    }
+    body.sjs-admin .shop-main #btnPrioPrintQr:hover {
+      background-color: #145B57 !important;
+    }
+
+    /* Tombol + Tambah stok / + Masuk & - Keluar: pastel lembut selaras palet Mint-Teal */
+    body.sjs-admin .shop-main [data-quick-in] {
+      background-color: #E2EFEA !important;
+      background-image: none !important;
+      border: 1px solid #A8C5BE !important;
+      color: #0D423F !important;
+    }
+    body.sjs-admin .shop-main [data-quick-in]:hover {
+      background-color: #0D423F !important;
+      border-color: #0D423F !important;
+      color: #FFFFFF !important;
+    }
+    body.sjs-admin .shop-main [data-quick-out] {
+      background-color: #FFF1F2 !important;
+      background-image: none !important;
+      border: 1px solid #FECDD3 !important;
+      color: #BE123C !important;
+    }
+    body.sjs-admin .shop-main [data-quick-out]:hover {
+      background-color: #FFE4E6 !important;
+      border-color: #FDA4AF !important;
+    }
+    body.sjs-admin .shop-main .inv-editor-button,
+    body.sjs-admin .shop-main .inv-more-btn {
+      background-color: #FFFFFF !important;
+      border-color: #CBD5E1 !important;
+      color: #0F2928 !important;
+    }
+    body.sjs-admin .shop-main .inv-editor-button:hover,
+    body.sjs-admin .shop-main .inv-more-btn:hover {
+      background-color: #EEF5F3 !important;
+      border-color: #5FA69C !important;
+    }
+
+    /* Status pill umum (.sjs-status): pastikan selalu pastel terang di tema Mint-Teal */
+    body.sjs-admin .shop-main .sjs-status {
+      background-color: #EFF6FF !important;
+      color: #1E40AF !important;
+      border: 1px solid #BFDBFE !important;
+    }
+    body.sjs-admin .shop-main .sjs-status.is-good {
+      background-color: #E6F4F0 !important;
+      color: #0D423F !important;
+      border: 1px solid #A7D7CC !important;
+    }
+    body.sjs-admin .shop-main .sjs-status.is-warning {
+      background-color: #FFFBEB !important;
+      color: #B45309 !important;
+      border: 1px solid #FDE68A !important;
+    }
+    body.sjs-admin .shop-main .sjs-status.is-danger {
+      background-color: #FFF1F2 !important;
+      color: #BE123C !important;
+      border: 1px solid #FECDD3 !important;
+    }
+
+    /* Nomor nota & pill gelap sisa lama ikut Deep Pine Teal */
+    body.sjs-admin .shop-main .bg-slate-900 {
+      background-color: #0D423F !important;
+      color: #FFFFFF !important;
     }
   }
 }
