@@ -2124,19 +2124,20 @@
     .f-info { margin: 0; font-size: 11.5px; color: #64748B; }
     .f-warn { margin: 0; font-size: 11.5px; font-weight: 700; color: #B91C1C; background: #FEE2E2; padding: 5px 10px; border-radius: 8px; }
     .btn-done {
-      margin-left: auto;
-      min-height: 44px;
-      padding: 0 22px;
-      border-radius: 10px;
-      background: #0F172A;
-      color: #FFFFFF;
-      font-size: 12.5px;
-      font-weight: 700;
-      border: 1.5px solid #F5B700;
-      cursor: pointer;
-      transition: background-color .14s ease, transform .08s ease;
-    }
-    .btn-done:hover { background: #142850; }
+        margin-left: auto;
+        min-height: 44px;
+        padding: 0 22px;
+        border-radius: 10px;
+        background: #facc15;
+        color: #0f172a;
+        font-size: 12.5px;
+        font-weight: 800;
+        border: 1.5px solid #facc15;
+        cursor: pointer;
+        transition: background-color .14s ease, transform .08s ease;
+      }
+      .btn-done:hover { background: #eab308; }
+      .btn-done:active { transform: scale(.97); }
     .btn-done:active { transform: scale(.97); }
     body.sjs-admin #btnSaveAndPrintTx.is-disabled,
     body.sjs-admin #btnSaveAndPrintTx:disabled {
@@ -3282,8 +3283,8 @@
         border-color: var(--sj-dark-border) !important;
       }
       body.sjs-admin #cashierWorkspace .item-edit-drawer {
-        background: var(--sj-navy) !important;
-        border-color: var(--sj-dark-border) !important;
+        background: #f8fafc !important;
+        border-color: #e2e8f0 !important;
       }
       body.sjs-admin #posInstantSearch {
         background: var(--sj-dark-bg) !important;
@@ -4435,7 +4436,16 @@
         body.sjs-admin #posCashOnlyWrap .pos-cash-pill:disabled,
         body.sjs-admin #posCashOnlyWrap button:disabled,
         body.sjs-admin #posSaveActionsSticky button:disabled,
+        #saleExtraDetails[open] summary .sjs-summary-chev { transform: rotate(180deg); }
         body.sjs-admin #posSaveActionsSticky button.is-disabled {
+          background: #f1f5f9 !important;
+          color: #94a3b8 !important;
+          border-color: #e2e8f0 !important;
+          opacity: 1 !important;
+          box-shadow: none !important;
+        }
+        body.sjs-admin #cashierWorkspace #posSaveActionsSticky button:disabled,
+        body.sjs-admin #cashierWorkspace #posSaveActionsSticky button.is-disabled {
           background: #f1f5f9 !important;
           color: #94a3b8 !important;
           border-color: #e2e8f0 !important;
@@ -5141,7 +5151,7 @@
                 <!-- Keranjang Kosong Ringkas -->
                 <div id="posCartEmptyHint" class="rounded-xl border border-dashed border-slate-300 bg-slate-50/80 px-4 py-6 text-center space-y-1">
                   <p class="text-sm font-extrabold text-slate-700">🛒 Keranjang Belanja Kosong</p>
-                  <p class="text-xs font-semibold text-slate-500">Cari produk di atas, klik <strong>Favorit Cepat</strong>, atau tekan <strong>F2</strong> untuk Scan QR.</p>
+                  <p class="text-xs font-semibold text-slate-500">Cari produk di atas, atau tekan <strong>F2</strong> untuk Scan QR.</p>
                 </div>
 
                 <div id="saleItemsContainer" class="space-y-2.5 py-0.5"></div>
@@ -5159,9 +5169,10 @@
 
                 <!-- Pelanggan, Diskon & Catatan (Rapi di Bawah, Tidak Mengganggu Tampilan Utama) -->
                 <details id="saleExtraDetails" class="sjs-pos-divider pt-2 border-t border-slate-100">
-                  <summary class="text-xs font-bold text-slate-500 cursor-pointer flex items-center justify-between">
+                  <summary class="text-xs font-bold text-slate-600 cursor-pointer flex items-center justify-between rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 px-2.5 py-2 transition">
                     <span>Pelanggan, Diskon, Catatan &amp; Tanggal <span id="saleDateSummary" class="text-blue-800"></span></span>
                     <span id="posCustomerStatusBadges" class="inline-flex items-center gap-1 text-[10px]"></span>
+                    <span class="sjs-summary-chev text-slate-400 transition-transform" aria-hidden="true">▾</span>
                   </summary>
                   <div class="space-y-2.5 mt-3">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -6228,7 +6239,7 @@
     </form>
   </section>
 
-  <script type="module" src="./admin.js?v=20261201-8"></script>
+  <script type="module" src="./admin.js?v=20261201-9"></script>
   <script id="sjs-iware-xs80bt-js">
 /* =========================================================================
    SURYA JAYA SPORT — DRIVER WEB ESC/POS IWARE XS80BT (80mm / 48 Kolom)

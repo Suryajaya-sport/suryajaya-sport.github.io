@@ -1443,7 +1443,7 @@
           <div class="grid grid-cols-2 gap-2 items-start">
             <div>
               <label class="block text-[11px] font-bold text-slate-600 mb-0.5">Harga Jual</label>
-              <input type="text" inputmode="numeric" autocomplete="off" class="item-price-input w-full h-9 px-2.5 border border-slate-300 rounded-lg bg-white font-bold tabular-nums !text-sm text-slate-900" placeholder="0" value="${esc(fmtIdrInput(prefill?.price))}">
+              <input type="text" inputmode="numeric" autocomplete="off" class="item-price-input w-full h-11 px-2.5 border border-slate-300 rounded-lg bg-white font-extrabold tabular-nums !text-lg text-slate-900" placeholder="0" value="${esc(fmtIdrInput(prefill?.price))}">
             </div>
             <div class="item-cost-wrap sjs-owner-only-stat" ${prefill?.id ? "hidden" : ""}>
               <label class="block text-[11px] font-medium text-slate-400 mb-0.5">Modal <span class="opt">(opsional)</span></label>
@@ -1473,14 +1473,6 @@
               <input type="text" class="item-note-input w-full h-9 px-2.5 rounded-lg border border-slate-300 bg-white text-xs font-medium text-slate-800" placeholder="Layanan / varian..." maxlength="80">
             </div>
           </div>
-          <div class="f-chips-wrap">
-            <button type="button" class="pos-svc-chip" data-svc-note="Pasang 24 lbs">🏸 24 lbs</button>
-            <button type="button" class="pos-svc-chip" data-svc-note="Pasang 27 lbs">🏸 27 lbs</button>
-            <button type="button" class="pos-svc-chip" data-svc-note="Pasang 30 lbs">🏸 30 lbs</button>
-            <button type="button" class="pos-svc-chip" data-svc-note="Kaliber 4.5mm">🎯 Kaliber</button>
-            <button type="button" class="pos-svc-chip" data-svc-note="Ukuran Bola 5">⚽ Uk. Bola</button>
-            <button type="button" class="pos-svc-chip" data-svc-note="Tulisan Piala">🏆 Tulisan Piala</button>
-          </div>
           <div class="f-foot !mt-1 !pt-1.5">
             <div class="flex-1 space-y-1 min-w-0">
               <p class="item-cost-warn f-warn hidden">⚠ Modal lebih besar dari harga jual. Cek lagi, mungkin salah ketik.</p>
@@ -1497,6 +1489,7 @@
       const qtyInput = row.querySelector(".item-qty");
       const preview = row.querySelector(".sale-entry-thumbnail");
       const drawer = row.querySelector(".item-edit-drawer");
+      if (!isPrefilled) nameInput.focus();
 
       const handleSelect = () => {
         const val = nameInput.value.trim().toLowerCase();
@@ -1577,16 +1570,6 @@
       row.querySelector(".btn-inline-plus")?.addEventListener("click", () => stepQty(1));
       row.querySelector(".btn-drawer-minus")?.addEventListener("click", () => stepQty(-1));
       row.querySelector(".btn-drawer-plus")?.addEventListener("click", () => stepQty(1));
-      row.querySelectorAll("[data-svc-note]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const noteInp = row.querySelector(".item-note-input");
-          if (!noteInp) return;
-          const tag = btn.dataset.svcNote;
-          const cur = noteInp.value.trim();
-          noteInp.value = cur ? (cur.includes(tag) ? cur : `${cur} · ${tag}`) : tag;
-          calculateSaleTotals();
-        });
-      });
       row.querySelector(".btn-remove-row").addEventListener("click", () => {
         row.remove();
         calculateSaleTotals();
@@ -1700,7 +1683,7 @@
       const emptyHint = document.getElementById("posCartEmptyHint");
       const itemsCont = document.getElementById("saleItemsContainer");
       const confirmedCount = itemsCont ? [...itemsCont.children].filter(r => r.dataset.draft !== "1").length : 0;
-      if (emptyHint) emptyHint.hidden = confirmedCount > 0 || itemLines > 0;
+      if (emptyHint) emptyHint.hidden = confirmedCount > 0 || itemLines > 0 || (itemsCont && itemsCont.children.length > 0);
       renderSalePayment();
     }
 
