@@ -1209,3 +1209,25 @@ body {
 .bottom {
   background: #0B1F3A !important;
 }
+
+
+/* === V17: PENGAMAN UKURAN IKON SVG DI DALAM KARTU & TOMBOL === */
+.product svg,
+.bestseller-card svg,
+.routine-card svg,
+.stock svg,
+.product button svg,
+.product a svg {
+  width: 15px !important;
+  height: 15px !important;
+  max-width: 18px !important;
+  max-height: 18px !important;
+  flex-shrink: 0 !important;
+  display: inline-block !important;
+  vertical-align: middle !important;
+}
+.product .stock {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+}
