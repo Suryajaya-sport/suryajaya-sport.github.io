@@ -178,7 +178,7 @@
       color: var(--admin-info) !important;
     }
     body.sjs-admin .shop-main #countCard { background-color: var(--admin-accent-soft) !important; background-image: none !important; color: var(--admin-accent-ink) !important; }
-    body.sjs-admin .shop-main #countTransfer { background-color: #f5f3ff !important; background-image: none !important; color: #5b21b6 !important; }
+    body.sjs-admin .shop-main #countTransfer { background-color: #ccfbf1 !important; background-image: none !important; color: #0f766e !important; }
     body.sjs-admin .shop-main #viewInventory label:has(#invMissingPhotoOnly) {
       background-color: var(--admin-paper) !important;
       background-image: none !important;
