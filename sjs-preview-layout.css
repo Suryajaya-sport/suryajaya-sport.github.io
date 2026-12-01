@@ -1549,3 +1549,106 @@ body {
     padding: .65rem .7rem .65rem !important;
   }
 }
+
+
+/* === V22: HERO PADAT (440-480PX) + FOKUS BADMINTON + KATEGORI CEPAT 92PX + THUMBNAIL 48PX/42PX === */
+.hero {
+  background:
+    linear-gradient(90deg, #0B1F3A 0%, #0B1F3A 38%, rgba(11,31,58,.78) 54%, rgba(11,31,58,.08) 78%),
+    url('/assets/hero-sjs-badminton-focus.webp') right center / cover no-repeat,
+    #0B1F3A !important;
+  min-height: 360px !important;
+  max-height: 490px !important;
+}
+.hero-inner {
+  padding-block: clamp(1.45rem, 2.6vw, 2.15rem) !important;
+}
+.hero h1 {
+  font-size: clamp(1.75rem, 3.3vw, 2.65rem) !important;
+  margin: 0 0 .4rem !important;
+}
+.hero-loc {
+  margin: 0 0 .5rem !important;
+  font-size: .9rem !important;
+}
+.hero-sub {
+  margin: 0 0 .75rem !important;
+  font-size: .93rem !important;
+  line-height: 1.45 !important;
+}
+.hero-trust {
+  margin: 0 0 .95rem !important;
+  gap: .38rem .65rem !important;
+  font-size: .82rem !important;
+}
+.hero-trust li {
+  padding: .22rem .62rem !important;
+}
+.hero .btn.primary,
+.hero .btn.hero-sec,
+.hero .btn.hero-wa {
+  padding: .65rem 1.25rem !important;
+  border-radius: 10px !important;
+  font-weight: 800 !important;
+  font-size: .9rem !important;
+}
+.hero .btn.hero-wa {
+  background: #16A34A !important;
+  border: 1px solid #16A34A !important;
+  color: #FFFFFF !important;
+}
+.hero .btn.hero-wa:hover {
+  background: #15803D !important;
+  border-color: #15803D !important;
+}
+
+/* Padatkan Section Lokal Berau & Kategori Cepat (90-100px) agar muat di layar pertama */
+.local-why {
+  padding-top: 1.05rem !important;
+}
+.local-why-box {
+  padding: .95rem 1.15rem !important;
+}
+.local-why-head {
+  margin-bottom: .7rem !important;
+}
+.local-why-grid li {
+  padding: .65rem .75rem !important;
+  gap: .15rem !important;
+}
+.quick-cats {
+  padding-top: 1.25rem !important;
+}
+.qcat-card {
+  min-height: 90px !important;
+  max-height: 100px !important;
+  padding: .65rem .5rem !important;
+  gap: .3rem !important;
+}
+.qcat-ico {
+  font-size: 1.55rem !important;
+  line-height: 1 !important;
+}
+.qcat-card strong {
+  font-size: .86rem !important;
+}
+
+/* Thumbnail Produk: 48px Desktop, 42px Mobile */
+.card-swatch {
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  min-height: 48px !important;
+}
+@media (max-width: 640px) {
+  .hero {
+    max-height: none !important;
+    min-height: 340px !important;
+  }
+  .card-swatch {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    min-height: 42px !important;
+  }
+}
