@@ -59,7 +59,13 @@
         "closes": "21:00"
       }
     ],
-    "hasMap": "https://www.google.com/maps/search/?api=1&query=Surya+Jaya+Sport&query_place_id=ChIJPwiXPaT1DTIR4E2dU8PQWpI"
+    "hasMap": "https://www.google.com/maps/search/?api=1&query=Surya+Jaya+Sport&query_place_id=ChIJPwiXPaT1DTIR4E2dU8PQWpI",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.4",
+      "bestRating": "5",
+      "reviewCount": "40"
+    }
   }
   </script>
   <link rel="preload" as="image" href="/assets/hero-sjs-badminton-focus.webp" fetchpriority="high">
@@ -197,14 +203,36 @@
     </section>
 
     <!-- 10. GOOGLE REVIEW MODERN -->
+    <style>
+      .review-count { margin: 0; font-size: .9rem; color: #64748b; }
+      .review-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; width: 100%; margin: .5rem 0 .4rem; text-align: left; }
+      .review-card { margin: 0; background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 1rem; display: flex; flex-direction: column; gap: .45rem; }
+      .review-card-stars { color: #D97706; letter-spacing: .12em; font-size: .95rem; }
+      .review-card blockquote { margin: 0; font-size: .92rem; line-height: 1.5; color: #334155; }
+      .review-card figcaption { font-size: .82rem; font-weight: 700; color: #64748b; }
+      @media (max-width: 640px) { .review-cards { grid-template-columns: 1fr; } }
+    </style>
     <section class="wrap reviews-wrap" id="ulasan" aria-labelledby="review-title">
       <div class="review-box">
-        <div class="review-stars" aria-label="Rating 4,8 dari 5">★★★★★</div>
-        <h2 id="review-title">4,8 dari Google Maps</h2>
-        <div class="review-quotes">
-          <span>"Pelayanan ramah"</span>
-          <span>"Lengkap"</span>
-          <span>"Harga bagus"</span>
+        <div class="review-stars" aria-label="Rating 4,4 dari 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <h2 id="review-title">4,4 dari Google Maps</h2>
+        <p class="review-count">Berdasarkan 40 ulasan pelanggan</p>
+        <div class="review-cards">
+          <figure class="review-card">
+            <div class="review-card-stars" aria-label="5 dari 5 bintang">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote>&ldquo;Layanan dari Surya Jaya Sport mantap, dan saya beli gitar dikasih diskon.&rdquo;</blockquote>
+            <figcaption>Efendy &middot; 10 bulan lalu</figcaption>
+          </figure>
+          <figure class="review-card">
+            <div class="review-card-stars" aria-label="5 dari 5 bintang">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote>&ldquo;Harga terjangkau. Kualitas barang baik semua. Kelengkapan lumayan. Peralatan renang, sepak bola, futsal, voli, basket, tenis, bulu tangkis &mdash; semua ada.&rdquo;</blockquote>
+            <figcaption>sunarya &middot; 5 tahun lalu</figcaption>
+          </figure>
+          <figure class="review-card">
+            <div class="review-card-stars" aria-label="4 dari 5 bintang">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+            <blockquote>&ldquo;Memberi 4 bintang di Google Maps, dengan 5 foto toko.&rdquo;</blockquote>
+            <figcaption>ratna. brau &middot; 3 hari lalu</figcaption>
+          </figure>
         </div>
         <a class="btn review-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Surya+Jaya+Sport&amp;query_place_id=ChIJPwiXPaT1DTIR4E2dU8PQWpI">Lihat Semua Review</a>
       </div>
