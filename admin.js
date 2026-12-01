@@ -3453,7 +3453,7 @@
         const isPeak = i === peakIdx && v > 0;
         const fill = it.color || (isPeak ? "#1d4ed8" : "#93c5fd");
         return `<div class="flex flex-col items-center gap-1" title="${esc(it.tip || it.label)}">
-          <span class="text-[10px] font-extrabold ${isPeak ? "text-blue-900" : "text-slate-500"} tabular-nums">${esc(it.top || "")}</span>
+          <span class="text-[10px] font-extrabold ${isPeak ? "text-teal-900" : "text-slate-500"} tabular-nums">${esc(it.top || "")}</span>
           <div class="w-full max-w-[34px] h-14 rounded-lg bg-slate-100 flex items-end p-0.5 overflow-hidden">
             <div class="w-full rounded-md transition-all" style="height:${pct}%; background:${fill}"></div>
           </div>
@@ -3982,7 +3982,7 @@
             <div class="w-full h-14 rounded-md bg-slate-100 flex items-end p-[2px] overflow-hidden">
               <div class="w-full rounded-[4px]" style="height:${pct}%; background:${fill}"></div>
             </div>
-            <span class="text-[9px] font-bold ${isPeak ? "text-blue-900" : "text-slate-500"} tabular-nums">${x.label}</span>
+            <span class="text-[9px] font-bold ${isPeak ? "text-teal-900" : "text-slate-500"} tabular-nums">${x.label}</span>
           </div>`;
         }).join("") + `</div>`;
         const top3RevHtml = topRevHours.length
@@ -4018,7 +4018,7 @@
       if (payWrap) {
         payWrap.innerHTML = buildSvgDonut([
           { label: "Tunai", value: pay.Cash, color: "#1d4ed8", display: rp(pay.Cash) },
-          { label: "QRIS", value: pay.QRIS, color: "#38bdf8", display: rp(pay.QRIS) },
+          { label: "QRIS", value: pay.QRIS, color: "#8b5cf6", display: rp(pay.QRIS) },
           { label: "Kartu", value: pay.Kartu, color: "#facc15", display: rp(pay.Kartu) },
           { label: "Transfer", value: pay.Transfer, color: "#a78bfa", display: rp(pay.Transfer) }
         ], "OMZET", shortRpTick(totalOmzetRows));
@@ -4647,7 +4647,7 @@
         payWrap.innerHTML = buildSvgDonut([
           { label: "Tunai", value: pay.Cash, color: "#1d4ed8", display: rp(pay.Cash) },
           { label: "Transfer", value: pay.Transfer, color: "#a78bfa", display: rp(pay.Transfer) },
-          { label: "QRIS", value: pay.QRIS, color: "#38bdf8", display: rp(pay.QRIS) },
+          { label: "QRIS", value: pay.QRIS, color: "#8b5cf6", display: rp(pay.QRIS) },
           { label: "Kartu", value: pay.Kartu, color: "#facc15", display: rp(pay.Kartu) }
         ], "OMZET", shortRpTick(payTotal));
       }
@@ -4829,7 +4829,7 @@
         } else {
           catWrap.innerHTML = cats.map(c => {
             const margin = c.omset > 0 ? Math.round(((c.omset - c.modal) / c.omset) * 100) : 0;
-            const mColor = margin >= 40 ? "#34d399" : margin >= 20 ? "#60a5fa" : "#fb923c";
+            const mColor = margin >= 40 ? "#34d399" : margin >= 20 ? "#60a5fa" : "#eab308";
             return `<div class="uikit-row !py-2.5 !px-3">
               <div class="flex items-center justify-between gap-2">
                 <span class="${c.cat.cls}">${esc(c.cat.label)}</span>
@@ -4837,7 +4837,7 @@
               </div>
               <div class="grid grid-cols-2 gap-2 text-xs pt-1">
                 <span class="text-slate-400">Modal: <strong class="text-slate-200 tabular-nums">${esc(shortRpTick(c.modal))}</strong></span>
-                <span class="text-slate-400 text-right">Omzet: <strong class="text-blue-400 tabular-nums">${esc(shortRpTick(c.omset))}</strong></span>
+                <span class="text-slate-400 text-right">Omzet: <strong class="text-teal-300 tabular-nums">${esc(shortRpTick(c.omset))}</strong></span>
               </div>
             </div>`;
           }).join("");
@@ -4953,8 +4953,8 @@
       if (gw) {
         const maxBar = Math.max(1, revenue, cost, gross, spending, beliBulanIni);
         const rows = [
-          { label: "Omzet Penjualan", val: revenue, color: "#0f2557" },
-          { label: "Laba Penjualan", val: gross, color: "#1d4ed8" },
+          { label: "Omzet Penjualan", val: revenue, color: "#1d4ed8" },
+          { label: "Laba Penjualan", val: gross, color: "#8b5cf6" },
           { label: "Modal Terjual", val: cost, color: "#64748b" },
           { label: "Belanja Stok", val: beliBulanIni, color: "#eab308" },
           { label: "Pengeluaran Toko", val: spending, color: "#e11d48" }
@@ -4968,7 +4968,7 @@
         const netMargin = revenue > 0 ? Math.round((netProfit / revenue) * 100) : 0;
         const chartHtml = buildRealMiniBarChart([
           { label: "Omzet", val: revenue, top: shortRpTick(revenue), color: "#1d4ed8", tip: "Omzet: " + rp(revenue) },
-          { label: "Modal+Biaya", val: cost + spending, top: shortRpTick(cost + spending), color: "#64748b", tip: "HPP + Pengeluaran: " + rp(cost + spending) },
+          { label: "Modal+Biaya", val: cost + spending, top: shortRpTick(cost + spending), color: "#8b5cf6", tip: "HPP + Pengeluaran: " + rp(cost + spending) },
           { label: "Laba Bersih", val: Math.max(0, netProfit), top: shortRpTick(netProfit), color: "#eab308", tip: "Laba Bersih: " + rp(netProfit) }
         ]);
         pc.innerHTML = `
@@ -5004,7 +5004,7 @@
       if (pdW) {
         pdW.innerHTML = buildSvgDonut([
           { label: "Tunai", value: pay.Cash, color: "#1d4ed8", display: rp(pay.Cash) },
-          { label: "QRIS", value: pay.QRIS, color: "#38bdf8", display: rp(pay.QRIS) },
+          { label: "QRIS", value: pay.QRIS, color: "#8b5cf6", display: rp(pay.QRIS) },
           { label: "Kartu", value: pay.Kartu, color: "#facc15", display: rp(pay.Kartu) },
           { label: "Transfer", value: pay.Transfer, color: "#a78bfa", display: rp(pay.Transfer) }
         ], "OMZET", shortRpTick(payTotal));
