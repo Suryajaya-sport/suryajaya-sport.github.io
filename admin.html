@@ -2009,6 +2009,7 @@
       min-width: 190px;
       max-width: 190px !important;
       flex-shrink: 0;
+      overflow: hidden !important;
       justify-content: center !important;
       align-items: center !important;
       gap: .4rem !important;
@@ -5095,7 +5096,7 @@
                 <div class="relative flex-1 min-w-[160px]">
                   <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base pointer-events-none" aria-hidden="true"></i>
                   <input type="search" id="posInstantSearch" placeholder="Cari nama, kode, barcode..." autocomplete="off" class="pos-shopify-search w-full">
-                  <div id="posInstantDropdown" class="hidden absolute left-0 right-0 top-full mt-1.5 z-30 bg-white border border-slate-200 rounded-2xl shadow-xl max-h-64 overflow-y-auto divide-y divide-slate-100"></div>
+                  <div id="posInstantDropdown" class="hidden absolute left-0 right-0 top-full mt-1.5 z-30 bg-white border border-slate-200 rounded-2xl shadow-xl max-h-[26rem] overflow-y-auto divide-y divide-slate-100"></div>
                 </div>
                 <button type="button" id="btnAddItemRow" class="shrink-0 min-h-[56px] px-5 rounded-2xl font-extrabold text-sm inline-flex items-center gap-1.5 transition"><i class="fa-solid fa-plus" aria-hidden="true"></i><span>Barang Manual</span></button>
               </div>
@@ -5103,7 +5104,7 @@
               <!-- Favorit Cepat (Pill Bersih 1 Baris) -->
               <div id="posQuickFavWrap" class="flex flex-wrap items-center gap-2">
                 <span class="text-xs font-extrabold text-slate-800 mr-0.5">Favorit Cepat</span>
-                <div id="posQuickFavBar" class="flex flex-wrap gap-1.5"></div>
+                <div id="posQuickFavBar" class="grid gap-1.5" style="grid-template-columns: repeat(auto-fill, 190px);"></div>
               </div>
 
               <!-- KARTU KERANJANG BELANJA (PUTIH BERSIH SEPERTI DESAIN) -->
@@ -5259,7 +5260,7 @@
                     <button type="button" class="pos-num-btn" data-numpad="0">0</button>
                     <button type="button" class="pos-num-btn" data-numpad="000">000</button>
                     <button type="button" class="pos-cash-pill" data-cash-add="100000">+100rb</button>
-                    <div style="grid-column: 1 / -1;" class="flex gap-1.5 pt-1">
+                    <div id="posSmartCashRow" style="grid-column: 1 / -1;" class="flex gap-1.5 pt-1">
                       <button type="button" class="pos-cash-pill flex-1" data-cash-set-smart="50000" id="posSmartCash50">Genap Rp50rb</button>
                       <button type="button" class="pos-cash-pill flex-1" data-cash-set-smart="100000" id="posSmartCash100">Genap Rp100rb</button>
                     </div>
@@ -6211,7 +6212,7 @@
     </form>
   </section>
 
-  <script type="module" src="./admin.js?v=20261201-5"></script>
+  <script type="module" src="./admin.js?v=20261201-6"></script>
   <script id="sjs-iware-xs80bt-js">
 /* =========================================================================
    SURYA JAYA SPORT — DRIVER WEB ESC/POS IWARE XS80BT (80mm / 48 Kolom)

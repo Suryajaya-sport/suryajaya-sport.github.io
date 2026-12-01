@@ -1377,11 +1377,28 @@
       return catKey === "badminton" ? "🏸" : catKey === "ball" ? "⚽" : catKey === "chess" ? "♟️" : catKey === "music" ? "🎸" : "🏅";
     }
 
+    function isConfirmedCartRow(r) { return r.dataset.draft !== "1"; }
+    function mergeOrAddInventoryItem(item) {
+      const rows = [...document.querySelectorAll("#saleItemsContainer > div")];
+      const existing = rows.find(r => r.dataset.invId === item.id
+        && !(r.querySelector(".item-note-input")?.value || "").trim()
+        && parseIdrNum(r.querySelector(".item-price-input")?.value) === Number(item.price || 0));
+      if (existing) {
+        const qtyInput = existing.querySelector(".item-qty");
+        qtyInput.value = (parseInt(qtyInput.value, 10) || 1) + 1;
+        calculateSaleTotals();
+        return existing;
+      }
+      const row = addSaleItemRow(item);
+      calculateSaleTotals();
+      return row;
+    }
     function addSaleItemRow(prefill = null) {
       const container = document.getElementById("saleItemsContainer");
       const row = document.createElement("div");
       row.className = "pos-cart-item-card space-y-2.5";
       row.dataset.invId = prefill?.id || "";
+      if (!prefill || (!prefill.id && !prefill.name)) row.dataset.draft = "1";
       const key = "sale-item-" + ++saleItemRowNumber;
       const prefillLabel = prefill ? (prefill.id ? formatItemLabel(prefill) : String(prefill.name || "")) : "";
       const isPrefilled = Boolean(prefill && (prefill.id || prefill.name));
@@ -1402,7 +1419,7 @@
           <div class="flex items-center justify-between gap-2 pt-0.5">
             <div class="min-w-0 leading-snug">
               <p class="item-summary-sub text-xs font-medium text-slate-500 tabular-nums">1x @ ${rp(prefill?.price || 0)}</p>
-              <span class="item-mode-badge block text-[11px] font-semibold mt-0.5 ${prefill?.id ? "text-emerald-700" : "text-amber-700"}">${prefill?.id ? `Stok ${Number(prefill.stock || 0)}` : "Di luar stok"}</span>
+              <span class="item-mode-badge block text-[11px] font-semibold mt-0.5 ${prefill?.id ? "text-emerald-700" : "text-slate-600"}">${prefill?.id ? `Stok ${Number(prefill.stock || 0)}` : "Manual"}</span>
             </div>
             <div class="flex items-center gap-2.5 shrink-0">
               <div class="item-top-qty-wrap inline-flex items-center gap-2" ${isPrefilled ? "" : "hidden"}>
@@ -1433,6 +1450,7 @@
               <input type="text" inputmode="numeric" autocomplete="off" class="item-cost-input w-full h-9 px-2.5 border border-slate-200 rounded-lg bg-slate-100/70 focus:bg-white font-medium tabular-nums !text-sm text-slate-600 placeholder:text-slate-400" placeholder="Kosongkan jika tidak tahu" value="${esc(fmtIdrInput(prefill?.cost))}">
             </div>
           </div>
+          <p class="item-inline-err f-warn hidden"></p>
           <div class="flex flex-wrap sm:flex-nowrap items-end gap-2">
             <div class="shrink-0">
               <label class="block text-[11px] font-bold text-slate-600 mb-0.5">Jumlah</label>
@@ -1465,7 +1483,6 @@
           </div>
           <div class="f-foot !mt-1 !pt-1.5">
             <div class="flex-1 space-y-1 min-w-0">
-              <p class="item-inline-err f-warn hidden"></p>
               <p class="item-cost-warn f-warn hidden">⚠ Modal lebih besar dari harga jual. Cek lagi, mungkin salah ketik.</p>
               <p class="item-free-stock-note f-info" ${prefill?.id ? "hidden" : ""}>Barang manual tidak mengurangi stok gudang.</p>
             </div>
@@ -1489,6 +1506,7 @@
         if (match) {
           if (row.dataset.invId !== match.id) {
             row.dataset.invId = match.id;
+            row.removeAttribute("data-draft");
             nameInput.value = formatItemLabel(match);
             priceInput.value = fmtIdrInput(match.price);
             costInput.value = fmtIdrInput(match.cost || 0);
@@ -1502,6 +1520,7 @@
         } else {
           if (row.dataset.invId) {
             row.dataset.invId = "";
+            row.dataset.draft = "1";
             preview.innerHTML = "";
             preview.className = "sale-entry-thumbnail shrink-0 hidden";
           }
@@ -1538,6 +1557,16 @@
         syncDrawerVis(Boolean(drawer?.hidden));
       });
       row.querySelector(".btn-close-row-edit")?.addEventListener("click", () => {
+        if (!row.dataset.invId) {
+          const nm = (nameInput.value || "").trim();
+          const price = parseIdrNum(priceInput.value);
+          const qty = Math.max(0, parseInt(qtyInput.value, 10) || 0);
+          const freeCost = parseNullableIdr(costInput.value);
+          const vRes = validateFreeItem({ name: nm, price, cost: freeCost, qty });
+          row.dataset.validated = "1";
+          if (!vRes.ok) { calculateSaleTotals(); return; }
+        }
+        row.removeAttribute("data-draft");
         syncDrawerVis(false);
       });
       const stepQty = (delta) => {
@@ -1576,7 +1605,7 @@
         const inv = activeInventory().find(i => i.id === row.dataset.invId);
         const freeCost = inv ? Number(inv.cost || 0) : parseNullableIdr(row.querySelector(".item-cost-input")?.value);
         const cost = freeCost ?? 0;
-        const rowValid = inv ? (nm && qty > 0) : validateFreeItem({ name: nm, price, cost: freeCost, qty }).ok;
+        const rowValid = row.dataset.draft === "1" ? false : (inv ? (nm && qty > 0) : validateFreeItem({ name: nm, price, cost: freeCost, qty }).ok);
         if (rowValid) {
           itemLines++;
           totalQty += qty;
@@ -1621,8 +1650,9 @@
         if (inlineErrEl) {
           if (!inv) {
             const vRes = validateFreeItem({ name: nm, price, cost: freeCost, qty });
-            inlineErrEl.textContent = vRes.ok ? "" : ("⚠ " + vRes.errors[0]);
-            inlineErrEl.classList.toggle("hidden", vRes.ok);
+            const showErr = row.dataset.validated === "1" && !vRes.ok;
+            inlineErrEl.textContent = showErr ? ("⚠ " + vRes.errors[0]) : "";
+            inlineErrEl.classList.toggle("hidden", !showErr);
           } else {
             inlineErrEl.classList.add("hidden");
           }
@@ -1642,8 +1672,8 @@
               badge.className = "item-mode-badge block text-[11px] font-semibold mt-0.5 text-emerald-700";
             }
           } else {
-            badge.textContent = "Di luar stok";
-            badge.className = "item-mode-badge font-bold text-amber-700";
+            badge.textContent = "Manual";
+            badge.className = "item-mode-badge block text-[11px] font-semibold mt-0.5 text-slate-600";
           }
         }
       }
@@ -1669,7 +1699,8 @@
       if (splitRemEl) splitRemEl.textContent = rp(Math.max(0, netTotal - splitCash));
       const emptyHint = document.getElementById("posCartEmptyHint");
       const itemsCont = document.getElementById("saleItemsContainer");
-      if (emptyHint) emptyHint.hidden = itemLines > 0 || Boolean(itemsCont && itemsCont.children.length > 0);
+      const confirmedCount = itemsCont ? [...itemsCont.children].filter(r => r.dataset.draft !== "1").length : 0;
+      if (emptyHint) emptyHint.hidden = confirmedCount > 0 || itemLines > 0;
       renderSalePayment();
     }
 
@@ -1695,14 +1726,20 @@
       const total = currentSaleTotalAmount || 0;
       const b50 = document.getElementById("posSmartCash50");
       const b100 = document.getElementById("posSmartCash100");
+      const rowEl = document.getElementById("posSmartCashRow");
       if (!b50 || !b100) return;
-      const next50 = total > 0 ? Math.ceil(total / 50000) * 50000 : 0;
-      const next100 = total > 0 ? Math.ceil(total / 100000) * 100000 : 0;
+      const hasTotal = total > 0;
+      if (rowEl) rowEl.style.display = hasTotal ? "" : "none";
+      b50.disabled = !hasTotal;
+      b100.disabled = !hasTotal;
+      if (!hasTotal) return;
+      const next50 = Math.ceil(total / 50000) * 50000;
+      const next100 = Math.ceil(total / 100000) * 100000;
       b50.dataset.cashSetSmart = String(next50);
       b50.textContent = "Genap Rp" + (next50 / 1000) + "rb";
       b100.dataset.cashSetSmart = String(next100);
       b100.textContent = "Genap Rp" + (next100 / 1000) + "rb";
-      b100.style.display = (next50 > 0 && next50 === next100) ? "none" : "";
+      b100.style.display = (next50 === next100) ? "none" : "";
     }
     function updateCashCalcUI() {
       const panel = document.getElementById("posCashCalcPanel");
@@ -1927,10 +1964,11 @@
     }
     function getPosSaveState() {
       const rows = [...document.querySelectorAll("#saleItemsContainer > div")];
-      if (!rows.length) {
+      if (!rows.some(r => r.dataset.draft !== "1")) {
         return { enabled: false, message: "Tambahkan minimal 1 barang untuk menyimpan penjualan." };
       }
       for (const row of rows) {
+        if (row.dataset.draft === "1") continue;
         const inv = activeInventory().find(i => i.id === row.dataset.invId);
         const nm = (row.querySelector(".item-name-input")?.value || "").trim();
         const price = parseIdrNum(row.querySelector(".item-price-input")?.value);
@@ -1956,16 +1994,16 @@
         b.setAttribute("aria-pressed", String(b.dataset.pay === selectedPaymentMethod));
       }
       const saveState = getPosSaveState();
+      const hasAnyRow = [...document.querySelectorAll("#saleItemsContainer > div")].some(r => r.dataset.draft !== "1");
       const hintEl = document.getElementById("salePaymentHint");
       if (hintEl) {
         hintEl.textContent = saveState.message;
-        hintEl.hidden = saveState.enabled;
+        hintEl.hidden = !hasAnyRow || saveState.enabled;
       }
       const topBadge = document.getElementById("salePaymentTopBadge");
       if (topBadge) topBadge.hidden = okPay;
       const payBox = document.getElementById("posPaySectionBox");
       if (payBox) payBox.classList.toggle("border-amber-300", !okPay);
-      const hasAnyRow = document.querySelectorAll("#saleItemsContainer > div").length > 0;
       const canSave = saveState.enabled && !saleFormSaving;
       const hardDisabled = saleFormSaving || !hasAnyRow;
       const btnSave = document.getElementById("btnSaveTx");
@@ -1994,12 +2032,17 @@
           if (rLbl) rLbl.textContent = "Sisa QRIS / Transfer";
         }
       }
+      const setSectionDisabled = (el, disabled) => {
+        if (!el) return;
+        el.querySelectorAll("button, input, select").forEach(c => { c.disabled = disabled; });
+        el.style.opacity = disabled ? "0.6" : "";
+      };
       const cashWrap = document.getElementById("posCashOnlyWrap");
-      if (cashWrap) cashWrap.hidden = (selectedPaymentMethod !== "Cash") || !hasAnyRow;
+      if (cashWrap) { cashWrap.hidden = (selectedPaymentMethod !== "Cash"); setSectionDisabled(cashWrap, !hasAnyRow); }
       const paySec = document.getElementById("posPaySectionBox");
-      if (paySec) paySec.hidden = !hasAnyRow;
+      if (paySec) setSectionDisabled(paySec, !hasAnyRow);
       const saveActs = document.getElementById("posSaveActionsSticky");
-      if (saveActs) saveActs.hidden = !hasAnyRow;
+      if (saveActs) setSectionDisabled(saveActs, !hasAnyRow);
       updateCashCalcUI();
     }
 
@@ -2113,6 +2156,7 @@
       }
       const itemsToSave = [];
       for (const row of document.querySelectorAll("#saleItemsContainer > div")) {
+        if (row.dataset.draft === "1") continue;
         const invId = row.dataset.invId;
         const inv = activeInventory().find(i => i.id === invId);
         const typedName = row.querySelector(".item-name-input").value.trim();
@@ -6503,11 +6547,11 @@
           return `<button type="button" data-instant-pick="${esc(it.id)}" class="w-full px-3.5 py-2.5 text-left hover:bg-blue-50 flex items-center justify-between gap-2 transition">
             <div class="min-w-0">
               <span class="block text-xs font-extrabold text-slate-900 truncate">${esc(it.name)}${varMeta ? ` <span class="text-slate-500 font-semibold">(${esc(varMeta)})</span>` : ""}</span>
-              <span class="text-[11px] font-mono font-bold text-blue-700">${esc(it.code || "-")}</span>
+              <span class="text-xs font-mono font-bold text-blue-700">${esc(it.code || "-")}</span>
             </div>
             <div class="text-right shrink-0">
               <span class="block text-xs font-extrabold text-emerald-700 tabular-nums">${rp(it.price)}</span>
-              <span class="text-[10px] font-extrabold ${st <= 0 ? "text-rose-700" : st < 5 ? "text-amber-700" : "text-slate-500"}">${st <= 0 ? "🔴 Habis" : `${dot} Stok ${st}`}</span>
+              <span class="text-[11px] font-extrabold ${st <= 0 ? "text-rose-700" : st < 5 ? "text-amber-700" : "text-slate-500"}">${st <= 0 ? "🔴 Habis" : `${dot} Stok ${st}`}</span>
             </div>
           </button>`;
         }).join("");
@@ -6686,8 +6730,7 @@
         if (!btn) return;
         const item = activeInventory().find(i => i.id === btn.dataset.quickFavId);
         if (!item) return;
-        if (typeof addInventoryItemToSale === "function") addInventoryItemToSale(item);
-        else { addSaleItemRow(item); calculateSaleTotals(); }
+        mergeOrAddInventoryItem(item);
         showToast(`${item.name} masuk keranjang.`);
       });
       document.addEventListener("keydown", e => {
