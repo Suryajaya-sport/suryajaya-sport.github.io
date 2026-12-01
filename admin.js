@@ -1395,6 +1395,19 @@
     }
     function addSaleItemRow(prefill = null) {
       const container = document.getElementById("saleItemsContainer");
+      if (container && (!prefill || (!prefill.id && !prefill.name))) {
+        const existingEmpty = [...container.children].find(r => {
+          if (r.dataset.draft !== "1" || r.dataset.invId) return false;
+          const nm = (r.querySelector(".item-name-input")?.value || "").trim();
+          return !nm && !parseIdrNum(r.querySelector(".item-price-input")?.value);
+        });
+        if (existingEmpty) {
+          const d = existingEmpty.querySelector(".item-edit-drawer");
+          if (d) d.hidden = false;
+          existingEmpty.querySelector(".item-name-input")?.focus();
+          return existingEmpty;
+        }
+      }
       const row = document.createElement("div");
       row.className = "pos-cart-item-card space-y-2.5";
       row.dataset.invId = prefill?.id || "";
@@ -1491,7 +1504,7 @@
       const drawer = row.querySelector(".item-edit-drawer");
       if (!isPrefilled) nameInput.focus();
 
-      const handleSelect = () => {
+      const handleSelect = (collapseOnMatch = false) => {
         const val = nameInput.value.trim().toLowerCase();
         const match = activeInventory().find(inv => formatDropdownOption(inv).toLowerCase() === val
           || formatItemLabel(inv).toLowerCase() === val
@@ -1509,6 +1522,7 @@
           if (freeNote) freeNote.hidden = true;
             preview.className = "sale-entry-thumbnail shrink-0 w-9 h-9";
             preview.innerHTML = productImageMarkup(match, "h-9 w-9 rounded-lg border border-slate-200", 120, true);
+          if (collapseOnMatch) syncDrawerVis(false);
           }
         } else {
           if (row.dataset.invId) {
@@ -1529,8 +1543,8 @@
         inp.value = fmtIdrInput(inp.value);
         calculateSaleTotals();
       };
-      nameInput.addEventListener("input", handleSelect);
-      nameInput.addEventListener("change", handleSelect);
+      nameInput.addEventListener("input", () => handleSelect(false));
+      nameInput.addEventListener("change", () => handleSelect(true));
       nameInput.addEventListener("blur", () => {
         if (!row.dataset.invId && nameInput.value.trim()) {
           nameInput.value = titleCase(nameInput.value);
@@ -1545,6 +1559,10 @@
       const syncDrawerVis = (open) => {
         if (drawer) drawer.hidden = !open;
         if (topQtyWrap) topQtyWrap.hidden = open;
+        if (open) {
+          const doneBtn = row.querySelector(".btn-close-row-edit");
+          if (doneBtn) doneBtn.textContent = row.dataset.draft === "1" ? "✓ Tambah ke Keranjang" : "✓ Simpan";
+        }
       };
       row.querySelector(".btn-toggle-row-edit")?.addEventListener("click", () => {
         syncDrawerVis(Boolean(drawer?.hidden));
@@ -1573,6 +1591,14 @@
       row.querySelector(".btn-remove-row").addEventListener("click", () => {
         row.remove();
         calculateSaleTotals();
+      });
+      row.addEventListener("focusout", () => {
+        setTimeout(() => {
+          if (!row.isConnected || row.dataset.draft !== "1" || row.dataset.invId) return;
+          if (row.contains(document.activeElement)) return;
+          const nm = (nameInput.value || "").trim();
+          if (!nm && !parseIdrNum(priceInput.value)) { row.remove(); calculateSaleTotals(); }
+        }, 0);
       });
       calculateSaleTotals();
       return row;
@@ -1689,6 +1715,7 @@
 
     let currentSaleTotalAmount = 0;
     let cashReceivedAmount = 0;
+      let cashShortWarned = false;
     let cashFeedbackTimer = null;
     function flashCashFeedback(label) {
       const recEl = document.getElementById("posCashReceivedText");
@@ -1719,9 +1746,9 @@
       const next50 = Math.ceil(total / 50000) * 50000;
       const next100 = Math.ceil(total / 100000) * 100000;
       b50.dataset.cashSetSmart = String(next50);
-      b50.textContent = "Genap Rp" + (next50 / 1000) + "rb";
+      b50.textContent = "Terima Rp" + (next50 / 1000) + "rb";
       b100.dataset.cashSetSmart = String(next100);
-      b100.textContent = "Genap Rp" + (next100 / 1000) + "rb";
+      b100.textContent = "Terima Rp" + (next100 / 1000) + "rb";
       b100.style.display = (next50 === next100) ? "none" : "";
     }
     function updateCashCalcUI() {
@@ -1738,22 +1765,31 @@
       const diff = cashReceivedAmount - currentSaleTotalAmount;
       const recFrame = document.querySelector(".pos-received-frame");
       if (recFrame) {
-        recFrame.classList.remove("filled", "short", "enough");
+        recFrame.classList.remove("filled", "short", "short-pending", "enough");
         if (cashReceivedAmount > 0) recFrame.classList.add("filled");
       }
       if (selectedPaymentMethod !== "Cash" || currentSaleTotalAmount <= 0 || cashReceivedAmount <= 0) {
         if (lblEl) lblEl.textContent = "KEMBALIAN";
         if (chgEl) chgEl.textContent = rp(0);
-        if (boxEl) { boxEl.classList.add("is-idle"); boxEl.classList.remove("is-change", "is-short"); }
+        if (boxEl) { boxEl.classList.add("is-idle"); boxEl.classList.remove("is-change", "is-short", "is-short-pending"); }
+        cashShortWarned = false;
       } else if (diff < 0) {
         if (lblEl) lblEl.textContent = "STATUS PEMBAYARAN";
         if (chgEl) chgEl.textContent = "Kurang " + rp(Math.abs(diff));
-        if (boxEl) { boxEl.classList.add("is-short"); boxEl.classList.remove("is-change", "is-idle"); }
-        if (recFrame) recFrame.classList.add("short");
+        if (boxEl) {
+          boxEl.classList.remove("is-change", "is-idle");
+          if (cashShortWarned) { boxEl.classList.add("is-short"); boxEl.classList.remove("is-short-pending"); }
+          else { boxEl.classList.add("is-short-pending"); boxEl.classList.remove("is-short"); }
+        }
+        if (recFrame) {
+          if (cashShortWarned) { recFrame.classList.add("short"); recFrame.classList.remove("short-pending"); }
+          else { recFrame.classList.add("short-pending"); recFrame.classList.remove("short"); }
+        }
       } else {
         if (lblEl) lblEl.textContent = "KEMBALIAN";
         if (chgEl) chgEl.textContent = rp(diff);
-        if (boxEl) { boxEl.classList.add("is-change"); boxEl.classList.remove("is-short", "is-idle"); }
+        if (boxEl) { boxEl.classList.add("is-change"); boxEl.classList.remove("is-short", "is-idle", "is-short-pending"); }
+        cashShortWarned = false;
         if (recFrame) recFrame.classList.add("enough");
       }
       updateSmartCashPills();
@@ -1935,6 +1971,7 @@
 
     function selectSalePayment(method) {
       selectedPaymentMethod = salePaymentMethods.has(method) ? method : "";
+      cashShortWarned = false;
       renderSalePayment();
     }
     function hasSaleItems() {
@@ -1944,6 +1981,9 @@
         if (nm && qt > 0) return true;
       }
       return false;
+    }
+    function isCashShort() {
+      return selectedPaymentMethod === "Cash" && currentSaleTotalAmount > 0 && cashReceivedAmount < currentSaleTotalAmount;
     }
     function getPosSaveState() {
       const rows = [...document.querySelectorAll("#saleItemsContainer > div")];
@@ -1966,7 +2006,7 @@
       if (!salePaymentMethods.has(selectedPaymentMethod)) {
         return { enabled: false, message: "Pilih cara bayar untuk menyimpan penjualan." };
       }
-      if (selectedPaymentMethod === "Cash" && cashReceivedAmount > 0 && cashReceivedAmount < currentSaleTotalAmount) {
+      if (isCashShort()) {
         return { enabled: false, message: `Uang kurang ${rp(currentSaleTotalAmount - cashReceivedAmount)}.` };
       }
       return { enabled: true, message: "" };
@@ -1991,16 +2031,15 @@
       const payBox = document.getElementById("posPaySectionBox");
       if (payBox) payBox.classList.toggle("border-amber-300", !okPay);
       const canSave = saveState.enabled && !saleFormSaving;
-      const hardDisabled = saleFormSaving || !hasAnyRow;
       const btnSave = document.getElementById("btnSaveTx");
       const btnSavePrint = document.getElementById("btnSaveAndPrintTx");
       if (btnSave) {
-        btnSave.disabled = hardDisabled;
+        btnSave.disabled = !canSave;
         btnSave.setAttribute("aria-disabled", String(!canSave));
         btnSave.classList.toggle("is-disabled", !canSave);
       }
       if (btnSavePrint) {
-        btnSavePrint.disabled = hardDisabled;
+        btnSavePrint.disabled = !canSave;
         btnSavePrint.setAttribute("aria-disabled", String(!canSave));
         btnSavePrint.classList.toggle("is-disabled", !canSave);
       }
@@ -2128,7 +2167,9 @@
     async function saveSale(printAfterSave) {
       if (!isAdmin) return showToast("Masuk ke akun pemilik terlebih dahulu.");
       if (!salePaymentMethods.has(selectedPaymentMethod)) return showToast("Pilih cara bayar sebelum menyimpan.");
-      if (selectedPaymentMethod === "Cash" && cashReceivedAmount > 0 && cashReceivedAmount < currentSaleTotalAmount) {
+      if (isCashShort()) {
+        cashShortWarned = true;
+        updateCashCalcUI();
         return showToast(`⚠ Uang diterima kurang ${rp(currentSaleTotalAmount - cashReceivedAmount)} dari total bayar.`);
       }
       if (selectedPaymentMethod === "Bon") {
@@ -6494,7 +6535,7 @@
         cashReceivedAmount = Number.isSafeInteger(val) ? val : 0;
         e.target.value = cashReceivedAmount > 0 ? ("Rp " + cashReceivedAmount.toLocaleString("id-ID")) : "";
         if (!selectedPaymentMethod && cashReceivedAmount > 0) selectSalePayment("Cash");
-        else updateCashCalcUI();
+        else renderSalePayment();
       });
       document.getElementById("btnResetForm").addEventListener("click", resetSaleDraft);
       document.getElementById("btnHoldSale")?.addEventListener("click", holdCurrentSale);
@@ -6647,7 +6688,7 @@
         const exactBtn = e.target.closest("[data-cash-exact]");
         if (exactBtn) {
           cashReceivedAmount = currentSaleTotalAmount;
-          updateCashCalcUI();
+          renderSalePayment();
           flashCashFeedback("Uang Pas");
           return;
         }
@@ -6656,8 +6697,8 @@
           const setVal = Number(setBtn.dataset.cashSetSmart || 0);
           if (setVal > 0) {
             cashReceivedAmount = setVal;
-            updateCashCalcUI();
-            flashCashFeedback("Genap " + shortRpTick(setVal));
+            renderSalePayment();
+            flashCashFeedback("Terima " + shortRpTick(setVal));
           }
           return;
         }
@@ -6665,14 +6706,14 @@
         if (addBtn) {
           const addVal = Number(addBtn.dataset.cashAdd || 0);
           cashReceivedAmount += addVal;
-          updateCashCalcUI();
+          renderSalePayment();
           flashCashFeedback(`+${shortRpTick(addVal)}`);
           return;
         }
         const clrBtn = e.target.closest("[data-cash-clear]");
         if (clrBtn) {
           cashReceivedAmount = 0;
-          updateCashCalcUI();
+          renderSalePayment();
           flashCashFeedback("Reset");
           return;
         }
@@ -6688,7 +6729,7 @@
             const parsed = Number(nextStr.slice(0, 10));
             if (Number.isSafeInteger(parsed)) cashReceivedAmount = parsed;
           }
-          updateCashCalcUI();
+          renderSalePayment();
         }
       });
       document.getElementById("inputDate").addEventListener("change", updateSaleDateSummary);
@@ -6736,6 +6777,7 @@
           e.preventDefault();
           const saveBtn = document.getElementById("btnSaveTx");
           if (saveBtn && !saveBtn.disabled) saveSale(false);
+          else if (isCashShort()) { cashShortWarned = true; updateCashCalcUI(); showToast(`⚠ Uang diterima kurang ${rp(currentSaleTotalAmount - cashReceivedAmount)} dari total bayar.`); }
           else showToast("Pilih barang & cara bayar dulu (F8 untuk Tunai).");
         } else if (e.key === "Enter" && !e.shiftKey && !e.ctrlKey && !e.altKey) {
           const tag = (document.activeElement?.tagName || "").toUpperCase();
@@ -6745,6 +6787,11 @@
           if (printBtn && !printBtn.disabled) {
             e.preventDefault();
             saveSale(true);
+          } else if (isCashShort()) {
+            e.preventDefault();
+            cashShortWarned = true;
+            updateCashCalcUI();
+            showToast(`⚠ Uang diterima kurang ${rp(currentSaleTotalAmount - cashReceivedAmount)} dari total bayar.`);
           }
         }
       });
