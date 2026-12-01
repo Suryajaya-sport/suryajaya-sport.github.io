@@ -525,15 +525,18 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 12px 18px;
+  padding: 10px 15px;
   border-radius: 999px;
   background: #16A34A;
   color: #FFFFFF;
   font-weight: 800;
-  font-size: 13.5px;
+  font-size: 13px;
   box-shadow: 0 10px 26px rgba(22, 163, 74, .35);
 }
 .wa-float:hover { background: #15803D; }
+/* Perbaikan tombol WA melayang: (1) sembunyikan di <=600px — aturan display:none lama di atas tertimpa oleh aturan .wa-float di bawahnya, sehingga tombol malah muncul di HP dan menutupi nav bawah; (2) beri ruang aman di bawah footer pada desktop agar tombol tidak menutupi tautan footer / kartu produk terakhir saat digulir ke bawah. */
+@media(max-width: 600px) { .wa-float { display: none !important; } }
+@media(min-width: 601px) { .bottom { padding-bottom: 4.5rem !important; } }
 /* Modal Produk: tombol aksi vertikal full-width */
 .detail .actions {
   display: flex !important;
