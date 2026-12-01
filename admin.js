@@ -1001,14 +1001,13 @@
       }
     }
     function downloadInvQrPng() {
-      const id = document.getElementById("editInvId")?.value.trim() || "";
       const code = document.getElementById("invCode")?.value.trim() || nextAutoCode();
       const name = document.getElementById("invName")?.value.trim() || "Barang Baru";
       const price = parseIdrNum(document.getElementById("invPrice")?.value);
       const cost = parseIdrNum(document.getElementById("invCost")?.value);
       const size = document.getElementById("invSize")?.value.trim() || "";
       const color = document.getElementById("invColor")?.value.trim() || "";
-      downloadBrandedLabelPng({ id, code, name, price, cost, size, color });
+      downloadBrandedLabelPng({ code, name, price, cost, size, color });
     }
     function updateInvProfitPreview() {
       const el = document.getElementById("invProfitPreview");
@@ -1016,7 +1015,7 @@
       const cost = parseIdrNum(document.getElementById("invCost")?.value);
       const price = parseIdrNum(document.getElementById("invPrice")?.value);
       if (!(price > 0) || cost <= 0) {
-        el.style.cssText = "background:#0f172a;border:1px solid #334155;color:#94a3b8";
+        el.style.cssText = "background:#F8FAFC;border:1px solid #CBD5E1;color:#475569";
         el.className = "rounded-xl px-3.5 py-2 text-xs font-semibold";
         el.textContent = price > 0 ? "Laba per unit: — (isi harga modal untuk menghitung laba & margin)" : "Laba per unit: — (isi harga modal & harga jual)";
         return;
@@ -1025,15 +1024,15 @@
       const pct = Math.round((profit / price) * 100);
       const markupPct = Math.round((profit / cost) * 100);
       if (profit < 0) {
-        el.style.cssText = "background:rgba(239,68,68,0.14);border:1px solid rgba(239,68,68,0.55);color:#fca5a5";
+        el.style.cssText = "background:#FEE2E2;border:1px solid #FCA5A5;color:#991B1B";
         el.className = "rounded-xl px-3.5 py-2 text-xs font-extrabold";
         el.textContent = `⚠ Harga jual di bawah modal (rugi ${rp(Math.abs(profit))}/unit) — periksa kembali harga!`;
       } else if (markupPct > 300) {
-        el.style.cssText = "background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.55);color:#fde68a";
+        el.style.cssText = "background:#FEF3C7;border:1px solid #FCD34D;color:#92400E";
         el.className = "rounded-xl px-3.5 py-2 text-xs font-extrabold";
         el.textContent = `⚠ Peringatan: markup di atas modal mencapai ${markupPct}% (untung ${rp(profit)}/unit, margin ${pct}%) — cek kemungkinan salah ketik nominal!`;
       } else {
-        el.style.cssText = "background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.45);color:#6ee7b7";
+        el.style.cssText = "background:#DCFCE7;border:1px solid #86EFAC;color:#166534";
         el.className = "rounded-xl px-3.5 py-2 text-xs font-bold";
         el.textContent = `✓ Laba per unit: ${rp(profit)} (margin ${pct}%)`;
       }
@@ -1136,14 +1135,13 @@
       row.querySelector(".var-price")?.addEventListener("input", e => { e.target.value = fmtIdrInput(e.target.value); });
       row.querySelector(".var-stock")?.addEventListener("input", updateInvVariantSummary);
       row.querySelector(".btn-var-qr")?.addEventListener("click", () => {
-        const vId = row.dataset.varId || "";
         const vCode = row.dataset.varCode || "SJS-VAR";
         const baseName = document.getElementById("invName")?.value.trim() || "Barang";
         const vSize = row.querySelector(".var-size")?.value.trim() || "";
         const vColor = row.querySelector(".var-color")?.value.trim() || "";
         const vPrice = parseIdrNum(row.querySelector(".var-price")?.value) || parseIdrNum(document.getElementById("invPrice")?.value);
         const vCost = parseIdrNum(document.getElementById("invCost")?.value);
-        downloadBrandedLabelPng({ id: vId, code: vCode, name: baseName, price: vPrice, cost: vCost, size: vSize, color: vColor });
+        downloadBrandedLabelPng({ code: vCode, name: baseName, price: vPrice, cost: vCost, size: vSize, color: vColor });
       });
       row.querySelector(".btn-rm-var")?.addEventListener("click", () => {
         if (row.dataset.varId) removedVariantIds.push(row.dataset.varId);
@@ -3085,8 +3083,8 @@
             <button type="button" data-stock-card="${id}" title="Lihat Kartu Stok" class="inv-stock-badge stock-indicator ${badge} cursor-pointer hover:ring-2 hover:ring-amber-400 transition">${stockLabelText} <i class="fa-solid fa-clock-rotate-left ml-1 text-[10px] opacity-75"></i></button>
           </td>
           <td class="py-3 px-3 text-right tabular-nums whitespace-nowrap ${profitClass}">${rp(profitVal)}</td>
-          <td class="py-2.5 px-2 text-right whitespace-nowrap">
-            <div class="inline-flex items-center justify-end gap-1">${quickMove}${editBtns}</div>
+          <td class="py-3 px-3 text-center whitespace-nowrap">
+            <div class="inline-flex items-center gap-1">${quickMove}${editBtns}</div>
           </td>`;
         tbody.appendChild(row);
 
@@ -5339,24 +5337,24 @@
 
 // ==================== GENERATOR QR MANDIRI v2 (TANPA CDN, V1-V15, SVG & DIRECT DRAW) ====================
     const SjsQR = (() => {
-      // QR Code Byte-mode encoder (Versions 1..15, EC Level L) with penalty mask selection.
-      const VER_L = [
+      // Version 1..15 for EC Level M: [totalCodewords, ecPerBlock, g1Blocks, g1Data, g2Blocks, g2Data]
+      const VER_M = [
         null,
-        [26, 7, 1, 19, 0, 0],
-        [44, 10, 1, 34, 0, 0],
-        [70, 15, 1, 55, 0, 0],
-        [100, 20, 1, 80, 0, 0],
-        [134, 26, 1, 108, 0, 0],
-        [172, 18, 2, 68, 0, 0],
-        [196, 20, 2, 78, 0, 0],
-        [242, 24, 2, 97, 0, 0],
-        [292, 30, 2, 116, 0, 0],
-        [346, 18, 2, 68, 2, 69],
-        [404, 20, 4, 81, 0, 0],
-        [466, 24, 2, 92, 2, 93],
-        [532, 26, 4, 107, 0, 0],
-        [581, 30, 3, 115, 1, 116],
-        [655, 22, 5, 87, 1, 88]
+        [26, 10, 1, 16, 0, 0],
+        [44, 16, 1, 28, 0, 0],
+        [70, 26, 1, 44, 0, 0],
+        [100, 18, 2, 32, 0, 0],
+        [134, 24, 2, 43, 0, 0],
+        [172, 16, 4, 27, 0, 0],
+        [196, 18, 4, 31, 0, 0],
+        [242, 22, 2, 38, 2, 39],
+        [292, 22, 3, 36, 2, 37],
+        [346, 26, 4, 43, 1, 44],
+        [404, 30, 1, 50, 4, 51],
+        [466, 22, 6, 36, 2, 37],
+        [532, 22, 8, 37, 1, 38],
+        [581, 24, 4, 40, 5, 41],
+        [655, 24, 5, 41, 5, 42]
       ];
       const ALIGN = [
         null, [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34],
@@ -5396,79 +5394,17 @@
         return rem;
       }
 
-      const FMT_L = [0x77c4, 0x72f3, 0x7daa, 0x789d, 0x662f, 0x6318, 0x6c41, 0x6976];
-
-      function maskCondition(maskId, r, c) {
-        switch (maskId) {
-          case 0: return ((r + c) & 1) === 0;
-          case 1: return (r & 1) === 0;
-          case 2: return (c % 3) === 0;
-          case 3: return ((r + c) % 3) === 0;
-          case 4: return (((r >> 1) + Math.floor(c / 3)) & 1) === 0;
-          case 5: return (((r * c) & 1) + ((r * c) % 3)) === 0;
-          case 6: return ((((r * c) & 1) + ((r * c) % 3)) & 1) === 0;
-          case 7: return ((((r + c) & 1) + ((r * c) % 3)) & 1) === 0;
-          default: return ((r + c) & 1) === 0;
-        }
-      }
-
-      function applyFormatBits(mod, size, fmt) {
-        for (let i = 0; i <= 5; i++) mod[8][i] = ((fmt >> (14 - i)) & 1) ? 2 : 1;
-        mod[8][7] = ((fmt >> 8) & 1) ? 2 : 1;
-        mod[8][8] = ((fmt >> 7) & 1) ? 2 : 1;
-        mod[7][8] = ((fmt >> 6) & 1) ? 2 : 1;
-        for (let i = 9; i < 15; i++) mod[14 - i][8] = ((fmt >> (14 - i)) & 1) ? 2 : 1;
-        for (let i = 0; i < 7; i++) mod[size - 1 - i][8] = ((fmt >> (14 - i)) & 1) ? 2 : 1;
-        for (let i = 0; i < 8; i++) mod[8][size - 8 + i] = ((fmt >> (7 - i)) & 1) ? 2 : 1;
-        mod[size - 8][8] = 2;
-      }
-
-      function calcPenalty(mod, size) {
-        let penalty = 0;
-        for (let r = 0; r < size; r++) {
-          let run = 1;
-          for (let c = 1; c < size; c++) {
-            const cur = mod[r][c] === 2, prev = mod[r][c - 1] === 2;
-            if (cur === prev) { run++; if (run === 5) penalty += 3; else if (run > 5) penalty += 1; }
-            else run = 1;
-          }
-        }
-        for (let c = 0; c < size; c++) {
-          let run = 1;
-          for (let r = 1; r < size; r++) {
-            const cur = mod[r][c] === 2, prev = mod[r - 1][c] === 2;
-            if (cur === prev) { run++; if (run === 5) penalty += 3; else if (run > 5) penalty += 1; }
-            else run = 1;
-          }
-        }
-        for (let r = 0; r < size - 1; r++) {
-          for (let c = 0; c < size - 1; c++) {
-            const v = mod[r][c] === 2;
-            if (v === (mod[r][c + 1] === 2) && v === (mod[r + 1][c] === 2) && v === (mod[r + 1][c + 1] === 2)) {
-              penalty += 3;
-            }
-          }
-        }
-        let darkCount = 0;
-        for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) if (mod[r][c] === 2) darkCount++;
-        const pct = (darkCount * 100) / (size * size);
-        penalty += Math.abs(Math.floor(pct / 5) * 5 - 50) * 2;
-        return penalty;
-      }
-
       function encodeBytes(text) {
-        const cleanText = String(text ?? "").trim();
-        if (!cleanText) throw new Error("Teks QR kosong.");
-        const bytes = new TextEncoder().encode(cleanText);
+        const bytes = new TextEncoder().encode(String(text || ""));
         let ver = 0;
         for (let v = 1; v <= 15; v++) {
-          const [, , b1, d1, b2, d2] = VER_L[v];
+          const [, , b1, d1, b2, d2] = VER_M[v];
           const dataCap = b1 * d1 + b2 * d2;
           const countBits = v < 10 ? 8 : 16;
           if (4 + countBits + bytes.length * 8 <= dataCap * 8) { ver = v; break; }
         }
         if (!ver) throw new Error("Teks QR terlalu panjang (" + bytes.length + " byte).");
-        const [, ecLen, b1, d1, b2, d2] = VER_L[ver];
+        const [, ecLen, b1, d1, b2, d2] = VER_M[ver];
         const dataCap = b1 * d1 + b2 * d2;
         const bits = [];
         const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
@@ -5505,11 +5441,11 @@
         for (let i = 0; i < ecLen; i++) for (const ec of ecs) finalCW.push(ec[i]);
 
         const size = ver * 4 + 17;
-        const baseMod = Array.from({ length: size }, () => new Int8Array(size));
+        const mod = Array.from({ length: size }, () => new Int8Array(size));
         const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
         const setFunc = (r, c, dark) => {
           if (r < 0 || c < 0 || r >= size || c >= size) return;
-          isFunc[r][c] = 1; baseMod[r][c] = dark ? 2 : 1;
+          isFunc[r][c] = 1; mod[r][c] = dark ? 2 : 1;
         };
 
         for (const [fr, fc] of [[0, 0], [0, size - 7], [size - 7, 0]]) {
@@ -5557,28 +5493,30 @@
               const c = right - j;
               if (!isFunc[r][c]) {
                 const bit = bi < allBits.length ? allBits[bi++] : 0;
-                baseMod[r][c] = bit ? 2 : 1;
+                mod[r][c] = bit ? 2 : 1;
               }
             }
           }
         }
 
-        let bestMod = null, bestScore = Infinity;
-        for (let m = 0; m < 8; m++) {
-          const cand = baseMod.map(row => row.slice());
-          for (let r = 0; r < size; r++) {
-            for (let c = 0; c < size; c++) {
-              if (!isFunc[r][c] && maskCondition(m, r, c)) {
-                cand[r][c] = cand[r][c] === 2 ? 1 : 2;
-              }
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (!isFunc[r][c] && ((r + c) % 2 === 0)) {
+              mod[r][c] = mod[r][c] === 2 ? 1 : 2;
             }
           }
-          applyFormatBits(cand, size, FMT_L[m]);
-          const sc = calcPenalty(cand, size);
-          if (sc < bestScore) { bestScore = sc; bestMod = cand; }
         }
+        const fmt = 0x5412;
+        for (let i = 0; i <= 5; i++) setFunc(8, i, ((fmt >> (14 - i)) & 1) === 1);
+        setFunc(8, 7, ((fmt >> 8) & 1) === 1);
+        setFunc(8, 8, ((fmt >> 7) & 1) === 1);
+        setFunc(7, 8, ((fmt >> 6) & 1) === 1);
+        for (let i = 9; i < 15; i++) setFunc(14 - i, 8, ((fmt >> (14 - i)) & 1) === 1);
+        for (let i = 0; i < 7; i++) setFunc(size - 1 - i, 8, ((fmt >> (14 - i)) & 1) === 1);
+        for (let i = 0; i < 8; i++) setFunc(8, size - 8 + i, ((fmt >> (7 - i)) & 1) === 1);
+        setFunc(size - 8, 8, true);
 
-        return { size, mod: bestMod };
+        return { size, mod };
       }
 
       function drawTo(ctx, text, x, y, boxSize, quiet = 2) {
@@ -5618,13 +5556,7 @@
     // ==================== QR & STIKER ====================
     function productQrUrl(product) {
       const url = new URL("/produk/", location.origin.startsWith("http") ? location.origin : "https://suryajaya-sport.github.io");
-      const targetId = String(product?.id || "").trim();
-      const targetCode = String(product?.code || "").trim();
-      if (targetId && targetId !== "undefined" && targetId !== "null") {
-        url.searchParams.set("id", targetId);
-      } else if (targetCode && targetCode !== "undefined" && targetCode !== "null") {
-        url.searchParams.set("code", targetCode);
-      }
+      url.searchParams.set("id", product.id);
       return url.toString();
     }
     const SJS_COST_CODE_MAP = { "1": "C", "2": "D", "3": "T", "4": "E", "5": "U", "6": "A", "7": "H", "8": "L", "9": "S", "0": "O" };
@@ -6914,7 +6846,7 @@
         const code = document.getElementById("invCode")?.value.trim() || nextAutoCode();
         const name = document.getElementById("invName")?.value.trim() || "Barang Baru";
         const price = parseIdrNum(document.getElementById("invPrice")?.value);
-        const id = document.getElementById("editInvId")?.value.trim() || ""; renderQrLabel({ id, code, name, price, cost: parseIdrNum(document.getElementById("invCost")?.value), size: document.getElementById("invSize")?.value.trim() || "", color: document.getElementById("invColor")?.value.trim() || "" }); printMode("sticker");
+        renderQrLabel({ code, name, price, cost: parseIdrNum(document.getElementById("invCost")?.value), size: document.getElementById("invSize")?.value.trim() || "", color: document.getElementById("invColor")?.value.trim() || "" }); printMode("sticker");
       });
       document.getElementById("btnSaveGeminiKey")?.addEventListener("click", async () => {
         if (!isAdmin) return;

@@ -789,3 +789,171 @@
     }
   }
 }
+
+
+/* === V4: OPSI 2 LEBIH SPORTY (NAVY #082F49 + HIJAU YONEX #22C55E + PUTIH #FFFFFF) === */
+#invEntryCard {
+  background: #F8FAFC !important;
+  color: #0F172A !important;
+}
+#invEntryCard .workspace-dialog-heading {
+  background: #082F49 !important;
+  color: #FFFFFF !important;
+  border-bottom: 2px solid #22C55E !important;
+}
+#invEntryCard .workspace-dialog-heading h2 {
+  color: #FFFFFF !important;
+}
+#invEntryCard .workspace-dialog-close {
+  background: rgba(255, 255, 255, .12) !important;
+  border: 1px solid rgba(255, 255, 255, .28) !important;
+  color: #FFFFFF !important;
+}
+#invEntryCard .workspace-dialog-close:hover {
+  background: rgba(255, 255, 255, .22) !important;
+}
+#invEntryCard .inv-editor-body {
+  background: #F8FAFC !important;
+}
+#invEntryCard .inv-editor-section {
+  background: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .05) !important;
+}
+#invEntryCard .inv-editor-section-title {
+  color: #082F49 !important;
+  font-weight: 800 !important;
+}
+#invEntryCard .inv-editor-label {
+  color: #082F49 !important;
+  font-weight: 700 !important;
+}
+
+/* Input form lebih tegas + fokus hijau Yonex #22C55E */
+#invEntryCard input[type="text"],
+#invEntryCard input[type="number"],
+#invEntryCard textarea,
+#invEntryCard select {
+  background: #FFFFFF !important;
+  border: 1px solid #CBD5E1 !important;
+  color: #0F172A !important;
+  transition: border-color .15s ease, box-shadow .15s ease !important;
+}
+#invEntryCard input[type="text"]:focus,
+#invEntryCard input[type="number"]:focus,
+#invEntryCard textarea:focus,
+#invEntryCard select:focus {
+  border-color: #22C55E !important;
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, .15) !important;
+  outline: none !important;
+}
+
+/* Tombol QR, Label, Foto, dan Tambah Varian bernuansa Hijau Yonex */
+#invEntryCard .inv-editor-qr {
+  background: #F0FDF4 !important;
+  border: 1px solid #BBF7D0 !important;
+  border-radius: 12px !important;
+}
+#invEntryCard .inv-editor-qr-code {
+  color: #082F49 !important;
+}
+#invEntryCard .inv-editor-button {
+  background: #F0FDF4 !important;
+  border: 1px solid #22C55E !important;
+  color: #166534 !important;
+  font-weight: 700 !important;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease !important;
+}
+#invEntryCard .inv-editor-button:hover {
+  background: #22C55E !important;
+  border-color: #16A34A !important;
+  color: #FFFFFF !important;
+}
+#invEntryCard .inv-editor-button.inv-editor-button-danger {
+  background: #FEF2F2 !important;
+  border-color: #FCA5A5 !important;
+  color: #991B1B !important;
+}
+#invEntryCard .inv-editor-button.inv-editor-button-danger:hover {
+  background: #DC2626 !important;
+  border-color: #DC2626 !important;
+  color: #FFFFFF !important;
+}
+#invEntryCard #invVariantTotalBadge {
+  background: #DCFCE7 !important;
+  color: #166534 !important;
+  border: 1px solid #86EFAC !important;
+}
+
+/* Profit Box default (sebelum JS mengupdate) */
+#invProfitPreview {
+  background: #F8FAFC;
+  border: 1px solid #CBD5E1;
+  color: #475569;
+}
+
+/* Footer & Tombol Simpan Hijau Yonex #22C55E (Hover #16A34A) */
+#invEntryCard .inv-editor-footer {
+  background: #FFFFFF !important;
+  border-top: 1px solid #E2E8F0 !important;
+}
+#btnSaveInventory {
+  background: #22C55E !important;
+  border: 1px solid #22C55E !important;
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  box-shadow: 0 4px 12px rgba(34, 197, 94, .24) !important;
+  transition: background-color .15s ease, transform .12s ease !important;
+}
+#btnSaveInventory:hover {
+  background: #16A34A !important;
+  border-color: #16A34A !important;
+}
+
+/* Layout Mobile Android: Foto Produk -> Nama/Info -> Harga Jual & Stok -> Ukuran & Warna -> Varian */
+@media (max-width: 900px) {
+  #invEntryCard .inv-editor-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: .85rem !important;
+  }
+  #invEntryCard .inv-editor-column {
+    display: contents !important;
+  }
+  #invEntryCard .inv-sec-photo {
+    order: 1 !important;
+  }
+  #invEntryCard .inv-sec-info {
+    order: 2 !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  #invEntryCard .inv-sec-info > .inv-editor-section-title { order: 0; }
+  #invEntryCard .inv-sec-info > div:nth-of-type(1) { order: 1; } /* Nama Barang */
+  #invEntryCard .inv-sec-info > div:nth-of-type(3) { order: 2; } /* Deskripsi */
+  #invEntryCard .inv-sec-info > .inv-editor-code { order: 3; }   /* Kode & QR */
+
+  #invEntryCard .inv-sec-stock {
+    order: 3 !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  #invEntryCard .inv-sec-stock > .inv-editor-section-title { order: 0; }
+  #invEntryCard .inv-sec-stock > .inv-editor-pricing {
+    order: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: .65rem !important;
+  }
+  /* Harga Jual dulu, lalu Stok, lalu Modal */
+  #invEntryCard .inv-editor-pricing > div:nth-child(3) { order: 1; } /* Harga Jual */
+  #invEntryCard .inv-editor-pricing > div:nth-child(1) { order: 2; } /* Stok */
+  #invEntryCard .inv-editor-pricing > div:nth-child(2) { order: 3; } /* Harga Modal */
+  #invEntryCard #invProfitPreview { order: 2 !important; }
+  #invEntryCard .inv-sec-stock > .inv-editor-fields:not(.inv-editor-pricing) { order: 3 !important; } /* Ukuran & Warna */
+
+  #invEntryCard .inv-sec-variants {
+    order: 4 !important;
+  }
+}

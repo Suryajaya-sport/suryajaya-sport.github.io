@@ -4346,7 +4346,7 @@
   }
 }
   </style>
-  <link rel="stylesheet" href="./sjs-admin-theme.css?v=3" media="screen">
+  <link rel="stylesheet" href="./sjs-admin-theme.css?v=4" media="screen">
 </head>
 <body class="antialiased min-h-screen flex flex-col">
 
@@ -5666,7 +5666,7 @@
           <div class="inv-editor-grid">
             <div class="inv-editor-column">
           <!-- SECTION 1: INFORMASI BARANG -->
-          <section class="inv-editor-section">
+          <section class="inv-editor-section inv-sec-info">
             <h3 class="inv-editor-section-title">Informasi barang</h3>
             <div>
               <label for="invName" class="inv-editor-label">Nama Barang <span class="inv-editor-error">*</span></label>
@@ -5698,7 +5698,7 @@
           </section>
 
           <!-- SECTION 2: MEDIA RINGKAS (PANEL PRATINJAU MUNCUL SAAT FOTO DIPILIH) -->
-          <section class="inv-editor-section">
+          <section class="inv-editor-section inv-sec-photo">
             <input type="file" id="invImageFile" accept="image/jpeg,image/png,image/webp" class="sr-only">
             <div class="inv-editor-section-header">
               <div>
@@ -5722,7 +5722,7 @@
             </div>
             <div class="inv-editor-column">
           <!-- SECTION 3: INVENTORI & HARGA -->
-          <section class="inv-editor-section">
+          <section class="inv-editor-section inv-sec-stock">
             <h3 class="inv-editor-section-title">Stok dan harga</h3>
             <div class="inv-editor-fields">
               <div>
@@ -5756,7 +5756,7 @@
           </section>
 
           <!-- SECTION 4: VARIAN TAMBAHAN -->
-          <section id="invVariantsSection" class="inv-editor-section">
+          <section id="invVariantsSection" class="inv-editor-section inv-sec-variants">
             <div class="inv-editor-section-header">
               <h3 class="inv-editor-section-title">Varian tambahan</h3>
               <span id="invVariantTotalBadge" class="inv-publication-badge">Utama saja</span>
@@ -6109,7 +6109,7 @@
     </form>
   </section>
 
-  <script type="module" src="./admin.js?v=20261129-7"></script>
+  <script type="module" src="./admin.js?v=20261201-1"></script>
   <script id="sjs-iware-xs80bt-js">
 /* =========================================================================
    SURYA JAYA SPORT — DRIVER WEB ESC/POS IWARE XS80BT (80mm / 48 Kolom)
