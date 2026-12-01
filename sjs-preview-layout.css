@@ -1652,3 +1652,76 @@ body {
     min-height: 42px !important;
   }
 }
+
+
+/* === V23: THUMBNAIL 36PX DESKTOP / 42PX MOBILE + AKTIF TEGAS + TINGGI CARD KONSISTEN + BADGE TERLARIS === */
+.grid {
+  align-items: stretch !important;
+}
+.product {
+  height: 100% !important;
+}
+.product-media {
+  width: 100% !important;
+  aspect-ratio: 1 / 1 !important;
+  height: auto !important;
+  flex-shrink: 0 !important;
+}
+.product-hit,
+.product-hit img {
+  width: 100% !important;
+  height: 100% !important;
+  aspect-ratio: 1 / 1 !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+.product .product-name {
+  min-height: 2.56em !important;
+}
+
+/* Thumbnail: 36px Desktop, 42px Mobile, gap 8px, indikator aktif tegas (border 2px biru + shadow + scale 1.05) */
+.card-swatches {
+  gap: 8px !important;
+  padding: .72rem 1rem .22rem !important;
+  overflow-y: visible !important;
+}
+.card-swatch {
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  min-height: 36px !important;
+  border: 1px solid #D1D5DB !important;
+  box-shadow: none !important;
+  transform: scale(1);
+}
+.card-swatch.is-active,
+.card-swatch[aria-pressed="true"] {
+  border: 2px solid #0D6EFD !important;
+  box-shadow: 0 4px 12px rgba(13, 110, 253, .28), 0 0 0 2px rgba(13, 110, 253, .14) !important;
+  transform: scale(1.05) !important;
+}
+@media (max-width: 640px) {
+  .card-swatches {
+    gap: 8px !important;
+    padding: .62rem .75rem .18rem !important;
+  }
+  .card-swatch {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    min-height: 42px !important;
+  }
+}
+
+/* Badge Terlaris sedikit lebih menonjol & proporsional */
+.card-badge {
+  padding: .24rem .62rem !important;
+  font-size: .75rem !important;
+  font-weight: 800 !important;
+  margin-top: .4rem !important;
+}
+.badge-hot {
+  background: #FFEDD5 !important;
+  color: #C2410C !important;
+  border: 1px solid #FDBA74 !important;
+}
