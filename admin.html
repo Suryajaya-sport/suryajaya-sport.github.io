@@ -1070,17 +1070,23 @@
         box-shadow: 12px 0 36px rgba(15, 37, 87, .32) !important;
       }
       body.sjs-admin:not(.sjs-tablet-mode) #mainNavigation [data-workspace] {
-        min-height: 48px !important;
-        padding: .55rem .85rem !important;
-        flex-direction: row !important;
-        justify-content: flex-start !important;
-        gap: .75rem !important;
-        text-align: left !important;
-        white-space: nowrap !important;
+        min-height: 56px !important;
+        padding: .45rem .3rem !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        gap: .15rem !important;
+        text-align: center !important;
+        white-space: normal !important;
       }
       body.sjs-admin:not(.sjs-tablet-mode) #mainNavigation [data-workspace] > span:not(#navStockBadge) {
-        opacity: 0;
+        opacity: 1;
         transition: opacity .15s ease;
+        font-size: .62rem !important;
+        line-height: 1.2 !important;
+        display: -webkit-box !important;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
       }
       body.sjs-admin:not(.sjs-tablet-mode) #mainNavigation:is(:hover, :has(:focus-visible)) [data-workspace] > span:not(#navStockBadge) {
         opacity: 1;
@@ -1999,8 +2005,10 @@
     }
     .pos-fav-pro-card {
       height: 110px !important;
-      min-width: 172px;
-      max-width: 216px !important;
+      width: 190px !important;
+      min-width: 190px;
+      max-width: 190px !important;
+      flex-shrink: 0;
       justify-content: center !important;
       align-items: center !important;
       gap: .4rem !important;
@@ -4488,7 +4496,7 @@
       <p class="workspace-nav-title">Panel Toko</p>
       <button type="button" id="tabBtnKasir" data-workspace="kasir" aria-controls="cashierWorkspace"><i class="fa-solid fa-cash-register" aria-hidden="true"></i><span>Kasir</span></button>
       <button type="button" id="tabBtnSales" data-workspace="sales" aria-controls="salesHistoryWorkspace"><i class="fa-solid fa-chart-column" aria-hidden="true"></i><span>Penjualan</span></button>
-      <button type="button" id="tabBtnInventory" data-workspace="inventory" aria-controls="viewInventory"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i><span>Stok &amp; QR</span><span id="navStockBadge">0</span></button>
+      <button type="button" id="tabBtnInventory" data-workspace="inventory" aria-controls="viewInventory"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i><span>Stok &amp; QR</span><span id="navStockBadge" title="Produk aktif di katalog">0</span></button>
       <button type="button" id="tabBtnBooks" data-workspace="books" aria-controls="viewBooks"><i class="fa-solid fa-book" aria-hidden="true"></i><span>Pembukuan</span></button>
       <button type="button" id="tabBtnAllReports" data-workspace="reports" aria-controls="viewAllReports"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i><span>Semua Laporan</span></button>
       <button type="button" id="tabBtnBackup" data-workspace="backup" aria-controls="viewBackup"><i class="fa-solid fa-database" aria-hidden="true"></i><span>Cadangan data</span></button>
@@ -5182,14 +5190,14 @@
                   <button type="button" data-pay="Kartu" aria-pressed="false" class="pay-option-btn"><span class="pay-ic" aria-hidden="true">💳</span>KARTU</button>
                   <button type="button" data-pay="Transfer" aria-pressed="false" class="pay-option-btn"><span class="pay-ic" aria-hidden="true">🏦</span>TRANSFER</button>
                 </div>
-                <div class="flex items-center justify-between gap-2 text-xs">
+                <div class="pt-1"> <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Opsi lain</p> <div class="flex items-center justify-between gap-2 text-xs">
                   <div class="flex items-center gap-1.5">
                     <button type="button" data-pay="Split" aria-pressed="false" class="pay-option-btn min-h-[40px] px-3.5 rounded-xl border border-slate-200 bg-slate-50 font-bold text-slate-700 text-xs"><span class="pay-ic" aria-hidden="true">🔀</span>Split</button>
                     <button type="button" data-pay="Bon" aria-pressed="false" class="pay-option-btn min-h-[40px] px-3.5 rounded-xl border border-slate-200 bg-slate-50 font-bold text-slate-700 text-xs"><span class="pay-ic" aria-hidden="true">📝</span>Bon</button>
                     <span id="salePaymentTopBadge" class="hidden px-2 py-0.5 rounded-full bg-slate-100 text-slate-800 text-[10px] font-extrabold">Tunai</span>
                   </div>
                   <button type="button" id="btnShowQrisPay" class="min-h-[40px] px-3.5 rounded-xl bg-slate-100 hover:bg-blue-50 border border-slate-200 text-slate-800 font-bold text-xs inline-flex items-center gap-1.5"><i class="fa-solid fa-qrcode text-sm" aria-hidden="true"></i> Tampilkan QR</button>
-                </div>
+                </div> </div>
                 <div id="posSplitBonPanel" class="hidden pt-1 grid grid-cols-2 gap-2 text-xs">
                   <label class="font-bold text-slate-700"><span id="posSplitPrimaryLbl">Bayar Tunai (Rp)</span>
                     <input type="number" id="inputSplitCash" min="0" step="1000" value="0" inputmode="numeric" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-2 py-1.5 font-extrabold tabular-nums">
@@ -5241,11 +5249,15 @@
                     <button type="button" class="pos-num-btn" data-numpad="0">0</button>
                     <button type="button" class="pos-num-btn" data-numpad="000">000</button>
                     <button type="button" class="pos-cash-pill" data-cash-add="100000">+100rb</button>
+                    <div style="grid-column: 1 / -1;" class="flex gap-1.5 pt-1">
+                      <button type="button" class="pos-cash-pill flex-1" data-cash-set-smart="50000" id="posSmartCash50">Genap Rp50rb</button>
+                      <button type="button" class="pos-cash-pill flex-1" data-cash-set-smart="100000" id="posSmartCash100">Genap Rp100rb</button>
+                    </div>
                   </div>
                 </div>
               </div>
 
-              <p id="salePaymentHint" class="text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-1.5 text-center">Tambahkan minimal 1 barang untuk menyimpan penjualan.</p>
+              <p id="salePaymentHint" class="text-[11px] font-medium text-slate-500 px-1 py-0.5 text-center">Tambahkan minimal 1 barang untuk menyimpan penjualan.</p>
 
               <!-- 5. AKSI SIMPAN STICKY DI BAWAH PANEL KANAN (SELALU TERLIHAT DI 1366x768) -->
               <div id="posSaveActionsSticky" class="space-y-1.5">
@@ -6189,7 +6201,7 @@
     </form>
   </section>
 
-  <script type="module" src="./admin.js?v=20261201-4"></script>
+  <script type="module" src="./admin.js?v=20261201-5"></script>
   <script id="sjs-iware-xs80bt-js">
 /* =========================================================================
    SURYA JAYA SPORT — DRIVER WEB ESC/POS IWARE XS80BT (80mm / 48 Kolom)

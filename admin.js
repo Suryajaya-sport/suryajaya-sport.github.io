@@ -1691,6 +1691,19 @@
         cashFeedbackTimer = setTimeout(() => pill.classList.add("hidden"), 1100);
       }
     }
+    function updateSmartCashPills() {
+      const total = currentSaleTotalAmount || 0;
+      const b50 = document.getElementById("posSmartCash50");
+      const b100 = document.getElementById("posSmartCash100");
+      if (!b50 || !b100) return;
+      const next50 = total > 0 ? Math.ceil(total / 50000) * 50000 : 0;
+      const next100 = total > 0 ? Math.ceil(total / 100000) * 100000 : 0;
+      b50.dataset.cashSetSmart = String(next50);
+      b50.textContent = "Genap Rp" + (next50 / 1000) + "rb";
+      b100.dataset.cashSetSmart = String(next100);
+      b100.textContent = "Genap Rp" + (next100 / 1000) + "rb";
+      b100.style.display = (next50 > 0 && next50 === next100) ? "none" : "";
+    }
     function updateCashCalcUI() {
       const panel = document.getElementById("posCashCalcPanel");
       if (!panel) return;
@@ -1723,6 +1736,7 @@
         if (boxEl) { boxEl.classList.add("is-change"); boxEl.classList.remove("is-short", "is-idle"); }
         if (recFrame) recFrame.classList.add("enough");
       }
+      updateSmartCashPills();
     }
 
     function renderPosQuickFavorites() {
@@ -1869,11 +1883,11 @@
         const firstName = items.length ? cleanDisplayItemName(items[0].name) + (items.length > 1 ? ` +${items.length - 1} lainnya` : "") : "Transaksi";
         const tm = formatWitaTime(tx.createdAt);
         const id = esc(tx.id);
-        return `<div class="py-2 flex flex-wrap items-center justify-between gap-2">
-          <div class="min-w-0">
-            <span class="font-extrabold text-slate-800">✅ ${esc(firstName)}</span>
-            <span class="ml-1.5 font-extrabold text-blue-900 tabular-nums">${esc(shortRpTick(tx.totalOmset))}</span>
-            <span class="ml-1 text-[10px] font-semibold text-slate-400">${esc(receiptNumber(tx))}${tm ? " · " + esc(tm) : ""} · ${esc(paymentMethodLabel(tx.paymentMethod || "Cash"))}</span>
+        return `<div class="py-2 flex items-center justify-between gap-2">
+          <div class="min-w-0 flex-1 flex items-baseline gap-1.5">
+            <span class="font-extrabold text-slate-800 truncate min-w-0">✅ ${esc(firstName)}</span>
+            <span class="shrink-0 font-extrabold text-blue-900 tabular-nums">${esc(shortRpTick(tx.totalOmset))}</span>
+            <span class="shrink-0 text-[11px] font-semibold text-slate-500">${esc(receiptNumber(tx))}${tm ? " · " + esc(tm) : ""} · ${esc(paymentMethodLabel(tx.paymentMethod || "Cash"))}</span>
           </div>
           <div class="tx-actions shrink-0">
             <button type="button" class="tx-actions-btn" data-tx-menu="${id}" aria-label="Aksi transaksi" aria-expanded="false" aria-haspopup="true">⋮</button>
@@ -1981,7 +1995,11 @@
         }
       }
       const cashWrap = document.getElementById("posCashOnlyWrap");
-      if (cashWrap) cashWrap.hidden = (selectedPaymentMethod !== "Cash");
+      if (cashWrap) cashWrap.hidden = (selectedPaymentMethod !== "Cash") || !hasAnyRow;
+      const paySec = document.getElementById("posPaySectionBox");
+      if (paySec) paySec.hidden = !hasAnyRow;
+      const saveActs = document.getElementById("posSaveActionsSticky");
+      if (saveActs) saveActs.hidden = !hasAnyRow;
       updateCashCalcUI();
     }
 
@@ -2083,6 +2101,15 @@
       if (!salePaymentMethods.has(selectedPaymentMethod)) return showToast("Pilih cara bayar sebelum menyimpan.");
       if (selectedPaymentMethod === "Cash" && cashReceivedAmount > 0 && cashReceivedAmount < currentSaleTotalAmount) {
         return showToast(`⚠ Uang diterima kurang ${rp(currentSaleTotalAmount - cashReceivedAmount)} dari total bayar.`);
+      }
+      if (selectedPaymentMethod === "Bon") {
+        const custInput = document.getElementById("inputCustomer");
+        if (!custInput || !custInput.value.trim()) {
+          const det = custInput ? custInput.closest("details") : null;
+          if (det) det.open = true;
+          if (custInput) { custInput.scrollIntoView({ behavior: "smooth", block: "center" }); custInput.focus(); }
+          return showToast("Isi nama pelanggan dulu — Bon adalah utang.");
+        }
       }
       const itemsToSave = [];
       for (const row of document.querySelectorAll("#saleItemsContainer > div")) {
@@ -3033,7 +3060,8 @@
         asset += stock * Number(item.cost || 0);
         if (stock < LOW_STOCK_LIMIT) low++;
       }
-      document.getElementById("navStockBadge").textContent = activeInventory().length;
+      const navBadge = document.getElementById("navStockBadge");
+      if (navBadge) { navBadge.textContent = activeInventory().length; navBadge.title = activeInventory().length + " produk aktif di katalog"; }
       document.getElementById("invTotalTypes").textContent = activeInventory().length + " Aktif";
       document.getElementById("invTotalUnits").textContent = units + " Pcs";
       document.getElementById("invTotalAsset").textContent = rp(asset);
@@ -6591,6 +6619,16 @@
           cashReceivedAmount = currentSaleTotalAmount;
           updateCashCalcUI();
           flashCashFeedback("Uang Pas");
+          return;
+        }
+        const setBtn = e.target.closest("[data-cash-set-smart]");
+        if (setBtn) {
+          const setVal = Number(setBtn.dataset.cashSetSmart || 0);
+          if (setVal > 0) {
+            cashReceivedAmount = setVal;
+            updateCashCalcUI();
+            flashCashFeedback("Genap " + shortRpTick(setVal));
+          }
           return;
         }
         const addBtn = e.target.closest("[data-cash-add]");
