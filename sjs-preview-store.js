@@ -318,9 +318,10 @@ function renderCatalog() {
   }
   const activeSub = badmintonSubfilters.find(sf => sf.id === subFilter) || badmintonSubfilters[0];
   const subScoped = selected === 'Badminton' && subFilter ? scoped.filter(activeSub.test) : scoped;
-  const sizes = [...new Set(subScoped.flatMap(p=>p.variants.map(v=>v.size)))].sort((a,b)=>a.localeCompare(b,'id',{numeric:true}));
+  const isSizeLike = s => /^\d+(\.\d+)?(mm|cm|m|kg|g|lbs)?$/i.test(s) || /^(S|M|L|XL|XXL|XXXL)$/i.test(s);
+  const sizes = [...new Set(subScoped.flatMap(p=>p.variants.map(v=>v.size)))].filter(isSizeLike).sort((a,b)=>a.localeCompare(b,'id',{numeric:true}));
   const filters = $('#filters');
-  filters.innerHTML = (selected!=='Semua'&&sizes.length>1 ? '<select id="size-filter" aria-label="Filter ukuran atau varian"><option value="">Semua ukuran</option>'+sizes.map(size=>'<option'+(filterSize===size?' selected':'')+'>'+e(size)+'</option>').join('')+'</select>' : '')+'<button type="button" id="in-stock" aria-pressed="'+stockOnly+'">Stok tersedia</button>';
+  filters.innerHTML = (selected!=='Semua'&&sizes.length>1 ? '<select id="size-filter" aria-label="Filter varian"><option value="">Semua varian</option>'+sizes.map(size=>'<option'+(filterSize===size?' selected':'')+'>'+e(size)+'</option>').join('')+'</select>' : '')+'<button type="button" id="in-stock" aria-pressed="'+stockOnly+'">Stok tersedia</button>';
   if ($('#size-filter')) $('#size-filter').onchange = event=>{filterSize=event.target.value;renderCatalog();};
   $('#in-stock').onclick=()=>{stockOnly=!stockOnly;renderCatalog();};
   const text = $('#search').value.toLowerCase().trim();
