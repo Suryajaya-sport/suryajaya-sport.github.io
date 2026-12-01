@@ -572,7 +572,7 @@ try {
 } catch (reason) {
   const grid=$('#products');
   grid.setAttribute('aria-busy','false');
-  grid.innerHTML='<p class="error">'+e(reason.message)+'</p>';
+  grid.innerHTML='<div id="catalog-fallback"><p><strong>Katalog tidak bisa dimuat saat ini.</strong></p>'+'<p>'+e(reason.message)+' Kamu tetap bisa melihat semua produk di daftar berikut:</p>'+'<p><a href="/daftar-produk.html">Lihat daftar 60 produk</a> &middot; '+'<a href="https://wa.me/6282320033333?text=Halo%20Surya%20Jaya%20Sport%2C%20saya%20mau%20tanya%20stok%20produk." target="_blank" rel="noopener">Chat WhatsApp</a></p>'+'<p><button type="button" onclick="location.reload()">Coba muat ulang</button></p></div>';
 }
 
 document.addEventListener('visibilitychange',()=>{

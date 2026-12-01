@@ -77,7 +77,7 @@
     gtag('config', 'G-ZS9T9ZJXBK');
   </script>
   <link rel="stylesheet" href="/sjs-preview-layout.css?v=26">
-  <script type="module" src="/sjs-preview-store.js?v=26"></script>
+  <script type="module" src="/sjs-preview-store.js?v=27"></script>
 </head>
 <body>
   <!-- 1. PROMO BAR (36px, kuning) -->
@@ -293,5 +293,17 @@
   <nav class="mobile-nav" id="mobile-nav" aria-label="Navigasi belanja"><a href="#katalog">Katalog</a><a href="#toko">Lokasi</a><a class="wa" href="https://wa.me/6282320033333" target="_blank" rel="noopener">WhatsApp</a></nav>
   <dialog id="dialog" aria-labelledby="dialog-title"><div id="dialog-content"></div></dialog>
   <div id="toast" class="toast" role="status" hidden></div>
+
+<script>
+  // Pengaman katalog: kalau daftar produk tidak berhasil dimuat (mis. database tidak terjangkau
+  // atau script toko gagal jalan), tampilkan tautan ke daftar produk statis agar pengunjung tetap bisa belanja.
+  setTimeout(function () {
+    var grid = document.getElementById('products');
+    if (!grid || document.getElementById('catalog-fallback')) return;
+    if (grid.textContent.indexOf('Memuat katalog') === -1 && !grid.querySelector('.error')) return;
+    grid.setAttribute('aria-busy', 'false');
+    grid.innerHTML = '<div id="catalog-fallback"><p><strong>Katalog tidak bisa dimuat saat ini.</strong></p>' + '<p>Katalog utama sedang tidak bisa dijangkau. Kamu tetap bisa melihat semua produk di daftar berikut:</p>' + '<p><a href="/daftar-produk.html">Lihat daftar 60 produk</a> &middot; ' + '<a href="https://wa.me/6282320033333?text=Halo%20Surya%20Jaya%20Sport%2C%20saya%20mau%20tanya%20stok%20produk." target="_blank" rel="noopener">Chat WhatsApp</a></p>' + '<p><button type="button" onclick="location.reload()">Coba muat ulang</button></p></div>';
+  }, 20000);
+</script>
 </body>
 </html>
