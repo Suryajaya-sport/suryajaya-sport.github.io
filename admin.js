@@ -1744,9 +1744,16 @@
         const catKey = detectProductCategoryLabel(it).key;
         const icon = catKey === "badminton" ? "🏸" : catKey === "ball" ? "⚽" : catKey === "chess" ? "♟️" : catKey === "music" ? "🎸" : "🏅";
         const priceStr = "Rp" + Number(it.price || 0).toLocaleString("id-ID");
+        const imgUrl = productImageUrl(it);
+        const thumb = imgUrl
+          ? `<img src="${esc(thumbnailUrl(imgUrl, 96))}" alt="" loading="lazy" class="pos-fav-pro-thumb">`
+          : `<span class="pos-fav-pro-thumb pos-fav-pro-thumb--emoji" aria-hidden="true">${icon}</span>`;
         return `<button type="button" data-quick-fav-id="${esc(it.id)}" title="${esc(it.name)} · ${rp(it.price)} (stok ${Number(it.stock || 0)})" class="pos-fav-pro-card">
-          <span class="pos-fav-pro-name">${icon} ${esc(shortName)}</span>
-          <span class="pos-fav-pro-price">${esc(priceStr)}</span>
+          ${thumb}
+          <span class="pos-fav-pro-text">
+            <span class="pos-fav-pro-name">${esc(shortName)}</span>
+            <span class="pos-fav-pro-price">${esc(priceStr)}</span>
+          </span>
         </button>`;
       }).join("");
       renderPosQuickAccess();
