@@ -1,5 +1,5 @@
-import { readLegacyCatalog, publicCatalogKey } from "./sjs-preview-catalog.js?v=20";
-import { renderGoogleMapsReviews } from "./sjs-storefront.js?v=home-21";
+import { readLegacyCatalog, publicCatalogKey } from "./sjs-preview-catalog.js?v=21";
+import { renderGoogleMapsReviews } from "./sjs-storefront.js?v=home-22";
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const dialog = $('#dialog');

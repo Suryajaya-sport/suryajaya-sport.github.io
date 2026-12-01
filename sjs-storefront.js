@@ -221,7 +221,7 @@ export function groupCatalogProducts(list) {
 
 export function isCatalogAssortment(item, variants) {
   return variants.length === 1 && !item.variantGroup && (
-    item.code === "SJS-008" || item.code === "SJS-025" || /^(?:\[SJS-\d+\]\s*)?jersey olahraga$/i.test(String(item.name || "").trim())
+    /^(?:\[SJS-\d+\]\s*)?jersey olahraga$/i.test(String(item.name || "").trim())
   );
 }
 
