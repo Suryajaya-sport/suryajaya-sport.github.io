@@ -1264,3 +1264,200 @@ body.sjs-admin [data-pay-method][aria-pressed="true"] {
   border-color: #0D423F !important;
   color: #FFFFFF !important;
 }
+
+
+/* === V10: FIX KONTRAS MENU AKTIF SIDEBAR & TOMBOL SIMPAN & CETAK === */
+/* 1. Sidebar Deep Pine Teal #0D423F dengan item aktif Putih Bersih #FFFFFF + teks #0D423F */
+body.sjs-admin #mainNavigation:not([hidden]) {
+  background: #0D423F !important;
+  background-color: #0D423F !important;
+  border-color: #09302D !important;
+}
+body.sjs-admin #mainNavigation .workspace-nav-title {
+  color: #A7CFC8 !important;
+}
+body.sjs-admin #mainNavigation [data-workspace] {
+  color: #E2F1EE !important;
+  background: transparent !important;
+}
+body.sjs-admin #mainNavigation [data-workspace] > :is(i, span:not(#navStockBadge)) {
+  color: #E2F1EE !important;
+}
+body.sjs-admin #mainNavigation [data-workspace]:hover {
+  background: rgba(255, 255, 255, .12) !important;
+  color: #FFFFFF !important;
+}
+body.sjs-admin #mainNavigation [data-workspace][aria-current="page"] {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  border-color: #FFFFFF !important;
+  color: #0D423F !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .16) !important;
+}
+body.sjs-admin #mainNavigation [data-workspace][aria-current="page"] > :is(i, span:not(#navStockBadge)) {
+  color: #0D423F !important;
+  background: transparent !important;
+}
+
+/* 2. Tombol Utama & Simpan & Cetak (Enter): Teks & ikon WAJIB Putih #FFFFFF */
+body.sjs-admin .shop-main :is(.shop-button-primary, .shop-button-emerald, #btnTodayMode, #btnSaveInventory, #btnSaveRestock, #btnDownloadStickerPng, #btnSaveAndPrintTx):not(:disabled, .is-disabled),
+body.sjs-admin #cashierWorkspace #btnSaveAndPrintTx:not(:disabled):not(.is-disabled) {
+  background: #0D423F !important;
+  background-color: #0D423F !important;
+  border-color: #0D423F !important;
+  color: #FFFFFF !important;
+}
+body.sjs-admin .shop-main :is(.shop-button-primary, .shop-button-emerald, #btnTodayMode, #btnSaveInventory, #btnSaveRestock, #btnDownloadStickerPng, #btnSaveAndPrintTx):not(:disabled, .is-disabled) *,
+body.sjs-admin #cashierWorkspace #btnSaveAndPrintTx:not(:disabled):not(.is-disabled) * {
+  color: #FFFFFF !important;
+}
+body.sjs-admin .shop-main :is(.shop-button-primary, .shop-button-emerald, #btnTodayMode, #btnSaveInventory, #btnSaveRestock, #btnDownloadStickerPng, #btnSaveAndPrintTx):not(:disabled, .is-disabled):hover,
+body.sjs-admin #cashierWorkspace #btnSaveAndPrintTx:not(:disabled):not(.is-disabled):hover {
+  background: #145B57 !important;
+  background-color: #145B57 !important;
+  border-color: #145B57 !important;
+  color: #FFFFFF !important;
+}
+
+
+/* === V11: STATUS BAYAR TEGAS + VERIFIKASI QRIS/TRANSFER + CHIP RIWAYAT + PRINTER TEAL + KONTRAS === */
+/* #3. Metode bayar terpilih: solid Deep Pine Teal #0D423F + teks putih #FFFFFF */
+body.sjs-admin #posPaySectionBox .pay-option-btn[aria-pressed="true"],
+body.sjs-admin .pos-exact-seg .pay-option-btn[aria-pressed="true"] {
+  background: #0D423F !important;
+  background-color: #0D423F !important;
+  border: 2px solid #0D423F !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 12px rgba(13, 66, 63, .22) !important;
+}
+body.sjs-admin #posPaySectionBox .pay-option-btn[aria-pressed="true"] * {
+  color: #FFFFFF !important;
+}
+
+/* #4. Kotak Status Pembayaran QRIS / Transfer + Tombol Tandai Lunas */
+.pos-noncash-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+  padding: .65rem .8rem;
+  border-radius: 12px;
+  margin-top: .35rem;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.pos-noncash-box[hidden] { display: none !important; }
+.pos-noncash-box.is-waiting {
+  background: #FFFBEB;
+  border: 1.5px solid #F59E0B;
+  color: #92400E;
+}
+.pos-noncash-box.is-paid {
+  background: #DCFCE7;
+  border: 1.5px solid #16A34A;
+  color: #166534;
+}
+.pos-noncash-info {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-width: 0;
+}
+.pos-noncash-btn {
+  flex-shrink: 0;
+  min-height: 34px;
+  padding: .35rem .8rem;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  border: 1px solid #0D423F;
+  background: #0D423F;
+  color: #FFFFFF;
+  transition: background-color .14s ease;
+}
+.pos-noncash-btn:hover { background: #145B57; }
+.pos-noncash-box.is-paid .pos-noncash-btn {
+  background: #FFFFFF;
+  border-color: #86EFAC;
+  color: #166534;
+}
+.pos-noncash-box.is-paid .pos-noncash-btn:hover {
+  background: #F0FDF4;
+}
+
+/* #5. Baris nama produk di Riwayat Transaksi: potong nama saja, "+N lainnya" selalu terlihat */
+.tx-title-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .3rem;
+  max-width: 100%;
+  min-width: 0;
+  vertical-align: bottom;
+}
+.tx-main-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.tx-plus-more {
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-weight: 800;
+  color: #0D423F;
+}
+
+/* #6. Chip metode bayar berwarna di Transaksi Terakhir Hari Ini */
+.tx-pay-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: .1rem .48rem;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.35;
+  vertical-align: middle;
+  margin-left: .25rem;
+}
+.tx-pay-chip.is-tunai { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
+.tx-pay-chip.is-qris { background: #DBEAFE; color: #1D4ED8; border: 1px solid #93C5FD; }
+.tx-pay-chip.is-transfer { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+.tx-pay-chip.is-kartu { background: #EDE9FE; color: #5B21B6; border: 1px solid #DDD6FE; }
+.tx-pay-chip.is-other { background: #E2E8F0; color: #334155; border: 1px solid #CBD5E1; }
+
+/* #7. Tombol printer XS80BT samakan dengan warna kartu Total Bayar (#0D423F) */
+body.sjs-admin .sjs-xs80-bar {
+  background: #0D423F !important;
+  border-color: #2B7069 !important;
+}
+body.sjs-admin .sjs-xs80-select {
+  background: #09302D !important;
+  border-color: #2B7069 !important;
+}
+
+/* #8. Kontras & ukuran teks kecil (TOTAL BAYAR, OPSI LAIN, label sidebar) */
+body.sjs-admin #posTotalPayHeroBox > div > span:first-child {
+  color: #C6EAE3 !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  letter-spacing: .1em !important;
+}
+body.sjs-admin #posPaySectionBox p.uppercase {
+  color: #36504E !important;
+  font-size: 11.5px !important;
+  font-weight: 800 !important;
+}
+body.sjs-admin #mainNavigation .workspace-nav-title {
+  color: #C8E6E0 !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  letter-spacing: .08em !important;
+}
+body.sjs-admin #mainNavigation [data-workspace] {
+  font-size: .92rem !important;
+  font-weight: 700 !important;
+}
+body.sjs-admin #mainNavigation [data-workspace]:not([aria-current="page"]) > :is(i, span:not(#navStockBadge)) {
+  color: #F0FAF8 !important;
+}
