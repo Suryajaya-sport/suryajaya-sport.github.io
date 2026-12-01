@@ -1734,3 +1734,16 @@ body {
 .product {
   -webkit-font-smoothing: antialiased;
 }
+
+/* v26: Tampilkan foto produk secara utuh (object-fit: contain) agar tulisan & ujung produk tidak terpotong di kartu */
+.product-media,
+.product-hit,
+.bs-photo {
+  background: #FFFFFF !important;
+}
+.product-hit img,
+.bs-photo img {
+  object-fit: contain !important;
+  object-position: center center !important;
+  background: #FFFFFF !important;
+}
