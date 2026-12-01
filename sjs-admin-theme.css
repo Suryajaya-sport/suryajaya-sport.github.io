@@ -72,7 +72,7 @@
       --admin-chart-blue-light: #5f82a8;
       --admin-chart-teal: #0e7490;
       --admin-chart-orange: #c2410c;
-      --admin-chart-purple: #6b46a1;
+      --admin-chart-gold: #d4af37;
       --admin-chart-green: #15803d;
       --admin-chart-red: #be123c;
       --admin-chart-slate: #64748b;
@@ -542,13 +542,13 @@
     }
 
     body.sjs-admin .shop-main :where(.sjs-chart-card, .sjs-ratio-card, .bento-pastel-card, .kledo-card, #salesCharts, #booksCharts, #inventoryCharts, #bizAnalyticsSection) svg :is(circle, path, rect, polygon):is([fill="#a78bfa" i], [fill="#a855f7" i], [fill="#c084fc" i]) {
-      fill: var(--admin-chart-purple) !important;
+      fill: var(--admin-chart-gold) !important;
     }
     body.sjs-admin .shop-main :where(.sjs-chart-card, .sjs-ratio-card, .bento-pastel-card, .kledo-card, #salesCharts, #booksCharts, #inventoryCharts, #bizAnalyticsSection) svg :is(line, circle, path, rect, polyline):is([stroke="#a78bfa" i], [stroke="#a855f7" i], [stroke="#c084fc" i]) {
-      stroke: var(--admin-chart-purple) !important;
+      stroke: var(--admin-chart-gold) !important;
     }
     body.sjs-admin .shop-main :is(.uikit-bar-fill, .uikit-row span[style^="background:"], .sjs-chart-card [style*="height:"][style*="background:"], .bento-pastel-card [style*="height:"][style*="background:"], .kledo-card [style*="height:"][style*="background:"]):is([style*="background:#a78bfa" i], [style*="background:#a855f7" i], [style*="background:#c084fc" i]) {
-      background-color: var(--admin-chart-purple) !important;
+      background-color: var(--admin-chart-gold) !important;
     }
 
     body.sjs-admin .shop-main :where(.sjs-chart-card, .sjs-ratio-card, .bento-pastel-card, .kledo-card, #salesCharts, #booksCharts, #inventoryCharts, #bizAnalyticsSection) svg :is(circle, path, rect, polygon):is([fill="#10b981" i], [fill="#22b878" i], [fill="#34d399" i], [fill="#22c55e" i], [fill="#16a34a" i]) {
