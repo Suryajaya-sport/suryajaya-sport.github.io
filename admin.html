@@ -647,7 +647,7 @@
     .pos-card-body { padding: .6rem .7rem .7rem; display: flex; flex-direction: column; gap: .2rem; flex: 1; }
     .pos-card-code { font-family: ui-monospace, monospace; font-size: .66rem; font-weight: 700; color: #2563eb; }
     .pos-card-name { font-size: .78rem; font-weight: 800; color: #0f172a; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .pos-card-price { margin-top: auto; padding-top: .3rem; font-size: .88rem; font-weight: 800; color: #047857; font-variant-numeric: tabular-nums; }
+    .pos-card-price { margin-top: auto; padding-top: .3rem; font-size: .88rem; font-weight: 800; font-variant-numeric: tabular-nums; }
     .pos-grid.is-compact { grid-template-columns: repeat(auto-fill, minmax(172px, 1fr)); gap: .55rem; max-height: 68vh; }
     .pos-card.is-compact { padding: .65rem .75rem; gap: .3rem; text-align: left; }
     .pos-card.is-compact .pos-stock-pill { position: static; flex-shrink: 0; font-size: .64rem; padding: .12rem .42rem; }
@@ -2852,7 +2852,7 @@
         border-left: 4px solid #facc15 !important;
       }
       body.sjs-admin #salesHistoryWorkspace > .workspace-metrics > div:nth-child(4) {
-        border-left: 4px solid #a855f7 !important;
+        border-left: 4px solid #2dd4bf !important;
       }
       body.sjs-admin #salesHistoryWorkspace > .workspace-metrics p {
         color: #f8fafc !important;
@@ -2921,7 +2921,7 @@
       body.sjs-admin #salesHistoryWorkspace > .workspace-metrics > div:nth-child(1) span:first-child { color: #34d399 !important; }
       body.sjs-admin #salesHistoryWorkspace > .workspace-metrics > div:nth-child(2) span:first-child { color: #60a5fa !important; }
       body.sjs-admin #salesHistoryWorkspace > .workspace-metrics > div:nth-child(3) span:first-child { color: #facc15 !important; }
-      body.sjs-admin #salesHistoryWorkspace > .workspace-metrics > div:nth-child(4) span:first-child { color: #c084fc !important; }
+      body.sjs-admin #salesHistoryWorkspace > .workspace-metrics > div:nth-child(4) span:first-child { color: #2dd4bf !important; }
 
       body.sjs-admin #salesHistoryWorkspace .text-slate-900,
       body.sjs-admin #salesHistoryWorkspace .text-indigo-950,
@@ -3184,7 +3184,7 @@
       body.sjs-admin .pos-exact-seg .pay-option-btn[data-pay="Cash"]     { --c: var(--sj-gold); }
       body.sjs-admin .pos-exact-seg .pay-option-btn[data-pay="QRIS"]     { --c: var(--sj-success); }
       body.sjs-admin .pos-exact-seg .pay-option-btn[data-pay="Kartu"]    { --c: var(--sj-blue); }
-      body.sjs-admin .pos-exact-seg .pay-option-btn[data-pay="Transfer"] { --c: #8b5cf6; }
+      body.sjs-admin .pos-exact-seg .pay-option-btn[data-pay="Transfer"] { --c: #2dd4bf; }
 
       body.sjs-admin .pos-exact-seg .pay-option-btn:hover {
         border-color: var(--c, var(--sj-dark-border)) !important;
@@ -3590,9 +3590,9 @@
         border: 1px solid rgba(251, 146, 60, 0.4) !important;
       }
       body.sjs-admin #salesHistoryWorkspace > .workspace-metrics #countTransfer {
-        background: rgba(168, 85, 247, 0.18) !important;
-        color: #c084fc !important;
-        border: 1px solid rgba(192, 132, 252, 0.4) !important;
+        background: rgba(45, 212, 191, 0.18) !important;
+        color: #2dd4bf !important;
+        border: 1px solid rgba(45, 212, 191, 0.4) !important;
       }
 
       /* === 2. PERBAIKAN TOOLBAR PUTIH DI MODE PELANGGAN (#viewCatalog) === */
@@ -5289,7 +5289,7 @@
           <div class="bg-white px-4 py-3.5 rounded-2xl border border-slate-200 flex items-center justify-between gap-2"><div><span class="text-xs font-extrabold uppercase text-emerald-800">Cash / Tunai</span><p id="payCash" class="text-lg font-extrabold mt-0.5 tabular-nums">Rp 0</p></div><span id="countCash" class="text-xs font-extrabold bg-emerald-100 px-2.5 py-1 rounded-full">0x</span></div>
           <div class="bg-white px-4 py-3.5 rounded-2xl border border-slate-200 flex items-center justify-between gap-2"><div><span class="text-xs font-extrabold uppercase text-sky-800">Bayar QRIS</span><p id="payQris" class="text-lg font-extrabold mt-0.5 tabular-nums">Rp 0</p></div><span id="countQris" class="text-xs font-extrabold bg-sky-100 px-2.5 py-1 rounded-full">0x</span></div>
           <div class="bg-white px-4 py-3.5 rounded-2xl border border-slate-200 flex items-center justify-between gap-2"><div><span class="text-xs font-extrabold uppercase text-amber-900">Bayar Kartu</span><p id="payCard" class="text-lg font-extrabold mt-0.5 tabular-nums">Rp 0</p></div><span id="countCard" class="text-xs font-extrabold bg-amber-100 px-2.5 py-1 rounded-full">0x</span></div>
-          <div class="bg-white px-4 py-3.5 rounded-2xl border border-slate-200 flex items-center justify-between gap-2"><div><span class="text-xs font-extrabold uppercase text-purple-900">Transfer Bank</span><p id="payTransfer" class="text-lg font-extrabold mt-0.5 tabular-nums">Rp 0</p></div><span id="countTransfer" class="text-xs font-extrabold bg-purple-100 px-2.5 py-1 rounded-full">0x</span></div>
+          <div class="bg-white px-4 py-3.5 rounded-2xl border border-slate-200 flex items-center justify-between gap-2"><div><span class="text-xs font-extrabold uppercase text-teal-900">Transfer Bank</span><p id="payTransfer" class="text-lg font-extrabold mt-0.5 tabular-nums">Rp 0</p></div><span id="countTransfer" class="text-xs font-extrabold bg-teal-100 px-2.5 py-1 rounded-full">0x</span></div>
         </section>
 
         <section id="salesCharts" class="grid grid-cols-1 xl:grid-cols-3 gap-4 no-print">
@@ -6109,7 +6109,7 @@
     </form>
   </section>
 
-  <script type="module" src="./admin.js?v=20261201-1"></script>
+  <script type="module" src="./admin.js?v=20261201-2-1"></script>
   <script id="sjs-iware-xs80bt-js">
 /* =========================================================================
    SURYA JAYA SPORT — DRIVER WEB ESC/POS IWARE XS80BT (80mm / 48 Kolom)

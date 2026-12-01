@@ -3253,7 +3253,7 @@
         Cash: "bg-emerald-100 text-emerald-900 border border-emerald-200",
         QRIS: "bg-sky-100 text-sky-900 border border-sky-200",
         Kartu: "bg-amber-100 text-amber-900 border border-amber-200",
-        Transfer: "bg-purple-100 text-purple-900 border border-purple-200"
+        Transfer: "bg-teal-100 text-teal-900 border border-teal-200"
       };
       for (const tx of rows) {
         const items = tx.items?.length ? tx.items : [{ name: "-", qty: 0, price: 0, subtotal: 0 }];
