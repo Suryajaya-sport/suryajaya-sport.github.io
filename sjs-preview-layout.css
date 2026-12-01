@@ -1460,3 +1460,92 @@ body {
 .product-hover-bar .ph-cart {
   flex: 3 1 0 !important;
 }
+
+
+/* === V21: GALERI THUMBNAIL 44PX AKTIF DI BAWAH FOTO + RUANG NAPAS HARGA === */
+.card-swatches {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 8px !important;
+  padding: .65rem 1rem .15rem !important;
+  background: #FFFFFF;
+}
+.card-swatches::-webkit-scrollbar { display: none; }
+.card-swatch {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  padding: 2px !important;
+  border-radius: 50% !important;
+  border: 1px solid #D1D5DB !important;
+  background: #F5F7FA !important;
+  overflow: hidden;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+.card-swatch:hover {
+  border-color: #60A5FA !important;
+  transform: translateY(-1px);
+}
+.card-swatch.is-active,
+.card-swatch[aria-pressed="true"] {
+  border: 2px solid #0D6EFD !important;
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, .16) !important;
+}
+.card-swatch img,
+.card-swatch i {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 50% !important;
+  object-fit: cover;
+  display: block;
+}
+.card-swatch-more {
+  min-width: 34px !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  padding: 0 .4rem !important;
+  border-radius: 999px !important;
+  border: 1px solid #D1D5DB !important;
+  background: #F8FAFC !important;
+  color: #475569 !important;
+  font-size: .74rem !important;
+  font-weight: 700 !important;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.product .product-text {
+  padding: .75rem 1rem .75rem !important;
+  gap: .25rem !important;
+}
+.product .product-price {
+  margin-top: .55rem !important;
+  margin-bottom: .18rem !important;
+  line-height: 1.15 !important;
+}
+.product .stock {
+  margin-top: .18rem !important;
+}
+@media (max-width: 480px) {
+  .card-swatches {
+    padding: .55rem .7rem .1rem !important;
+    gap: 6px !important;
+  }
+  .card-swatch {
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    min-height: 38px !important;
+  }
+  .product .product-text {
+    padding: .65rem .7rem .65rem !important;
+  }
+}

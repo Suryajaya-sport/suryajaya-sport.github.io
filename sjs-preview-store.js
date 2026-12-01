@@ -82,7 +82,6 @@ function applyCatalog(next, cached) {
   computeNew();
   renderBestSellers();
   renderCatalog();
-  renderRoutineSlider();
 }
 
 function fetchCatalog(force=false) {
@@ -116,18 +115,22 @@ function cardSwatchesHtml(p) {
   const colors = [...new Map(p.variants.map(v => [v.color, v])).values()];
   if (colors.length <= 1) return '';
   const shown = colors.slice(0, 5);
-  const dots = shown.map(v => {
+  const activeIdx = Math.max(0, shown.findIndex(v => v.image && v.image === p.image));
+  const dots = shown.map((v, idx) => {
     const label = e(v.color);
-    if (/^#[0-9a-f]{6}$/i.test(v.swatch)) {
-      return '<button type="button" class="card-swatch" data-product="'+e(v.id)+'" title="'+label+'" aria-label="Warna '+label+'"><i style="background:'+v.swatch+'"></i></button>';
-    }
+    const isAct = idx === activeIdx;
+    const imgAttr = e(v.image || p.image || '');
+    const baseAttrs = 'type="button" class="card-swatch'+(isAct?' is-active':'')+'" aria-pressed="'+isAct+'" data-card-thumb="'+e(v.id)+'" data-thumb-img="'+imgAttr+'" data-thumb-avail="'+(v.available>0?'1':'0')+'" data-thumb-price="'+(v.price!==null?v.price:'')+'" title="'+label+'" aria-label="Pilih foto warna '+label+'"';
     if (v.image) {
-      return '<button type="button" class="card-swatch" data-product="'+e(v.id)+'" title="'+label+'" aria-label="Warna '+label+'"><img src="'+e(v.image)+'" alt="" loading="lazy"></button>';
+      return '<button '+baseAttrs+'><img src="'+e(v.image)+'" alt="" loading="lazy"></button>';
     }
-    return '<button type="button" class="card-swatch card-swatch-txt" data-product="'+e(v.id)+'" title="'+label+'">'+e(v.color.slice(0,1).toUpperCase())+'</button>';
+    if (/^#[0-9a-f]{6}$/i.test(v.swatch)) {
+      return '<button '+baseAttrs+'><i style="background:'+v.swatch+'"></i></button>';
+    }
+    return '<button '+baseAttrs+'><span class="card-swatch-txt">'+e(v.color.slice(0,1).toUpperCase())+'</span></button>';
   }).join('');
-  const extra = colors.length > 5 ? '<span class="card-swatch-more">+'+(colors.length - 5)+'</span>' : '';
-  return '<div class="card-swatches" aria-label="'+colors.length+' pilihan warna">'+dots+extra+'</div>';
+  const extra = colors.length > 5 ? '<button type="button" class="card-swatch-more" data-product="'+e(p.id)+'" aria-label="Lihat semua warna">+'+(colors.length - 5)+'</button>' : '';
+  return '<div class="card-swatches" role="group" aria-label="'+colors.length+' pilihan warna">'+dots+extra+'</div>';
 }
 
 function singleCardBadge(p, live) {
@@ -166,6 +169,7 @@ function cardHtml(p) {
     '<div class="product-media">' +
       '<button type="button" class="product-hit" data-product="'+e(p.id)+'" aria-label="Lihat '+e(p.name)+'">'+photo+'</button>' +
     '</div>' +
+    swatches +
     '<button type="button" class="product-text" data-product="'+e(p.id)+'">' +
       '<span class="product-cat">'+e(p.category)+'</span>' +
       '<strong class="product-name">'+e(p.name)+'</strong>' +
@@ -173,7 +177,6 @@ function cardHtml(p) {
       discountHtml +
       '<span class="stock '+(!live?'empty-stock':'')+'">'+(live?'✅ Tersedia':'Habis')+'</span>' +
     '</button>' +
-    swatches +
     hoverBar +
     '</article>';
 }
@@ -337,6 +340,26 @@ function renderCatalog() {
   grid.setAttribute('aria-busy','false');
   grid.innerHTML = candidates.length ? candidates.map(cardHtml).join('') : '<p>Belum ada produk yang cocok.</p>';
   buttonHandler(grid,'[data-product]',btn=>openProduct(btn.dataset.product));
+  buttonHandler(grid,'[data-card-thumb]',btn=>{
+    const card = btn.closest('.product');
+    if (!card) return;
+    const vid = btn.dataset.cardThumb;
+    const imgUrl = btn.dataset.thumbImg;
+    for (const sib of card.querySelectorAll('[data-card-thumb]')) {
+      const on = sib === btn;
+      sib.classList.toggle('is-active', on);
+      sib.setAttribute('aria-pressed', String(on));
+    }
+    const mainImg = card.querySelector('.product-hit img');
+    if (mainImg && imgUrl) mainImg.src = imgUrl;
+    for (const target of card.querySelectorAll('.product-hit, .product-text, .ph-detail')) {
+      target.dataset.product = vid;
+    }
+    const cartBtn = card.querySelector('.ph-cart');
+    if (cartBtn && btn.dataset.thumbAvail === '1' && btn.dataset.thumbPrice) {
+      cartBtn.dataset.quickAdd = vid;
+    }
+  });
   buttonHandler(grid,'[data-quick-add]',btn=>{
     const vid = btn.dataset.quickAdd;
     const v = allVariants().find(x => x.id === vid);
