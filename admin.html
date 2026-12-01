@@ -4434,6 +4434,16 @@
     }
     .tx-actions-menu[hidden] { display: none; }
     .tx-actions-menu button { width: 100% !important; text-align: left !important; justify-content: flex-start !important; }
+    /* Printer XS80BT: ciut jadi ikon status, buka saat perlu */
+    .sjs-xs80-bar.sjs-xs80-collapsed .sjs-xs80-details { display: none !important; }
+    .sjs-xs80-bar.sjs-xs80-collapsed { padding: 2px !important; gap: 0 !important; }
+    .sjs-xs80-details { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .sjs-xs80-toggle { display: inline-flex; align-items: center; gap: 6px; background: transparent; border: none; color: #f8fafc; cursor: pointer; font-size: 15px; line-height: 1; padding: 5px 7px; border-radius: 8px; }
+    .sjs-xs80-toggle:hover { background: rgba(255, 255, 255, .12); }
+    .sjs-xs80-dot { width: 9px; height: 9px; border-radius: 9999px; background: #64748b; flex-shrink: 0; }
+    .sjs-xs80-dot.is-ok { background: #22c55e; }
+    .sjs-xs80-dot.is-busy { background: #f59e0b; }
+    .sjs-xs80-dot.is-err { background: #ef4444; }
   </style>
 </head>
 <body class="antialiased min-h-screen flex flex-col">
@@ -6308,6 +6318,13 @@
       el.textContent = customMsg;
       if (level === "ok") el.classList.add("is-ok");
       if (level === "err") el.classList.add("is-err");
+      const dot = document.getElementById("printerXs80Dot");
+      if (dot) {
+        dot.classList.remove("is-ok", "is-busy", "is-err");
+        if (level === "ok") dot.classList.add("is-ok");
+        else if (level === "err") dot.classList.add("is-err");
+        else dot.classList.add("is-busy");
+      }
       return;
     }
 
@@ -6324,6 +6341,12 @@
     } else {
       el.textContent = "Siap (USB/Browser)";
       el.classList.add("is-ok");
+    }
+    const dot = document.getElementById("printerXs80Dot");
+    if (dot) {
+      dot.classList.remove("is-ok", "is-busy", "is-err");
+      if (el.classList.contains("is-ok")) dot.classList.add("is-ok");
+      else if (el.classList.contains("is-err")) dot.classList.add("is-err");
     }
   }
 
@@ -6997,8 +7020,12 @@
     if (statsStrip && !document.getElementById("sjsPrinterBarXS80")) {
       const bar = document.createElement("div");
       bar.id = "sjsPrinterBarXS80";
-      bar.className = "sjs-xs80-bar";
+      let printerOpen = false;
+      try { printerOpen = localStorage.getItem("sjs-xs80-bar-open") === "1"; } catch {}
+      bar.className = "sjs-xs80-bar" + (printerOpen ? "" : " sjs-xs80-collapsed");
       bar.innerHTML = `
+        <button type="button" id="btnTogglePrinterXS80" class="sjs-xs80-toggle" aria-expanded="false" aria-label="Status printer — ketuk untuk pengaturan" title="Printer XS80BT — ketuk untuk pengaturan"><i class="fa-solid fa-print" aria-hidden="true"></i><span class="sjs-xs80-dot" id="printerXs80Dot"></span></button>
+        <span class="sjs-xs80-details">
         <span style="font-weight:800;color:#facc15;">XS80BT</span>
         <select id="modePrinterXS80" class="sjs-xs80-select" aria-label="Mode printer Iware XS80BT">
           <option value="rawbt">Bluetooth Android (RawBT)</option>
@@ -7010,8 +7037,18 @@
         <label style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#e2e8f0;cursor:pointer;" title="Otomatis cetak ke XS80BT saat tekan Simpan & Cetak (Enter)"><input type="checkbox" id="chkAutoPrintXS80" style="width:14px;height:14px;accent-color:#f5b800;">Auto</label>
         <label style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#e2e8f0;cursor:pointer;" title="Cetak nota sebagai gambar (sama seperti pratinjau). Matikan untuk cetak teks bawaan printer."><input type="checkbox" id="chkGambarXS80" style="width:14px;height:14px;accent-color:#f5b800;">Gambar</label>
         <span id="statusPrinterXS80" class="sjs-xs80-status"></span>
+        </span>
       `;
       statsStrip.appendChild(bar);
+      const tgl = document.getElementById("btnTogglePrinterXS80");
+      if (tgl) {
+        tgl.setAttribute("aria-expanded", String(printerOpen));
+        tgl.addEventListener("click", () => {
+          const collapsed = bar.classList.toggle("sjs-xs80-collapsed");
+          tgl.setAttribute("aria-expanded", String(!collapsed));
+          try { localStorage.setItem("sjs-xs80-bar-open", collapsed ? "0" : "1"); } catch {}
+        });
+      }
     }
 
     // 3. Pasang tombol Cetak Thermal XS80BT di modal Pratinjau Nota (#receiptPreviewModal)
