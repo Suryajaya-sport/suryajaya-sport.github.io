@@ -1899,6 +1899,7 @@
       renderPosQuickFavorites();
       renderPosRecentCustomers();
       renderPosRecentTransactions();
+      try { renderDashboard(); } catch (e) { console.error("renderDashboard", e); }
     }
 
     function renderPosRecentCustomers() {
@@ -3458,6 +3459,450 @@
         mobile.appendChild(card);
       }
       renderSalesCharts(rows);
+    }
+
+    // ==================== DASHBOARD VELORA ====================
+    let dashHourMode = "hari";
+    let dashWired = false;
+    const VDASH = { teal: "#0d9488", gold: "#eab308", purple: "#8b5cf6", dark: "#0D423F", purpleLt: "#C4B5FD", red: "#BE123C", grey: "#cbd5e1", ink: "#0f172a", muted: "#64748b" };
+    const VDASH_DAY_ABBR = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
+
+    function dashCompactRp(v) {
+      const n = Number(v) || 0;
+      const abs = Math.abs(n);
+      if (abs >= 1e6) return (n / 1e6).toLocaleString("id-ID", { maximumFractionDigits: 1 }) + "jt";
+      if (abs >= 1e3) return Math.round(n / 1e3).toLocaleString("id-ID") + "rb";
+      return "Rp " + Math.round(n).toLocaleString("id-ID");
+    }
+    function dashRp(v) {
+      const c = dashCompactRp(v);
+      return c.startsWith("Rp ") ? c : "Rp " + c;
+    }
+    function dashNiceMax(v) {
+      const n = Math.max(0, Number(v) || 0);
+      if (n <= 0) return 500000;
+      const steps = [100000, 250000, 500000, 1000000, 2500000, 5000000, 10000000, 25000000, 50000000, 100000000, 250000000, 500000000];
+      for (const s of steps) if (n <= s) return s;
+      return Math.ceil(n / 50000000) * 50000000;
+    }
+    function dashWitaHour(iso) {
+      if (!iso) return null;
+      const dt = new Date(iso);
+      if (isNaN(dt)) return null;
+      const h = new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Makassar", hour: "2-digit", hour12: false }).format(dt);
+      return Number(h) % 24;
+    }
+    function dashDayAbbrev(dateStr) {
+      const parts = String(dateStr || "").split("-").map(Number);
+      if (parts.length < 3 || !parts[0]) return "";
+      return VDASH_DAY_ABBR[new Date(parts[0], parts[1] - 1, parts[2]).getDay()];
+    }
+    function dashItemCategory(item) {
+      const name = String(item?.name || "");
+      if (/\b(pingpong|tenis\s*meja)\b/i.test(name)) return { key: "pingpong", label: "Pingpong" };
+      if (matchesCatalogCategory(item, "badminton")) return { key: "badminton", label: "Badminton" };
+      if (matchesCatalogCategory(item, "ball")) return { key: "ball", label: "Futsal & Bola" };
+      if (matchesCatalogCategory(item, "chess")) return { key: "chess", label: "Catur" };
+      if (matchesCatalogCategory(item, "music")) return { key: "music", label: "Musik" };
+      return { key: "sport", label: "Olahraga" };
+    }
+    function dashTxCategory(tx) {
+      const items = Array.isArray(tx.items) ? tx.items : [];
+      if (!items.length) return { key: "sport", label: "Olahraga" };
+      let best = items[0], bestVal = -1;
+      for (const it of items) {
+        const val = Number(it.subtotal ?? (Number(it.price || 0) * Number(it.qty || 0))) || 0;
+        if (val > bestVal) { bestVal = val; best = it; }
+      }
+      return dashItemCategory(best);
+    }
+    function dashDayStats(dateStr) {
+      const rows = transactions.filter(t => t.date === dateStr);
+      const omset = rows.reduce((s, t) => s + Number(t.totalOmset || 0), 0);
+      const pcs = rows.reduce((s, t) => s + (Array.isArray(t.items) ? t.items.reduce((a, it) => a + Number(it.qty || 0), 0) : 0), 0);
+      return { rows, omset, count: rows.length, pcs };
+    }
+    function dashSpark(values, baseColor, title) {
+      const vals = (values || []).map(v => Math.max(0, Number(v) || 0));
+      if (!vals.length) return "";
+      const mx = Math.max(1, ...vals);
+      let peak = 0;
+      vals.forEach((v, i) => { if (v > vals[peak]) peak = i; });
+      const bars = vals.map((v, i) => {
+        const pct = v > 0 ? Math.max(16, Math.round((v / mx) * 100)) : 5;
+        const col = (i === peak && v > 0) ? "#ffffff" : baseColor;
+        return `<span style="height:${pct}%;background:${col}"></span>`;
+      }).join("");
+      return `<div class="vdash-spark" aria-hidden="true"${title ? ` title="${esc(title)}"` : ""}>${bars}</div>`;
+    }
+    function dashInitials(name) {
+      const words = String(name || "").trim().split(/\s+/).filter(Boolean);
+      if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase();
+      const w = words[0] || "?";
+      const first = (w[0] || "?").toUpperCase();
+      const rest = w.slice(1);
+      const cons = rest.match(/[bcdfghjklmnpqrstvwxz]/i);
+      if (cons) return first + cons[0].toLowerCase();
+      return first + (rest[0] || "").toLowerCase();
+    }
+    function buildDashLollipop(buckets, opts) {
+      const o = opts || {};
+      const high = Number(o.high || 500000), mid = Number(o.mid || 100000);
+      const values = buckets.map(b => Math.max(0, Number(b.value) || 0));
+      const niceMax = dashNiceMax(Math.max(0, ...values));
+      const W = 720, H = 252, padL = 58, padR = 18, padT = 38, padB = 30;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const baseY = padT + plotH;
+      const yAt = v => padT + plotH * (1 - (niceMax ? v / niceMax : 0));
+      const xAt = i => padL + plotW * (buckets.length === 1 ? 0.5 : i / (buckets.length - 1));
+      const tier = v => v <= 0 ? "zero" : v >= high ? "high" : v >= mid ? "mid" : "low";
+      const tierColor = t => t === "high" ? VDASH.teal : t === "mid" ? VDASH.gold : t === "low" ? VDASH.purple : VDASH.grey;
+      const grid = [0, niceMax / 2, niceMax].map(v => {
+        const y = yAt(v);
+        return `<line x1="${padL}" x2="${W - padR}" y1="${y}" y2="${y}" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>` +
+          `<text x="${padL - 10}" y="${y + 4}" text-anchor="end" font-size="12" font-weight="700" fill="#64748b">${v === 0 ? "0" : esc(dashCompactRp(v))}</text>`;
+      }).join("");
+      let maxIdx = 0;
+      values.forEach((v, i) => { if (v > values[maxIdx]) maxIdx = i; });
+      const showLabel = i => (buckets.length <= 14) || (i % 5 === 0) || (i === buckets.length - 1);
+      const points = buckets.map((b, i) => {
+        const v = values[i], t = tier(v), col = tierColor(t), x = xAt(i), y = yAt(v);
+        const stem = v > 0 ? `<line x1="${x}" x2="${x}" y1="${baseY}" y2="${y}" stroke="${col}" stroke-width="3" stroke-linecap="round"/>` : "";
+        const dotR = v > 0 ? 7 : 5;
+        return `${stem}<circle cx="${x}" cy="${y}" r="${dotR}" fill="${col}" stroke="#ffffff" stroke-width="2"><title>${esc(b.label)} · ${esc(dashRp(v))}</title></circle>`;
+      }).join("");
+      let tip = "";
+      if (values[maxIdx] > 0) {
+        const label = `Rp ${dashCompactRp(values[maxIdx])} · Puncak`;
+        const w = label.length * 7.6 + 26;
+        const cx = Math.max(padL + w / 2, Math.min(W - padR - w / 2, xAt(maxIdx)));
+        const ty = Math.max(4, yAt(values[maxIdx]) - 40);
+        tip = `<g><rect x="${(cx - w / 2).toFixed(1)}" y="${ty}" width="${w.toFixed(1)}" height="26" rx="13" fill="${VDASH.dark}"/><text x="${cx.toFixed(1)}" y="${ty + 17}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff">${esc(label)}</text></g>`;
+      }
+      const xlabels = buckets.map((b, i) => showLabel(i)
+        ? `<text x="${xAt(i)}" y="${H - 8}" text-anchor="middle" font-size="12" font-weight="700" fill="#64748b">${esc(b.label)}</text>` : "").join("");
+      return `<svg viewBox="0 0 ${W} ${H}" class="vdash-chart-svg" role="img" aria-label="Grafik penjualan">${grid}${points}${tip}${xlabels}</svg>`;
+    }
+    function buildDashTickGauge(pct, label) {
+      const total = 48;
+      const p = Math.max(0, Math.min(100, Math.round(Number(pct) || 0)));
+      const filled = Math.round((p / 100) * total);
+      const cx = 150, cy = 148, r = 102;
+      let ticks = "";
+      for (let i = 0; i < total; i++) {
+        const deg = 190 - (i * 200) / (total - 1);
+        const rad = (deg * Math.PI) / 180;
+        const x1 = cx + (r - 15) * Math.cos(rad), y1 = cy - (r - 15) * Math.sin(rad);
+        const x2 = cx + r * Math.cos(rad), y2 = cy - r * Math.sin(rad);
+        const col = i < filled ? VDASH.teal : "#d7e5e3";
+        ticks += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${col}" stroke-width="5" stroke-linecap="round"/>`;
+      }
+      return `<svg viewBox="0 0 300 168" class="vdash-gauge-svg" role="img" aria-label="Kesehatan stok ${p} persen">${ticks}` +
+        `<text x="${cx}" y="${cy - 16}" text-anchor="middle" font-size="34" font-weight="900" fill="#0f172a">${p}%</text>` +
+        `<text x="${cx}" y="${cy + 8}" text-anchor="middle" font-size="13" font-weight="700" fill="#64748b">${esc(label)}</text></svg>`;
+    }
+    function buildDashWeekBars(days) {
+      const values = days.map(d => Math.max(0, Number(d.value) || 0));
+      const niceMax = dashNiceMax(Math.max(0, ...values));
+      const W = 720, H = 252, padL = 58, padR = 18, padT = 38, padB = 30;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const baseY = padT + plotH;
+      const yAt = v => padT + plotH * (1 - (niceMax ? v / niceMax : 0));
+      const slotW = plotW / days.length;
+      const barW = Math.min(64, slotW * 0.6);
+      const grid = [0, niceMax / 2, niceMax].map(v => {
+        const y = yAt(v);
+        return `<line x1="${padL}" x2="${W - padR}" y1="${y}" y2="${y}" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>` +
+          `<text x="${padL - 10}" y="${y + 4}" text-anchor="end" font-size="12" font-weight="700" fill="#64748b">${v === 0 ? "0" : esc(dashCompactRp(v))}</text>`;
+      }).join("");
+      const bars = days.map((d, i) => {
+        const v = values[i];
+        const x = padL + slotW * i + (slotW - barW) / 2;
+        const y = yAt(v);
+        const h = Math.max(0, baseY - y);
+        const col = d.isToday ? VDASH.dark : VDASH.purpleLt;
+        return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="10" fill="${col}"><title>${esc(d.label)} · ${esc(dashRp(v))}</title></rect>`;
+      }).join("");
+      const todayIdx = days.findIndex(d => d.isToday);
+      let tip = "";
+      if (todayIdx >= 0) {
+        const v = values[todayIdx];
+        const label = dashRp(v);
+        const w = label.length * 8 + 26;
+        const cx = padL + slotW * todayIdx + slotW / 2;
+        const tx = Math.max(padL + w / 2, Math.min(W - padR - w / 2, cx));
+        const ty = Math.max(4, yAt(v) - 38);
+        tip = `<g><rect x="${(tx - w / 2).toFixed(1)}" y="${ty}" width="${w.toFixed(1)}" height="26" rx="13" fill="${VDASH.dark}"/><text x="${tx.toFixed(1)}" y="${ty + 17}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#ffffff">${esc(label)}</text></g>`;
+      }
+      const xlabels = days.map((d, i) => `<text x="${(padL + slotW * i + slotW / 2).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="12" font-weight="700" fill="#64748b">${esc(d.label)}</text>`).join("");
+      return `<svg viewBox="0 0 ${W} ${H}" class="vdash-chart-svg" role="img" aria-label="Grafik omzet 7 hari">${grid}${bars}${tip}${xlabels}</svg>`;
+    }
+    function renderDashHourly() {
+      const wrap = document.getElementById("dashHourly");
+      if (!wrap) return;
+      const today = todayStr();
+      let buckets = [], big = 0, bigLabel = "", cmp = null, cmpLabel = "", cmpZeroLabel = "", high = 500000, mid = 100000, legend = null, sub = "";
+      if (dashHourMode === "minggu") {
+        const days = [];
+        for (let d = 6; d >= 0; d--) days.push(shiftDate(today, -d));
+        buckets = days.map(ds => ({ label: dashDayAbbrev(ds), value: dashDayStats(ds).omset }));
+        big = buckets.reduce((s, b) => s + b.value, 0);
+        bigLabel = "7 hari terakhir";
+        const prevDays = [];
+        for (let d = 13; d >= 7; d--) prevDays.push(shiftDate(today, -d));
+        cmp = prevDays.reduce((s, ds) => s + dashDayStats(ds).omset, 0);
+        cmpLabel = "dari 7 hari sebelumnya";
+        cmpZeroLabel = "7 hari lalu Rp 0";
+        high = 5000000; mid = 1000000;
+        legend = ["Di atas Rp 5jt", "Rp 1–5jt", "Di bawah Rp 1jt"];
+        sub = "Nilai nota 7 hari terakhir";
+      } else if (dashHourMode === "bulan") {
+        const y = Number(today.slice(0, 4)), m = Number(today.slice(5, 7)), dom = Number(today.slice(8, 10));
+        buckets = [];
+        for (let d = 1; d <= dom; d++) {
+          const ds = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+          buckets.push({ label: String(d), value: dashDayStats(ds).omset });
+        }
+        big = buckets.reduce((s, b) => s + b.value, 0);
+        bigLabel = "bulan ini";
+        const pm = m === 1 ? 12 : m - 1, py = m === 1 ? y - 1 : y;
+        let prev = 0;
+        for (let d = 1; d <= dom; d++) {
+          const ds = `${py}-${String(pm).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+          prev += dashDayStats(ds).omset;
+        }
+        cmp = prev;
+        cmpLabel = "dari bulan lalu";
+        cmpZeroLabel = "Bulan lalu Rp 0";
+        high = 5000000; mid = 1000000;
+        legend = ["Di atas Rp 5jt", "Rp 1–5jt", "Di bawah Rp 1jt"];
+        sub = "Nilai nota bulan ini";
+      } else {
+        const st = dashDayStats(today);
+        const byHour = {};
+        for (const tx of st.rows) {
+          const h = dashWitaHour(tx.createdAt);
+          if (h == null) continue;
+          byHour[h] = (byHour[h] || 0) + Number(tx.totalOmset || 0);
+        }
+        buckets = [];
+        for (let h = 9; h <= 20; h++) buckets.push({ label: String(h).padStart(2, "0") + ".00", value: byHour[h] || 0 });
+        big = st.omset;
+        bigLabel = "hari ini";
+        cmp = dashDayStats(shiftDate(today, -1)).omset;
+        cmpLabel = "dari kemarin";
+        cmpZeroLabel = "Kemarin Rp 0";
+        high = 500000; mid = 100000;
+        legend = ["Di atas Rp 500rb", "Rp 100–500rb", "Di bawah Rp 100rb"];
+        sub = "Nilai nota yang masuk hari ini";
+      }
+      let chip = "";
+      if (cmp != null) {
+        if (cmp > 0 && big !== cmp) {
+          const pct = ((big - cmp) / cmp) * 100;
+          const up = pct > 0;
+          chip = `<span class="vdash-chip ${up ? "is-up" : "is-down"}">${up ? "↗" : "↘"} ${up ? "+" : ""}${pct.toLocaleString("id-ID", { maximumFractionDigits: 1 })}% ${esc(cmpLabel)}</span>`;
+        } else if (cmp === 0 && big > 0) {
+          chip = `<span class="vdash-chip is-up">↗ ${esc(cmpZeroLabel)}</span>`;
+        }
+      }
+      const subEl = document.querySelector("#dashHourlyCard .vdash-card-title p");
+      if (subEl) subEl.textContent = sub;
+      wrap.innerHTML = `
+        <div class="vdash-bigrow">
+          <span class="vdash-big">${esc(dashRp(big))}</span>
+          <span class="vdash-big-sub">${esc(bigLabel)}</span>
+          ${chip}
+        </div>
+        <div class="vdash-legend">
+          <span><i style="background:${VDASH.teal}"></i>${esc(legend[0])}</span>
+          <span><i style="background:${VDASH.gold}"></i>${esc(legend[1])}</span>
+          <span><i style="background:${VDASH.purple}"></i>${esc(legend[2])}</span>
+        </div>
+        ${buildDashLollipop(buckets, { high, mid })}`;
+      document.querySelectorAll("#dashHourToggle button").forEach(b => b.classList.toggle("is-active", b.dataset.dashMode === dashHourMode));
+    }
+    function renderDashboard() {
+      const root = document.getElementById("viewDashboard");
+      if (!root) return;
+      const today = todayStr();
+      const st = dashDayStats(today);
+      const yest = dashDayStats(shiftDate(today, -1));
+      const items = activeInventory();
+      const activeCount = items.length;
+      const lowItems = items.filter(i => Number(i.stock || 0) < LOW_STOCK_LIMIT);
+      const lowCount = lowItems.length;
+      const amanCount = activeCount - lowCount;
+      const criticalCount = items.filter(i => Number(i.stock || 0) <= 3).length;
+      const totalUnits = items.reduce((s, i) => s + Math.max(0, Number(i.stock || 0)), 0);
+      const healthPct = activeCount ? Math.round((amanCount / activeCount) * 100) : 0;
+      const avgNota = st.count > 0 ? Math.round(st.omset / st.count) : 0;
+
+      const last7 = [];
+      for (let d = 6; d >= 0; d--) {
+        const ds = shiftDate(today, -d);
+        const s = dashDayStats(ds);
+        last7.push({ date: ds, omset: s.omset, count: s.count, pcs: s.pcs });
+      }
+      const lowestStockVals = items.slice().sort((a, b) => Number(a.stock || 0) - Number(b.stock || 0)).slice(0, 7).map(i => Number(i.stock || 0));
+
+      let kpiDelta = "";
+      if (yest.omset > 0 && st.omset !== yest.omset) {
+        const pct = ((st.omset - yest.omset) / yest.omset) * 100;
+        kpiDelta = pct > 0 ? `↗ +${pct.toLocaleString("id-ID", { maximumFractionDigits: 1 })}% dari kemarin` : `↘ ${pct.toLocaleString("id-ID", { maximumFractionDigits: 1 })}% dari kemarin`;
+      } else if (yest.omset === 0 && st.omset > 0) {
+        kpiDelta = "Kemarin Rp 0";
+      } else {
+        kpiDelta = st.count ? "Sama seperti kemarin" : "Belum ada transaksi";
+      }
+
+      const kpiEl = document.getElementById("dashKpi");
+      if (kpiEl) kpiEl.innerHTML = `
+        <div class="vdash-kpi">
+          <div class="vdash-kpi-top"><span>Omzet hari ini</span></div>
+          <div class="vdash-kpi-mid"><div><div class="vdash-kpi-val">${esc(dashRp(st.omset))}</div><div class="vdash-kpi-sub">${esc(kpiDelta)}</div></div>${dashSpark(last7.map(d => d.omset), "rgba(255,255,255,.45)", "Omzet 7 hari terakhir")}</div>
+        </div>
+        <div class="vdash-kpi">
+          <div class="vdash-kpi-top"><span>Transaksi</span></div>
+          <div class="vdash-kpi-mid"><div><div class="vdash-kpi-val">${st.count}</div><div class="vdash-kpi-sub">nota hari ini</div></div>${dashSpark(last7.map(d => d.count), "rgba(255,255,255,.45)", "Transaksi 7 hari terakhir")}</div>
+        </div>
+        <div class="vdash-kpi">
+          <div class="vdash-kpi-top"><span><i class="fa-solid fa-box" aria-hidden="true"></i>Stok aktif</span><span class="vdash-kpi-chip">${totalUnits} pcs</span></div>
+          <div class="vdash-kpi-mid"><div><div class="vdash-kpi-val">${activeCount}</div><div class="vdash-kpi-sub">barang</div></div>${dashSpark(last7.map(d => d.pcs), "rgba(255,255,255,.45)", "Barang terjual 7 hari terakhir")}</div>
+        </div>
+        <div class="vdash-kpi">
+          <div class="vdash-kpi-top"><span><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>Stok menipis</span><span class="vdash-kpi-chip ${criticalCount > 0 ? "is-red" : ""}">${criticalCount} sisa ≤ 3</span></div>
+          <div class="vdash-kpi-mid"><div><div class="vdash-kpi-val">${lowCount}</div><div class="vdash-kpi-sub">perlu restok</div></div>${dashSpark(lowestStockVals, "rgba(255,255,255,.45)", "Stok 7 barang terendah")}</div>
+        </div>`;
+
+      renderDashHourly();
+
+      const subHealth = document.getElementById("dashStockHealthSub");
+      if (subHealth) subHealth.textContent = `${activeCount} barang aktif`;
+      const healthEl = document.getElementById("dashStockHealth");
+      if (healthEl) healthEl.innerHTML = `
+        ${buildDashTickGauge(healthPct, healthPct >= 50 ? "stok aman" : "perlu perhatian")}
+        <div class="vdash-mint-strip">
+          <div class="vdash-strip-cell"><span class="vdash-strip-label"><i style="background:${VDASH.teal}"></i>Aman</span><strong>${amanCount}</strong></div>
+          <div class="vdash-strip-cell"><span class="vdash-strip-label"><i style="background:${VDASH.gold}"></i>Menipis</span><strong>${lowCount}</strong></div>
+          <div class="vdash-strip-cell"><span class="vdash-strip-label"><i style="background:${VDASH.red}"></i>Sisa ≤ 3</span><strong>${criticalCount}</strong></div>
+        </div>`;
+
+      const lowest = items.slice().sort((a, b) => Number(a.stock || 0) - Number(b.stock || 0)).slice(0, 4);
+      const restockEl = document.getElementById("dashRestock");
+      if (restockEl) {
+        restockEl.innerHTML = `
+        <div class="vdash-restock-stats">
+          <div class="vdash-restock-stat"><strong>${criticalCount} / ${activeCount}</strong><span>Sisa 3 atau kurang</span></div>
+          <div class="vdash-restock-stat"><strong>${lowCount}</strong><span>Di bawah batas minimum</span></div>
+        </div>
+        <div class="vdash-restock-list">
+          ${lowest.length ? lowest.map(it => {
+            const stk = Number(it.stock || 0);
+            const pct = stk <= 0 ? 3 : Math.max(8, Math.min(100, Math.round((stk / LOW_STOCK_LIMIT) * 100)));
+            return `<div class="vdash-restock-row">
+              <div class="vdash-restock-name"><span>${esc(it.name)}</span><strong>${stk}</strong></div>
+              <div class="vdash-bar-track vdash-bar-track-dark"><div class="vdash-bar-fill" style="width:${pct}%;background:linear-gradient(90deg,${VDASH.purple},${VDASH.teal})"></div></div>
+            </div>`;
+          }).join("") : `<p class="vdash-empty-light">Belum ada barang aktif.</p>`}
+        </div>
+        <div class="vdash-restock-foot">
+          <div class="vdash-restock-pill">
+            <span class="vdash-warn-dot">!</span>
+            <div><strong>${lowCount ? `${lowCount} barang menipis` : "Semua stok aman"}</strong><span>${lowCount ? "Cek sebelum akhir pekan" : "Tidak ada barang menipis"}</span></div>
+          </div>
+          <button type="button" class="vdash-restock-btn" data-dash-open-stock>Buka stok</button>
+        </div>`;
+        restockEl.querySelector("[data-dash-open-stock]")?.addEventListener("click", () => { switchWorkspace("inventory"); window.scrollTo({ top: 0, behavior: "smooth" }); });
+      }
+
+      const notaEl = document.getElementById("dashNota");
+      if (notaEl) {
+        if (!st.count) {
+          notaEl.innerHTML = `<p class="vdash-empty">Belum ada nota hari ini.</p>`;
+        } else {
+          const catCount = new Map();
+          for (const tx of st.rows) {
+            const c = dashTxCategory(tx);
+            const cur = catCount.get(c.key) || { label: c.label, count: 0 };
+            cur.count += 1;
+            catCount.set(c.key, cur);
+          }
+          const ranked = [...catCount.values()].sort((a, b) => b.count - a.count);
+          const top = ranked.slice(0, 3);
+          const rest = ranked.slice(3).reduce((s, c) => s + c.count, 0);
+          const segs = [...top, ...(rest ? [{ label: "Lainnya", count: rest }] : [])];
+          const segColors = [VDASH.teal, VDASH.gold, VDASH.red, "#64748b"];
+          const totals = st.rows.map(t => Number(t.totalOmset || 0));
+          const maxNota = Math.max(...totals), minNota = Math.min(...totals);
+          notaEl.innerHTML = `
+            <div class="vdash-nota-count"><strong>${st.count}</strong> nota selesai</div>
+            <div class="vdash-stack">${segs.map((s, i) => `<div class="vdash-stack-seg" style="width:${(s.count / st.count * 100).toFixed(1)}%;background:${segColors[i]}" title="${esc(s.label)}: ${s.count} nota"></div>`).join("")}</div>
+            <div class="vdash-stack-legend">${segs.map((s, i) => `<div class="vdash-stack-item"><span class="vdash-strip-label"><i style="background:${segColors[i]}"></i>${esc(s.label)}</span><strong>${s.count}</strong></div>`).join("")}</div>
+            <div class="vdash-mint-strip">
+              <div class="vdash-strip-cell"><span class="vdash-strip-label">Rata-rata nota</span><strong>${esc(dashRp(avgNota))}</strong></div>
+              <div class="vdash-strip-cell"><span class="vdash-strip-label">Terbesar</span><strong>${esc(dashRp(maxNota))}</strong></div>
+              <div class="vdash-strip-cell"><span class="vdash-strip-label">Terkecil</span><strong>${esc(dashRp(minNota))}</strong></div>
+            </div>`;
+        }
+      }
+
+      const recentEl = document.getElementById("dashRecent");
+      const recentSub = document.getElementById("dashRecentSub");
+      if (recentSub) {
+        const cashCount = st.rows.filter(t => (t.paymentMethod || "Cash") === "Cash").length;
+        recentSub.textContent = st.count
+          ? (cashCount === st.count ? "Hari ini · semua tunai" : `Hari ini · ${cashCount} tunai · ${st.count - cashCount} non-tunai`)
+          : "Hari ini · belum ada transaksi";
+      }
+      if (recentEl) {
+        const recent = st.rows.slice().sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || ""))).slice(0, 5);
+        if (!recent.length) {
+          recentEl.innerHTML = `<p class="vdash-empty">Belum ada transaksi hari ini.</p>`;
+        } else {
+          const avatars = [
+            { bg: "#EDE9FE", fg: "#6D28D9" },
+            { bg: "#CCFBF1", fg: "#0F766E" },
+            { bg: "#FEF3C7", fg: "#92400E" },
+            { bg: "#FFE4E6", fg: "#BE123C" }
+          ];
+          recentEl.innerHTML = recent.map((tx, idx) => {
+            const itemsTx = Array.isArray(tx.items) ? tx.items : [];
+            const rawFirst = itemsTx.length ? cleanDisplayItemName(itemsTx[0].name) : "Transaksi";
+            const dispName = itemsTx.length > 1 ? `${rawFirst} +${itemsTx.length - 1} lainnya` : rawFirst;
+            const tm = formatWitaTime(tx.createdAt);
+            const av = avatars[idx % avatars.length];
+            return `<div class="vdash-tx-row">
+              <span class="vdash-tx-ava" style="background:${av.bg};color:${av.fg}">${esc(dashInitials(rawFirst))}</span>
+              <div class="vdash-tx-main"><strong>${esc(dispName)}</strong><span>${esc(tm || tx.date)}</span></div>
+              <strong class="vdash-tx-amt">${esc(dashRp(tx.totalOmset))}</strong>
+            </div>`;
+          }).join("");
+        }
+      }
+
+      const weekEl = document.getElementById("dashWeek");
+      if (weekEl) {
+        const days = last7.map(d => ({ label: dashDayAbbrev(d.date), value: d.omset, isToday: d.date === today }));
+        const total7 = days.reduce((s, d) => s + d.value, 0);
+        weekEl.innerHTML = `
+          <div class="vdash-legend">
+            <span><i style="background:${VDASH.dark}"></i>Hari ini</span>
+            <span><i style="background:${VDASH.purpleLt}"></i>Hari sebelumnya</span>
+          </div>
+          ${buildDashWeekBars(days)}
+          ${total7 === 0 ? `<p class="vdash-empty">Belum ada transaksi 7 hari terakhir.</p>` : ""}`;
+      }
+
+      if (!dashWired) {
+        dashWired = true;
+        document.querySelectorAll("#dashHourToggle button").forEach(b => {
+          b.addEventListener("click", () => {
+            dashHourMode = b.dataset.dashMode || "hari";
+            renderDashHourly();
+          });
+        });
+      }
     }
 
     // ==================== MESIN GRAFIS SVG FIGMA (100% TAJAM & ANTI-KOSONG) ====================
@@ -6233,6 +6678,7 @@
 
     // ==================== NAVIGASI ====================
     const WORKSPACES = {
+      dashboard: { btn: "tabBtnDashboard", panel: "viewDashboard" },
       kasir: { btn: "tabBtnKasir", panel: "viewKasir" },
       sales: { btn: "tabBtnSales", panel: "viewKasir" },
       inventory: { btn: "tabBtnInventory", panel: "viewInventory" },
@@ -6246,7 +6692,7 @@
         document.getElementById(cfg.btn).setAttribute("aria-current", key === target ? "page" : "false");
       }
       const panel = WORKSPACES[target]?.panel || "viewCatalog";
-      for (const p of ["viewCatalog", "viewKasir", "viewInventory", "viewBooks", "viewAllReports", "viewBackup"]) {
+      for (const p of ["viewCatalog", "viewDashboard", "viewKasir", "viewInventory", "viewBooks", "viewAllReports", "viewBackup"]) {
         document.getElementById(p).classList.toggle("hidden", p !== panel);
       }
       document.getElementById("cashierWorkspace").hidden = target !== "kasir";
@@ -6262,6 +6708,7 @@
       if (target === "reports") renderAllReportsView();
       if (target === "backup") updateBackupSummaryCards();
       if (target === "inventory") { renderInventory(); requestAnimationFrame(() => Object.values(charts).forEach(c => c.resize())); }
+      if (target === "dashboard") renderDashboard();
     }
     function openDialog(id) {
       const d = document.getElementById(id);
@@ -8119,7 +8566,7 @@
         updateSyncStatus(true, "Katalog publik");
       }
       applyAuthState();
-      if (isAdmin && !wasAdmin) switchWorkspace("kasir");
+      if (isAdmin && !wasAdmin) switchWorkspace("dashboard");
       try { localStorage.setItem("sjs-owner-hint", isAdmin ? "1" : "0"); } catch (e) {}
       document.documentElement.classList.remove("auth-pending");
     });

@@ -4559,6 +4559,97 @@
     body.sjs-admin .sjs-xs80-bar { background: #0D423F !important; border-color: #2B7069 !important; }
     body.sjs-admin .sjs-xs80-select { background: #09302D !important; border-color: #2B7069 !important; }
   </style>
+  <style id="sjs-velora-dashboard">
+    /* === DASHBOARD VELORA: ringkasan toko (KPI, lollipop per jam, gauge stok, restock, nota, transaksi, omzet 7 hari) === */
+    #viewDashboard { display: flex; flex-direction: column; gap: 1rem; }
+    #viewDashboard.hidden { display: none !important; }
+    .vdash-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; background: linear-gradient(120deg, #0f766e 0%, #0d9488 48%, #5eead4 100%); border-radius: 1.5rem; padding: 1rem; }
+    .vdash-kpi { background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .35); border-radius: 1.1rem; padding: .85rem .95rem; color: #fff; min-width: 0; }
+    .vdash-kpi-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; font-size: .78rem; font-weight: 700; opacity: .95; }
+    .vdash-kpi-top i { margin-right: .3rem; }
+    .vdash-kpi-chip { font-size: .66rem; font-weight: 800; padding: .16rem .5rem; border-radius: 999px; background: rgba(255, 255, 255, .28); color: #fff; white-space: nowrap; }
+    .vdash-kpi-chip.is-red { background: #fee2e2; color: #991b1b; }
+    .vdash-kpi-mid { display: flex; align-items: flex-end; justify-content: space-between; gap: .6rem; margin-top: .35rem; }
+    .vdash-kpi-val { font-size: 1.75rem; font-weight: 900; line-height: 1.05; white-space: nowrap; }
+    .vdash-kpi-sub { font-size: .74rem; font-weight: 600; opacity: .88; margin-top: .15rem; white-space: nowrap; }
+    .vdash-spark { display: flex; align-items: flex-end; gap: 3px; height: 36px; width: 92px; flex-shrink: 0; }
+    .vdash-spark span { flex: 1 1 0; border-radius: 2px; min-height: 2px; }
+    .vdash-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 1.5rem; padding: 1.1rem 1.2rem; box-shadow: 0 1px 3px rgba(15, 23, 42, .06); }
+    .vdash-card-head { display: flex; align-items: flex-start; gap: .7rem; margin-bottom: .7rem; }
+    .vdash-ico { width: 40px; height: 40px; border-radius: .8rem; background: #dcf5ef; color: #0f766e; display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+    .vdash-ico-warn { background: rgba(255, 255, 255, .16); color: #fff; }
+    .vdash-card-title h3 { font-size: 1.05rem; font-weight: 900; color: #0f172a; line-height: 1.2; margin: 0; }
+    .vdash-card-title p { font-size: .8rem; color: #64748b; font-weight: 600; margin: .1rem 0 0; }
+    .vdash-restock .vdash-card-title h3 { color: #fff; }
+    .vdash-restock .vdash-card-title p { color: #fff; opacity: .85; }
+    .vdash-toggle { margin-left: auto; display: inline-flex; background: #e8f3f1; border-radius: 999px; padding: .2rem; gap: .1rem; flex-shrink: 0; }
+    .vdash-toggle button { border: 0; background: transparent; padding: .35rem .8rem; border-radius: 999px; font-size: .8rem; font-weight: 800; color: #475569; cursor: pointer; }
+    .vdash-toggle button.is-active { background: #0D423F; color: #fff; }
+    .vdash-bigrow { display: flex; align-items: baseline; flex-wrap: wrap; gap: .5rem .7rem; }
+    .vdash-big { font-size: 1.9rem; font-weight: 900; color: #0f172a; line-height: 1.1; }
+    .vdash-big-sub { font-size: .9rem; font-weight: 700; color: #64748b; }
+    .vdash-chip { font-size: .75rem; font-weight: 800; padding: .2rem .6rem; border-radius: 999px; white-space: nowrap; }
+    .vdash-chip.is-up { background: #dcfce7; color: #166534; }
+    .vdash-chip.is-down { background: #fee2e2; color: #991b1b; }
+    .vdash-legend { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; margin: .55rem 0 .2rem; font-size: .78rem; font-weight: 700; color: #475569; }
+    .vdash-legend span { display: inline-flex; align-items: center; gap: .35rem; }
+    .vdash-legend i { width: 9px; height: 9px; border-radius: 999px; display: inline-block; }
+    .vdash-chart-svg, .vdash-gauge-svg { display: block; width: 100%; height: auto; }
+    .vdash-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .vdash-restock { background: linear-gradient(135deg, #37356b 0%, #5b4b8a 58%, #6d5aa0 100%); border-color: transparent; color: #fff; }
+    .vdash-restock-stats { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+    .vdash-restock-stat { background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .22); border-radius: 1rem; padding: .7rem .9rem; }
+    .vdash-restock-stat strong { display: block; font-size: 1.35rem; font-weight: 900; line-height: 1.1; }
+    .vdash-restock-stat span { font-size: .74rem; font-weight: 600; opacity: .85; }
+    .vdash-restock-list { display: flex; flex-direction: column; gap: .75rem; margin: .95rem 0; }
+    .vdash-restock-row { display: flex; flex-direction: column; gap: .35rem; }
+    .vdash-restock-name { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; font-size: .86rem; }
+    .vdash-restock-name span { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .vdash-restock-name strong { font-weight: 900; }
+    .vdash-bar-track { height: 10px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
+    .vdash-bar-track-dark { background: rgba(255, 255, 255, .22); }
+    .vdash-bar-fill { height: 100%; border-radius: 999px; }
+    .vdash-restock-foot { display: flex; align-items: center; gap: .7rem; }
+    .vdash-restock-pill { flex: 1; min-width: 0; display: flex; align-items: center; gap: .6rem; background: #fff; color: #0f172a; border-radius: 1rem; padding: .6rem .8rem; }
+    .vdash-warn-dot { width: 26px; height: 26px; border-radius: 999px; background: #fee2e2; color: #b91c1c; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; flex-shrink: 0; }
+    .vdash-restock-pill strong { display: block; font-size: .86rem; font-weight: 900; line-height: 1.2; }
+    .vdash-restock-pill span span { font-size: .74rem; color: #64748b; font-weight: 600; }
+    .vdash-restock-btn { border: 0; background: #0D423F; color: #fff; font-weight: 800; font-size: .85rem; padding: .65rem 1.1rem; border-radius: 999px; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+    .vdash-mint-strip { background: #dcf5ef; border-radius: 1rem; padding: .7rem .9rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin-top: .8rem; }
+    .vdash-strip-cell { min-width: 0; }
+    .vdash-strip-label { display: flex; align-items: center; gap: .35rem; font-size: .72rem; font-weight: 700; color: #475569; }
+    .vdash-strip-label i { width: 8px; height: 8px; border-radius: 999px; display: inline-block; flex-shrink: 0; }
+    .vdash-strip-cell strong { display: block; font-size: 1.05rem; font-weight: 900; color: #0f172a; margin-top: .1rem; }
+    .vdash-nota-count { font-size: .9rem; font-weight: 700; color: #475569; margin-bottom: .6rem; }
+    .vdash-nota-count strong { font-size: 1.9rem; font-weight: 900; color: #0f172a; line-height: 1; margin-right: .15rem; }
+    .vdash-stack { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: #e2e8f0; }
+    .vdash-stack-seg { height: 100%; min-width: 0; }
+    .vdash-stack-legend { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin: .6rem 0 .2rem; }
+    .vdash-stack-item { min-width: 0; }
+    .vdash-stack-item strong { display: block; font-size: 1.05rem; font-weight: 900; color: #0f172a; margin-top: .1rem; }
+    .vdash-tx-row { display: flex; align-items: center; gap: .75rem; padding: .6rem .7rem; border: 1px solid #e2e8f0; border-radius: 1rem; }
+    .vdash-tx-row + .vdash-tx-row { margin-top: .55rem; }
+    .vdash-tx-ava { width: 40px; height: 40px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: .85rem; font-weight: 900; flex-shrink: 0; }
+    .vdash-tx-main { flex: 1; min-width: 0; }
+    .vdash-tx-main strong { display: block; font-size: .9rem; font-weight: 800; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .vdash-tx-main span { font-size: .76rem; font-weight: 600; color: #64748b; }
+    .vdash-tx-amt { font-size: .92rem; font-weight: 900; color: #0f172a; white-space: nowrap; }
+    .vdash-empty { padding: 1.2rem 0; text-align: center; color: #64748b; font-weight: 700; font-size: .88rem; }
+    .vdash-empty-light { padding: .6rem 0; color: rgba(255, 255, 255, .85); font-weight: 700; font-size: .86rem; }
+    @media (max-width: 900px) {
+      .vdash-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .vdash-duo { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .vdash-kpi-val { font-size: 1.45rem; }
+      .vdash-spark { width: 64px; }
+      .vdash-big { font-size: 1.6rem; }
+      .vdash-card-head { flex-wrap: wrap; }
+      .vdash-toggle { margin-left: 0; }
+      .vdash-restock-foot { flex-wrap: wrap; }
+      .vdash-restock-btn { width: 100%; }
+    }
+  </style>
 </head>
 <body class="antialiased min-h-screen flex flex-col">
 
@@ -4618,6 +4709,7 @@
 
     <nav id="mainNavigation" hidden class="no-print" aria-label="Navigasi pemilik">
       <p class="workspace-nav-title">Panel Toko</p>
+      <button type="button" id="tabBtnDashboard" data-workspace="dashboard" aria-controls="viewDashboard"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i><span>Dashboard</span></button>
       <button type="button" id="tabBtnKasir" data-workspace="kasir" aria-controls="cashierWorkspace"><i class="fa-solid fa-cash-register" aria-hidden="true"></i><span>Kasir</span></button>
       <button type="button" id="tabBtnSales" data-workspace="sales" aria-controls="salesHistoryWorkspace"><i class="fa-solid fa-chart-column" aria-hidden="true"></i><span>Penjualan</span></button>
       <button type="button" id="tabBtnInventory" data-workspace="inventory" aria-controls="viewInventory"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i><span>Stok &amp; QR</span><span id="navStockBadge" title="0 produk aktif di katalog · 0 menipis">0 aktif</span></button>
@@ -4629,6 +4721,10 @@
 
     <section id="adminPastelMenu" hidden class="sjs-pastel-menu-card no-print" aria-label="Menu cepat admin">
       <div class="sjs-pastel-grid">
+        <button type="button" class="sjs-pastel-btn" data-quick-jump="dashboard">
+          <span class="sjs-pastel-tile tile-mint"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i></span>
+          <span>Dashboard</span>
+        </button>
         <button type="button" class="sjs-pastel-btn" data-quick-jump="kasir">
           <span class="sjs-pastel-tile tile-peach"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i></span>
           <span>Kasir</span>
@@ -5169,6 +5265,65 @@
     </section>
 
     <!-- KASIR & RIWAYAT -->
+    <!-- DASHBOARD VELORA (RINGKASAN TOKO) -->
+    <section id="viewDashboard" class="hidden no-print" aria-label="Dashboard toko">
+      <div class="vdash-kpis" id="dashKpi"></div>
+
+      <div class="vdash-card" id="dashHourlyCard">
+        <div class="vdash-card-head">
+          <span class="vdash-ico"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></span>
+          <div class="vdash-card-title"><h3>Penjualan per jam</h3><p>Nilai nota yang masuk hari ini</p></div>
+          <div class="vdash-toggle" id="dashHourToggle" role="group" aria-label="Periode penjualan">
+            <button type="button" data-dash-mode="hari" class="is-active">Hari</button>
+            <button type="button" data-dash-mode="minggu">Minggu</button>
+            <button type="button" data-dash-mode="bulan">Bulan</button>
+          </div>
+        </div>
+        <div id="dashHourly"></div>
+      </div>
+
+      <div class="vdash-duo">
+        <div class="vdash-card" id="dashStockHealthCard">
+          <div class="vdash-card-head">
+            <span class="vdash-ico"><i class="fa-solid fa-chart-column" aria-hidden="true"></i></span>
+            <div class="vdash-card-title"><h3>Kesehatan stok</h3><p id="dashStockHealthSub">— barang aktif</p></div>
+          </div>
+          <div id="dashStockHealth"></div>
+        </div>
+        <div class="vdash-card vdash-restock" id="dashRestockCard">
+          <div class="vdash-card-head">
+            <span class="vdash-ico vdash-ico-warn"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i></span>
+            <div class="vdash-card-title"><h3>Perlu restock</h3><p>Barang dengan stok terendah</p></div>
+          </div>
+          <div id="dashRestock"></div>
+        </div>
+      </div>
+
+      <div class="vdash-card" id="dashNotaCard">
+        <div class="vdash-card-head">
+          <span class="vdash-ico"><i class="fa-solid fa-receipt" aria-hidden="true"></i></span>
+          <div class="vdash-card-title"><h3>Nota hari ini</h3><p>Berdasarkan kategori barang</p></div>
+        </div>
+        <div id="dashNota"></div>
+      </div>
+
+      <div class="vdash-card" id="dashRecentCard">
+        <div class="vdash-card-head">
+          <span class="vdash-ico"><i class="fa-regular fa-clock" aria-hidden="true"></i></span>
+          <div class="vdash-card-title"><h3>Transaksi terakhir</h3><p id="dashRecentSub">Hari ini</p></div>
+        </div>
+        <div id="dashRecent"></div>
+      </div>
+
+      <div class="vdash-card" id="dashWeekCard">
+        <div class="vdash-card-head">
+          <span class="vdash-ico"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></span>
+          <div class="vdash-card-title"><h3>Omzet 7 hari</h3><p>Juta rupiah per hari</p></div>
+        </div>
+        <div id="dashWeek"></div>
+      </div>
+    </section>
+
     <div id="viewKasir" class="hidden">
       <section id="cashierWorkspace" class="workspace-pane" hidden>
         <section id="readOnlyBannerKasir" class="bg-amber-50 border border-amber-300 rounded-3xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 no-print">
@@ -6328,7 +6483,7 @@
     </form>
   </section>
 
-  <script type="module" src="./admin.js?v=20261201-14"></script>
+  <script type="module" src="./admin.js?v=20261201-15"></script>
   <script id="sjs-iware-xs80bt-js">
 /* =========================================================================
    SURYA JAYA SPORT — DRIVER WEB ESC/POS IWARE XS80BT (80mm / 48 Kolom)
