@@ -1290,3 +1290,173 @@ body {
     padding: .3rem .35rem;
   }
 }
+
+
+/* === V19: ANTI-GESER MODAL DETAIL + SWATCH WARNA DI KARTU PRODUK === */
+.detail {
+  align-items: start !important;
+}
+.detail > div:first-child {
+  width: 100%;
+}
+#detail-photo {
+  width: 100% !important;
+  aspect-ratio: 1 / 1 !important;
+  object-fit: contain !important;
+  display: block;
+}
+#color-label {
+  display: block;
+  min-height: 2.75em;
+  line-height: 1.35;
+}
+#size-label {
+  display: block;
+  min-height: 1.4em;
+}
+.detail .swatches {
+  flex-direction: column;
+  align-items: stretch;
+  gap: .45rem;
+}
+.detail .swatch {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  min-height: 44px;
+  padding: .45rem .7rem;
+  line-height: 1.3;
+  white-space: normal;
+}
+.detail .swatch-photo {
+  width: 1.75rem !important;
+  height: 1.75rem !important;
+  flex-shrink: 0;
+  border-radius: .35rem;
+  object-fit: cover;
+  border: 1px solid #E2E8F0;
+}
+
+/* Mini swatch warna di kartu Semua Produk */
+.card-swatches {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .35rem;
+  padding: 0 1rem .65rem;
+}
+.card-swatch {
+  width: 22px;
+  height: 22px;
+  min-height: 22px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  border: 1.5px solid #CBD5E1 !important;
+  background: #F8FAFC !important;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform .15s ease, border-color .15s ease;
+}
+.card-swatch:hover {
+  transform: scale(1.12);
+  border-color: #0B1F3A !important;
+}
+.card-swatch i {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 50%;
+}
+.card-swatch img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.card-swatch-txt {
+  font-size: .68rem;
+  font-weight: 800;
+  color: #0B1F3A;
+}
+.card-swatch-more {
+  font-size: .72rem;
+  font-weight: 700;
+  color: #64748B;
+  margin-left: .1rem;
+}
+@media (max-width: 520px) {
+  .card-swatches {
+    padding: 0 .7rem .55rem;
+  }
+}
+
+
+/* === V20: 1 BADGE DI ATAS HARGA + RASIO TOMBOL 40/60 + HARGA PERBANDINGAN DISKON === */
+.card-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+  margin-top: .35rem;
+  padding: .16rem .52rem;
+  border-radius: 999px;
+  font-size: .7rem;
+  font-weight: 750;
+  line-height: 1.3;
+  letter-spacing: .01em;
+}
+.badge-hot {
+  background: #FFF7ED;
+  color: #C2410C;
+  border: 1px solid #FED7AA;
+}
+.badge-fresh {
+  background: #EFF6FF;
+  color: #1D4ED8;
+  border: 1px solid #BFDBFE;
+}
+.badge-pick {
+  background: #FEFCE8;
+  color: #A16207;
+  border: 1px solid #FDE68A;
+}
+.price-compare {
+  display: block;
+  margin-top: .25rem;
+  font-size: .8rem;
+  font-weight: 600;
+  color: #94A3B8;
+  text-decoration: line-through;
+  font-variant-numeric: tabular-nums;
+}
+.price-save {
+  display: inline-block;
+  margin-top: .12rem;
+  font-size: .72rem;
+  font-weight: 750;
+  color: #15803D;
+  background: #F0FDF4;
+  border: 1px solid #BBF7D0;
+  border-radius: 6px;
+  padding: .08rem .4rem;
+}
+.detail-price .price-compare {
+  display: inline;
+  margin-right: .45rem;
+  font-size: 1rem;
+}
+.detail-price .price-save {
+  vertical-align: middle;
+  margin-left: .4rem;
+  margin-top: 0;
+}
+
+/* Rasio tombol 40% Detail : 60% + Keranjang */
+.product-hover-bar .ph-detail {
+  flex: 2 1 0 !important;
+}
+.product-hover-bar .ph-cart {
+  flex: 3 1 0 !important;
+}

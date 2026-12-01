@@ -63,6 +63,8 @@ function publicProduct(doc) {
   const groupName = color && lower.length > colorSuffix.length+2 && lower.endsWith(colorSuffix)
     ? name.slice(0,-colorSuffix.length) : name;
   const price = Number(get('price'));
+  const rawCompare = Number(get('comparePrice') || get('originalPrice') || get('oldPrice') || get('hargaCoret') || get('priceBefore'));
+  const comparePrice = Number.isSafeInteger(rawCompare) && Number.isSafeInteger(price) && rawCompare > price ? rawCompare : null;
   const stock = Number(get('stock'));
   const spec = get('size');
   return {
@@ -71,17 +73,31 @@ function publicProduct(doc) {
     swatch:catalogColors[color.toLowerCase()] || '', image:publicImage(get('imageUrl')),
     available:Number.isSafeInteger(stock) && stock>0 ? stock : 0,
     price:Number.isSafeInteger(price) && price>0 ? price : null,
+    comparePrice,
     created:String(doc.createTime || '')
   };
 }
 
 export function normalizeLegacyCatalog(documents) {
-  const groups = new Map();
+  const rawItems = [];
   for (const document of documents) {
     const item = publicProduct(document);
-    if (!item) continue;
-    const key = item.group ? 'g:'+item.group : 'n:'+item.groupName.toLowerCase();
-    if (!groups.has(key)) groups.set(key,[]);
+    if (item) rawItems.push(item);
+  }
+  const normName = s => String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
+  // Map group IDs and parent item IDs to a single canonical name key so parent + child + same-name color variants always merge
+  const idToName = new Map();
+  const groupToName = new Map();
+  for (const item of rawItems) {
+    const nk = normName(item.groupName);
+    if (item.id && nk) idToName.set(item.id, nk);
+    if (item.group && nk && !groupToName.has(item.group)) groupToName.set(item.group, nk);
+  }
+  const groups = new Map();
+  for (const item of rawItems) {
+    const nk = normName(item.groupName);
+    const key = (item.group && (idToName.get(item.group) || groupToName.get(item.group))) || nk || ('id:' + item.id);
+    if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(item);
   }
   return [...groups.values()].map(items => {
@@ -94,7 +110,7 @@ export function normalizeLegacyCatalog(documents) {
       id, name:primary.groupName, category:items.some(v=>v.category==='Sepatu') ? 'Sepatu' : primary.category, image:primary.image,
       description:primary.description, active:1,
       created:items.map(v=>v.created).filter(Boolean).sort().pop() || '',
-      variants:items.map(({id,name,code,color,size,swatch,image,available,price})=>({id,name,code,color,size,swatch,image,available,price:inquiry?null:price}))
+      variants:items.map(({id,name,code,color,size,swatch,image,available,price,comparePrice})=>({id,name,code,color,size,swatch,image,available,price:inquiry?null:price,comparePrice:inquiry?null:comparePrice}))
     };
   }).sort((a,b)=>a.name.localeCompare(b.name,'id'));
 }

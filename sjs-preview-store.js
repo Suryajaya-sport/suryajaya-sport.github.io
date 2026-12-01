@@ -1,4 +1,4 @@
-import { readLegacyCatalog, publicCatalogKey } from "./sjs-preview-catalog.js?v=17";
+import { readLegacyCatalog, publicCatalogKey } from "./sjs-preview-catalog.js?v=20";
 import { renderGoogleMapsReviews } from "./sjs-storefront.js?v=home-21";
 
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -9,7 +9,7 @@ const money = amount => 'Rp ' + new Intl.NumberFormat('id-ID').format(amount);
 const e = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const wa = text => 'https://wa.me/6282320033333?text='+encodeURIComponent(text);
 const cartKey = 'sjs-public-cart-v1';
-const catalogKey = 'sjs-preview-public-catalog-v8';
+const catalogKey = 'sjs-preview-public-catalog-v20';
 const getForm = form => Object.fromEntries(new FormData(form));
 const cartNotes = new Map();
 const cart = Object.create(null);
@@ -80,8 +80,8 @@ function applyCatalog(next, cached) {
   catalogLoaded=true;
   $('#catalog-note').textContent=cached ? 'Menampilkan katalog tersimpan. Stok perlu dikonfirmasi.' : '';
   computeNew();
-  renderCatalog();
   renderBestSellers();
+  renderCatalog();
   renderRoutineSlider();
 }
 
@@ -106,35 +106,74 @@ function productMatches(product, text) {
 
 // ---------- kartu produk, Produk Terbaru, Quick Restock ----------
 let newIds = new Set();
+let bestSellerIds = new Set();
 function computeNew() {
   const day = 864e5, recent = products.filter(p=>p.created && Date.now()-Date.parse(p.created) < 30*day);
   // Jika banyak barang tercatat baru sekaligus (mis. impor data), anggap tanggalnya tidak bermakna.
   newIds = recent.length && recent.length <= Math.max(12, products.length*0.25) ? new Set(recent.map(p=>p.id)) : new Set();
 }
+function cardSwatchesHtml(p) {
+  const colors = [...new Map(p.variants.map(v => [v.color, v])).values()];
+  if (colors.length <= 1) return '';
+  const shown = colors.slice(0, 5);
+  const dots = shown.map(v => {
+    const label = e(v.color);
+    if (/^#[0-9a-f]{6}$/i.test(v.swatch)) {
+      return '<button type="button" class="card-swatch" data-product="'+e(v.id)+'" title="'+label+'" aria-label="Warna '+label+'"><i style="background:'+v.swatch+'"></i></button>';
+    }
+    if (v.image) {
+      return '<button type="button" class="card-swatch" data-product="'+e(v.id)+'" title="'+label+'" aria-label="Warna '+label+'"><img src="'+e(v.image)+'" alt="" loading="lazy"></button>';
+    }
+    return '<button type="button" class="card-swatch card-swatch-txt" data-product="'+e(v.id)+'" title="'+label+'">'+e(v.color.slice(0,1).toUpperCase())+'</button>';
+  }).join('');
+  const extra = colors.length > 5 ? '<span class="card-swatch-more">+'+(colors.length - 5)+'</span>' : '';
+  return '<div class="card-swatches" aria-label="'+colors.length+' pilihan warna">'+dots+extra+'</div>';
+}
+
+function singleCardBadge(p, live) {
+  if (bestSellerIds.has(p.id)) return '<span class="card-badge badge-hot">🔥 Terlaris</span>';
+  if (newIds.has(p.id)) return '<span class="card-badge badge-fresh">🆕 Produk Baru</span>';
+  if (live && p.category === 'Badminton' && p.image && /yonex|victor|li-?ning|astrox|nanoflare|exbolt|bg66|ac102/i.test(p.name)) {
+    return '<span class="card-badge badge-pick">⭐ Pilihan Badminton</span>';
+  }
+  return '';
+}
+
 function cardHtml(p) {
-  const prices=p.variants.filter(v=>v.price!==null).map(v=>v.price);
+  const pricedVars=p.variants.filter(v=>v.price!==null);
+  const prices=pricedVars.map(v=>v.price);
   const low=Math.min(...prices);
+  const lowVar=pricedVars.find(v=>v.price===low);
   const firstAvail=p.variants.find(v=>v.available>0);
   const live=Boolean(firstAvail);
   const prefix=prices.some(value=>value!==low)?'Mulai ':'';
   const priceLabel=Number.isFinite(low)?prefix+money(low):'Tanya harga';
+  const hasDiscount=Boolean(lowVar && lowVar.comparePrice && lowVar.comparePrice > lowVar.price);
+  const discountHtml=hasDiscount
+    ? '<span class="price-compare">'+money(lowVar.comparePrice)+'</span>'
+      + '<span class="product-price">'+priceLabel+'</span>'
+      + '<span class="price-save">Hemat '+money(lowVar.comparePrice - lowVar.price)+'</span>'
+    : '<span class="product-price">'+priceLabel+'</span>';
   const photo=p.image?'<img src="'+e(p.image)+'" alt="" loading="lazy">':'<span class="photo-placeholder">Foto belum tersedia</span>';
-  const badge=newIds.has(p.id)?'<span class="badge-new">NEW</span>':'';
+  const badge=singleCardBadge(p, live);
   const canQuickAdd=live && firstAvail.price!==null;
+  const swatches=cardSwatchesHtml(p);
   const hoverBar='<div class="product-hover-bar">' +
-    '<button type="button" class="ph-detail" data-product="'+e(p.id)+'">Lihat Detail</button>' +
+    '<button type="button" class="ph-detail" data-product="'+e(p.id)+'">Detail</button>' +
     (canQuickAdd ? '<button type="button" class="ph-cart" data-quick-add="'+e(firstAvail.id)+'" data-quick-name="'+e(p.name)+'">+ Keranjang</button>' : '') +
     '</div>';
   return '<article class="product">' +
     '<div class="product-media">' +
-      '<button type="button" class="product-hit" data-product="'+e(p.id)+'" aria-label="Lihat '+e(p.name)+'">'+badge+photo+'</button>' +
+      '<button type="button" class="product-hit" data-product="'+e(p.id)+'" aria-label="Lihat '+e(p.name)+'">'+photo+'</button>' +
     '</div>' +
     '<button type="button" class="product-text" data-product="'+e(p.id)+'">' +
       '<span class="product-cat">'+e(p.category)+'</span>' +
       '<strong class="product-name">'+e(p.name)+'</strong>' +
-      '<span class="product-price">'+priceLabel+'</span>' +
+      badge +
+      discountHtml +
       '<span class="stock '+(!live?'empty-stock':'')+'">'+(live?'✅ Tersedia':'Habis')+'</span>' +
     '</button>' +
+    swatches +
     hoverBar +
     '</article>';
 }
@@ -167,6 +206,7 @@ function renderBestSellers() {
   const top = products.filter(p => p.variants.some(v => v.available > 0))
     .sort((a, b) => score(b) - score(a))
     .slice(0, 4);
+  bestSellerIds = new Set(top.map(p => p.id));
   box.hidden = !top.length;
   grid.innerHTML = top.map(bestSellerCardHtml).join('');
   buttonHandler(grid, '[data-product]', btn => openProduct(btn.dataset.product));
