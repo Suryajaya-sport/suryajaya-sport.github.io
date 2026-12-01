@@ -128,14 +128,15 @@ function cardHtml(p) {
   return '<article class="product">' +
     '<div class="product-media">' +
       '<button type="button" class="product-hit" data-product="'+e(p.id)+'" aria-label="Lihat '+e(p.name)+'">'+badge+photo+'</button>' +
-      hoverBar +
     '</div>' +
     '<button type="button" class="product-text" data-product="'+e(p.id)+'">' +
       '<span class="product-cat">'+e(p.category)+'</span>' +
       '<strong class="product-name">'+e(p.name)+'</strong>' +
       '<span class="product-price">'+priceLabel+'</span>' +
       '<span class="stock '+(!live?'empty-stock':'')+'">'+(live?'✅ Tersedia':'Habis')+'</span>' +
-    '</button></article>';
+    '</button>' +
+    hoverBar +
+    '</article>';
 }
 function bestSellerCardHtml(p) {
   const prices=p.variants.filter(v=>v.price!==null).map(v=>v.price);

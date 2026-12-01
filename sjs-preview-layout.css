@@ -1231,3 +1231,62 @@ body {
   align-items: center;
   gap: .3rem;
 }
+
+
+/* === V18: TOMBOL KARTU DI BAWAH TEKS (TIDAK MENUTUPI FOTO PRODUK) === */
+.product .product-text {
+  padding-bottom: .65rem !important;
+}
+.product-hover-bar {
+  position: static !important;
+  inset: auto !important;
+  display: flex !important;
+  gap: .45rem !important;
+  padding: 0 1rem .95rem !important;
+  margin-top: auto !important;
+  opacity: 1 !important;
+  transform: none !important;
+  pointer-events: auto !important;
+  z-index: auto !important;
+}
+.product-hover-bar button {
+  flex: 1;
+  min-height: 34px;
+  padding: .35rem .5rem;
+  border-radius: 9px;
+  font-size: .78rem;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: none !important;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+.product-hover-bar .ph-detail {
+  background: #FFFFFF !important;
+  border: 1px solid #CBD5E1 !important;
+  color: #0B1F3A !important;
+}
+.product-hover-bar .ph-detail:hover {
+  background: #F1F5F9 !important;
+  border-color: #0B1F3A !important;
+}
+.product-hover-bar .ph-cart {
+  background: #FF7A00 !important;
+  border: 1px solid #FF7A00 !important;
+  color: #FFFFFF !important;
+}
+.product-hover-bar .ph-cart:hover {
+  background: #E56D00 !important;
+  border-color: #E56D00 !important;
+}
+@media (max-width: 520px) {
+  .product-hover-bar {
+    padding: 0 .7rem .75rem !important;
+    gap: .3rem !important;
+  }
+  .product-hover-bar button {
+    font-size: .72rem;
+    padding: .3rem .35rem;
+  }
+}
