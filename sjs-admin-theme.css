@@ -1717,3 +1717,80 @@ body.sjs-admin #mainNavigation [data-workspace]:not([aria-current="page"]) > :is
     }
   }
 }
+
+/* SJS admin product list: readability pass (2026-12-02). Scoped to #inventoryTableBody / #inventoryCards. */
+/* 1. Dim "Harga Beli" so Harga Jual, Stok and Untung draw the eye. */
+body.sjs-admin .shop-main #inventoryTableBody td:nth-child(3) {
+  color: #94A3B8 !important;
+  font-weight: 500 !important;
+}
+/* 3. Larger product thumbnails: 60px in the product list and mobile cards. */
+body.sjs-admin .shop-main #inventoryTableBody td img,
+body.sjs-admin .shop-main #inventoryCards img {
+  width: 60px !important;
+  height: 60px !important;
+  object-fit: cover !important;
+}
+/* 4. Colored category badges (category names unchanged). */
+body.sjs-admin .shop-main .sjs-cat-badge.is-badminton {
+  --sjs-cat-bg: #DBEAFE !important;
+  --sjs-cat-color: #1D4ED8 !important;
+  --sjs-cat-border: #93C5FD !important;
+  background-color: #DBEAFE !important;
+  color: #1D4ED8 !important;
+  border-color: #93C5FD !important;
+}
+body.sjs-admin .shop-main .sjs-cat-badge.is-music {
+  --sjs-cat-bg: #EDE9FE !important;
+  --sjs-cat-color: #7C3AED !important;
+  --sjs-cat-border: #C4B5FD !important;
+  background-color: #EDE9FE !important;
+  color: #7C3AED !important;
+  border-color: #C4B5FD !important;
+}
+body.sjs-admin .shop-main .sjs-cat-badge.is-ball {
+  --sjs-cat-bg: #FFEDD5 !important;
+  --sjs-cat-color: #C2410C !important;
+  --sjs-cat-border: #FDBA74 !important;
+  background-color: #FFEDD5 !important;
+  color: #C2410C !important;
+  border-color: #FDBA74 !important;
+}
+body.sjs-admin .shop-main .sjs-cat-badge.is-accessory,
+body.sjs-admin .shop-main .sjs-cat-badge.is-aksesoris {
+  --sjs-cat-bg: #DCFCE7 !important;
+  --sjs-cat-color: #15803D !important;
+  --sjs-cat-border: #86EFAC !important;
+  background-color: #DCFCE7 !important;
+  color: #15803D !important;
+  border-color: #86EFAC !important;
+}
+/* 2. Keep the row (vertical ellipsis) menu tidy: full-width items, icon colors for the moved actions. */
+body.sjs-admin .shop-main .inv-more-menu button {
+  width: 100% !important;
+  justify-content: flex-start !important;
+  text-align: left !important;
+}
+body.sjs-admin .shop-main .inv-more-menu [data-quick-out] i {
+  color: #BE123C !important;
+}
+body.sjs-admin .shop-main .inv-more-menu [data-edit-item] i {
+  color: #1E40AF !important;
+}
+body.sjs-admin .shop-main .inv-more-menu [data-stock-card] i {
+  color: #1E40AF !important;
+}
+/* 5. Compact product rows: less vertical padding and a tighter product cell. */
+body.sjs-admin .shop-main #inventoryTableBody > tr > td {
+  padding-top: 5px !important;
+  padding-bottom: 5px !important;
+}
+body.sjs-admin .shop-main #inventoryTableBody td > .flex {
+  gap: 8px !important;
+}
+body.sjs-admin .shop-main #inventoryTableBody td .font-extrabold {
+  line-height: 1.15 !important;
+}
+body.sjs-admin .shop-main #inventoryTableBody .inv-list-badges {
+  margin-top: 2px !important;
+}
