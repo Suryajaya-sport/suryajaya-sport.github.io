@@ -1622,15 +1622,15 @@ body.sjs-admin #mainNavigation [data-workspace]:not([aria-current="page"]) > :is
 
     /* Badge Status Terbit / Draft / Varian */
     body.sjs-admin .shop-main .inv-publication-badge.is-published {
-      background-color: #E2EFEA !important;
+      background-color: #C8E6DC !important;
       color: #0D423F !important;
-      border: 1px solid #A8C5BE !important;
+      border: 1px solid #5FA69C !important;
     }
     body.sjs-admin .shop-main .inv-publication-badge.is-draft,
     body.sjs-admin .shop-main .inv-publication-badge.is-archived {
-      background-color: #F1F5F9 !important;
-      color: #475569 !important;
-      border: 1px solid #CBD5E1 !important;
+      background-color: #E2E8F0 !important;
+      color: #334155 !important;
+      border: 1px solid #94A3B8 !important;
     }
 
     /* Tombol Cetak QR (.sjs-quick-print) & tombol prioritas QR: putih bersih beraksen Deep Pine Teal */
@@ -1679,7 +1679,7 @@ body.sjs-admin #mainNavigation [data-workspace]:not([aria-current="page"]) > :is
     body.sjs-admin .shop-main .inv-editor-button,
     body.sjs-admin .shop-main .inv-more-btn {
       background-color: #FFFFFF !important;
-      border-color: #CBD5E1 !important;
+      border-color: #94A3B8 !important;
       color: #0F2928 !important;
     }
     body.sjs-admin .shop-main .inv-editor-button:hover,
@@ -1719,17 +1719,18 @@ body.sjs-admin #mainNavigation [data-workspace]:not([aria-current="page"]) > :is
 }
 
 /* SJS admin product list: readability pass (2026-12-02). Scoped to #inventoryTableBody / #inventoryMobileList. */
-/* 1. Dim "Harga Beli" so Harga Jual, Stok and Untung draw the eye. */
+/* 1. "Harga Beli" readable dark slate (was #94A3B8 — too faded); Harga Jual stays the boldest. */
 body.sjs-admin .shop-main #inventoryTableBody td:nth-child(3) {
-  color: #94A3B8 !important;
-  font-weight: 500 !important;
+  color: #475569 !important;
+  font-weight: 600 !important;
 }
-/* 3. Larger product thumbnails: 60px in the product list and mobile cards. */
+/* 3. Larger product thumbnails: 60px in the product list and mobile cards — contain (not cover) so the whole product photo shows. */
 body.sjs-admin .shop-main #inventoryTableBody td img,
 body.sjs-admin .shop-main #inventoryMobileList img {
   width: 60px !important;
   height: 60px !important;
-  object-fit: cover !important;
+  object-fit: contain !important;
+  background-color: #FFFFFF !important;
 }
 /* 4. Colored category badges (category names unchanged). */
 body.sjs-admin .shop-main .sjs-cat-badge.is-badminton {
@@ -1741,12 +1742,12 @@ body.sjs-admin .shop-main .sjs-cat-badge.is-badminton {
   border-color: #93C5FD !important;
 }
 body.sjs-admin .shop-main .sjs-cat-badge.is-music {
-  --sjs-cat-bg: #EDE9FE !important;
-  --sjs-cat-color: #7C3AED !important;
-  --sjs-cat-border: #C4B5FD !important;
-  background-color: #EDE9FE !important;
-  color: #7C3AED !important;
-  border-color: #C4B5FD !important;
+  --sjs-cat-bg: #DDD6FE !important;
+  --sjs-cat-color: #6D28D9 !important;
+  --sjs-cat-border: #A78BFA !important;
+  background-color: #DDD6FE !important;
+  color: #6D28D9 !important;
+  border-color: #A78BFA !important;
 }
 body.sjs-admin .shop-main .sjs-cat-badge.is-ball {
   --sjs-cat-bg: #FFEDD5 !important;
@@ -1764,6 +1765,22 @@ body.sjs-admin .shop-main .sjs-cat-badge.is-aksesoris {
   background-color: #DCFCE7 !important;
   color: #15803D !important;
   border-color: #86EFAC !important;
+}
+body.sjs-admin .shop-main .sjs-cat-badge.is-sport {
+  --sjs-cat-bg: #E2E8F0 !important;
+  --sjs-cat-color: #334155 !important;
+  --sjs-cat-border: #CBD5E1 !important;
+  background-color: #E2E8F0 !important;
+  color: #334155 !important;
+  border-color: #CBD5E1 !important;
+}
+body.sjs-admin .shop-main .sjs-cat-badge.is-chess {
+  --sjs-cat-bg: #FEF3C7 !important;
+  --sjs-cat-color: #92400E !important;
+  --sjs-cat-border: #FCD34D !important;
+  background-color: #FEF3C7 !important;
+  color: #92400E !important;
+  border-color: #FCD34D !important;
 }
 /* 2. Keep the row (vertical ellipsis) menu tidy: full-width items, icon colors for the moved actions. */
 body.sjs-admin .shop-main .inv-more-menu button {
@@ -1793,4 +1810,10 @@ body.sjs-admin .shop-main #inventoryTableBody td .font-extrabold {
 }
 body.sjs-admin .shop-main #inventoryTableBody .inv-list-badges {
   margin-top: 2px !important;
+}
+/* 6. SKU code readable dark slate (was unstyled and inherited faded grey). */
+body.sjs-admin .shop-main #inventoryTableBody .inv-list-meta,
+body.sjs-admin .shop-main #inventoryMobileList .inv-list-meta {
+  color: #334155 !important;
+  font-weight: 600 !important;
 }

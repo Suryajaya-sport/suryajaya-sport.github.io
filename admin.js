@@ -213,7 +213,7 @@
 
     function thumbnailUrl(url, width = 160) {
       if (!url || !url.includes("/image/upload/")) return url;
-      return url.replace("/image/upload/", `/image/upload/c_fill,w_${width},q_auto,f_auto/`);
+      return url.replace("/image/upload/", `/image/upload/c_fit,w_${width},q_auto,f_auto/`);
     }
     function safeHttpsUrl(url) {
       const raw = String(url || "").trim();
@@ -3251,6 +3251,7 @@
         const statusCls = published.has(primary.id) ? "is-published" : "is-draft";
         const cat = detectProductCategoryLabel(primary);
         const toggle = `<button type="button" data-inv-group-toggle="${esc(key)}" aria-expanded="${open}" class="inv-editor-button" style="min-height:0;padding:.2rem .55rem"><span class="inv-caret" aria-hidden="true">${open ? "▾" : "▸"}</span> ${members.length} varian</button>`;
+        const variantBtn = isAdmin ? `<button type="button" data-inv-group-toggle="${esc(key)}" aria-expanded="${open}" title="Atur varian" class="px-2 py-1.5 rounded-lg bg-teal-100 hover:bg-teal-200 text-teal-900 font-extrabold text-xs whitespace-nowrap"><span class="inv-caret" aria-hidden="true">${open ? "▾" : "▸"}</span> Atur Varian</button>` : "";
         const editBtn = isAdmin ? `<div class="inv-more-wrap"><button type="button" data-inv-more-btn aria-expanded="false" aria-label="Aksi lainnya untuk ${esc(primary.name)} dan variannya" title="Aksi lainnya" class="inv-more-btn">⋮</button><div class="inv-more-menu" hidden><button type="button" data-edit-item="${id}"><i class="fa-solid fa-pen-to-square text-blue-400 w-4 text-center"></i><span>Ubah</span></button> <button type="button" data-qr-item="${id}"><i class="fa-solid fa-qrcode text-amber-400 w-4 text-center"></i><span>Cetak QR</span></button> <button type="button" data-stock-card="${id}"><i class="fa-solid fa-clock-rotate-left text-amber-400 w-4 text-center"></i><span>Riwayat</span></button></div></div>` : "";
         const row = document.createElement("tr");
         row.className = "hover:bg-blue-50/50 transition-colors";
@@ -3270,7 +3271,7 @@
           <td class="py-3 px-3 text-right font-extrabold inv-list-price tabular-nums whitespace-nowrap">${priceTxt}</td>
           <td class="py-3 px-3 text-center whitespace-nowrap"><span class="inv-stock-badge stock-indicator ${badge}" title="${stockTitle}">${stockTxt}</span></td>
           <td class="py-3 px-3 text-right tabular-nums whitespace-nowrap">${profitTxt}</td>
-          <td class="py-3 px-3 text-center whitespace-nowrap"><div class="inline-flex items-center gap-1">${editBtn}</div></td>`;
+          <td class="py-3 px-3 text-center whitespace-nowrap"><div class="inline-flex items-center gap-1">${variantBtn}${editBtn}</div></td>`;
         tbody.appendChild(row);
         const card = document.createElement("div");
         card.className = "workspace-record inv-list-card";
