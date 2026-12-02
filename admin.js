@@ -3169,14 +3169,14 @@
         const id = esc(item.id);
         const quickMove = isAdmin && !item.archivedAt ? `
           <button type="button" data-quick-in="${id}" title="Barang masuk (+)" class="px-2 py-1.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-extrabold text-xs">+ Masuk</button>
-          <button type="button" data-quick-out="${id}" title="Barang keluar (-)" class="px-2 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-900 font-extrabold text-xs">− Keluar</button>` : "";
+          ` : "";
         const editBtns = isAdmin ? `
-          <button type="button" data-edit-item="${id}" class="inv-editor-button" aria-label="Ubah ${esc(item.name)}"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Ubah</button>
+          
           <div class="inv-more-wrap">
-            <button type="button" data-inv-more-btn aria-expanded="false" aria-label="Aksi lainnya untuk ${esc(item.name)}" title="Aksi lainnya" class="inv-more-btn">⋯</button>
+            <button type="button" data-inv-more-btn aria-expanded="false" aria-label="Aksi lainnya untuk ${esc(item.name)}" title="Aksi lainnya" class="inv-more-btn">⋮</button>
             <div class="inv-more-menu" hidden>
-              <button type="button" data-share-wa="${id}"><i class="fa-brands fa-whatsapp text-emerald-400 w-4 text-center"></i><span>WhatsApp</span></button>
-              <button type="button" data-qr-item="${id}"><i class="fa-solid fa-qrcode text-amber-400 w-4 text-center"></i><span>Cetak QR</span></button>
+              <button type="button" data-quick-out="${id}"><i class="fa-solid fa-arrow-right-from-bracket text-rose-400 w-4 text-center"></i><span>Keluar</span></button> <button type="button" data-edit-item="${id}"><i class="fa-solid fa-pen-to-square text-blue-400 w-4 text-center"></i><span>Ubah</span></button> <button type="button" data-share-wa="${id}"><i class="fa-brands fa-whatsapp text-emerald-400 w-4 text-center"></i><span>WhatsApp</span></button>
+              <button type="button" data-qr-item="${id}"><i class="fa-solid fa-qrcode text-amber-400 w-4 text-center"></i><span>Cetak QR</span></button> <button type="button" data-stock-card="${id}"><i class="fa-solid fa-clock-rotate-left text-amber-400 w-4 text-center"></i><span>Riwayat</span></button>
               ${item.archivedAt
                 ? `<button type="button" data-restore-item="${id}"><i class="fa-solid fa-rotate-left text-blue-400 w-4 text-center"></i><span>Pulihkan</span></button>`
                 : `<button type="button" data-archive-item="${id}" class="is-danger"><i class="fa-solid fa-box-archive w-4 text-center"></i><span>Hapus / Arsip</span></button>`}
@@ -3251,7 +3251,7 @@
         const statusCls = published.has(primary.id) ? "is-published" : "is-draft";
         const cat = detectProductCategoryLabel(primary);
         const toggle = `<button type="button" data-inv-group-toggle="${esc(key)}" aria-expanded="${open}" class="inv-editor-button" style="min-height:0;padding:.2rem .55rem"><span class="inv-caret" aria-hidden="true">${open ? "▾" : "▸"}</span> ${members.length} varian</button>`;
-        const editBtn = isAdmin ? `<button type="button" data-edit-item="${id}" class="inv-editor-button" aria-label="Ubah ${esc(primary.name)} dan variannya"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Ubah</button>` : "";
+        const editBtn = isAdmin ? `<div class="inv-more-wrap"><button type="button" data-inv-more-btn aria-expanded="false" aria-label="Aksi lainnya untuk ${esc(primary.name)} dan variannya" title="Aksi lainnya" class="inv-more-btn">⋮</button><div class="inv-more-menu" hidden><button type="button" data-edit-item="${id}"><i class="fa-solid fa-pen-to-square text-blue-400 w-4 text-center"></i><span>Ubah</span></button> <button type="button" data-qr-item="${id}"><i class="fa-solid fa-qrcode text-amber-400 w-4 text-center"></i><span>Cetak QR</span></button> <button type="button" data-stock-card="${id}"><i class="fa-solid fa-clock-rotate-left text-amber-400 w-4 text-center"></i><span>Riwayat</span></button></div></div>` : "";
         const row = document.createElement("tr");
         row.className = "hover:bg-blue-50/50 transition-colors";
         row.innerHTML = `
