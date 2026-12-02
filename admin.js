@@ -3250,6 +3250,11 @@
         const status = published.has(primary.id) ? "Terbit" : "Belum terbit";
         const statusCls = published.has(primary.id) ? "is-published" : "is-draft";
         const cat = detectProductCategoryLabel(primary);
+        const selCount = members.filter(m => selectedQrQty.has(m.id)).length;
+        const allSel = selCount === members.length;
+        const someSel = selCount > 0 && selCount < members.length;
+        const memberIds = members.map(m => m.id).join(",");
+        const groupCb = `<div class="flex flex-col items-center gap-1 shrink-0"><input type="checkbox" data-qr-select-group="${esc(key)}" data-qr-members="${esc(memberIds)}" ${allSel ? "checked" : ""} aria-label="Pilih semua varian ${esc(primary.name)} untuk cetak QR" class="h-4 w-4 rounded border-slate-300 cursor-pointer"></div>`;
         const toggle = `<button type="button" data-inv-group-toggle="${esc(key)}" aria-expanded="${open}" class="inv-editor-button" style="min-height:0;padding:.2rem .55rem"><span class="inv-caret" aria-hidden="true">${open ? "▾" : "▸"}</span> ${members.length} varian</button>`;
         const variantBtn = isAdmin ? `<button type="button" data-inv-group-toggle="${esc(key)}" aria-expanded="${open}" title="Atur varian" class="px-2 py-1.5 rounded-lg bg-teal-100 hover:bg-teal-200 text-teal-900 font-extrabold text-xs whitespace-nowrap"><span class="inv-caret" aria-hidden="true">${open ? "▾" : "▸"}</span> Atur Varian</button>` : "";
         const editBtn = isAdmin ? `<div class="inv-more-wrap"><button type="button" data-inv-more-btn aria-expanded="false" aria-label="Aksi lainnya untuk ${esc(primary.name)} dan variannya" title="Aksi lainnya" class="inv-more-btn">⋮</button><div class="inv-more-menu" hidden><button type="button" data-edit-item="${id}"><i class="fa-solid fa-pen-to-square text-blue-400 w-4 text-center"></i><span>Ubah</span></button> <button type="button" data-qr-item="${id}"><i class="fa-solid fa-qrcode text-amber-400 w-4 text-center"></i><span>Cetak QR</span></button> <button type="button" data-stock-card="${id}"><i class="fa-solid fa-clock-rotate-left text-amber-400 w-4 text-center"></i><span>Riwayat</span></button></div></div>` : "";
@@ -3258,6 +3263,7 @@
         row.innerHTML = `
           <td class="py-3 px-3">
             <div class="flex items-center gap-2.5">
+              ${groupCb}
               ${productImageMarkup(primary, "w-12 h-12 rounded-xl border border-slate-200 shrink-0", 140)}
               <div class="min-w-0">
                 <p class="font-extrabold text-slate-900 leading-snug">${esc(primary.name)}</p>
@@ -3272,11 +3278,14 @@
           <td class="py-3 px-3 text-center whitespace-nowrap"><span class="inv-stock-badge stock-indicator ${badge}" title="${stockTitle}">${stockTxt}</span></td>
           <td class="py-3 px-3 text-right tabular-nums whitespace-nowrap">${profitTxt}</td>
           <td class="py-3 px-3 text-center whitespace-nowrap"><div class="inline-flex items-center gap-1">${variantBtn}${editBtn}</div></td>`;
+        const gcbRow = row.querySelector("[data-qr-select-group]");
+        if (gcbRow) gcbRow.indeterminate = someSel;
         tbody.appendChild(row);
         const card = document.createElement("div");
         card.className = "workspace-record inv-list-card";
         card.innerHTML = `
           <div class="inv-list-card-heading">
+            ${groupCb}
             ${productImageMarkup(primary, "w-14 h-14 rounded-2xl border border-slate-200 shrink-0", 140)}
             <div class="min-w-0 flex-1">
               <p class="font-extrabold break-words leading-snug">${esc(primary.name)}</p>
@@ -3291,6 +3300,8 @@
             <div>Untung<br><strong class="tabular-nums">${profitTxt}</strong></div>
           </div>
           <div class="flex flex-wrap items-center gap-1.5">${toggle}${editBtn}</div>`;
+        const gcbCard = card.querySelector("[data-qr-select-group]");
+        if (gcbCard) gcbCard.indeterminate = someSel;
         cards.appendChild(card);
       };
 
@@ -7543,6 +7554,15 @@
         if (qout) return openStockOutFor(qout.dataset.quickOut);
         const ed = e.target.closest("[data-edit-item]");
         if (ed) return editInventoryItem(ed.dataset.editItem);
+        const qgrp = e.target.closest("[data-qr-select-group]");
+        if (qgrp) {
+          const ids = (qgrp.dataset.qrMembers || "").split(",").filter(Boolean);
+          if (qgrp.checked) { for (const id of ids) if (!selectedQrQty.has(id)) selectedQrQty.set(id, 1); }
+          else { for (const id of ids) selectedQrQty.delete(id); }
+          updateBatchQrCount();
+          renderInventory();
+          return;
+        }
         const qsel = e.target.closest("[data-qr-select]");
         if (qsel) {
           if (qsel.checked) selectedQrQty.set(qsel.dataset.qrSelect, 1);
