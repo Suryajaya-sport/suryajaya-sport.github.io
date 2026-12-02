@@ -1718,7 +1718,7 @@ body.sjs-admin #mainNavigation [data-workspace]:not([aria-current="page"]) > :is
   }
 }
 
-/* SJS admin product list: readability pass (2026-12-02). Scoped to #inventoryTableBody / #inventoryCards. */
+/* SJS admin product list: readability pass (2026-12-02). Scoped to #inventoryTableBody / #inventoryMobileList. */
 /* 1. Dim "Harga Beli" so Harga Jual, Stok and Untung draw the eye. */
 body.sjs-admin .shop-main #inventoryTableBody td:nth-child(3) {
   color: #94A3B8 !important;
@@ -1726,7 +1726,7 @@ body.sjs-admin .shop-main #inventoryTableBody td:nth-child(3) {
 }
 /* 3. Larger product thumbnails: 60px in the product list and mobile cards. */
 body.sjs-admin .shop-main #inventoryTableBody td img,
-body.sjs-admin .shop-main #inventoryCards img {
+body.sjs-admin .shop-main #inventoryMobileList img {
   width: 60px !important;
   height: 60px !important;
   object-fit: cover !important;
