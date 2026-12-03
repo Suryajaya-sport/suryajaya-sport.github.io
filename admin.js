@@ -6104,6 +6104,22 @@
       closeScannerModal();
       showToast(`Ditambahkan (1 pcs): ${found.name}`);
     }
+    // Pustaka pemindai QR (html5-qrcode, 375 KB) dimuat malas: hanya diunduh saat
+    // pertama kali dipakai memindai, bukan saat halaman admin dibuka.
+    let qrLibPromise = null;
+    function ensureQrLib() {
+      if (window.Html5Qrcode) return Promise.resolve();
+      if (!qrLibPromise) {
+        qrLibPromise = new Promise((resolve, reject) => {
+          const s = document.createElement("script");
+          s.src = "https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js";
+          s.onload = () => (window.Html5Qrcode ? resolve() : reject(new Error("QR_LIB_LOAD_FAILED")));
+          s.onerror = () => reject(new Error("QR_LIB_LOAD_FAILED"));
+          document.head.appendChild(s);
+        }).catch(err => { qrLibPromise = null; throw err; });
+      }
+      return qrLibPromise;
+    }
     function stopLiveCamera() {
       document.getElementById("liveScannerWrapper").classList.add("hidden");
       document.getElementById("btnToggleLiveCam").innerHTML = `<i class="fa-solid fa-video"></i> <span>Nyalakan Kamera Live Scanner</span>`;
@@ -6994,9 +7010,9 @@
         const file = e.target.files?.[0];
         if (!file) return;
         try {
-          if (!html5QrScanner) html5QrScanner = new Html5Qrcode("qrReaderBox");
+          if (!html5QrScanner) { await ensureQrLib(); html5QrScanner = new Html5Qrcode("qrReaderBox"); }
           handleScannedCode(await html5QrScanner.scanFile(file, true));
-        } catch { showToast("QR tidak terbaca dari foto."); }
+        } catch (err) { showToast(err && err.message === "QR_LIB_LOAD_FAILED" ? "Pemindai QR gagal dimuat — periksa koneksi internet, lalu coba lagi." : "QR tidak terbaca dari foto."); }
         e.target.value = "";
       });
       document.getElementById("btnToggleLiveCam").addEventListener("click", async () => {
@@ -7004,13 +7020,13 @@
         document.getElementById("liveScannerWrapper").classList.remove("hidden");
         document.getElementById("btnToggleLiveCam").innerHTML = `<i class="fa-solid fa-stop"></i> <span>Matikan kamera</span>`;
         try {
-          if (!html5QrScanner) html5QrScanner = new Html5Qrcode("qrReaderBox");
+          if (!html5QrScanner) { await ensureQrLib(); html5QrScanner = new Html5Qrcode("qrReaderBox"); }
           isScannerRunning = true;
           scanLocked = false;
           await html5QrScanner.start({ facingMode: "environment" }, { fps: 10, qrbox: 220 }, decoded => handleScannedCode(decoded, true), () => {});
-        } catch {
+        } catch (err) {
           stopLiveCamera();
-          showToast("Kamera tidak tersedia atau izin ditolak.");
+          showToast(err && err.message === "QR_LIB_LOAD_FAILED" ? "Pemindai QR gagal dimuat — periksa koneksi internet, lalu coba lagi." : "Kamera tidak tersedia atau izin ditolak.");
         }
       });
 
@@ -7025,9 +7041,10 @@
         const file = e.target.files?.[0];
         if (!file) return;
         try {
+          await ensureQrLib();
           const tmp = new Html5Qrcode("qrisTempDecoderBox");
           await saveQrisPayload(await tmp.scanFile(file, true));
-        } catch { showToast("Gagal membaca QR dari foto. Tempel teks QRIS manual."); }
+        } catch (err) { showToast(err && err.message === "QR_LIB_LOAD_FAILED" ? "Pemindai QR gagal dimuat — periksa koneksi internet, lalu coba lagi." : "Gagal membaca QR dari foto. Tempel teks QRIS manual."); }
         e.target.value = "";
       });
 
