@@ -207,7 +207,7 @@
 
 .inv-editor-button:hover {
   border-color: var(--sj-gold);
-  background: #293852;
+  background: #065F46;
 }
 
 .inv-editor-button-danger {
@@ -346,7 +346,7 @@ body.sjs-admin #invEntryCard #btnSaveInventory:hover:not(:disabled) {
 }
 
 #inventoryListPanel .inv-profit {
-  color: #D4AF37 !important;
+  color: #065F46 !important;
   font-weight: 700;
 }
 
