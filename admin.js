@@ -7163,6 +7163,10 @@
         renderStringingQueue();
         openDialog("stringingServiceDialog");
       });
+      // POS MODERN v1: tutup menu Operasional setelah salah satu isinya diklik.
+      document.getElementById("posOpsMenu")?.addEventListener("click", e => {
+        if (e.target.closest("button")) document.getElementById("posOpsMenu")?.removeAttribute("open");
+      });
       document.getElementById("stringingFilterBar")?.addEventListener("click", e => {
         const btn = e.target.closest("[data-str-filter]");
         if (!btn) return;
