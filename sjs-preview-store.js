@@ -81,7 +81,6 @@ function applyCatalog(next, cached) {
   catalogLoaded=true;
   $('#catalog-note').textContent=cached ? 'Menampilkan katalog tersimpan · menyinkronkan stok terbaru…' : '';
   computeNew();
-  renderBestSellers();
   renderCatalog();
   if (!deepLinkHandled && openRequestedProduct()) deepLinkHandled=true;
 }
@@ -108,7 +107,6 @@ function productMatches(product, text) {
 
 // ---------- kartu produk, Produk Terbaru, Quick Restock ----------
 let newIds = new Set();
-let bestSellerIds = new Set();
 function computeNew() {
   const day = 864e5, recent = products.filter(p=>p.created && Date.now()-Date.parse(p.created) < 30*day);
   // Jika banyak barang tercatat baru sekaligus (mis. impor data), anggap tanggalnya tidak bermakna.
@@ -138,7 +136,6 @@ function cardSwatchesHtml(p, defaultVar) {
 }
 
 function singleCardBadge(p, live) {
-  if (bestSellerIds.has(p.id)) return '<span class="card-badge badge-hot">🔥 Terlaris</span>';
   if (newIds.has(p.id)) return '<span class="card-badge badge-fresh">🆕 Produk Baru</span>';
   if (live && p.category === 'Badminton' && p.image && /yonex|victor|li-?ning|hundred|astrox|nanoflare|exbolt|bg66|ac102|thruster/i.test(p.name)) {
     return '<span class="card-badge badge-pick">⭐ Pilihan Badminton</span>';
@@ -206,40 +203,6 @@ function cardHtml(p) {
     '</button>' +
     hoverBar +
     '</article>';
-}
-function bestSellerCardHtml(p) {
-  const prices=p.variants.filter(v=>v.price!==null).map(v=>v.price);
-  const low=Math.min(...prices);
-  const prefix=prices.some(value=>value!==low)?'Mulai ':'';
-  const priceLabel=Number.isFinite(low)?prefix+money(low):'Tanya harga';
-  const photo=p.image?'<img src="'+e(p.image)+'" alt="" loading="lazy">':'<span class="photo-placeholder">Foto belum tersedia</span>';
-  return '<article class="bestseller-card">' +
-    '<div class="bs-photo" data-product="'+e(p.id)+'" role="button" tabindex="0">'+photo+'</div>' +
-    '<div class="bs-body">' +
-      '<span class="product-cat">'+e(p.category)+'</span>' +
-      '<strong class="bs-name">'+e(formatDisplayTitle(p.name))+'</strong>' +
-      '<span class="bs-price">'+priceLabel+'</span>' +
-      '<button type="button" class="bs-detail-btn" data-product="'+e(p.id)+'">Lihat Detail</button>' +
-    '</div></article>';
-}
-function renderBestSellers() {
-  const box=$('#terlaris'), grid=$('#bestseller-products');
-  if (!box || !grid) return;
-  const score = p => {
-    let s = 0;
-    if (p.image) s += 50;
-    if (/yonex|victor|li-?ning|molten|mikasa|indocock|hi-?qua|memory|hundred/i.test(p.name)) s += 30;
-    if (p.variants.length > 1) s += 15;
-    s += Math.min(20, p.variants.reduce((a, v) => a + (v.available || 0), 0));
-    return s;
-  };
-  const top = products.filter(p => p.variants.some(v => v.available > 0))
-    .sort((a, b) => score(b) - score(a))
-    .slice(0, 4);
-  bestSellerIds = new Set(top.map(p => p.id));
-  box.hidden = !top.length;
-  grid.innerHTML = top.map(bestSellerCardHtml).join('');
-  buttonHandler(grid, '[data-product]', btn => openProduct(btn.dataset.product));
 }
 
 const routineRe = /\bgrip\b|\bsenar\b|shuttle?cock|shutlecock|\bkok\b/i;
@@ -434,10 +397,23 @@ function openProduct(id) {
     product.variants.find(v => v.id !== product.id && v.id === rawId) ||
     product.variants.find(v => v.code && v.code.toLowerCase() === lowerId) ||
     (rawId.length >= 8 && product.variants.find(v => v.id !== product.id && v.id.startsWith(rawId))) ||
+    product.variants.find(v => v.id === product.id && v.color === 'Semua') ||
     product.variants.find(v => v.image && v.image === product.image && v.available && (!filterSize || v.size === filterSize)) ||
     product.variants.find(v => v.available && (!filterSize || v.size === filterSize)) ||
     product.variants[0];
   const colors = [...new Map(product.variants.map(v => [v.color, product.variants.find(x => x.color === v.color && x.available > 0) || v])).values()];
+  // Urutkan daftar warna: baris induk "Semua" paling atas, lalu varian menurut kode (A→O).
+  const cmpCode = (x, y) => {
+    const cx = String(x.code || ''), cy = String(y.code || '');
+    if (cx !== cy) return cx < cy ? -1 : 1;
+    const nx = String(x.color || ''), ny = String(y.color || '');
+    return nx === ny ? 0 : (nx < ny ? -1 : 1);
+  };
+  colors.sort((a, b) => {
+    const aParent = a.id === product.id, bParent = b.id === product.id;
+    if (aParent !== bParent) return aParent ? -1 : 1;
+    return cmpCode(a, b);
+  });
   const dispName = formatDisplayTitle(product.name);
   const isInstrument = /\b(gitar|guitar|ukulele|biola|cajon)\b/i.test(product.name) && !/\b(senar|kapo|capo|stick|stik|plektrum)\b/i.test(product.name);
   showDialog(dispName,'<div class="detail"><div><img id="detail-photo" alt="'+e(dispName)+'"><p id="detail-placeholder" class="photo-placeholder" hidden>Foto belum tersedia</p></div><div><p>'+e(product.description)+'</p><p class="detail-price" id="detail-price"></p><p class="stock" id="detail-stock" aria-live="polite"></p><fieldset><legend id="color-label">Warna</legend><div class="swatches" id="colors"></div></fieldset><fieldset><legend id="size-label">Ukuran / varian</legend><div class="sizes" id="sizes"></div></fieldset><p class="spec-line" id="spec-line" hidden></p><div class="actions detail-actions"><button id="add" type="button" class="primary">Masukkan Keranjang</button><a class="btn wa" id="detail-wa" target="_blank" rel="noopener">'+(isInstrument?'Tanya untuk Coba di Toko':'Tanya via WhatsApp')+'</a><button id="copy-product" type="button">Salin Link Produk</button></div></div></div>');
@@ -466,8 +442,13 @@ function openProduct(id) {
     image.alt=dispName+(variant.color!=='Standar'?' warna '+variant.color:'');
     $('#detail-price').textContent=variant.price===null?'Tanya harga':money(variant.price);
     const stock=$('#detail-stock');
-    stock.textContent=variant.available ? 'Stok Tanjung Redeb '+variant.available : 'Varian ini habis';
-    stock.classList.toggle('empty-stock',!variant.available);
+    // Baris induk "Semua" bukan varian yang bisa dibeli: tampilkan total stok semua varian.
+    const isOverview = variant.id === product.id && variant.color === 'Semua';
+    const shownStock = isOverview
+      ? product.variants.reduce((sum, v) => sum + (v.available || 0), 0)
+      : variant.available;
+    stock.textContent = shownStock ? 'Stok Tanjung Redeb ' + shownStock : 'Varian ini habis';
+    stock.classList.toggle('empty-stock', !shownStock);
     $('#color-label').textContent='Warna · '+variant.color;
     const specParts=[];
     if (colors.length===1&&variant.color!=='Standar') specParts.push('Warna '+variant.color);
