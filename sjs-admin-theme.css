@@ -2204,7 +2204,31 @@ body.sjs-admin .vdash-restock-btn {
 }
 
 @media (max-width: 480px) {
-  /* Di layar HP kecil, sembunyikan teks status sinkronisasi (cukup titik warna indikator) agar header tetap 1 baris */
+  /* Di layar HP kecil, pastikan header tetap 1 baris ringkas (~56px) */
+  body.sjs-admin .shop-header .shop-header-inner {
+    width: calc(100% - 1.1rem) !important;
+    padding-inline: .15rem !important;
+    flex-wrap: nowrap !important;
+    gap: .35rem !important;
+  }
+  body.sjs-admin .shop-header .shop-brand {
+    min-width: 0 !important;
+    gap: .4rem !important;
+  }
+  body.sjs-admin .shop-header #shopNameDisplay {
+    font-size: .86rem !important;
+    white-space: nowrap !important;
+  }
+  body.sjs-admin .shop-header .shop-header-actions {
+    flex-wrap: nowrap !important;
+    flex-shrink: 0 !important;
+    gap: .35rem !important;
+  }
+  body.sjs-admin .shop-header .shop-owner-button {
+    padding: .34rem .6rem !important;
+    font-size: .72rem !important;
+    min-height: 34px !important;
+  }
   body.sjs-admin .shop-header #syncStatusText {
     display: none !important;
   }
