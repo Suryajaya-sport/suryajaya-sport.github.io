@@ -4384,7 +4384,7 @@
   }
 }
   </style>
-  <link rel="stylesheet" href="./sjs-admin-theme.css?v=25" media="screen">
+  <link rel="stylesheet" href="./sjs-admin-theme.css?v=26" media="screen">
   <style id="sjs-pos-refinements">
     /* POS refinements 2026-12-01: metode bayar berkode warna + menu aksi transaksi terakhir */
     body.sjs-admin #posPaySectionBox .pay-option-btn {
@@ -4648,6 +4648,178 @@
       .vdash-restock-foot { flex-wrap: wrap; }
       .vdash-restock-btn { width: 100%; }
     }
+  </style>
+  <style id="sjs-pos-modern-v1">
+    /* === POS MODERN v1 (2026-12-03): tampilan Shopify-POS, touch-first tablet ===
+       Semua aturan di sini khusus Kasir (#cashierWorkspace). Blok ini PALING AKHIR
+       di <head> supaya menang atas blok refinements / dark-koreksi / tema. */
+
+    /* ---- 1. Kurangi outline abu-abu: kartu tanpa border, shadow lembut, ruang lebih lega ---- */
+    body.sjs-admin #posLiveStatsStrip {
+      border: 0 !important;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, .06) !important;
+      padding: .65rem 1rem !important;
+    }
+    body.sjs-admin #cashierWorkspace .sjs-pos-cart,
+    body.sjs-admin #cashierWorkspace #posRecentTxCard,
+    body.sjs-admin #cashierWorkspace .pos-cart-sticky {
+      border: 0 !important;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, .06) !important;
+    }
+    body.sjs-admin #cashierWorkspace .pos-cart-sticky {
+      box-shadow: 0 2px 12px rgba(0, 0, 0, .08) !important;
+      padding: 1.15rem !important;
+    }
+    /* Pembatas dalam kartu: sangat tipis, warna krem */
+    body.sjs-admin #cashierWorkspace .sjs-pos-cart .sjs-pos-divider {
+      border-color: #F0EDE7 !important;
+    }
+    body.sjs-admin #cashierWorkspace #saleExtraDetails summary {
+      border-color: #F0EDE7 !important;
+      background: #FAF7F2 !important;
+    }
+    /* Ruang antar panel & antar blok */
+    body.sjs-admin #cashierWorkspace .pos-split {
+      gap: 1.5rem !important;
+    }
+    body.sjs-admin #cashierWorkspace .pos-cart-sticky > :not([hidden]) ~ :not([hidden]),
+    body.sjs-admin #cashierWorkspace .sjs-pos-cart > :not([hidden]) ~ :not([hidden]) {
+      margin-top: 1rem !important;
+    }
+    body.sjs-admin #cashierWorkspace #salesEntryCard > :not([hidden]) ~ :not([hidden]) {
+      margin-top: .9rem !important;
+    }
+
+    /* ---- 2. Tombol bayar selalu berkode warna (gantikan warna tekan lama) ---- */
+    body.sjs-admin #posPaySectionBox .pos-exact-seg .pay-option-btn {
+      border: 1.5px solid transparent !important;
+      border-left-width: 1.5px !important;
+      font-weight: 800 !important;
+      box-shadow: none !important;
+    }
+    /* Tunai: hijau muda */
+    body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Cash"]:not(:disabled):not(.is-disabled) {
+      background: #DCFCE7 !important; border-color: #86EFAC !important; color: #166534 !important;
+    }
+    body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Cash"]:not(:disabled):not(.is-disabled):hover {
+      background: #BBF7D0 !important; border-color: #4ADE80 !important;
+    }
+    body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Cash"][aria-pressed="true"]:not(:disabled) {
+      background: #16A34A !important; border-color: #16A34A !important; color: #FFFFFF !important;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, .35) !important;
+    }
+    /* QRIS: biru */
+    body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="QRIS"]:not(:disabled):not(.is-disabled) {
+      background: #DBEAFE !important; border-color: #93C5FD !important; color: #1D4ED8 !important;
+    }
+    body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="QRIS"]:not(:disabled):not(.is-disabled):hover {
+      background: #BFDBFE !important; border-color: #60A5FA !important;
+    }
+    body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="QRIS"][aria-pressed="true"]:not(:disabled) {
+      background: #2563EB !important; border-color: #2563EB !important; color: #FFFFFF !important;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, .35) !important;
+    }
+    /* Transfer: ungu */
+    body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Transfer"]:not(:disabled):not(.is-disabled) {
+      background: #EDE9FE !important; border-color: #C4B5FD !important; color: #6D28D9 !important;
+    }
+    body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Transfer"]:not(:disabled):not(.is-disabled):hover {
+      background: #DDD6FE !important; border-color: #A78BFA !important;
+    }
+    body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Transfer"][aria-pressed="true"]:not(:disabled) {
+      background: #9333EA !important; border-color: #9333EA !important; color: #FFFFFF !important;
+      box-shadow: 0 4px 12px rgba(147, 51, 234, .35) !important;
+    }
+    /* Kartu: oranye */
+    body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Kartu"]:not(:disabled):not(.is-disabled) {
+      background: #FFEDD5 !important; border-color: #FDBA74 !important; color: #C2410C !important;
+    }
+    body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Kartu"]:not(:disabled):not(.is-disabled):hover {
+      background: #FED7AA !important; border-color: #FB923C !important;
+    }
+    body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Kartu"][aria-pressed="true"]:not(:disabled) {
+      background: #EA580C !important; border-color: #EA580C !important; color: #FFFFFF !important;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, .35) !important;
+    }
+    /* Ikon + teks ikut putih saat tombol aktif */
+    body.sjs-admin #posPaySectionBox .pay-option-btn[aria-pressed="true"] * { color: #FFFFFF !important; }
+    /* Nonaktif (keranjang kosong): tetap abu-abu */
+    body.sjs-admin #posPaySectionBox .pay-option-btn:disabled,
+    body.sjs-admin #posPaySectionBox .pay-option-btn.is-disabled {
+      background: #F0EDE7 !important; border-color: #E2DCCF !important; color: #64748B !important;
+      box-shadow: none !important;
+    }
+
+    /* ---- 3. Total Bayar jauh lebih dominan (72-80px di tablet) ---- */
+    body.sjs-admin #posTotalPayHeroBox {
+      padding: 1.1rem 1.25rem !important;
+    }
+    body.sjs-admin #previewTotalOmsetRight {
+      font-size: clamp(3.25rem, 7vw, 4.5rem) !important;
+      line-height: 1.05 !important;
+    }
+    @media (min-width: 768px) and (max-width: 1366px) {
+      body.sjs-admin #previewTotalOmsetRight {
+        font-size: clamp(4.5rem, 8vw, 5rem) !important;
+      }
+    }
+
+    /* ---- 4. Simpan & Cetak: hijau solid, penuh, menonjol; sekunder tetap putih ---- */
+    body.sjs-admin #cashierWorkspace #btnSaveAndPrintTx:not(:disabled):not(.is-disabled) {
+      background: #065F46 !important; background-color: #065F46 !important;
+      border: 1.5px solid #065F46 !important; border-bottom: 1.5px solid #065F46 !important;
+      color: #FFFFFF !important;
+      min-height: 58px !important; font-size: 15.5px !important;
+      border-radius: 14px !important;
+      box-shadow: 0 8px 20px rgba(6, 95, 70, .28) !important;
+    }
+    body.sjs-admin #cashierWorkspace #btnSaveAndPrintTx:not(:disabled):not(.is-disabled) * { color: #FFFFFF !important; }
+    body.sjs-admin #cashierWorkspace #btnSaveAndPrintTx:not(:disabled):not(.is-disabled):hover {
+      background: #047857 !important; background-color: #047857 !important; border-color: #047857 !important;
+      box-shadow: 0 10px 24px rgba(6, 95, 70, .34) !important;
+    }
+    body.sjs-admin #cashierWorkspace #btnSaveTx:not(:disabled) {
+      background: #FFFFFF !important;
+      border: 1.5px solid #E2DCCF !important;
+      color: #475569 !important;
+      min-height: 48px !important; font-size: 13px !important;
+      border-radius: 12px !important;
+    }
+    body.sjs-admin #cashierWorkspace #btnSaveTx:not(:disabled):hover {
+      background: #F0EDE7 !important; border-color: #CBD5E1 !important; color: #065F46 !important;
+    }
+
+    /* ---- 6. Menu Operasional (gantikan 3 tombol di header Kasir) ---- */
+    body.sjs-admin #posLiveStatsStrip .pos-ops-menu { position: relative; }
+    body.sjs-admin #posLiveStatsStrip .pos-ops-menu > summary {
+      list-style: none; cursor: pointer;
+      display: inline-flex; align-items: center; gap: .4rem;
+      min-height: 32px; padding: .25rem .65rem;
+      border-radius: .5rem; border: 1px solid #E2DCCF;
+      background: #FFFFFF; color: #334155;
+      font-size: .75rem; font-weight: 800; line-height: 1.2;
+      user-select: none;
+    }
+    body.sjs-admin #posLiveStatsStrip .pos-ops-menu > summary::-webkit-details-marker { display: none; }
+    body.sjs-admin #posLiveStatsStrip .pos-ops-menu > summary:hover { background: #F0EDE7; border-color: #CBD5E1; }
+    body.sjs-admin #posLiveStatsStrip .pos-ops-menu[open] > summary {
+      background: #065F46; border-color: #065F46; color: #FFFFFF;
+    }
+    body.sjs-admin #posLiveStatsStrip .pos-ops-panel {
+      position: absolute; right: 0; top: calc(100% + 6px); z-index: 60;
+      min-width: 230px; padding: 6px;
+      display: flex; flex-direction: column; gap: 4px;
+      background: #FFFFFF; border: 1px solid #E2DCCF; border-radius: 14px;
+      box-shadow: 0 12px 28px rgba(6, 95, 70, .18);
+    }
+    body.sjs-admin #posLiveStatsStrip .pos-ops-panel > button {
+      width: 100% !important; justify-content: flex-start !important;
+      min-height: 42px !important; padding: .5rem .75rem !important;
+      background: #FFFFFF !important; border: 1px solid transparent !important;
+      border-radius: 10px !important; color: #334155 !important;
+      font-size: .8rem !important; font-weight: 700 !important;
+    }
+    body.sjs-admin #posLiveStatsStrip .pos-ops-panel > button:hover { background: #F0EDE7 !important; }
   </style>
 </head>
 <body class="antialiased min-h-screen flex flex-col">
@@ -5167,9 +5339,14 @@
               </button>
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
-              <button type="button" id="btnOpenStringingQueue" class="min-h-[32px] px-2.5 py-1 rounded-lg border text-xs font-extrabold inline-flex items-center gap-1.5"><span>🏸 Pasang Senar</span><span id="posStringingActiveBadge" class="hidden px-1.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black tabular-nums">0</span></button>
-              <button type="button" id="btnToggleStaffPrivacy" aria-pressed="false" class="min-h-[32px] px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-amber-50 border border-slate-200 text-xs font-bold text-slate-700"><i class="fa-regular fa-eye-slash mr-1" aria-hidden="true"></i><span>Sembunyi Omzet</span></button>
-              <button type="button" id="btnPosQuickClosing" class="min-h-[32px] px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 border border-slate-200 text-xs font-bold text-slate-800"><i class="fa-solid fa-vault text-slate-700 mr-1" aria-hidden="true"></i>Tutup Kas</button>
+              <details id="posOpsMenu" class="pos-ops-menu">
+                <summary><i class="fa-solid fa-gear" aria-hidden="true"></i><span>Operasional</span></summary>
+                <div class="pos-ops-panel">
+                  <button type="button" id="btnOpenStringingQueue" class="min-h-[32px] px-2.5 py-1 rounded-lg border text-xs font-extrabold inline-flex items-center gap-1.5"><span>🏸 Pasang Senar</span><span id="posStringingActiveBadge" class="hidden px-1.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black tabular-nums">0</span></button>
+                  <button type="button" id="btnToggleStaffPrivacy" aria-pressed="false" class="min-h-[32px] px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-amber-50 border border-slate-200 text-xs font-bold text-slate-700"><i class="fa-regular fa-eye-slash mr-1" aria-hidden="true"></i><span>Sembunyi Omzet</span></button>
+                  <button type="button" id="btnPosQuickClosing" class="min-h-[32px] px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 border border-slate-200 text-xs font-bold text-slate-800"><i class="fa-solid fa-vault text-slate-700 mr-1" aria-hidden="true"></i>Tutup Kas</button>
+                </div>
+              </details>
               <button type="button" id="btnPosShortcutHelp" class="hidden xl:inline-flex items-center gap-1 min-h-[32px] px-2.5 py-1 bg-transparent border-0 text-[11.5px] font-medium text-slate-400">F2 Scan · F3 Hold · Enter Cetak · F4 Simpan</button>
             </div>
           </div>
