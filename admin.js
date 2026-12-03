@@ -3126,7 +3126,7 @@
         const el = document.getElementById(id);
         if (el) el.hidden = key !== activeBooksTab;
       }
-      document.querySelectorAll("#booksReportTabs [data-books-tab]").forEach(btn => {
+      document.querySelectorAll("#booksMenu [data-books-tab]").forEach(btn => {
         btn.setAttribute("aria-selected", String(btn.dataset.booksTab === activeBooksTab));
       });
       if (activeBooksTab === "analisis") {
@@ -8319,23 +8319,47 @@
         showToast("Tutup kas tersimpan.");
         renderCashClosing();
       });
-      for (const b of document.querySelectorAll("[data-books-section]")) {
-        b.addEventListener("click", () => {
-          for (const x of document.querySelectorAll("[data-books-section]")) {
-            x.setAttribute("aria-pressed", String(x === b));
-            document.getElementById(x.dataset.booksSection).hidden = x !== b;
-          }
-          document.getElementById("booksCharts").hidden = b.dataset.booksSection !== "booksReport";
-          if (b.dataset.booksSection === "booksClosing") renderCashClosing();
-          if (b.dataset.booksSection === "booksReport") {
-            requestAnimationFrame(() => Object.values(charts).forEach(c => c.resize()));
-          }
+      // Menu Pembukuan v2: satu menu untuk semua bagian (Ringkasan, Analisis, Pajak,
+      // Arus Kas, Uang Keluar, Tutup Kas). Menggantikan tombol seksi lama + tab lama.
+      // Tombol Uang Keluar / Tutup Kas tetap memakai data-books-section agar
+      // lompatan cepat dari Dashboard dan Kasir tetap jalan (klik via querySelector).
+      function switchBooksMenu(item) {
+        const isReport = item === "ringkasan" || item === "analisis" || item === "pajak" || item === "arus-kas";
+        const sectionId = isReport ? "booksReport" : item === "uang-keluar" ? "booksExpenses" : "booksClosing";
+        for (const sec of ["booksReport", "booksExpenses", "booksClosing"]) {
+          const el = document.getElementById(sec);
+          if (el) el.hidden = sec !== sectionId;
+        }
+        const chartsEl = document.getElementById("booksCharts");
+        if (chartsEl) chartsEl.hidden = !isReport;
+        // Tombol bagian (bukan tab): status aktif lewat class + aria-pressed.
+        document.querySelectorAll("#booksMenu [data-books-menu]:not([data-books-tab])").forEach(btn => {
+          const on = btn.dataset.booksMenu === item;
+          btn.classList.toggle("is-active", on);
+          btn.setAttribute("aria-pressed", String(on));
         });
+        if (isReport) {
+          switchBooksTab(item === "arus-kas" ? "ringkasan" : item);
+          requestAnimationFrame(() => Object.values(charts).forEach(c => { try { c.resize(); } catch {} }));
+          if (item === "arus-kas") {
+            const card = document.getElementById("booksCashCard");
+            if (card) {
+              try { card.scrollIntoView({ behavior: "smooth", block: "center" }); } catch {}
+              card.classList.remove("sjs-flash");
+              void card.offsetWidth;
+              card.classList.add("sjs-flash");
+            }
+          }
+        } else {
+          document.querySelectorAll("#booksMenu [data-books-tab]").forEach(btn => btn.setAttribute("aria-selected", "false"));
+          if (sectionId === "booksClosing") renderCashClosing();
+        }
       }
-      document.querySelectorAll("#booksReportTabs [data-books-tab]").forEach(btn => {
-        btn.addEventListener("click", () => switchBooksTab(btn.dataset.booksTab));
+      window.switchBooksMenu = switchBooksMenu;
+      document.querySelectorAll("#booksMenu [data-books-menu]").forEach(btn => {
+        btn.addEventListener("click", () => switchBooksMenu(btn.dataset.booksMenu));
       });
-      switchBooksTab(activeBooksTab);
+      switchBooksMenu(activeBooksTab);
       async function buildBackupPayload() {
         const names = ["inventory", "transactions", "purchases", "expenses", "cashClosings"];
         const entries = await Promise.all(names.map(async name => {
