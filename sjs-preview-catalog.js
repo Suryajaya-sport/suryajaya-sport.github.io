@@ -1,4 +1,4 @@
-import { normalizeCatalogProduct, isCatalogAssortment } from "./sjs-storefront.js?v=home-23";
+import { normalizeCatalogProduct, isCatalogAssortment, extractExplicitCategory, stripCategoryTag } from "./sjs-storefront.js?v=home-24";
 
 const FIREBASE_PROJECT = 'suryajayasport-3fd5e';
 const FIREBASE_CATALOG = 'https://firestore.googleapis.com/v1/projects/'+FIREBASE_PROJECT+'/databases/(default)/documents/publicCatalog';
@@ -39,8 +39,10 @@ function isShoeProduct(name, description = '', size = '', rawCategory = '') {
 
 function legacyCategory(name, description = '', size = '', rawCategory = '') {
   const raw = String(rawCategory || '').trim();
-  if (/^(Sepatu|Gitar & Aksesori|Jersey|Catur|Bola|Badminton)$/i.test(raw)) {
-    if (/^gitar/i.test(raw)) return 'Gitar & Aksesori';
+  if (/^(Sepatu|Gitar & Aksesori|Musik|Jersey|Catur|Bola|Futsal & Bola|Badminton|Aksesori|Olahraga)$/i.test(raw)) {
+    if (/^(gitar|musik)/i.test(raw)) return 'Gitar & Aksesori';
+    if (/^(bola|futsal)/i.test(raw)) return 'Bola';
+    if (/^(aksesori|olahraga)/i.test(raw)) return 'Aksesori';
     return raw.charAt(0).toUpperCase() + raw.slice(1).toLowerCase();
   }
   const label = (String(name || '') + ' ' + String(description || '')).toLowerCase();
@@ -75,9 +77,12 @@ function publicProduct(doc) {
   const comparePrice = Number.isSafeInteger(rawCompare) && Number.isSafeInteger(price) && rawCompare > price ? rawCompare : null;
   const stock = Number(get('stock'));
   const spec = get('size');
+  const rawDesc = get('description');
+  const explicitCat = extractExplicitCategory(rawDesc) || get('category');
+  const cleanDesc = stripCategoryTag(rawDesc);
   return {
-    id, name, group, groupName, alias:get('catalogSearchAlias'), code:get('code'), description:get('description'),
-    category:legacyCategory(name, get('description'), spec, get('category')), color:color || 'Standar', size:spec || 'Standar',
+    id, name, group, groupName, alias:get('catalogSearchAlias'), code:get('code'), description:cleanDesc,
+    category:legacyCategory(name, cleanDesc, spec, explicitCat), color:color || 'Standar', size:spec || 'Standar',
     swatch:catalogColors[color.toLowerCase()] || '', image:publicImage(get('imageUrl')),
     available:Number.isSafeInteger(stock) && stock>0 ? stock : 0,
     price:Number.isSafeInteger(price) && price>0 ? price : null,

@@ -4,6 +4,17 @@ export const CATALOG_WA = "https://wa.me/6282320033333";
 export const SENAR_SERVICE_NOTE = "Harga sudah termasuk jasa pasang senar.";
 export const RAKET_UNSTRUNG_NOTE = "Harga belum termasuk senar.";
 
+const CATEGORY_TAG_RE = /^\s*\[Kategori:\s*([^\]]+?)\]\s*/i;
+
+export function extractExplicitCategory(desc) {
+  const m = CATEGORY_TAG_RE.exec(String(desc || ""));
+  return m ? m[1].trim() : "";
+}
+
+export function stripCategoryTag(desc) {
+  return String(desc || "").replace(CATEGORY_TAG_RE, "").trim();
+}
+
 export function escHtml(s) {
   return String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
 }
@@ -130,6 +141,16 @@ export function isRaketBadminton(item) {
 
 export function matchesCatalogCategory(item, category) {
   if (category === "all") return true;
+  const explicit = extractExplicitCategory(item?.description).toLowerCase();
+  if (explicit) {
+    if (category === "badminton") return explicit === "badminton";
+    if (category === "ball") return explicit === "bola" || explicit === "futsal & bola";
+    if (category === "shoes") return explicit === "sepatu";
+    if (category === "jersey") return explicit === "jersey";
+    if (category === "music") return explicit === "gitar & aksesori" || explicit === "musik";
+    if (category === "chess") return explicit === "catur";
+    if (category === "sport" || category === "accessory") return explicit === "aksesori" || explicit === "olahraga";
+  }
   const name = String(item?.name || "");
   const shoes = /\b(sepatu|sandal)\b/i.test(name) && !/\b(kaos|kaus) kaki\b/i.test(name);
   const jersey = /\b(jersey|baju|kaos|kaus|celana|jaket)\b/i.test(name) && !/\b(kaos|kaus) kaki\b/i.test(name);
@@ -144,7 +165,7 @@ export function matchesCatalogCategory(item, category) {
   if (category === "badminton") return badminton;
   if (category === "ball") return ball;
   if (category === "chess") return chess;
-  if (category === "sport") return !music && !badminton && !ball && !chess;
+  if (category === "sport" || category === "accessory") return !music && !badminton && !ball && !chess && !shoes && !jersey;
   return false;
 }
 
@@ -850,7 +871,7 @@ export function openCustomerProductModal({ publicCatalog, id, onAddCart }) {
     <p class="text-xs font-mono font-bold text-blue-700">${escHtml([brand, item.code, item.size, item.color].filter(Boolean).join(" · "))}</p>
     ${variantPickerHtml}
     ${item.catalogSpec ? `<p class="text-sm font-bold text-slate-700">${escHtml(item.catalogSpec)}</p>` : ""}
-    ${item.description ? `<p class="text-sm text-slate-600 leading-relaxed">${escHtml(item.description)}</p>` : ""}
+    ${stripCategoryTag(item.description) ? `<p class="text-sm text-slate-600 leading-relaxed">${escHtml(stripCategoryTag(item.description))}</p>` : ""}
     ${showSenarNote ? `<p class="senar-service-note !text-xs !py-2 !px-3"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>${SENAR_SERVICE_NOTE}</span></p>` : ""}
     ${showRaketNote ? `<p class="senar-service-note is-unstrung !text-xs !py-2 !px-3"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>${RAKET_UNSTRUNG_NOTE}</span></p>` : ""}
     <div class="flex items-center justify-between pt-2 border-t border-slate-100">

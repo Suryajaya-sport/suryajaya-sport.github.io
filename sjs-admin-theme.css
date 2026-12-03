@@ -4,19 +4,19 @@
   @media screen {
     body.sjs-admin,
     #adminAuthModal {
-      --admin-navy: #0b1120;
-      --admin-ink: #0f172a;
-      --admin-paper: #f5f7fa;
+      --admin-navy: #064E3B;
+      --admin-ink: #1A1F1C;
+      --admin-paper: #FAF7F2;
       --admin-white: #fff;
-      --admin-subtle: #f1f5f9;
-      --admin-line: #e2e8f0;
+      --admin-subtle: #F0EDE7;
+      --admin-line: #E2DCCF;
       --admin-control-line: #94a3b8;
       --admin-muted: #475569;
-      --admin-accent: #facc15;
-      --admin-accent-hover: #eab308;
-      --admin-accent-ink: #854d0e;
-      --admin-accent-soft: #fef9c3;
-      --admin-accent-ring: #fde047;
+      --admin-accent: #F59E0B;
+      --admin-accent-hover: #D97706;
+      --admin-accent-ink: #065F46;
+      --admin-accent-soft: #FEF3C7;
+      --admin-accent-ring: #FBBF24;
       --admin-info: #1e40af;
       --admin-info-soft: #eff6ff;
       --admin-good: #166534;
@@ -66,11 +66,11 @@
       --dark-border-strong: var(--admin-control-line);
       --dark-text: var(--admin-ink);
       --dark-muted: var(--admin-muted);
-      --admin-chart-navy: #0D423F;
-      --admin-chart-ink: #0f172a;
+      --admin-chart-navy: #065F46;
+      --admin-chart-ink: #065F46;
       --admin-chart-blue: #55687A;
       --admin-chart-blue-light: #C4B5FD;
-      --admin-chart-teal: #5FA69C;
+      --admin-chart-teal: #D97706;
       --admin-chart-orange: #c2410c;
       --admin-chart-purple: #C4B5FD;
       --admin-chart-green: #15803d;
@@ -81,7 +81,7 @@
     body.sjs-admin .shop-header {
       background-color: var(--admin-navy) !important;
       background-image: none !important;
-      border-bottom-color: #273447 !important;
+      border-bottom-color: #047857 !important;
     }
 
     body.sjs-admin .shop-brand h1 {
@@ -89,13 +89,13 @@
     }
     body.sjs-admin .shop-brand p { color: #cbd5e1 !important; }
     body.sjs-admin .shop-header :is(.shop-owner-button, .shop-status, .shop-date, .tablet-toggle-btn) {
-      background-color: #172337 !important;
+      background-color: #065F46 !important;
       background-image: none !important;
-      color: #f5f7fa !important;
-      border-color: #425168 !important;
+      color: #FAF7F2 !important;
+      border-color: #047857 !important;
     }
     body.sjs-admin .shop-header .shop-owner-button { color: #86efac !important; }
-    body.sjs-admin .shop-header #shopHeaderTrigger { color: #fde047 !important; }
+    body.sjs-admin .shop-header #shopHeaderTrigger { color: #FBBF24 !important; }
     body.sjs-admin .shop-header #btnToggleTabletMode[aria-pressed="true"] {
       background-color: var(--admin-accent) !important;
       background-image: none !important;
@@ -107,15 +107,15 @@
     body.sjs-admin #mainNavigation:not([hidden]) {
       background-color: var(--admin-navy) !important;
       background-image: none !important;
-      border-color: #273447 !important;
+      border-color: #047857 !important;
     }
     body.sjs-admin #mainNavigation [data-workspace] {
       background-color: transparent !important;
       background-image: none !important;
       border-color: transparent !important;
-      color: #e2e8f0 !important;
+      color: #E2DCCF !important;
     }
-    body.sjs-admin #mainNavigation [data-workspace]:hover { background-color: #23314a !important; background-image: none !important; }
+    body.sjs-admin #mainNavigation [data-workspace]:hover { background-color: #047857 !important; background-image: none !important; }
     body.sjs-admin #mainNavigation [data-workspace][aria-current="page"] {
       background-color: var(--admin-accent) !important;
       background-image: none !important;
@@ -128,14 +128,14 @@
       background-image: none !important;
     }
     body.sjs-admin #mainNavigation #navStockBadge {
-      background-color: #fef08a !important;
+      background-color: #FDE68A !important;
       background-image: none !important;
       color: #7c2d12 !important;
     }
     body.sjs-admin #mainNavigation [aria-current="page"] #navStockBadge {
       background-color: var(--admin-navy) !important;
       background-image: none !important;
-      color: #fef9c3 !important;
+      color: #FEF3C7 !important;
     }
 
     body.sjs-admin .shop-main :where(
@@ -163,7 +163,8 @@
       color: var(--admin-muted) !important;
     }
     body.sjs-admin .shop-main :is(.text-blue-800, .text-blue-700, .sjs-chart-pill) { color: var(--admin-info) !important; }
-    body.sjs-admin .shop-main :is(.text-emerald-800, .text-emerald-700, .tx-profit-highlight) { color: var(--admin-good) !important; }
+    body.sjs-admin .shop-main :is(.text-emerald-800, .text-emerald-700) { color: var(--admin-good) !important; }
+    body.sjs-admin .shop-main .tx-profit-highlight { color: #065F46 !important; }
     body.sjs-admin .shop-main :is(.text-amber-800, .text-amber-700) { color: var(--admin-warn) !important; }
     body.sjs-admin .shop-main #totalModal { color: var(--admin-ink) !important; }
     body.sjs-admin .shop-main #salesHistoryWorkspace .workspace-metrics > div :is(p, span):not([id]) { color: var(--admin-ink) !important; }
@@ -185,7 +186,7 @@
       color: var(--admin-ink) !important;
       border-color: var(--admin-line) !important;
     }
-    body.sjs-admin .shop-main :is(#viewInventory, #viewBooks, #viewAllReports, #viewBackup, #salesHistoryWorkspace) :is(.bg-slate-50, .bg-slate-100) {
+    body.sjs-admin .shop-main :is(#viewInventory, #viewBooks, #viewBackup, #salesHistoryWorkspace) :is(.bg-slate-50, .bg-slate-100) {
       background-color: var(--admin-paper) !important;
       background-image: none !important;
       color: var(--admin-ink) !important;
@@ -271,7 +272,7 @@
     body.sjs-admin .shop-main #posTotalPayHeroBox {
       background-color: var(--admin-navy) !important;
       background-image: none !important;
-      border-color: #273447 !important;
+      border-color: #047857 !important;
       border-top-color: var(--admin-accent) !important;
       color: #fff !important;
     }
@@ -362,6 +363,11 @@
       color: var(--admin-accent-ink) !important;
       border-color: var(--admin-accent-ring) !important;
     }
+    body.sjs-admin .shop-main .sjs-chart-badge-icon.is-navy {
+      background-color: var(--admin-navy) !important;
+      color: #F59E0B !important;
+      border-color: var(--admin-navy) !important;
+    }
     body.sjs-admin .shop-main .sjs-chart-badge-icon i { color: inherit !important; }
     body.sjs-admin .shop-main #badgeDeadStockCount {
       background-color: var(--admin-bad-soft) !important;
@@ -401,7 +407,7 @@
       background-color: var(--admin-navy) !important;
       color: var(--admin-white) !important;
     }
-    body.sjs-admin #btnCloseRecapModal:hover { background-color: #23314a !important; }
+    body.sjs-admin #btnCloseRecapModal:hover { background-color: #047857 !important; }
     body.sjs-admin #btnCloseRecapModal i { color: inherit !important; }
     body.sjs-admin .shop-main .tx-expand-btn {
       background-color: var(--admin-info-soft) !important;
@@ -454,7 +460,7 @@
       --step-fill: var(--admin-chart-orange) !important;
     }
     body.sjs-admin .shop-main .sjs-book-waterfall .is-profit {
-      --step-color: var(--admin-good) !important;
+      --step-color: #065F46 !important;
       --step-fill: var(--admin-chart-green) !important;
     }
     body.sjs-admin .shop-main .sjs-book-waterfall .is-loss {
@@ -463,7 +469,7 @@
     }
     body.sjs-admin .shop-main .sjs-daily-chart {
       --daily-omzet: var(--admin-chart-navy) !important;
-      --daily-laba: var(--admin-accent-ink) !important;
+      --daily-laba: #065F46 !important;
     }
 
     #adminAuthModal > .bg-white {
@@ -585,7 +591,7 @@
     body.sjs-admin .shop-main :where(.sjs-chart-card, .sjs-ratio-card, .bento-pastel-card, .kledo-card, #salesCharts, #booksCharts, #inventoryCharts, #bizAnalyticsSection) svg text:is([fill="#94a3b8" i], [fill="#64748b" i], [fill="#334155" i]) { fill: var(--admin-muted) !important; }
     body.sjs-admin .shop-main :where(.sjs-chart-card, .sjs-ratio-card, .bento-pastel-card, .kledo-card, #salesCharts, #booksCharts, #inventoryCharts, #bizAnalyticsSection) svg text:is([fill="#0f2557" i], [fill="#1d4ed8" i]) { fill: var(--admin-ink) !important; }
     body.sjs-admin .shop-main :where(.sjs-chart-card, .sjs-ratio-card, .bento-pastel-card, .kledo-card, #salesCharts, #booksCharts, #inventoryCharts, #bizAnalyticsSection) svg text[fill="#b45309" i] { fill: var(--admin-accent-ink) !important; }
-    body.sjs-admin .shop-main :where(.sjs-chart-card, .sjs-ratio-card, .bento-pastel-card, .kledo-card, #salesCharts, #booksCharts, #inventoryCharts, #bizAnalyticsSection) svg text[fill="#facc15" i] { fill: var(--admin-accent-ring) !important; }
+    body.sjs-admin .shop-main :where(.sjs-chart-card, .sjs-ratio-card, .bento-pastel-card, .kledo-card, #salesCharts, #booksCharts, #inventoryCharts, #bizAnalyticsSection) svg text[fill="#facc15" i] { fill: #065F46 !important; }
     body.sjs-admin .shop-main :where(.sjs-chart-card, .sjs-ratio-card, .bento-pastel-card, .kledo-card, #salesCharts, #booksCharts, #inventoryCharts, #bizAnalyticsSection) svg line:is([stroke="#e2e8f0" i], [stroke="#f1f5f9" i], [stroke="#cbd5e1" i]) {
       stroke: var(--admin-line) !important;
     }
@@ -599,10 +605,10 @@
 
 @layer sjs-admin-layout {
   @media screen {
-    body { --panel-ink: #0F2928; --panel-navy: #0D423F; --panel-paper: #EEF5F3; --panel-gold: #5FA69C; }
+    body { --panel-ink: #1A1F1C; --panel-navy: #064E3B; --panel-paper: #FAF7F2; --panel-gold: #D97706; }
     body .shop-header {
-      background: linear-gradient(120deg, #0D423F 0%, #17534E 65%, #2B7069 100%) !important;
-      border-color: #2A645E !important;
+      background: linear-gradient(120deg, #065F46 0%, #047857 65%, #047857 100%) !important;
+      border-color: #047857 !important;
       color: #FFFFFF !important;
     }
     body .shop-header .shop-header-inner {
@@ -632,7 +638,7 @@
     }
     body .shop-header .admin-brand-tagline { color: #dce4ef !important; font: italic 500 .72rem/1.3 "Plus Jakarta Sans", system-ui, sans-serif; }
     body .shop-header .shop-header-actions { margin-inline-start: auto; }
-    .admin-store-link { color: #e2e8f0; font-size: .9rem; text-decoration: underline; text-underline-offset: .2em; }
+    .admin-store-link { color: #E2DCCF; font-size: .9rem; text-decoration: underline; text-underline-offset: .2em; }
     body:not(.sjs-admin) { background: var(--panel-paper) !important; color: var(--panel-ink) !important; color-scheme: light; }
     body:not(.sjs-admin) #viewCatalog,
     body.sjs-admin #adminWelcome,
@@ -653,7 +659,7 @@
       border-radius: 1.15rem;
       background: white;
       color: var(--panel-ink);
-      box-shadow: 0 12px 36px #0b11200c;
+      box-shadow: 0 12px 36px #064E3B0c;
     }
     .admin-welcome-copy { padding: clamp(1.25rem, 7vw, 4.2rem); }
     .admin-welcome h2 { font: 800 clamp(2rem, 5vw, 3.8rem)/1.05 "Plus Jakarta Sans", system-ui, sans-serif; letter-spacing: -.05em; }
@@ -678,7 +684,7 @@
       padding: .55rem !important;
       width: auto !important;
       border-radius: .85rem !important;
-      box-shadow: 0 5px 14px #0b11201a !important;
+      box-shadow: 0 5px 14px #064E3B1a !important;
     }
     body.sjs-admin #mainNavigation [data-workspace] {
       min-height: 44px !important;
@@ -714,7 +720,7 @@
       min-height: 40px !important;
       border: 1px solid #dbe2eb !important;
       border-radius: .55rem !important;
-      background: #f5f7fa !important;
+      background: #FAF7F2 !important;
       color: var(--panel-ink) !important;
       font-size: .86rem !important;
     }
@@ -733,7 +739,7 @@
     body.sjs-admin .workspace-heading,
     body.sjs-admin :is(.workspace-record, .pos-catalog-pane, .pos-cart-sticky, #inventoryListPanel, .sjs-chart-card) {
       border-radius: .9rem !important;
-      box-shadow: 0 2px 8px #0b112008 !important;
+      box-shadow: 0 2px 8px #064E3B08 !important;
     }
 
     @media (min-width: 1110px) {
@@ -769,7 +775,7 @@
       }
       body.sjs-admin #mainNavigation [data-workspace] > span { display: inline !important; }
       body.sjs-admin #adminPastelMenu { grid-area: 1 / 2; }
-      body.sjs-admin .shop-main > :is(#viewDashboard, #viewKasir, #viewInventory, #viewBooks, #viewAllReports, #viewBackup) { grid-area: 2 / 2; min-width: 0; }
+      body.sjs-admin .shop-main > :is(#viewDashboard, #viewKasir, #viewInventory, #viewBooks, #viewBackup) { grid-area: 2 / 2; min-width: 0; }
     }
     @media (max-width: 1109px) {
       body.sjs-admin #mainNavigation:not([hidden]) {
@@ -791,13 +797,13 @@
 }
 
 
-/* === V4: OPSI 2 LEBIH SPORTY (NAVY #082F49 + HIJAU YONEX #22C55E + PUTIH #FFFFFF) === */
+/* === V4: OPSI 2 LEBIH SPORTY (HIJAU #065F46 + HIJAU YONEX #22C55E + PUTIH #FFFFFF) === */
 #invEntryCard {
-  background: #F8FAFC !important;
-  color: #0F172A !important;
+  background: #FAF7F2 !important;
+  color: #065F46 !important;
 }
 #invEntryCard .workspace-dialog-heading {
-  background: #082F49 !important;
+  background: #065F46 !important;
   color: #FFFFFF !important;
   border-bottom: 2px solid #22C55E !important;
 }
@@ -813,20 +819,20 @@
   background: rgba(255, 255, 255, .22) !important;
 }
 #invEntryCard .inv-editor-body {
-  background: #F8FAFC !important;
+  background: #FAF7F2 !important;
 }
 #invEntryCard .inv-editor-section {
   background: #FFFFFF !important;
-  border: 1px solid #E2E8F0 !important;
+  border: 1px solid #E2DCCF !important;
   border-radius: 14px !important;
   box-shadow: 0 2px 8px rgba(0, 0, 0, .05) !important;
 }
 #invEntryCard .inv-editor-section-title {
-  color: #082F49 !important;
+  color: #065F46 !important;
   font-weight: 800 !important;
 }
 #invEntryCard .inv-editor-label {
-  color: #082F49 !important;
+  color: #065F46 !important;
   font-weight: 700 !important;
 }
 
@@ -837,7 +843,7 @@
 #invEntryCard select {
   background: #FFFFFF !important;
   border: 1px solid #CBD5E1 !important;
-  color: #0F172A !important;
+  color: #065F46 !important;
   transition: border-color .15s ease, box-shadow .15s ease !important;
 }
 #invEntryCard input[type="text"]:focus,
@@ -856,7 +862,7 @@
   border-radius: 12px !important;
 }
 #invEntryCard .inv-editor-qr-code {
-  color: #082F49 !important;
+  color: #065F46 !important;
 }
 #invEntryCard .inv-editor-button {
   background: #F0FDF4 !important;
@@ -888,15 +894,15 @@
 
 /* Profit Box default (sebelum JS mengupdate) */
 #invProfitPreview {
-  background: #F8FAFC;
+  background: #FAF7F2;
   border: 1px solid #CBD5E1;
-  color: #475569;
+  color: #065F46;
 }
 
 /* Footer & Tombol Simpan Hijau Yonex #22C55E (Hover #16A34A) */
 #invEntryCard .inv-editor-footer {
   background: #FFFFFF !important;
-  border-top: 1px solid #E2E8F0 !important;
+  border-top: 1px solid #E2DCCF !important;
 }
 #btnSaveInventory {
   background: #22C55E !important;
@@ -961,19 +967,19 @@
 
 /* === V5: FIX KONTRAS TEKS MODAL STIKER QR (#productQrModal) === */
 #productQrModal .bg-slate-900 {
-  background: #082F49 !important;
+  background: #065F46 !important;
   border-bottom: 2px solid #22C55E !important;
 }
 #productQrModal label,
 #productQrModal label span {
-  color: #082F49 !important;
+  color: #065F46 !important;
   font-weight: 800 !important;
 }
 #productQrModal #qrIncludeCostCode {
   accent-color: #16A34A !important;
 }
 #productQrModal #qrCostCodePreview {
-  color: #082F49 !important;
+  color: #065F46 !important;
   background: #FFFFFF !important;
   border: 1px solid #86EFAC !important;
   font-weight: 800 !important;
@@ -992,35 +998,35 @@
   border-color: #16A34A !important;
 }
 #productQrModal #btnPrintSticker {
-  color: #082F49 !important;
+  color: #065F46 !important;
   border-color: #CBD5E1 !important;
   background: #FFFFFF !important;
 }
 #productQrModal #btnPrintSticker:hover {
-  background: #F8FAFC !important;
-  border-color: #082F49 !important;
+  background: #FAF7F2 !important;
+  border-color: #065F46 !important;
 }
 
 
 /* === V8: TEMA GLOBAL ADMIN MINT-TEAL-LAVENDER (DASHBOARD, KASIR, STOK, PEMBUKUAN, MODAL) === */
 body.sjs-admin,
 #adminAuthModal {
-  --admin-navy: #0D423F !important;
-  --admin-ink: #0F2928 !important;
-  --admin-paper: #EEF5F3 !important;
+  --admin-navy: #064E3B !important;
+  --admin-ink: #1A1F1C !important;
+  --admin-paper: #FAF7F2 !important;
   --admin-white: #FFFFFF !important;
-  --admin-subtle: #E6F1EE !important;
-  --admin-line: #D8E6E2 !important;
-  --admin-control-line: #9EBAB3 !important;
-  --admin-muted: #556D6B !important;
-  --admin-accent: #0D423F !important;
-  --admin-accent-hover: #0A3330 !important;
-  --admin-accent-ink: #0D423F !important;
-  --admin-accent-soft: #DCF2EC !important;
-  --admin-accent-ring: #5FA69C !important;
+  --admin-subtle: #F0EDE7 !important;
+  --admin-line: #E2DCCF !important;
+  --admin-control-line: #94A3B8 !important;
+  --admin-muted: #475569 !important;
+  --admin-accent: #065F46 !important;
+  --admin-accent-hover: #064E3B !important;
+  --admin-accent-ink: #065F46 !important;
+  --admin-accent-soft: #FEF3C7 !important;
+  --admin-accent-ring: #FBBF24 !important;
   --admin-info: #4C6B8A !important;
   --admin-info-soft: #EDF3F7 !important;
-  --admin-good: #0F766E !important;
+  --admin-good: #166534 !important;
   --admin-good-soft: #DCFCE7 !important;
   --admin-warn: #B45309 !important;
   --admin-warn-soft: #FEF3C7 !important;
@@ -1029,11 +1035,11 @@ body.sjs-admin,
 }
 
 body.sjs-admin .shop-main {
-  --admin-chart-navy: #0D423F !important;
-  --admin-chart-ink: #0F2928 !important;
+  --admin-chart-navy: #065F46 !important;
+  --admin-chart-ink: #065F46 !important;
   --admin-chart-blue: #55687A !important;
   --admin-chart-blue-light: #7D93A8 !important;
-  --admin-chart-teal: #5FA69C !important;
+  --admin-chart-teal: #D97706 !important;
   --admin-chart-orange: #F59E0B !important;
   --admin-chart-purple: #C4B5FD !important;
   --admin-chart-green: #16A34A !important;
@@ -1043,48 +1049,48 @@ body.sjs-admin .shop-main {
 
 /* Latar halaman & kartu putih bersih dengan border mint halus */
 body.sjs-admin {
-  background-color: #EEF5F3 !important;
-  color: #0F2928 !important;
+  background-color: #FAF7F2 !important;
+  color: #1A1F1C !important;
 }
 body.sjs-admin .shop-header,
 body.sjs-admin header.top-bar,
 body.sjs-admin .sjs-admin-header {
-  background: #FFFFFF !important;
-  border-bottom: 1px solid #D8E6E2 !important;
-  color: #0F2928 !important;
+  background: #065F46 !important;
+  border-bottom: 1px solid #E2DCCF !important;
+  color: #FFFFFF !important;
 }
 body.sjs-admin .shop-sidebar,
 body.sjs-admin aside.shop-rail {
-  background: #0D423F !important;
+  background: #065F46 !important;
   border-right: 1px solid rgba(255, 255, 255, .10) !important;
 }
 body.sjs-admin .shop-sidebar button,
 body.sjs-admin .shop-sidebar a {
-  color: #CFE6E2 !important;
+  color: #CBD5E1 !important;
 }
 body.sjs-admin .shop-sidebar button[aria-current="page"],
 body.sjs-admin .shop-sidebar button.is-active,
 body.sjs-admin .shop-sidebar a.is-active {
   background: rgba(255, 255, 255, .14) !important;
   color: #FFFFFF !important;
-  box-shadow: inset 3px 0 0 #7AD3C6 !important;
+  box-shadow: inset 3px 0 0 #F59E0B !important;
 }
 
 /* Menu Cepat Pastel & Tab Navigasi */
 body.sjs-admin .sjs-pastel-menu-card {
   background: #FFFFFF !important;
-  border: 1px solid #D8E6E2 !important;
-  box-shadow: 0 6px 20px rgba(13, 66, 63, .06) !important;
+  border: 1px solid #E2DCCF !important;
+  box-shadow: 0 6px 20px rgba(6, 95, 70, .06) !important;
 }
 body.sjs-admin .sjs-pastel-btn {
-  color: #0F2928 !important;
+  color: #065F46 !important;
 }
 body.sjs-admin .sjs-pastel-btn:hover {
-  background: #E6F1EE !important;
+  background: #F0EDE7 !important;
 }
 body.sjs-admin .sjs-pastel-btn.is-active,
 body.sjs-admin .sjs-pastel-btn[aria-current="page"] {
-  background: #0D423F !important;
+  background: #065F46 !important;
   color: #FFFFFF !important;
 }
 body.sjs-admin .sjs-pastel-btn.is-active span,
@@ -1092,13 +1098,13 @@ body.sjs-admin .sjs-pastel-btn[aria-current="page"] span {
   color: #FFFFFF !important;
 }
 body.sjs-admin .biz-tab-btn {
-  background: #E6F1EE !important;
-  border: 1px solid #CFE2DD !important;
-  color: #0F2928 !important;
+  background: #F0EDE7 !important;
+  border: 1px solid #E2DCCF !important;
+  color: #065F46 !important;
 }
 body.sjs-admin .biz-tab-btn.is-active {
-  background: #0D423F !important;
-  border-color: #0D423F !important;
+  background: #065F46 !important;
+  border-color: #065F46 !important;
   color: #FFFFFF !important;
 }
 
@@ -1108,87 +1114,87 @@ body.sjs-admin section.rounded-3xl,
 body.sjs-admin .workspace-card,
 body.sjs-admin .kpi-card {
   background-color: #FFFFFF !important;
-  border-color: #D8E6E2 !important;
-  box-shadow: 0 4px 16px rgba(13, 66, 63, .045);
+  border-color: #E2DCCF !important;
+  box-shadow: 0 4px 16px rgba(6, 95, 70, .045);
 }
 body.sjs-admin .bg-slate-50,
 body.sjs-admin .bg-slate-100 {
-  background-color: #EEF5F3 !important;
+  background-color: #F0EDE7 !important;
 }
 body.sjs-admin thead th {
-  background-color: #E6F1EE !important;
-  color: #0D423F !important;
-  border-color: #D8E6E2 !important;
+  background-color: #F0EDE7 !important;
+  color: #065F46 !important;
+  border-color: #E2DCCF !important;
 }
 body.sjs-admin tbody tr:hover {
-  background-color: #F4FAF8 !important;
+  background-color: #FAF7F2 !important;
 }
 
-/* Tombol Utama & Aksen (Deep Pine Teal #0D423F + Sage Hover + Soft Mint Secondary) */
+/* Tombol Utama & Aksen (Deep Pine Teal #065F46 + Sage Hover + Soft Mint Secondary) */
 body.sjs-admin .shop-button-primary,
 body.sjs-admin .shop-button-emerald,
 body.sjs-admin #btnSaveInventory,
 body.sjs-admin #btnSaveRestock,
 body.sjs-admin #btnDownloadStickerPng {
-  background: #0D423F !important;
-  border: 1px solid #0D423F !important;
+  background: #065F46 !important;
+  border: 1px solid #065F46 !important;
   color: #FFFFFF !important;
-  box-shadow: 0 4px 12px rgba(13, 66, 63, .18) !important;
+  box-shadow: 0 4px 12px rgba(6, 95, 70, .18) !important;
 }
 body.sjs-admin .shop-button-primary:hover,
 body.sjs-admin .shop-button-emerald:hover,
 body.sjs-admin #btnSaveInventory:hover,
 body.sjs-admin #btnSaveRestock:hover,
 body.sjs-admin #btnDownloadStickerPng:hover {
-  background: #145B57 !important;
-  border-color: #145B57 !important;
+  background: #047857 !important;
+  border-color: #047857 !important;
 }
 body.sjs-admin .shop-button-secondary {
   background: #FFFFFF !important;
-  border: 1px solid #BFD5CF !important;
-  color: #0D423F !important;
+  border: 1px solid #CBD5E1 !important;
+  color: #065F46 !important;
 }
 body.sjs-admin .shop-button-secondary:hover {
-  background: #E6F1EE !important;
-  border-color: #0D423F !important;
+  background: #F0EDE7 !important;
+  border-color: #065F46 !important;
 }
 
 /* Input & Focus Ring serasi Teal */
 body.sjs-admin input:not([type="checkbox"]):not([type="radio"]),
 body.sjs-admin select,
 body.sjs-admin textarea {
-  border-color: #C7DCD6 !important;
+  border-color: #CBD5E1 !important;
   background-color: #FFFFFF !important;
-  color: #0F2928 !important;
+  color: #065F46 !important;
 }
 body.sjs-admin input:not([type="checkbox"]):not([type="radio"]):focus,
 body.sjs-admin select:focus,
 body.sjs-admin textarea:focus {
-  border-color: #2D8A7E !important;
-  box-shadow: 0 0 0 4px rgba(45, 138, 126, .16) !important;
+  border-color: #D97706 !important;
+  box-shadow: 0 0 0 4px rgba(217, 119, 6, .16) !important;
   outline: none !important;
 }
 
 /* Modal Headings & Dialogs (Tambah Barang, Barang Masuk, Barang Keluar, Stiker QR, Rekap) */
 body.sjs-admin .workspace-dialog,
 body.sjs-admin #invEntryCard {
-  background: #EEF5F3 !important;
-  border: 1px solid #CFE2DD !important;
+  background: #F0EDE7 !important;
+  border: 1px solid #E2DCCF !important;
 }
 body.sjs-admin .workspace-dialog-heading,
 body.sjs-admin #invEntryCard .workspace-dialog-heading,
 body.sjs-admin #productQrModal .bg-slate-900 {
-  background: #0D423F !important;
+  background: #065F46 !important;
   color: #FFFFFF !important;
-  border-bottom: 2px solid #7AD3C6 !important;
+  border-bottom: 2px solid #F59E0B !important;
 }
 body.sjs-admin #invEntryCard .inv-editor-body {
-  background: #EEF5F3 !important;
+  background: #F0EDE7 !important;
 }
 body.sjs-admin #invEntryCard .inv-editor-section {
   background: #FFFFFF !important;
-  border: 1px solid #D8E6E2 !important;
-  box-shadow: 0 3px 12px rgba(13, 66, 63, .05) !important;
+  border: 1px solid #E2DCCF !important;
+  box-shadow: 0 3px 12px rgba(6, 95, 70, .05) !important;
 }
 body.sjs-admin #invEntryCard .inv-editor-section-title,
 body.sjs-admin #invEntryCard .inv-editor-label,
@@ -1196,21 +1202,21 @@ body.sjs-admin #invEntryCard .inv-editor-qr-code,
 body.sjs-admin #productQrModal label,
 body.sjs-admin #productQrModal label span,
 body.sjs-admin #productQrModal #qrCostCodePreview {
-  color: #0D423F !important;
+  color: #065F46 !important;
 }
 body.sjs-admin #invEntryCard .inv-editor-qr,
 body.sjs-admin #productQrModal .bg-blue-50 {
-  background: #E6F1EE !important;
-  border-color: #BDD8D1 !important;
+  background: #F0EDE7 !important;
+  border-color: #CBD5E1 !important;
 }
 body.sjs-admin #invEntryCard .inv-editor-button {
-  background: #E6F1EE !important;
-  border: 1px solid #5FA69C !important;
-  color: #0D423F !important;
+  background: #F0EDE7 !important;
+  border: 1px solid #D97706 !important;
+  color: #065F46 !important;
 }
 body.sjs-admin #invEntryCard .inv-editor-button:hover {
-  background: #0D423F !important;
-  border-color: #0D423F !important;
+  background: #065F46 !important;
+  border-color: #065F46 !important;
   color: #FFFFFF !important;
 }
 body.sjs-admin #invEntryCard #invVariantTotalBadge {
@@ -1237,13 +1243,13 @@ body.sjs-admin [data-quick-out]:hover {
   background: #FECACA !important;
 }
 body.sjs-admin .inv-publication-badge.is-published {
-  background: #0D423F !important;
+  background: #065F46 !important;
   color: #FFFFFF !important;
 }
 body.sjs-admin .sjs-cat-badge.is-badminton {
-  background: #E6F1EE !important;
-  color: #0D423F !important;
-  border-color: #BFD8D2 !important;
+  background: #F0EDE7 !important;
+  color: #065F46 !important;
+  border-color: #CBD5E1 !important;
 }
 body.sjs-admin .sjs-cat-badge.is-ball {
   background: #EDE9FE !important;
@@ -1254,34 +1260,34 @@ body.sjs-admin .sjs-cat-badge.is-ball {
 /* Kasir POS Total & Metode Bayar serasi Deep Teal + Mint */
 body.sjs-admin .pos-total-box,
 body.sjs-admin #posTotalPanel {
-  background: linear-gradient(135deg, #0D423F 0%, #175C57 100%) !important;
+  background: linear-gradient(135deg, #065F46 0%, #047857 100%) !important;
   color: #FFFFFF !important;
-  border-color: #0D423F !important;
+  border-color: #065F46 !important;
 }
 body.sjs-admin .pos-pay-btn.is-active,
 body.sjs-admin [data-pay-method][aria-pressed="true"] {
-  background: #0D423F !important;
-  border-color: #0D423F !important;
+  background: #065F46 !important;
+  border-color: #065F46 !important;
   color: #FFFFFF !important;
 }
 
 
 /* === V10: FIX KONTRAS MENU AKTIF SIDEBAR & TOMBOL SIMPAN & CETAK === */
-/* 1. Sidebar Deep Pine Teal #0D423F dengan item aktif Putih Bersih #FFFFFF + teks #0D423F */
+/* 1. Sidebar Deep Pine Teal #065F46 dengan item aktif Putih Bersih #FFFFFF + teks #065F46 */
 body.sjs-admin #mainNavigation:not([hidden]) {
-  background: #0D423F !important;
-  background-color: #0D423F !important;
-  border-color: #09302D !important;
+  background: #065F46 !important;
+  background-color: #065F46 !important;
+  border-color: #064E3B !important;
 }
 body.sjs-admin #mainNavigation .workspace-nav-title {
-  color: #A7CFC8 !important;
+  color: #CBD5E1 !important;
 }
 body.sjs-admin #mainNavigation [data-workspace] {
-  color: #E2F1EE !important;
+  color: #E2DCCF !important;
   background: transparent !important;
 }
 body.sjs-admin #mainNavigation [data-workspace] > :is(i, span:not(#navStockBadge)) {
-  color: #E2F1EE !important;
+  color: #E2DCCF !important;
 }
 body.sjs-admin #mainNavigation [data-workspace]:hover {
   background: rgba(255, 255, 255, .12) !important;
@@ -1291,20 +1297,20 @@ body.sjs-admin #mainNavigation [data-workspace][aria-current="page"] {
   background: #FFFFFF !important;
   background-color: #FFFFFF !important;
   border-color: #FFFFFF !important;
-  color: #0D423F !important;
+  color: #065F46 !important;
   box-shadow: 0 4px 12px rgba(0, 0, 0, .16) !important;
 }
 body.sjs-admin #mainNavigation [data-workspace][aria-current="page"] > :is(i, span:not(#navStockBadge)) {
-  color: #0D423F !important;
+  color: #065F46 !important;
   background: transparent !important;
 }
 
 /* 2. Tombol Utama & Simpan & Cetak (Enter): Teks & ikon WAJIB Putih #FFFFFF */
 body.sjs-admin .shop-main :is(.shop-button-primary, .shop-button-emerald, #btnTodayMode, #btnSaveInventory, #btnSaveRestock, #btnDownloadStickerPng, #btnSaveAndPrintTx):not(:disabled, .is-disabled),
 body.sjs-admin #cashierWorkspace #btnSaveAndPrintTx:not(:disabled):not(.is-disabled) {
-  background: #0D423F !important;
-  background-color: #0D423F !important;
-  border-color: #0D423F !important;
+  background: #065F46 !important;
+  background-color: #065F46 !important;
+  border-color: #065F46 !important;
   color: #FFFFFF !important;
 }
 body.sjs-admin .shop-main :is(.shop-button-primary, .shop-button-emerald, #btnTodayMode, #btnSaveInventory, #btnSaveRestock, #btnDownloadStickerPng, #btnSaveAndPrintTx):not(:disabled, .is-disabled) *,
@@ -1313,22 +1319,22 @@ body.sjs-admin #cashierWorkspace #btnSaveAndPrintTx:not(:disabled):not(.is-disab
 }
 body.sjs-admin .shop-main :is(.shop-button-primary, .shop-button-emerald, #btnTodayMode, #btnSaveInventory, #btnSaveRestock, #btnDownloadStickerPng, #btnSaveAndPrintTx):not(:disabled, .is-disabled):hover,
 body.sjs-admin #cashierWorkspace #btnSaveAndPrintTx:not(:disabled):not(.is-disabled):hover {
-  background: #145B57 !important;
-  background-color: #145B57 !important;
-  border-color: #145B57 !important;
+  background: #047857 !important;
+  background-color: #047857 !important;
+  border-color: #047857 !important;
   color: #FFFFFF !important;
 }
 
 
 /* === V11: STATUS BAYAR TEGAS + VERIFIKASI QRIS/TRANSFER + CHIP RIWAYAT + PRINTER TEAL + KONTRAS === */
-/* #3. Metode bayar terpilih: solid Deep Pine Teal #0D423F + teks putih #FFFFFF */
+/* #3. Metode bayar terpilih: solid Deep Pine Teal #065F46 + teks putih #FFFFFF */
 body.sjs-admin #posPaySectionBox .pay-option-btn[aria-pressed="true"],
 body.sjs-admin .pos-exact-seg .pay-option-btn[aria-pressed="true"] {
-  background: #0D423F !important;
-  background-color: #0D423F !important;
-  border: 2px solid #0D423F !important;
+  background: #065F46 !important;
+  background-color: #065F46 !important;
+  border: 2px solid #065F46 !important;
   color: #FFFFFF !important;
-  box-shadow: 0 4px 12px rgba(13, 66, 63, .22) !important;
+  box-shadow: 0 4px 12px rgba(6, 95, 70, .22) !important;
 }
 body.sjs-admin #posPaySectionBox .pay-option-btn[aria-pressed="true"] * {
   color: #FFFFFF !important;
@@ -1371,12 +1377,12 @@ body.sjs-admin #posPaySectionBox .pay-option-btn[aria-pressed="true"] * {
   font-size: 12px;
   font-weight: 800;
   cursor: pointer;
-  border: 1px solid #0D423F;
-  background: #0D423F;
+  border: 1px solid #065F46;
+  background: #065F46;
   color: #FFFFFF;
   transition: background-color .14s ease;
 }
-.pos-noncash-btn:hover { background: #145B57; }
+.pos-noncash-btn:hover { background: #047857; }
 .pos-noncash-box.is-paid .pos-noncash-btn {
   background: #FFFFFF;
   border-color: #86EFAC;
@@ -1405,7 +1411,7 @@ body.sjs-admin #posPaySectionBox .pay-option-btn[aria-pressed="true"] * {
   flex-shrink: 0;
   white-space: nowrap;
   font-weight: 800;
-  color: #0D423F;
+  color: #065F46;
 }
 
 /* #6. Chip metode bayar berwarna di Transaksi Terakhir Hari Ini */
@@ -1424,32 +1430,32 @@ body.sjs-admin #posPaySectionBox .pay-option-btn[aria-pressed="true"] * {
 .tx-pay-chip.is-qris { background: #DBEAFE; color: #1D4ED8; border: 1px solid #93C5FD; }
 .tx-pay-chip.is-transfer { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
 .tx-pay-chip.is-kartu { background: #EDE9FE; color: #5B21B6; border: 1px solid #DDD6FE; }
-.tx-pay-chip.is-other { background: #E2E8F0; color: #334155; border: 1px solid #CBD5E1; }
+.tx-pay-chip.is-other { background: #E2DCCF; color: #334155; border: 1px solid #CBD5E1; }
 
-/* #7. Tombol printer XS80BT samakan dengan warna kartu Total Bayar (#0D423F) */
+/* #7. Tombol printer XS80BT samakan dengan warna kartu Total Bayar (#065F46) */
 body.sjs-admin .sjs-xs80-bar {
-  background: #0D423F !important;
-  border-color: #2B7069 !important;
+  background: #065F46 !important;
+  border-color: #047857 !important;
 }
 body.sjs-admin .sjs-xs80-select {
-  background: #09302D !important;
-  border-color: #2B7069 !important;
+  background: #064E3B !important;
+  border-color: #047857 !important;
 }
 
 /* #8. Kontras & ukuran teks kecil (TOTAL BAYAR, OPSI LAIN, label sidebar) */
 body.sjs-admin #posTotalPayHeroBox > div > span:first-child {
-  color: #C6EAE3 !important;
+  color: #F59E0B !important;
   font-size: 12px !important;
   font-weight: 800 !important;
   letter-spacing: .1em !important;
 }
 body.sjs-admin #posPaySectionBox p.uppercase {
-  color: #36504E !important;
+  color: #475569 !important;
   font-size: 11.5px !important;
   font-weight: 800 !important;
 }
 body.sjs-admin #mainNavigation .workspace-nav-title {
-  color: #C8E6E0 !important;
+  color: #CBD5E1 !important;
   font-size: 12px !important;
   font-weight: 800 !important;
   letter-spacing: .08em !important;
@@ -1459,7 +1465,7 @@ body.sjs-admin #mainNavigation [data-workspace] {
   font-weight: 700 !important;
 }
 body.sjs-admin #mainNavigation [data-workspace]:not([aria-current="page"]) > :is(i, span:not(#navStockBadge)) {
-  color: #F0FAF8 !important;
+  color: #E2DCCF !important;
 }
 
 
@@ -1468,25 +1474,25 @@ body.sjs-admin #mainNavigation [data-workspace]:not([aria-current="page"]) > :is
   @media screen {
     body.sjs-admin,
     #adminAuthModal {
-      --admin-navy: #0D423F;
-      --admin-ink: #0F2928;
-      --admin-paper: #EEF5F3;
+      --admin-navy: #064E3B;
+      --admin-ink: #1A1F1C;
+      --admin-paper: #FAF7F2;
       --admin-white: #FFFFFF;
-      --admin-subtle: #E6F1EE;
-      --admin-line: #D8E6E2;
-      --admin-control-line: #A8C5BE;
-      --admin-muted: #4E6866;
-      --admin-accent: #0D423F;
-      --admin-accent-hover: #145B57;
-      --admin-accent-ink: #0D423F;
-      --admin-accent-soft: #DCF2EC;
-      --admin-accent-ring: #7AD3C6;
+      --admin-subtle: #F0EDE7;
+      --admin-line: #E2DCCF;
+      --admin-control-line: #CBD5E1;
+      --admin-muted: #475569;
+      --admin-accent: #065F46;
+      --admin-accent-hover: #064E3B;
+      --admin-accent-ink: #065F46;
+      --admin-accent-soft: #FEF3C7;
+      --admin-accent-ring: #FBBF24;
     }
 
     /* Header Deep Pine Teal tenang */
     body.sjs-admin .shop-header {
-      background: linear-gradient(120deg, #0D423F 0%, #17534E 65%, #2B7069 100%) !important;
-      border-bottom-color: #9FC9C1 !important;
+      background: linear-gradient(120deg, #065F46 0%, #047857 65%, #047857 100%) !important;
+      border-bottom-color: #047857 !important;
     }
     body.sjs-admin .shop-header :is(.shop-owner-button, .shop-status, .shop-date, .tablet-toggle-btn) {
       background-color: rgba(255, 255, 255, .15) !important;
@@ -1495,19 +1501,19 @@ body.sjs-admin #mainNavigation [data-workspace]:not([aria-current="page"]) > :is
     }
     body.sjs-admin .shop-header .shop-owner-button { color: #A7F3D0 !important; }
 
-    /* Sidebar Deep Pine Teal #0D423F + Menu Aktif PUTIH BERSIH berteks #0D423F */
+    /* Sidebar Deep Pine Teal #065F46 + Menu Aktif PUTIH BERSIH berteks #065F46 */
     body.sjs-admin #mainNavigation:not([hidden]) {
-      background-color: #0D423F !important;
-      border-color: #09302D !important;
+      background-color: #065F46 !important;
+      border-color: #064E3B !important;
     }
     body.sjs-admin #mainNavigation .workspace-nav-title {
-      color: #C8E6E0 !important;
+      color: #CBD5E1 !important;
       font-size: 12px !important;
       font-weight: 800 !important;
       letter-spacing: .08em !important;
     }
     body.sjs-admin #mainNavigation [data-workspace] {
-      color: #F0FAF8 !important;
+      color: #E2DCCF !important;
       font-size: .92rem !important;
       font-weight: 700 !important;
     }
@@ -1518,21 +1524,21 @@ body.sjs-admin #mainNavigation [data-workspace]:not([aria-current="page"]) > :is
     body.sjs-admin #mainNavigation [data-workspace][aria-current="page"] {
       background-color: #FFFFFF !important;
       border-color: #FFFFFF !important;
-      color: #0D423F !important;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, .18) !important;
+      color: #065F46 !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .18), inset 3px 0 0 #F59E0B !important;
     }
     body.sjs-admin #mainNavigation [data-workspace][aria-current="page"] > :is(i, span:not(#navStockBadge)) {
-      color: #0D423F !important;
+      color: #065F46 !important;
     }
     body.sjs-admin #mainNavigation [aria-current="page"] #navStockBadge {
-      background-color: #0D423F !important;
+      background-color: #065F46 !important;
       color: #FFFFFF !important;
     }
 
-    /* Tombol Simpan & Cetak (Enter) + Tombol Utama: Solid #0D423F + Teks & Ikon PUTIH #FFFFFF */
+    /* Tombol Simpan & Cetak (Enter) + Tombol Utama: Solid #065F46 + Teks & Ikon PUTIH #FFFFFF */
     body.sjs-admin .shop-main :is(.shop-button-primary, .shop-button-emerald, #btnTodayMode, #btnSaveInventory, #btnSaveRestock, #btnDownloadStickerPng, #btnSaveAndPrintTx):not(:disabled, .is-disabled) {
-      background-color: #0D423F !important;
-      border-color: #0D423F !important;
+      background-color: #065F46 !important;
+      border-color: #065F46 !important;
       color: #FFFFFF !important;
     }
     body.sjs-admin .shop-main :is(.shop-button-primary, .shop-button-emerald, #btnTodayMode, #btnSaveInventory, #btnSaveRestock, #btnDownloadStickerPng, #btnSaveAndPrintTx):not(:disabled, .is-disabled) i,
@@ -1540,17 +1546,17 @@ body.sjs-admin #mainNavigation [data-workspace]:not([aria-current="page"]) > :is
       color: #FFFFFF !important;
     }
     body.sjs-admin .shop-main :is(.shop-button-primary, .shop-button-emerald, #btnTodayMode, #btnSaveInventory, #btnSaveRestock, #btnDownloadStickerPng, #btnSaveAndPrintTx):not(:disabled, .is-disabled):hover {
-      background-color: #145B57 !important;
-      border-color: #145B57 !important;
+      background-color: #047857 !important;
+      border-color: #047857 !important;
       color: #FFFFFF !important;
     }
 
-    /* Metode Bayar Terpilih: Solid Deep Pine Teal #0D423F + Teks Putih #FFFFFF */
+    /* Metode Bayar Terpilih: Solid Deep Pine Teal #065F46 + Teks Putih #FFFFFF */
     body.sjs-admin .shop-main #posPaySectionBox .pay-option-btn[aria-pressed="true"] {
-      background-color: #0D423F !important;
-      border-color: #0D423F !important;
+      background-color: #065F46 !important;
+      border-color: #065F46 !important;
       color: #FFFFFF !important;
-      box-shadow: 0 4px 12px rgba(13, 66, 63, .22) !important;
+      box-shadow: 0 4px 12px rgba(6, 95, 70, .22) !important;
     }
     body.sjs-admin .shop-main #posPaySectionBox .pay-option-btn[aria-pressed="true"] * {
       color: #FFFFFF !important;
@@ -1558,12 +1564,12 @@ body.sjs-admin #mainNavigation [data-workspace]:not([aria-current="page"]) > :is
 
     /* Kontras label TOTAL BAYAR & OPSI LAIN */
     body.sjs-admin .shop-main #posTotalPayHeroBox > div > span:first-child {
-      color: #C6EAE3 !important;
+      color: #F59E0B !important;
       font-size: 12px !important;
       font-weight: 800 !important;
     }
     body.sjs-admin .shop-main #posPaySectionBox p.uppercase {
-      color: #36504E !important;
+      color: #475569 !important;
       font-size: 11.5px !important;
       font-weight: 800 !important;
     }
@@ -1573,17 +1579,17 @@ body.sjs-admin #mainNavigation [data-workspace]:not([aria-current="page"]) > :is
       z-index: 60 !important;
       background-color: #ffffff !important;
       border-color: #cbd5e1 !important;
-      box-shadow: 0 14px 32px rgba(13, 66, 63, 0.16) !important;
+      box-shadow: 0 14px 32px rgba(6, 95, 70, 0.16) !important;
     }
     body.sjs-admin #posInstantDropdown button:hover {
-      background-color: #eef5f3 !important;
+      background-color: #F0EDE7 !important;
     }
 
     /* === V14: PENYELARASAN WARNA STOK & QR + HEADER + BADGE PASTEL MINT-TEAL-LAVENDER === */
     body.sjs-admin .shop-main {
-      --admin-chart-navy: #0D423F;
-      --admin-chart-ink: #0F2928;
-      --admin-chart-teal: #5FA69C;
+      --admin-chart-navy: #065F46;
+      --admin-chart-ink: #065F46;
+      --admin-chart-teal: #D97706;
       --admin-chart-blue: #8B5CF6;
       --admin-chart-blue-light: #C4B5FD;
       --admin-chart-orange: #D97706;
@@ -1593,18 +1599,18 @@ body.sjs-admin #mainNavigation [data-workspace]:not([aria-current="page"]) > :is
 
     /* Footer ikut Deep Pine Teal selaras header & sidebar */
     body.sjs-admin .shop-footer {
-      background-color: #0D423F !important;
-      color: #D2E8E3 !important;
-      border-top-color: #1F5B56 !important;
+      background-color: #065F46 !important;
+      color: #CBD5E1 !important;
+      border-top-color: #047857 !important;
     }
 
     /* Badge Sisa Stok di Daftar Produk: pastel bersih (tidak lagi hitam pekat) */
     body.sjs-admin .shop-main .inv-stock-badge,
     body.sjs-admin .shop-main .stock-indicator {
-      background-color: #E6F4F0 !important;
+      background-color: #F0EDE7 !important;
       background-image: none !important;
-      color: #0D423F !important;
-      border: 1px solid #A7D7CC !important;
+      color: #065F46 !important;
+      border: 1px solid #CBD5E1 !important;
       box-shadow: none !important;
     }
     body.sjs-admin .shop-main .inv-stock-badge.is-low,
@@ -1622,13 +1628,13 @@ body.sjs-admin #mainNavigation [data-workspace]:not([aria-current="page"]) > :is
 
     /* Badge Status Terbit / Draft / Varian */
     body.sjs-admin .shop-main .inv-publication-badge.is-published {
-      background-color: #C8E6DC !important;
-      color: #0D423F !important;
-      border: 1px solid #5FA69C !important;
+      background-color: #F59E0B !important;
+      color: #065F46 !important;
+      border: 1px solid #B45309 !important;
     }
     body.sjs-admin .shop-main .inv-publication-badge.is-draft,
     body.sjs-admin .shop-main .inv-publication-badge.is-archived {
-      background-color: #E2E8F0 !important;
+      background-color: #E2DCCF !important;
       color: #334155 !important;
       border: 1px solid #94A3B8 !important;
     }
@@ -1637,33 +1643,33 @@ body.sjs-admin #mainNavigation [data-workspace]:not([aria-current="page"]) > :is
     body.sjs-admin .shop-main .sjs-quick-print {
       background-color: #FFFFFF !important;
       background-image: none !important;
-      border: 1px solid #A8C5BE !important;
-      color: #0D423F !important;
+      border: 1px solid #CBD5E1 !important;
+      color: #065F46 !important;
     }
     body.sjs-admin .shop-main .sjs-quick-print:hover {
-      background-color: #E6F1EE !important;
-      border-color: #0D423F !important;
-      color: #0D423F !important;
+      background-color: #F0EDE7 !important;
+      border-color: #065F46 !important;
+      color: #065F46 !important;
     }
     body.sjs-admin .shop-main #btnPrioPrintQr {
-      background-color: #0D423F !important;
-      border-color: #0D423F !important;
+      background-color: #065F46 !important;
+      border-color: #065F46 !important;
       color: #FFFFFF !important;
     }
     body.sjs-admin .shop-main #btnPrioPrintQr:hover {
-      background-color: #145B57 !important;
+      background-color: #047857 !important;
     }
 
     /* Tombol + Tambah stok / + Masuk & - Keluar: pastel lembut selaras palet Mint-Teal */
     body.sjs-admin .shop-main [data-quick-in] {
-      background-color: #E2EFEA !important;
+      background-color: #F0EDE7 !important;
       background-image: none !important;
-      border: 1px solid #A8C5BE !important;
-      color: #0D423F !important;
+      border: 1px solid #CBD5E1 !important;
+      color: #065F46 !important;
     }
     body.sjs-admin .shop-main [data-quick-in]:hover {
-      background-color: #0D423F !important;
-      border-color: #0D423F !important;
+      background-color: #065F46 !important;
+      border-color: #065F46 !important;
       color: #FFFFFF !important;
     }
     body.sjs-admin .shop-main [data-quick-out] {
@@ -1680,12 +1686,12 @@ body.sjs-admin #mainNavigation [data-workspace]:not([aria-current="page"]) > :is
     body.sjs-admin .shop-main .inv-more-btn {
       background-color: #FFFFFF !important;
       border-color: #94A3B8 !important;
-      color: #0F2928 !important;
+      color: #065F46 !important;
     }
     body.sjs-admin .shop-main .inv-editor-button:hover,
     body.sjs-admin .shop-main .inv-more-btn:hover {
-      background-color: #EEF5F3 !important;
-      border-color: #5FA69C !important;
+      background-color: #F0EDE7 !important;
+      border-color: #D97706 !important;
     }
 
     /* Status pill umum (.sjs-status): pastikan selalu pastel terang di tema Mint-Teal */
@@ -1695,9 +1701,9 @@ body.sjs-admin #mainNavigation [data-workspace]:not([aria-current="page"]) > :is
       border: 1px solid #BFDBFE !important;
     }
     body.sjs-admin .shop-main .sjs-status.is-good {
-      background-color: #E6F4F0 !important;
-      color: #0D423F !important;
-      border: 1px solid #A7D7CC !important;
+      background-color: #F0EDE7 !important;
+      color: #065F46 !important;
+      border: 1px solid #CBD5E1 !important;
     }
     body.sjs-admin .shop-main .sjs-status.is-warning {
       background-color: #FFFBEB !important;
@@ -1712,7 +1718,7 @@ body.sjs-admin #mainNavigation [data-workspace]:not([aria-current="page"]) > :is
 
     /* Nomor nota & pill gelap sisa lama ikut Deep Pine Teal */
     body.sjs-admin .shop-main .bg-slate-900 {
-      background-color: #0D423F !important;
+      background-color: #065F46 !important;
       color: #FFFFFF !important;
     }
   }
@@ -1767,10 +1773,10 @@ body.sjs-admin .shop-main .sjs-cat-badge.is-aksesoris {
   border-color: #86EFAC !important;
 }
 body.sjs-admin .shop-main .sjs-cat-badge.is-sport {
-  --sjs-cat-bg: #E2E8F0 !important;
+  --sjs-cat-bg: #E2DCCF !important;
   --sjs-cat-color: #334155 !important;
   --sjs-cat-border: #CBD5E1 !important;
-  background-color: #E2E8F0 !important;
+  background-color: #E2DCCF !important;
   color: #334155 !important;
   border-color: #CBD5E1 !important;
 }
@@ -1818,7 +1824,7 @@ body.sjs-admin .shop-main #inventoryMobileList .inv-list-meta {
   font-weight: 600 !important;
 }
 
-/* === V17 + V18: PENYATUAN PENUH PINE TEAL (#0D423F) + MENU ADMIN MOBILE-FRIENDLY === */
+/* === V17 + V18: PENYATUAN PENUH PINE TEAL (#065F46) + MENU ADMIN MOBILE-FRIENDLY === */
 @layer sjs-admin-layout {
 @media screen {
 #publicWaFab {
@@ -1827,15 +1833,15 @@ body.sjs-admin .shop-main #inventoryMobileList .inv-list-meta {
 
 /* Header & Footer seragam Pine Teal baik sebelum maupun sesudah login */
 body .shop-header {
-  background: linear-gradient(120deg, #0D423F 0%, #145B57 62%, #1E6F68 100%) !important;
+  background: linear-gradient(120deg, #065F46 0%, #047857 62%, #047857 100%) !important;
   border-bottom: 1px solid rgba(255, 255, 255, .18) !important;
   color: #FFFFFF !important;
 }
 body .shop-footer {
-  background-color: #0D423F !important;
+  background-color: #065F46 !important;
   background-image: none !important;
-  color: #D8ECE8 !important;
-  border-top: 1px solid #1B5E59 !important;
+  color: #CBD5E1 !important;
+  border-top: 1px solid #047857 !important;
 }
 body .shop-footer strong,
 body .shop-footer span {
@@ -1865,33 +1871,33 @@ body .shop-footer span {
 /* Tombol Masuk Pemilik di Header (sebelum login): Putih bersih kontras tinggi di atas Header Pine Teal */
 body:not(.sjs-admin) #adminModeBadge {
   background: #FFFFFF !important;
-  color: #0D423F !important;
+  color: #065F46 !important;
   border: 1.5px solid #FFFFFF !important;
   font-weight: 800 !important;
   box-shadow: 0 4px 12px rgba(0, 0, 0, .14) !important;
 }
 body:not(.sjs-admin) #adminModeBadge:hover {
-  background: #E6F4F0 !important;
-  border-color: #E6F4F0 !important;
+  background: #F0EDE7 !important;
+  border-color: #F0EDE7 !important;
 }
 body:not(.sjs-admin) #adminModeBadge i {
-  color: #0D423F !important;
+  color: #065F46 !important;
 }
 
 /* Kartu Panel Toko (#adminWelcome) proporsional, hirarki judul tegas, responsif di HP */
 body:not(.sjs-admin) {
-  background: #EEF5F3 !important;
-  color: #0F2928 !important;
+  background: #FAF7F2 !important;
+  color: #1A1F1C !important;
 }
 .admin-welcome {
   max-width: 35rem !important;
   width: 100% !important;
   margin: clamp(2rem, 9vh, 5rem) auto !important;
-  border: 1px solid #CFE2DD !important;
-  border-top: 4px solid #0D423F !important;
+  border: 1px solid #E2DCCF !important;
+  border-top: 4px solid #065F46 !important;
   border-radius: 1.35rem !important;
   background: #FFFFFF !important;
-  box-shadow: 0 16px 38px -14px rgba(13, 66, 63, .14) !important;
+  box-shadow: 0 16px 38px -14px rgba(6, 95, 70, .14) !important;
 }
 .admin-welcome-copy {
   padding: clamp(1.5rem, 4vw, 2.35rem) !important;
@@ -1906,9 +1912,9 @@ body:not(.sjs-admin) {
   width: fit-content;
   padding: .28rem .72rem;
   border-radius: 9999px;
-  background: #E6F4F0;
-  border: 1px solid #B6DFD5;
-  color: #0D423F;
+  background: #F0EDE7;
+  border: 1px solid #CBD5E1;
+  color: #065F46;
   font-size: .72rem;
   font-weight: 800;
   letter-spacing: .06em;
@@ -1917,12 +1923,12 @@ body:not(.sjs-admin) {
 .admin-welcome h2 {
   font: 800 clamp(1.5rem, 3vw, 1.95rem)/1.18 "Plus Jakarta Sans", system-ui, sans-serif !important;
   letter-spacing: -.03em !important;
-  color: #0F2928 !important;
+  color: #065F46 !important;
   margin: .1rem 0 0 !important;
 }
 .admin-welcome p {
   margin: 0 0 .65rem !important;
-  color: #4E6866 !important;
+  color: #475569 !important;
   font-size: .95rem !important;
   line-height: 1.55 !important;
 }
@@ -1932,25 +1938,25 @@ body:not(.sjs-admin) {
   gap: .65rem !important;
 }
 .admin-welcome .shop-button-primary {
-  background: #0D423F !important;
-  border: 1.5px solid #0D423F !important;
+  background: #065F46 !important;
+  border: 1.5px solid #065F46 !important;
   color: #FFFFFF !important;
   font-weight: 800 !important;
-  box-shadow: 0 6px 16px -4px rgba(13, 66, 63, .30) !important;
+  box-shadow: 0 6px 16px -4px rgba(6, 95, 70, .30) !important;
 }
 .admin-welcome .shop-button-primary:hover {
-  background: #145B57 !important;
-  border-color: #145B57 !important;
+  background: #047857 !important;
+  border-color: #047857 !important;
 }
 .admin-welcome .shop-button-secondary {
   background: #FFFFFF !important;
-  border: 1.5px solid #A8C5BE !important;
-  color: #0D423F !important;
+  border: 1.5px solid #CBD5E1 !important;
+  color: #065F46 !important;
   font-weight: 700 !important;
 }
 .admin-welcome .shop-button-secondary:hover {
-  background: #EEF5F3 !important;
-  border-color: #0D423F !important;
+  background: #F0EDE7 !important;
+  border-color: #065F46 !important;
 }
 @media (max-width: 560px) {
   .admin-welcome-actions {
@@ -1963,7 +1969,7 @@ body:not(.sjs-admin) {
 
 /* Modal Login (#adminAuthModal): Header & Tombol Masuk Solid Pine Teal + Toggle Password */
 #adminAuthModal > div > .bg-slate-900 {
-  background: #0D423F !important;
+  background: #065F46 !important;
   color: #FFFFFF !important;
 }
 #adminAuthModal > div > .bg-slate-900 h3 i {
@@ -1978,14 +1984,14 @@ body:not(.sjs-admin) {
   background: rgba(255, 255, 255, .26) !important;
 }
 #adminAuthModal #adminLoginPanel button[type="submit"] {
-  background: #0D423F !important;
-  border: 1.5px solid #0D423F !important;
+  background: #065F46 !important;
+  border: 1.5px solid #065F46 !important;
   color: #FFFFFF !important;
   font-weight: 800 !important;
 }
 #adminAuthModal #adminLoginPanel button[type="submit"]:hover {
-  background: #145B57 !important;
-  border-color: #145B57 !important;
+  background: #047857 !important;
+  border-color: #047857 !important;
 }
 #adminAuthModal .pw-field-wrap {
   position: relative;
@@ -2005,27 +2011,27 @@ body:not(.sjs-admin) {
   border-radius: .55rem;
   border: 0 !important;
   background: transparent !important;
-  color: #4E6866 !important;
+  color: #475569 !important;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
 }
 #adminAuthModal #toggleOwnerPw:hover {
-  background: #EEF5F3 !important;
-  color: #0D423F !important;
+  background: #F0EDE7 !important;
+  color: #065F46 !important;
 }
 
 /* Selaraskan warna sisa modul internal (Dashboard, Modal Produk/QR/Konfirmasi, Cadangan Data, Asisten Toko) ke Pine Teal */
 body.sjs-admin .vdash-kpis {
-  background: linear-gradient(120deg, #0D423F 0%, #115E59 55%, #0F766E 100%) !important;
+  background: linear-gradient(120deg, #065F46 0%, #047857 55%, #047857 100%) !important;
 }
 body.sjs-admin .vdash-restock {
-  background: linear-gradient(135deg, #09302D 0%, #0D423F 58%, #145B57 100%) !important;
+  background: linear-gradient(135deg, #064E3B 0%, #065F46 58%, #047857 100%) !important;
 }
 body.sjs-admin .vdash-restock-btn {
   background: #FFFFFF !important;
-  color: #0D423F !important;
+  color: #065F46 !important;
 }
 #invEntryCard .workspace-dialog-heading,
 #productQrModal .bg-slate-900,
@@ -2035,10 +2041,10 @@ body.sjs-admin .vdash-restock-btn {
 #shopNameModal .bg-slate-900,
 #sjsConfirmDialog > div:first-child,
 #sjsAiBox > div:first-child {
-  background: #0D423F !important;
+  background: #065F46 !important;
   background-image: none !important;
   color: #FFFFFF !important;
-  border-bottom: 2px solid #5FA69C !important;
+  border-bottom: 2px solid #F59E0B !important;
 }
 #dailyRecapModal #btnCloseRecapModal {
   background: rgba(255, 255, 255, .16) !important;
@@ -2048,53 +2054,53 @@ body.sjs-admin .vdash-restock-btn {
 #invEntryCard .inv-editor-label,
 #productQrModal label,
 #productQrModal label span {
-  color: #0F2928 !important;
+  color: #065F46 !important;
 }
 #invEntryCard input[type="text"]:focus,
 #invEntryCard input[type="number"]:focus,
 #invEntryCard textarea:focus,
 #invEntryCard select:focus {
-  border-color: #0D423F !important;
-  box-shadow: 0 0 0 3px rgba(13, 66, 63, .15) !important;
+  border-color: #065F46 !important;
+  box-shadow: 0 0 0 3px rgba(6, 95, 70, .15) !important;
 }
 #invEntryCard .inv-editor-button {
-  background: #EEF5F3 !important;
-  border: 1px solid #5FA69C !important;
-  color: #0D423F !important;
+  background: #F0EDE7 !important;
+  border: 1px solid #D97706 !important;
+  color: #065F46 !important;
 }
 #invEntryCard .inv-editor-button:hover {
-  background: #0D423F !important;
-  border-color: #0D423F !important;
+  background: #065F46 !important;
+  border-color: #065F46 !important;
   color: #FFFFFF !important;
 }
 #btnSaveInventory,
 #productQrModal #btnDownloadStickerPng,
 #sjsAiFab button,
 #btnSaveShopName {
-  background: #0D423F !important;
+  background: #065F46 !important;
   background-image: none !important;
-  border-color: #0D423F !important;
+  border-color: #065F46 !important;
   color: #FFFFFF !important;
-  box-shadow: 0 4px 14px rgba(13, 66, 63, .25) !important;
+  box-shadow: 0 4px 14px rgba(6, 95, 70, .25) !important;
 }
 #btnSaveInventory:hover,
 #productQrModal #btnDownloadStickerPng:hover,
 #sjsAiFab button:hover,
 #btnSaveShopName:hover {
-  background: #145B57 !important;
-  border-color: #145B57 !important;
+  background: #047857 !important;
+  border-color: #047857 !important;
 }
 #backupSummaryCards > div {
   background: #FFFFFF !important;
-  border: 1px solid #D8E6E2 !important;
-  border-left: 4px solid #0D423F !important;
-  box-shadow: 0 2px 8px rgba(13, 66, 63, .06) !important;
+  border: 1px solid #E2DCCF !important;
+  border-left: 4px solid #065F46 !important;
+  box-shadow: 0 2px 8px rgba(6, 95, 70, .06) !important;
 }
 #backupSummaryCards > div > span {
-  color: #4E6866 !important;
+  color: #475569 !important;
 }
 #backupSummaryCards > div > p {
-  color: #0D423F !important;
+  color: #065F46 !important;
 }
 
 /* === V18: MENU ADMIN & RUANG KERJA RAMAH HP (MOBILE-FRIENDLY) === */
@@ -2266,12 +2272,241 @@ body.sjs-admin .vdash-restock-btn {
 
 /* Rapikan badge stok sidebar & tombol Asisten Toko agar seragam Pine Teal */
 body.sjs-admin #mainNavigation #navStockBadge {
-  background-color: #DCF2EC !important;
-  color: #0D423F !important;
+  background-color: #FEF3C7 !important;
+  color: #065F46 !important;
 }
 body.sjs-admin #mainNavigation [aria-current="page"] #navStockBadge {
-  background-color: #0D423F !important;
+  background-color: #065F46 !important;
   color: #FFFFFF !important;
+}
+
+/* === V22: PERBAIKAN KONTRAS BUKU HARIAN, OVERFLOW KASIR/DASHBOARD/PEMBUKUAN, SUB-TAB STOK & SERVIS SENAR === */
+
+/* 1. Pastikan semua kartu putih di Penjualan, Pembukuan, dan Cadangan Data terang & kontras tinggi */
+body.sjs-admin .shop-main :is(
+  #salesHistoryWorkspace > section,
+  #salesHistoryWorkspace .bg-white,
+  #viewBooks .bg-white,
+  #viewBackup .bg-white,
+  #viewBackup .sjs-chart-card
+) {
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  border-color: #E2DCCF !important;
+  color: #1A1F1C !important;
+}
+body.sjs-admin .shop-main #salesHistoryWorkspace > section:first-of-type {
+  border-top: 4px solid #065F46 !important;
+}
+body.sjs-admin .shop-main #activeBookBadge {
+  background-color: #ECFDF5 !important;
+  color: #065F46 !important;
+  border: 1px solid #A7F3D0 !important;
+}
+body.sjs-admin .shop-main #activeBookTitle {
+  color: #065F46 !important;
+}
+body.sjs-admin .shop-main #btnTodayMode {
+  background-color: #065F46 !important;
+  border-color: #065F46 !important;
+  color: #FFFFFF !important;
+}
+body.sjs-admin .shop-main #btnOpenRecap {
+  background-color: #FEF3C7 !important;
+  border: 1px solid #F59E0B !important;
+  color: #92400E !important;
+}
+body.sjs-admin .shop-main :is(#btnPrevDate, #btnNextDate, #btnAllDaysMode) {
+  background-color: #F0EDE7 !important;
+  border: 1px solid #CBD5E1 !important;
+  color: #1A1F1C !important;
+}
+body.sjs-admin .shop-main #btnExportCSV {
+  background-color: #ECFDF5 !important;
+  border: 1px solid #6EE7B7 !important;
+  color: #065F46 !important;
+}
+body.sjs-admin .shop-main #btnPrintReport {
+  background-color: #065F46 !important;
+  border: 1px solid #065F46 !important;
+  color: #FFFFFF !important;
+}
+
+/* 2. Cegah teks perbandingan Penjualan & Laba Kotor terpotong di tepi kartu */
+body.sjs-admin .shop-main .kledo-card > div:last-child {
+  align-items: flex-start !important;
+}
+body.sjs-admin .shop-main .kledo-card > div:last-child > div:first-child {
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+}
+body.sjs-admin .shop-main :is(#kledoSalesTrendVs, #kledoLabaTrendVs) {
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  max-width: 8.75rem !important;
+  line-height: 1.25 !important;
+}
+
+/* 3. Ruang bernapas kolom Margin pada tabel Produk Paling Untung (Penjualan & Pembukuan) */
+body.sjs-admin .shop-main #bentoBookTrendingWrap {
+  overflow-x: auto !important;
+}
+body.sjs-admin .shop-main :is(#svgSalesGaugeWrap, #bentoBookTrendingWrap) table :is(th, td):last-child {
+  padding-right: .55rem !important;
+}
+
+/* 4. Dashboard KPI: cegah teks delta bertabrakan dengan grafik sparkline */
+body.sjs-admin #viewDashboard .vdash-kpi-mid > div:first-child {
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+}
+body.sjs-admin #viewDashboard .vdash-kpi-sub {
+  white-space: normal !important;
+  line-height: 1.25 !important;
+  overflow-wrap: anywhere !important;
+}
+
+/* 5. Kasir: kolom cari produk lega, dropdown hasil lebar, Diskon Nota tidak meluber, sembunyikan (F2/F3) di layar sentuh */
+body.sjs-admin #posSearchToolbar {
+  align-items: stretch !important;
+}
+body.sjs-admin #posInstantDropdown {
+  min-width: min(34rem, calc(100vw - 2rem)) !important;
+  max-width: calc(100vw - 1.5rem) !important;
+}
+@media (max-width: 960px) {
+  body.sjs-admin #posSearchToolbar {
+    flex-wrap: wrap !important;
+  }
+  body.sjs-admin #posSearchToolbar > .pos-search-box-wrap {
+    order: -1 !important;
+    flex: 1 1 100% !important;
+    min-width: 100% !important;
+  }
+  body.sjs-admin #posSearchToolbar > button {
+    flex: 1 1 calc(50% - .35rem) !important;
+    justify-content: center !important;
+    min-height: 46px !important;
+  }
+}
+@media (pointer: coarse), (max-width: 900px) {
+  .pos-kbd-hint {
+    display: none !important;
+  }
+}
+body.sjs-admin #saleExtraDetails #inputSaleDiscount {
+  min-width: 0 !important;
+  width: 100% !important;
+}
+
+/* 6. Sub-tab Stok & QR (Daftar Barang vs Analitik & Restok) */
+.sjs-subtabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem;
+  padding: .35rem;
+  border-radius: .95rem;
+  background: #F0EDE7;
+  border: 1px solid #E2DCCF;
+  width: fit-content;
+  max-width: 100%;
+}
+.sjs-subtab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 40px;
+  padding: .45rem .95rem;
+  border-radius: .7rem;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #475569;
+  font-size: .84rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease, box-shadow .15s ease;
+}
+.sjs-subtab-btn:hover {
+  color: #065F46;
+  background: rgba(255, 255, 255, .6);
+}
+.sjs-subtab-btn[aria-selected="true"] {
+  background: #065F46 !important;
+  color: #FFFFFF !important;
+  border-color: #065F46 !important;
+  box-shadow: 0 3px 10px rgba(6, 95, 70, .2);
+}
+.sjs-subtab-btn[aria-selected="true"] i {
+  color: #FFFFFF !important;
+}
+.sjs-subtab-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .1rem .48rem;
+  border-radius: 999px;
+  font-size: .7rem;
+  font-weight: 900;
+  background: #FEF3C7;
+  color: #92400E;
+  border: 1px solid #FDE68A;
+}
+.sjs-subtab-btn[aria-selected="true"] .sjs-subtab-badge {
+  background: #FBBF24;
+  color: #064E3B;
+  border-color: #FBBF24;
+}
+
+/* Badge kategori tambahan (Sepatu & Jersey) selaras 7 kategori toko */
+body.sjs-admin .shop-main .sjs-cat-badge.is-shoes {
+  background-color: #E0F2FE !important;
+  color: #0369A1 !important;
+  border-color: #7DD3FC !important;
+}
+body.sjs-admin .shop-main .sjs-cat-badge.is-jersey {
+  background-color: #CCFBF1 !important;
+  color: #0F766E !important;
+  border-color: #5EEAD4 !important;
+}
+
+/* 7. Tombol Servis Pasang Senar di Kasir & Dialog Antrean Senar */
+body.sjs-admin #btnOpenStringingQueue {
+  background-color: #ECFDF5 !important;
+  border: 1px solid #6EE7B7 !important;
+  color: #065F46 !important;
+}
+body.sjs-admin #btnOpenStringingQueue:hover {
+  background-color: #D1FAE5 !important;
+  border-color: #065F46 !important;
+}
+
+/* 8. Pembukuan -> Uang keluar: samakan tinggi select & input dalam baris grid */
+body.sjs-admin #expenseForm select,
+body.sjs-admin #expenseForm input {
+  min-height: 44px !important;
+}
+
+/* 9. Asisten Toko FAB di HP: bulatan ikon ringkas di kanan bawah agar tidak menutupi checkbox QR & judul Kasir */
+@media (max-width: 768px) {
+  #sjsAiFab {
+    left: auto !important;
+    right: 14px !important;
+    bottom: 14px !important;
+  }
+  #sjsAiFab button {
+    width: 44px !important;
+    height: 44px !important;
+    padding: 0 !important;
+    border-radius: 9999px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 16px !important;
+  }
+  #sjsAiFab button span {
+    display: none !important;
+  }
 }
 }
 }

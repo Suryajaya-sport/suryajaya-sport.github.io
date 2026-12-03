@@ -1,8 +1,18 @@
     import {
       renderCustomerViewTemplate,
       renderCustomerCatalogState,
-      openCustomerProductModal
-    } from "./sjs-storefront.js?v=20261129-1";
+      openCustomerProductModal,
+      extractExplicitCategory,
+      stripCategoryTag
+    } from "./sjs-storefront.js?v=home-24";
+
+    function composeDescriptionWithCategory(cleanDesc, manualCat) {
+      const desc = stripCategoryTag(cleanDesc);
+      const cat = String(manualCat || "").trim();
+      if (!cat) return desc.slice(0, 400);
+      const prefix = `[Kategori: ${cat}] `;
+      return (prefix + desc).trim().slice(0, 400);
+    }
 
     // ==================== KONFIGURASI ====================
     const EMBEDDED_FIREBASE_CONFIG = {
@@ -770,7 +780,9 @@
       const stock = stockRaw === "" ? NaN : Number(stockRaw);
       const cost = parseIdrNum(document.getElementById("invCost").value);
       const price = parseIdrNum(document.getElementById("invPrice").value);
-      const description = document.getElementById("invDescription").value.trim();
+      const manualCat = document.getElementById("invCategory")?.value.trim() || "";
+      const rawDescription = stripCategoryTag(document.getElementById("invDescription").value.trim());
+      const description = composeDescriptionWithCategory(rawDescription, manualCat);
       const imageFile = document.getElementById("invImageFile").files?.[0] || null;
 
       const errName = !name;
@@ -787,7 +799,7 @@
       }
       if (!code) code = nextAutoCode();
       if (inventory.some(i => i.id !== editId && String(i.code || "").trim().toLowerCase() === code.toLowerCase())) return showToast("Kode barang sudah dipakai barang lain.");
-      if (description.length > 400) return showToast("Deskripsi maksimal 400 karakter.");
+      if (rawDescription.length > 380 || description.length > 400) return showToast("Deskripsi maksimal 380 karakter.");
 
       const sizeVal = document.getElementById("invSize").value.trim();
       const colorVal = document.getElementById("invColor").value.trim();
@@ -934,6 +946,7 @@
     }
 
     function publicProductData(item) {
+      const vg = String(item.variantGroup || "").trim().slice(0, 120);
       return {
         name: String(item.name || "").slice(0, 160),
         code: String(item.code || "").slice(0, 80),
@@ -943,7 +956,7 @@
         stock: Math.max(0, Math.trunc(Number(item.stock) || 0)),
         imageUrl: productImageUrl(item).slice(0, 2048),
         description: String(item.description || "").slice(0, 400),
-        variantGroup: String(item.variantGroup || "").slice(0, 120)
+        ...(vg ? { variantGroup: vg } : {})
       };
     }
 
@@ -1175,6 +1188,7 @@
       removedVariantIds = [];
       ["editInvId", "invName", "invCode", "invSize", "invColor", "invStock", "invCost", "invPrice", "invDescription"]
         .forEach(id => document.getElementById(id).value = "");
+      if (document.getElementById("invCategory")) document.getElementById("invCategory").value = "";
       document.getElementById("invImageFile").value = "";
       pendingPosterBlob = null;
       setInvImagePreview("", "");
@@ -1208,7 +1222,15 @@
       document.getElementById("invStock").value = item.stock || 0;
       document.getElementById("invCost").value = fmtIdrInput(item.cost || 0);
       document.getElementById("invPrice").value = fmtIdrInput(item.price || 0);
-      document.getElementById("invDescription").value = item.description || "";
+      const explicitCat = extractExplicitCategory(item.description || "");
+      if (document.getElementById("invCategory")) {
+        const normCat = /^(gitar|musik)/i.test(explicitCat) ? "Gitar & Aksesori"
+          : /^(bola|futsal)/i.test(explicitCat) ? "Bola"
+          : /^(aksesori|olahraga)/i.test(explicitCat) ? "Aksesori"
+          : explicitCat;
+        document.getElementById("invCategory").value = normCat || "";
+      }
+      document.getElementById("invDescription").value = stripCategoryTag(item.description || "");
       if (item.imageUrl) setInvImagePreview(item.imageUrl, "Foto produk tersimpan");
       document.getElementById("btnCancelInvEdit").classList.remove("hidden");
       document.getElementById("btnSaveInvText").textContent = "Simpan perubahan";
@@ -1374,7 +1396,7 @@
     function posCategoryEmoji(itemOrName) {
       const obj = typeof itemOrName === "string" ? { name: itemOrName } : (itemOrName || {});
       const catKey = detectProductCategoryLabel(obj).key;
-      return catKey === "badminton" ? "🏸" : catKey === "ball" ? "⚽" : catKey === "chess" ? "♟️" : catKey === "music" ? "🎸" : "🏅";
+      return catKey === "badminton" ? "🏸" : catKey === "ball" ? "⚽" : catKey === "shoes" ? "👟" : catKey === "jersey" ? "👕" : catKey === "chess" ? "♟️" : catKey === "music" ? "🎸" : "🏅";
     }
 
     function isConfirmedCartRow(r) { return r.dataset.draft !== "1"; }
@@ -2080,7 +2102,7 @@
     }
     function renderHeldSalesBar() {
       const lbl = document.getElementById("btnHoldSaleLabel");
-      if (lbl) lbl.textContent = heldSales.length ? `Tangguhkan (${heldSales.length})` : "Tangguhkan (F3)";
+      if (lbl) lbl.innerHTML = heldSales.length ? `Tangguhkan (${heldSales.length})` : `Tangguhkan<span class="pos-kbd-hint"> (F3)</span>`;
       const bar = document.getElementById("posHeldTabsBar");
       if (!bar) return;
       if (!heldSales.length) { bar.hidden = true; bar.innerHTML = ""; return; }
@@ -2696,23 +2718,37 @@
 
     function matchesCatalogCategory(item, category) {
       if (category === "all") return true;
+      const explicit = extractExplicitCategory(item?.description).toLowerCase();
+      if (explicit) {
+        if (category === "badminton") return explicit === "badminton";
+        if (category === "ball") return explicit === "bola" || explicit === "futsal & bola";
+        if (category === "shoes") return explicit === "sepatu";
+        if (category === "jersey") return explicit === "jersey";
+        if (category === "music") return explicit === "gitar & aksesori" || explicit === "musik";
+        if (category === "chess") return explicit === "catur";
+        if (category === "sport" || category === "accessory") return explicit === "aksesori" || explicit === "olahraga";
+      }
       const name = String(item?.name || "");
+      const shoes = /\b(sepatu|sandal)\b/i.test(name) && !/\b(kaos|kaus) kaki\b/i.test(name);
+      const jersey = /\b(jersey|baju|kaos|kaus|celana|jaket)\b/i.test(name) && !/\b(kaos|kaus) kaki\b/i.test(name);
+      if (category === "shoes") return shoes;
+      if (category === "jersey") return jersey;
       const isPingpong = /\b(pingpong|tenis\s*meja)\b/i.test(name);
       const ball = !MUSIC_RE.test(name) && BALL_ITEM_RE.test(name);
-      const badminton = !isPingpong && !ball && !MUSIC_RE.test(name) && (isSenarBadminton(item) || /\b(badminton|bulutangkis|raket|shuttlecock|kok|yonex|lining|li-ning|victor|felet|hi-?qua|maxbolt|hundred|kizuna|toalson|apacs|power\s*max|tectonic|flypower|mizuno|astec|hart|ebox|prochamps|ashaway|gosen|bg\s*\d{1,2}m?(?!\d)|nbg\s*\d{2,3}(?!\d)|exbolt|nanogy)\b/i.test(name));
+      const badminton = !isPingpong && !ball && !MUSIC_RE.test(name) && (isSenarBadminton(item) || /\b(badminton|bulutangkis|raket|shuttlecock|kok|yonex|lining|li-ning|victor|thruster|auraspeed|felet|hi-?qua|maxbolt|hundred|magnite|kizuna|toalson|apacs|power\s*max|tectonic|flypower|mizuno|astec|hart|ebox|prochamps|ashaway|gosen|bg\s*\d{1,2}m?(?!\d)|nbg\s*\d{2,3}(?!\d)|exbolt|nanogy)\b/i.test(name));
       const music = MUSIC_RE.test(name) || (!badminton && !ball && /\bsenar\b/i.test(name));
       const chess = /\b(catur|chess)\b/i.test(name);
       if (category === "music") return music;
       if (category === "badminton") return badminton;
       if (category === "ball") return ball;
       if (category === "chess") return chess;
-      if (category === "sport") return !music && !badminton && !ball && !chess;
+      if (category === "sport" || category === "accessory") return !music && !badminton && !ball && !chess && !shoes && !jersey;
       return false;
     }
     const SENAR_SERVICE_NOTE = "Harga tercantum sudah termasuk jasa pasang senar.";
     const isSenarItem = isSenarBadminton;
     function getProductDisplayDescription(item) {
-      const base = String(item?.description || "").trim();
+      const base = stripCategoryTag(item?.description || "");
       if (!isSenarItem(item)) return base;
       if (/jasa\s+pasang\s+senar/i.test(base)) return base;
       return base ? `${base} · ${SENAR_SERVICE_NOTE}` : SENAR_SERVICE_NOTE;
@@ -2834,10 +2870,12 @@
 
     function detectProductCategoryLabel(item) {
       if (matchesCatalogCategory(item, "badminton")) return { key: "badminton", label: "Badminton", cls: "sjs-cat-badge is-badminton" };
-      if (matchesCatalogCategory(item, "ball")) return { key: "ball", label: "Futsal & Bola", cls: "sjs-cat-badge is-ball" };
+      if (matchesCatalogCategory(item, "ball")) return { key: "ball", label: "Bola", cls: "sjs-cat-badge is-ball" };
+      if (matchesCatalogCategory(item, "shoes")) return { key: "shoes", label: "Sepatu", cls: "sjs-cat-badge is-shoes" };
+      if (matchesCatalogCategory(item, "jersey")) return { key: "jersey", label: "Jersey", cls: "sjs-cat-badge is-jersey" };
+      if (matchesCatalogCategory(item, "music")) return { key: "music", label: "Gitar & Aksesori", cls: "sjs-cat-badge is-music" };
       if (matchesCatalogCategory(item, "chess")) return { key: "chess", label: "Catur", cls: "sjs-cat-badge is-chess" };
-      if (matchesCatalogCategory(item, "music")) return { key: "music", label: "Musik", cls: "sjs-cat-badge is-music" };
-      return { key: "sport", label: "Olahraga", cls: "sjs-cat-badge is-sport" };
+      return { key: "accessory", label: "Aksesori", cls: "sjs-cat-badge is-accessory" };
     }
 
     function populateStockSelect(selectId, searchQuery = "", preferId = "") {
@@ -3061,27 +3099,45 @@
     }
 
 
+    let activeInvSubTab = sessionStorage.getItem("sjs-inv-subtab") === "analytics" ? "analytics" : "list";
+    function switchInventorySubTab(tab) {
+      activeInvSubTab = tab === "analytics" ? "analytics" : "list";
+      try { sessionStorage.setItem("sjs-inv-subtab", activeInvSubTab); } catch {}
+      const showAnalytics = activeInvSubTab === "analytics";
+      const prioEl = document.getElementById("stockTodayPriorityCard");
+      const chartsEl = document.getElementById("inventoryCharts");
+      const listEl = document.getElementById("inventoryListPanel");
+      if (prioEl) prioEl.hidden = !showAnalytics;
+      if (chartsEl) chartsEl.hidden = !showAnalytics;
+      if (listEl) listEl.hidden = showAnalytics;
+      document.querySelectorAll("#invSubTabs [data-inv-subtab]").forEach(btn => {
+        btn.setAttribute("aria-selected", String(btn.dataset.invSubtab === activeInvSubTab));
+      });
+    }
+
     function updateBackupSummaryCards() {
       try {
-        const lastRaw = localStorage.getItem("sjs-last-manual-backup-at") || localStorage.getItem("sjs-last-auto-backup-at") || "";
+        const lastRaw = localStorage.getItem("sjs-manual-backup-last") || localStorage.getItem("sjs-auto-backup-last") || localStorage.getItem("sjs-last-manual-backup-at") || localStorage.getItem("sjs-last-auto-backup-at") || "";
         const lastEl = document.getElementById("backupCardLastDate");
         const lastCard = lastEl?.closest("div");
         if (lastEl) {
           if (lastRaw) {
             const d = new Date(lastRaw);
             lastEl.textContent = isNaN(d) ? lastRaw.slice(0, 10) : d.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
-            lastEl.className = "text-xl font-extrabold text-emerald-400 mt-1";
-            if (lastCard) lastCard.style.cssText = "background:#0f172a;border:1px solid #1e293b;border-left:4px solid #10b981";
+            lastEl.className = "text-xl font-extrabold text-emerald-700 mt-1";
+            if (lastCard) lastCard.style.cssText = "";
           } else {
             lastEl.textContent = "⚠ Belum Pernah Backup";
-            lastEl.className = "text-lg font-extrabold text-amber-200 mt-1";
-            if (lastCard) lastCard.style.cssText = "background:rgba(251,146,60,0.16);border:1.5px solid rgba(251,146,60,0.65);border-left:4px solid #FB923C";
+            lastEl.className = "text-lg font-extrabold text-amber-700 mt-1";
+            if (lastCard) lastCard.style.cssText = "";
           }
         }
+        const activeCount = activeInventory().length || inventory.length || 0;
+        const txCount = transactions.length || 0;
         const prodEl = document.getElementById("backupCardProductCount");
-        if (prodEl) prodEl.textContent = String(activeInventory().length || inventory.length || 0);
+        if (prodEl) prodEl.textContent = String(activeCount);
         const txEl = document.getElementById("backupCardTxCount");
-        if (txEl) txEl.textContent = String(transactions.length || 0);
+        if (txEl) txEl.textContent = String(txCount);
         const sizeEl = document.getElementById("backupCardFileSize");
         if (sizeEl) {
           const approxBytes = JSON.stringify({ inventory, transactions, purchases, expenses: books.expenses, cashClosings: books.cashClosings }).length;
@@ -3090,6 +3146,31 @@
             : approxBytes > 100
               ? Math.max(1, Math.round(approxBytes / 1024)) + " KB"
               : "0 KB";
+        }
+        const volRows = [
+          { label: "Produk di Stok (Aktif & Arsip)", count: inventory.length, sub: `${activeInventory().length} aktif`, color: "#065F46" },
+          { label: "Katalog Publik Terbit", count: publicCatalog.length, sub: "tampil di website", color: "#0D9488" },
+          { label: "Nota Penjualan", count: transactions.length + cancelledTransactions.length, sub: `${transactions.length} sah`, color: "#1D4ED8" },
+          { label: "Nota Kulakan / Restok", count: purchases.length, sub: "riwayat stok masuk", color: "#D97706" },
+          { label: "Catatan Uang Keluar & Mutasi", count: books.expenses.length, sub: "biaya & setor bank", color: "#7C3AED" },
+          { label: "Tutup Kas Harian", count: books.cashClosings.length, sub: "rekonsiliasi laci", color: "#059669" }
+        ];
+        const totalVol = volRows.reduce((s, r) => s + r.count, 0);
+        const badgeTot = document.getElementById("badgeBackupTotal");
+        if (badgeTot) badgeTot.textContent = `${totalVol.toLocaleString("id-ID")} Data`;
+        const volWrap = document.getElementById("svgBackupVolumeWrap");
+        if (volWrap) {
+          const mx = Math.max(1, ...volRows.map(r => r.count));
+          volWrap.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-1">` + volRows.map(r => {
+            const w = r.count > 0 ? Math.max(8, Math.round((r.count / mx) * 100)) : 0;
+            return `<div class="uikit-row">
+              <div class="uikit-row-head">
+                <span class="uikit-row-label">${esc(r.label)}</span>
+                <span class="uikit-row-val tabular-nums">${r.count.toLocaleString("id-ID")} <span class="text-[10px] font-semibold text-slate-400">(${esc(r.sub)})</span></span>
+              </div>
+              <div class="uikit-bar-track"><div class="uikit-bar-fill" style="width:${w}%; background:${r.color}"></div></div>
+            </div>`;
+          }).join("") + `</div>`;
         }
       } catch {}
     }
@@ -3134,6 +3215,9 @@
       }
       const navBadge = document.getElementById("navStockBadge");
       if (navBadge) { navBadge.textContent = activeInventory().length + " aktif"; navBadge.title = activeInventory().length + " produk aktif di katalog · " + low + " menipis"; }
+      const alertSubBadge = document.getElementById("invAnalyticsAlertBadge");
+      if (alertSubBadge) alertSubBadge.textContent = low > 0 ? `${low} menipis` : "Aman";
+      switchInventorySubTab(activeInvSubTab);
       document.getElementById("invTotalTypes").textContent = activeInventory().length + " Aktif";
       document.getElementById("invTotalUnits").textContent = units + " Pcs";
       document.getElementById("invTotalAsset").textContent = rp(asset);
@@ -3512,11 +3596,8 @@
     function dashItemCategory(item) {
       const name = String(item?.name || "");
       if (/\b(pingpong|tenis\s*meja)\b/i.test(name)) return { key: "pingpong", label: "Pingpong" };
-      if (matchesCatalogCategory(item, "badminton")) return { key: "badminton", label: "Badminton" };
-      if (matchesCatalogCategory(item, "ball")) return { key: "ball", label: "Futsal & Bola" };
-      if (matchesCatalogCategory(item, "chess")) return { key: "chess", label: "Catur" };
-      if (matchesCatalogCategory(item, "music")) return { key: "music", label: "Musik" };
-      return { key: "sport", label: "Olahraga" };
+      const c = detectProductCategoryLabel(item);
+      return { key: c.key, label: c.label };
     }
     function dashTxCategory(tx) {
       const items = Array.isArray(tx.items) ? tx.items : [];
@@ -3793,7 +3874,7 @@
       if (subHealth) subHealth.textContent = `${activeCount} barang aktif`;
       const healthEl = document.getElementById("dashStockHealth");
       if (healthEl) healthEl.innerHTML = `
-        ${buildDashTickGauge(healthPct, healthPct >= 50 ? "stok aman" : "perlu perhatian")}
+        ${buildDashTickGauge(healthPct, `${amanCount} dari ${activeCount} aman`)}
         <div class="vdash-mint-strip">
           <div class="vdash-strip-cell"><span class="vdash-strip-label"><i style="background:${VDASH.teal}"></i>Aman</span><strong>${amanCount}</strong></div>
           <div class="vdash-strip-cell"><span class="vdash-strip-label"><i style="background:${VDASH.gold}"></i>Menipis</span><strong>${lowCount}</strong></div>
@@ -3825,7 +3906,13 @@
           </div>
           <button type="button" class="vdash-restock-btn" data-dash-open-stock>Buka stok</button>
         </div>`;
-        restockEl.querySelector("[data-dash-open-stock]")?.addEventListener("click", () => { switchWorkspace("inventory"); window.scrollTo({ top: 0, behavior: "smooth" }); });
+        restockEl.querySelector("[data-dash-open-stock]")?.addEventListener("click", () => {
+          const followSel = document.getElementById("inventoryFollowUp");
+          if (followSel && lowCount > 0) followSel.value = "low";
+          switchInventorySubTab("list");
+          switchWorkspace("inventory");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
       }
 
       const notaEl = document.getElementById("dashNota");
@@ -4299,8 +4386,8 @@
           : prevAll;
         prevOmzet = prevRows.reduce((s, t) => s + Number(t.totalOmset || 0), 0);
         prevLaba = prevRows.reduce((s, t) => s + Number(t.totalProfit || 0), 0);
-        const suffix = isTodayRunning && nowHM ? ` s.d. ${nowHM} (hari berjalan)` : "";
-        vsLabel = `vs ${prevStr.slice(5)}${suffix} (${shortRpTick(prevOmzet)})`;
+        const suffix = isTodayRunning && nowHM ? ` s.d. ${nowHM}` : "";
+        vsLabel = `vs kemarin${suffix} (${shortRpTick(prevOmzet)})`;
         labaVs = `vs kemarin${suffix} (${shortRpTick(prevLaba)})`;
       } else {
         const curM = todayStr().slice(0, 7);
@@ -4411,7 +4498,7 @@
                 return `<tr>
                   <td class="py-2 pr-2">
                     <span class="font-bold text-slate-900 block leading-snug">${idx + 1}. ${esc(p.name)}</span>
-                    <div class="w-full h-1.5 rounded-full bg-slate-100 mt-1 overflow-hidden"><div style="width:${wPct}%;background:${idx === 0 ? "#8dc3ff" : idx === 1 ? "#609df9" : "#3b82f6"}" class="h-full rounded-full"></div></div>
+                    <div class="w-full h-1.5 rounded-full bg-slate-100 mt-1 overflow-hidden"><div style="width:${wPct}%;background:${idx === 0 ? "#065F46" : idx === 1 ? "#059669" : "#D97706"}" class="h-full rounded-full"></div></div>
                   </td>
                   <td class="py-2 px-2 text-right tabular-nums text-slate-600 whitespace-nowrap">${p.qty} pcs</td>
                   <td class="py-2 px-2 text-right tabular-nums text-slate-600 whitespace-nowrap">${esc(shortRpTick(p.omset))}</td>
@@ -4497,8 +4584,8 @@
               <span class="text-[11px] font-bold text-slate-600">${pcsLabel} · ${peakNote}</span>
             </div>
             <div class="flex items-center gap-1 shrink-0">
-              <button type="button" data-hour-metric="omset" class="px-2 py-1 rounded-full text-[10px] font-extrabold border ${byOmset ? "bg-blue-900 text-white border-blue-900" : "bg-white text-slate-600 border-slate-200"}">Omzet</button>
-              <button type="button" data-hour-metric="nota" class="px-2 py-1 rounded-full text-[10px] font-extrabold border ${!byOmset ? "bg-blue-900 text-white border-blue-900" : "bg-white text-slate-600 border-slate-200"}">Nota</button>
+              <button type="button" data-hour-metric="omset" class="px-2 py-1 rounded-full text-[10px] font-extrabold border ${byOmset ? "bg-emerald-800 text-white border-emerald-800" : "bg-white text-slate-600 border-slate-200"}">Omzet</button>
+              <button type="button" data-hour-metric="nota" class="px-2 py-1 rounded-full text-[10px] font-extrabold border ${!byOmset ? "bg-emerald-800 text-white border-emerald-800" : "bg-white text-slate-600 border-slate-200"}">Nota</button>
             </div>
           </div>
           ${chartHtml}${top3RevHtml}`;
@@ -4654,15 +4741,74 @@
         </div>`;
     }
 
+    function formatStockAlertTitle(it, allItems = []) {
+      const base = String(it?.name || "Barang").trim();
+      const lower = base.toLocaleLowerCase("id");
+      const parts = [it?.color, it?.size].map(v => String(v || "").trim()).filter(v => v && !/^standar$/i.test(v));
+      const missingParts = parts.filter(p => !lower.endsWith(" " + p.toLocaleLowerCase("id")));
+      const dupNameCount = allItems.filter(x => String(x.name || "").trim().toLocaleLowerCase("id") === lower).length;
+      if (missingParts.length) return `${base} (${missingParts.join(" · ")})`;
+      if (dupNameCount > 1 && it?.code) return `${base} [${it.code}]`;
+      return base;
+    }
+
+    function computeStoreAndItemHistory(active) {
+      const today = todayStr();
+      const todayMs = parseLocalDate(today).getTime();
+      let earliestStoreDate = "";
+      const noteDate = ds => {
+        const s = String(ds || "").slice(0, 10);
+        if (/^\d{4}-\d{2}-\d{2}$/.test(s) && s <= today && (!earliestStoreDate || s < earliestStoreDate)) {
+          earliestStoreDate = s;
+        }
+      };
+      const itemFirstDate = new Map();
+      const noteItemDate = (id, ds) => {
+        if (!id) return;
+        const s = String(ds || "").slice(0, 10);
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(s) || s > today) return;
+        const prev = itemFirstDate.get(id);
+        if (!prev || s < prev) itemFirstDate.set(id, s);
+      };
+      for (const tx of transactions) {
+        noteDate(tx.date);
+        for (const it of (tx.items || [])) {
+          const pid = it.inventoryId || it.productId;
+          noteItemDate(pid, tx.date);
+        }
+      }
+      for (const p of purchases) {
+        noteDate(p.date);
+        noteItemDate(p.inventoryId, p.date);
+      }
+      for (const it of active) {
+        for (const ed of (Array.isArray(it.stockEdits) ? it.stockEdits : [])) {
+          noteDate(ed.date || ed.createdAt);
+          noteItemDate(it.id, ed.date || ed.createdAt);
+        }
+        if (it.updatedAt) noteItemDate(it.id, it.updatedAt);
+      }
+      const daysBetween = ds => ds ? Math.max(1, Math.floor((todayMs - parseLocalDate(ds).getTime()) / 86400000) + 1) : 0;
+      const storeHistoryDays = daysBetween(earliestStoreDate);
+      const getItemTrackedDays = it => {
+        const d = itemFirstDate.get(it.id) || earliestStoreDate;
+        return daysBetween(d);
+      };
+      return { earliestStoreDate, storeHistoryDays, getItemTrackedDays };
+    }
+
     function renderInventoryCharts() {
       if (!isAdmin) return;
       const active = activeInventory();
+      const { earliestStoreDate, storeHistoryDays, getItemTrackedDays } = computeStoreAndItemHistory(active);
       const catStats = {
         "Badminton": { cost: 0, sell: 0, profit: 0, ok: 0, low: 0, out: 0 },
-        "Futsal & Bola": { cost: 0, sell: 0, profit: 0, ok: 0, low: 0, out: 0 },
+        "Bola": { cost: 0, sell: 0, profit: 0, ok: 0, low: 0, out: 0 },
+        "Sepatu": { cost: 0, sell: 0, profit: 0, ok: 0, low: 0, out: 0 },
+        "Jersey": { cost: 0, sell: 0, profit: 0, ok: 0, low: 0, out: 0 },
+        "Gitar & Aksesori": { cost: 0, sell: 0, profit: 0, ok: 0, low: 0, out: 0 },
         "Catur": { cost: 0, sell: 0, profit: 0, ok: 0, low: 0, out: 0 },
-        "Musik": { cost: 0, sell: 0, profit: 0, ok: 0, low: 0, out: 0 },
-        "Olahraga Lainnya": { cost: 0, sell: 0, profit: 0, ok: 0, low: 0, out: 0 }
+        "Aksesori": { cost: 0, sell: 0, profit: 0, ok: 0, low: 0, out: 0 }
       };
       let okCount = 0, lowCount = 0, outCount = 0, totalCost = 0;
       const urgentItems = [];
@@ -4671,8 +4817,7 @@
         const valCost = st * Number(item.cost || 0);
         const valSell = st * Number(item.price || 0);
         totalCost += valCost;
-        const lbl = detectProductCategoryLabel(item).label;
-        const mapKey = lbl === "Olahraga" ? "Olahraga Lainnya" : lbl;
+        const mapKey = detectProductCategoryLabel(item).label;
         if (!catStats[mapKey]) catStats[mapKey] = { cost: 0, sell: 0, profit: 0, ok: 0, low: 0, out: 0 };
         catStats[mapKey].cost += valCost;
         catStats[mapKey].sell += valSell;
@@ -4694,24 +4839,25 @@
         for (const tx of transactions) {
           if (tx.date >= since30Prio) {
             for (const it of (tx.items || [])) {
-              if (it.productId) moved30IdsP.add(it.productId);
-              if (it.name) moved30NamesP.add(String(it.name).trim());
+              const pid = it.inventoryId || it.productId;
+              if (pid) moved30IdsP.add(pid);
+              if (it.name) moved30NamesP.add(cleanDisplayItemName(it.name).toLocaleLowerCase("id"));
             }
           }
         }
-        const slowMovingList = transactions.length > 0
-          ? active.filter(it => Number(it.stock || 0) >= 1 && !moved30IdsP.has(it.id) && !moved30NamesP.has(String(it.name || "").trim()))
+        const slowMovingList = storeHistoryDays >= 30
+          ? active.filter(it => Number(it.stock || 0) >= 1 && getItemTrackedDays(it) >= 30 && !moved30IdsP.has(it.id) && !moved30NamesP.has(String(it.name || "").trim().toLocaleLowerCase("id")))
           : [];
         const highMarginCount = urgentItems.filter(it => (Number(it.price || 0) - Number(it.cost || 0)) > 0).length;
         if (prioTotEl) prioTotEl.textContent = `${lowCount + outCount} stok menipis & habis`;
 
         const chips = [
-          `<span style="background:rgba(251,146,60,0.16);border:1px solid rgba(251,146,60,0.55);color:#FB923C" class="px-3 py-1.5 rounded-xl">⚠ ${lowCount} menipis (stok 1–4)</span>`,
-          `<span style="background:rgba(239,68,68,0.14);border:1px solid rgba(239,68,68,0.45);color:#fca5a5" class="px-3 py-1.5 rounded-xl">⛔ ${outCount} habis (stok 0)</span>`,
-          `<span style="background:rgba(59,130,246,0.14);border:1px solid rgba(59,130,246,0.45);color:#93c5fd" class="px-3 py-1.5 rounded-xl">💎 ${highMarginCount} produk margin tinggi perlu restok</span>`
+          `<span style="background:rgba(251,146,60,0.2);border:1px solid rgba(251,146,60,0.6);color:#FDE68A" class="px-3 py-1.5 rounded-xl">⚠ ${lowCount} menipis (stok 1–4)</span>`,
+          `<span style="background:rgba(239,68,68,0.2);border:1px solid rgba(252,165,165,0.55);color:#FECACA" class="px-3 py-1.5 rounded-xl">⛔ ${outCount} habis (stok 0)</span>`,
+          `<span style="background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.32);color:#FEF3C7" class="px-3 py-1.5 rounded-xl">💎 ${highMarginCount} produk margin tinggi perlu restok</span>`
         ];
-        if (transactions.length > 0) {
-          chips.push(`<span style="background:rgba(148,163,184,0.14);border:1px solid rgba(148,163,184,0.35);color:#cbd5e1" class="px-3 py-1.5 rounded-xl">⏳ ${slowMovingList.length} barang slow moving (30 hari)</span>`);
+        if (storeHistoryDays >= 30) {
+          chips.push(`<span style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.28);color:#E2E8F0" class="px-3 py-1.5 rounded-xl">⏳ ${slowMovingList.length} barang slow moving (30 hari)</span>`);
         }
         prioListEl.innerHTML = chips.join("");
 
@@ -4720,7 +4866,7 @@
         prioBtnsEl.innerHTML = `
           <button type="button" id="btnPrioRestockCritical" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs inline-flex items-center gap-1.5"><i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Restok Barang Kritis (${outCount})</button>
           <button type="button" id="btnPrioPrintQr" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-extrabold text-xs inline-flex items-center gap-1.5"><i class="fa-solid fa-qrcode text-amber-400" aria-hidden="true"></i> Cetak QR</button>
-          ${transactions.length > 0 ? `<button type="button" id="btnPrioPromoSlow" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs inline-flex items-center gap-1.5"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Promo Slow Moving (${slowMovingList.length})</button>` : ""}
+          ${slowMovingList.length > 0 ? `<button type="button" id="btnPrioPromoSlow" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs inline-flex items-center gap-1.5"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Promo Slow Moving (${slowMovingList.length})</button>` : ""}
         `;
         document.getElementById("btnPrioRestockCritical")?.addEventListener("click", () => {
           openRestockFor(firstCritical?.id || "");
@@ -4793,9 +4939,10 @@
         for (const tx of transactions) {
           if (tx.date >= since30) {
             for (const it of (tx.items || [])) {
-              const k = it.productId || it.name;
-              if (k) sold30Map.set(k, (sold30Map.get(k) || 0) + Number(it.qty || 0));
-              if (it.name) sold30Map.set(it.name, (sold30Map.get(it.name) || 0) + Number(it.qty || 0));
+              const pid = it.inventoryId || it.productId;
+              if (pid) sold30Map.set(pid, (sold30Map.get(pid) || 0) + Number(it.qty || 0));
+              const cname = cleanDisplayItemName(it.name);
+              if (cname) sold30Map.set(cname, (sold30Map.get(cname) || 0) + Number(it.qty || 0));
             }
           }
         }
@@ -4823,7 +4970,7 @@
               const eid = esc(it.id);
               const badgeCls = st <= 0 ? "bg-rose-100 text-rose-800" : "sjs-status is-warning";
               return `<tr>
-                <td class="py-2 pr-2"><strong class="text-slate-900 block leading-snug">${idx + 1}. ${esc(it.name)}</strong><span class="text-[11px] font-mono text-blue-700">${esc(it.code || "-")}</span></td>
+                <td class="py-2 pr-2"><strong class="text-slate-900 block leading-snug">${idx + 1}. ${esc(formatStockAlertTitle(it, active))}</strong><span class="text-[11px] font-mono text-blue-700">${esc(it.code || "-")}</span></td>
                 <td class="py-2 px-2 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-xs font-extrabold ${badgeCls}">${st === 0 ? "Habis" : st + " pcs"}</span></td>
                 <td class="py-2 pl-2 text-right whitespace-nowrap">
                   <div class="inline-flex items-center gap-1.5">
@@ -4937,72 +5084,91 @@
         const since90Dead = shiftDate(todayStr(), -89);
         const moved30Ids = new Set(), moved30Names = new Set();
         const moved90Ids = new Set(), moved90Names = new Set();
-        let earliestTxDate = "";
         for (const tx of transactions) {
-          if (tx.date && (!earliestTxDate || tx.date < earliestTxDate)) earliestTxDate = tx.date;
           if (tx.date >= since90Dead) {
             for (const it of (tx.items || [])) {
-              if (it.productId) moved90Ids.add(it.productId);
-              if (it.name) moved90Names.add(String(it.name).trim());
+              const pid = it.inventoryId || it.productId;
+              const cname = cleanDisplayItemName(it.name).toLocaleLowerCase("id");
+              if (pid) moved90Ids.add(pid);
+              if (cname) moved90Names.add(cname);
               if (tx.date >= since30Slow) {
-                if (it.productId) moved30Ids.add(it.productId);
-                if (it.name) moved30Names.add(String(it.name).trim());
+                if (pid) moved30Ids.add(pid);
+                if (cname) moved30Names.add(cname);
               }
             }
           }
         }
-        const slowItems = active
-          .filter(it => Number(it.stock || 0) >= 1 && !moved30Ids.has(it.id) && !moved30Names.has(String(it.name || "").trim()))
-          .map(it => ({ item: it, st: Number(it.stock || 0), stuckCost: Number(it.stock || 0) * Number(it.cost || 0) }))
-          .sort((a, b) => b.stuckCost - a.stuckCost || b.st - a.st);
-        const deadItems = active
-          .filter(it => Number(it.stock || 0) >= 1 && !moved90Ids.has(it.id) && !moved90Names.has(String(it.name || "").trim()))
-          .map(it => ({ item: it, st: Number(it.stock || 0), stuckCost: Number(it.stock || 0) * Number(it.cost || 0) }))
-          .sort((a, b) => b.stuckCost - a.stuckCost || b.st - a.st);
+        const deadItems = storeHistoryDays >= 90
+          ? active
+              .filter(it => Number(it.stock || 0) >= 1 && getItemTrackedDays(it) >= 90 && !moved90Ids.has(it.id) && !moved90Names.has(String(it.name || "").trim().toLocaleLowerCase("id")))
+              .map(it => ({ item: it, st: Number(it.stock || 0), stuckCost: Number(it.stock || 0) * Number(it.cost || 0) }))
+              .sort((a, b) => b.stuckCost - a.stuckCost || b.st - a.st)
+          : [];
+        const deadIdSet = new Set(deadItems.map(x => x.item.id));
+        const slowItems = storeHistoryDays >= 30
+          ? active
+              .filter(it => Number(it.stock || 0) >= 1 && getItemTrackedDays(it) >= 30 && !deadIdSet.has(it.id) && !moved30Ids.has(it.id) && !moved30Names.has(String(it.name || "").trim().toLocaleLowerCase("id")))
+              .map(it => ({ item: it, st: Number(it.stock || 0), stuckCost: Number(it.stock || 0) * Number(it.cost || 0) }))
+              .sort((a, b) => b.stuckCost - a.stuckCost || b.st - a.st)
+          : [];
         const deadTotalCost = deadItems.reduce((s, x) => s + x.stuckCost, 0);
 
-        if (slowBadge) slowBadge.textContent = `${slowItems.length} Barang`;
+        if (slowBadge) slowBadge.textContent = storeHistoryDays >= 30 ? `${slowItems.length} Barang` : `Data ${storeHistoryDays} Hari`;
         if (slowWrap) {
-          const topSlow = slowItems.slice(0, 8);
-          if (!topSlow.length) {
-            slowWrap.innerHTML = `<p class="col-span-full text-sm font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-4 text-center">Semua barang aktif bergerak dalam 30 hari terakhir.</p>`;
+          if (storeHistoryDays < 30) {
+            slowWrap.innerHTML = `<p class="col-span-full text-xs sm:text-sm font-bold text-slate-600 bg-slate-50 border border-slate-200 rounded-xl px-4 py-4 text-center">Riwayat transaksi toko baru tercatat <strong>${storeHistoryDays} hari</strong>${earliestStoreDate ? ` (sejak ${esc(earliestStoreDate)})` : ""}. Daftar <strong>Slow Moving 30 Hari</strong> akan aktif otomatis setelah riwayat mencapai 30 hari agar akurat.</p>`;
           } else {
-            slowWrap.innerHTML = topSlow.map(({ item: it, st, stuckCost }) => `
-              <div class="uikit-row !py-2.5 !px-3 border-amber-200 bg-amber-50/40">
-                <div class="uikit-row-head">
-                  <span class="uikit-row-label" title="${esc(it.name)}">${esc(it.name)}</span>
-                  <span class="text-xs font-extrabold text-amber-800 shrink-0 tabular-nums">${st} pcs</span>
-                </div>
-                <div class="flex items-center justify-between gap-2 text-[11px] font-semibold text-slate-600 mt-0.5">
-                  <span>Modal tertanam: <strong class="text-slate-900">${esc(shortRpTick(stuckCost))}</strong></span>
-                  ${isAdmin ? `<button type="button" data-share-wa="${esc(it.id)}" class="text-emerald-700 hover:underline font-extrabold">Promo WA</button>` : ""}
-                </div>
-              </div>`).join("");
+            const topSlow = slowItems.slice(0, 8);
+            if (!topSlow.length) {
+              slowWrap.innerHTML = `<p class="col-span-full text-sm font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-4 text-center">Semua barang aktif bergerak dalam 30 hari terakhir.</p>`;
+            } else {
+              slowWrap.innerHTML = topSlow.map(({ item: it, st, stuckCost }) => {
+                const dispTitle = formatStockAlertTitle(it, active);
+                return `
+                <div class="uikit-row !py-2.5 !px-3 border-amber-200 bg-amber-50/40">
+                  <div class="uikit-row-head">
+                    <span class="uikit-row-label" title="${esc(dispTitle)}">${esc(dispTitle)}</span>
+                    <span class="text-xs font-extrabold text-amber-800 shrink-0 tabular-nums">${st} pcs</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 text-[11px] font-semibold text-slate-600 mt-0.5">
+                    <span>Modal tertanam: <strong class="text-slate-900">${esc(shortRpTick(stuckCost))}</strong></span>
+                    ${isAdmin ? `<button type="button" data-share-wa="${esc(it.id)}" class="text-emerald-700 hover:underline font-extrabold">Promo WA</button>` : ""}
+                  </div>
+                </div>`;
+              }).join("");
+            }
           }
         }
 
-        if (deadBadge) deadBadge.textContent = `${deadItems.length} Barang · Modal ${shortRpTick(deadTotalCost)}`;
+        if (deadBadge) deadBadge.textContent = storeHistoryDays >= 90 ? `${deadItems.length} Barang · Modal ${shortRpTick(deadTotalCost)}` : `Menunggu 90 Hari`;
         if (deadSub) {
-          deadSub.textContent = earliestTxDate && earliestTxDate > since90Dead
-            ? `Belum pernah terjual sejak data tercatat (${earliestTxDate}) — kandidat clearance / cuci gudang`
+          deadSub.textContent = storeHistoryDays < 90
+            ? `Riwayat pencatatan baru ${storeHistoryDays} hari${earliestStoreDate ? ` (sejak ${earliestStoreDate})` : ""} — evaluasi barang mati aktif otomatis setelah 90 hari`
             : "Tidak terjual 90 hari terakhir — prioritas clearance / cuci gudang agar modal cair";
         }
         if (deadWrap) {
-          const topDead = deadItems.slice(0, 8);
-          if (!topDead.length) {
-            deadWrap.innerHTML = `<p class="col-span-full text-sm font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-4 text-center">Tidak ada barang mati total dalam 90 hari terakhir.</p>`;
+          if (storeHistoryDays < 90) {
+            deadWrap.innerHTML = `<p class="col-span-full text-xs sm:text-sm font-bold text-slate-700 bg-white border border-slate-200 rounded-xl px-4 py-4 text-center">Belum ada produk yang melewati masa pantau <strong>90 hari</strong> (usia data saat ini: <strong>${storeHistoryDays} hari</strong>). Stok baru tidak ditandai sebagai modal mati agar laporan tetap akurat.</p>`;
           } else {
-            deadWrap.innerHTML = topDead.map(({ item: it, st, stuckCost }) => `
-              <div class="rounded-2xl border border-rose-200 bg-rose-50/80 p-3 flex flex-col justify-between gap-1.5">
-                <div class="flex items-start justify-between gap-2">
-                  <span class="text-xs font-extrabold text-rose-950 leading-snug line-clamp-2" title="${esc(it.name)}">${esc(it.name)}</span>
-                  <span class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-extrabold shrink-0 tabular-nums">${st} pcs</span>
-                </div>
-                <div class="flex items-center justify-between gap-2 text-[11px] font-bold text-rose-800">
-                  <span>Modal mati: ${esc(shortRpTick(stuckCost))}</span>
-                  ${isAdmin ? `<button type="button" data-share-wa="${esc(it.id)}" class="px-2 py-0.5 rounded-lg bg-white border border-rose-300 text-rose-800 hover:bg-rose-100 font-extrabold">Clearance WA</button>` : ""}
-                </div>
-              </div>`).join("");
+            const topDead = deadItems.slice(0, 8);
+            if (!topDead.length) {
+              deadWrap.innerHTML = `<p class="col-span-full text-sm font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-4 text-center">Tidak ada barang mati total dalam 90 hari terakhir.</p>`;
+            } else {
+              deadWrap.innerHTML = topDead.map(({ item: it, st, stuckCost }) => {
+                const dispTitle = formatStockAlertTitle(it, active);
+                return `
+                <div class="rounded-2xl border border-rose-200 bg-rose-50/80 p-3 flex flex-col justify-between gap-1.5">
+                  <div class="flex items-start justify-between gap-2">
+                    <span class="text-xs font-extrabold text-rose-950 leading-snug line-clamp-2" title="${esc(dispTitle)}">${esc(dispTitle)}</span>
+                    <span class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-extrabold shrink-0 tabular-nums">${st} pcs</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 text-[11px] font-bold text-rose-800">
+                    <span>Modal mati: ${esc(shortRpTick(stuckCost))}</span>
+                    ${isAdmin ? `<button type="button" data-share-wa="${esc(it.id)}" class="px-2 py-0.5 rounded-lg bg-white border border-rose-300 text-rose-800 hover:bg-rose-100 font-extrabold">Clearance WA</button>` : ""}
+                  </div>
+                </div>`;
+              }).join("");
+            }
           }
         }
       }
@@ -5258,328 +5424,6 @@
 
 
     // ==================== ANALITIK BISNIS PREMIUM (TOP 10, SLOW MOVING 30/60/90, FORECAST RESTOCK, KATEGORI) ====================
-    let bizTopPeriod = "day";
-    let bizSlowDays = 30;
-
-    function renderBusinessAnalytics() {
-      if (!isAdmin) return;
-      const today = todayStr();
-      const thisMonth = today.slice(0, 7);
-      const thisYear = today.slice(0, 4);
-      const active = activeInventory();
-
-      // 1. Ranking Produk Terlaris (Top 10: Hari Ini / Bulan Ini / Tahun Ini)
-      const topListEl = document.getElementById("bizTopRankList");
-      if (topListEl) {
-        const filteredTx = transactions.filter(tx => {
-          const d = String(tx.date || "");
-          if (bizTopPeriod === "day") return d === today;
-          if (bizTopPeriod === "month") return d.startsWith(thisMonth + "-");
-          return d.startsWith(thisYear + "-");
-        });
-        const map = new Map();
-        for (const tx of filteredTx) {
-          for (const it of (tx.items || [])) {
-            const nm = cleanDisplayItemName(it.name);
-            const cur = map.get(nm) || { qty: 0, omset: 0 };
-            cur.qty += Number(it.qty || 0);
-            cur.omset += Number(it.subtotal ?? Number(it.price || 0) * Number(it.qty || 0));
-            map.set(nm, cur);
-          }
-        }
-        const top10 = [...map.entries()].sort((a, b) => b[1].qty - a[1].qty || b[1].omset - a[1].omset).slice(0, 10);
-        if (!top10.length) {
-          topListEl.innerHTML = `<p class="text-xs text-slate-400 py-6 text-center">Belum ada penjualan pada periode ini.</p>`;
-        } else {
-          const maxQ = Math.max(1, top10[0][1].qty);
-          topListEl.innerHTML = top10.map(([nm, v], idx) => {
-            const pct = Math.max(8, Math.round((v.qty / maxQ) * 100));
-            return `<div class="uikit-row !py-2 !px-2.5">
-              <div class="uikit-row-head">
-                <span class="uikit-row-label">${idx + 1}. ${esc(nm)}</span>
-                <span class="text-xs font-extrabold text-amber-400 tabular-nums shrink-0">${v.qty} pcs · ${esc(shortRpTick(v.omset))}</span>
-              </div>
-              <div class="uikit-bar-track !h-1.5"><div class="uikit-bar-fill" style="width:${pct}%;background:${idx < 3 ? "#F5B700" : "#2F6BFF"}"></div></div>
-            </div>`;
-          }).join("");
-        }
-      }
-
-      // 2. Analisis Profitabilitas Kategori (Modal, Omzet, Margin)
-      const catWrap = document.getElementById("bizCatProfitWrap");
-      if (catWrap) {
-        const invById = new Map(inventory.map(i => [i.id, i]));
-        const catMap = new Map();
-        for (const tx of transactions) {
-          for (const it of (tx.items || [])) {
-            const ref = invById.get(it.inventoryId) || { name: it.name };
-            const cat = detectProductCategoryLabel(ref);
-            const cur = catMap.get(cat.label) || { cat, modal: 0, omset: 0 };
-            const qty = Number(it.qty || 0);
-            cur.modal += Number(it.cost || 0) * qty;
-            cur.omset += Number(it.subtotal ?? Number(it.price || 0) * qty);
-            catMap.set(cat.label, cur);
-          }
-        }
-        const cats = [...catMap.values()].sort((a, b) => b.omset - a.omset);
-        if (!cats.length) {
-          catWrap.innerHTML = `<p class="text-xs text-slate-400 py-6 text-center">Belum ada data penjualan kategori.</p>`;
-        } else {
-          catWrap.innerHTML = cats.map(c => {
-            const margin = c.omset > 0 ? Math.round(((c.omset - c.modal) / c.omset) * 100) : 0;
-            const mColor = margin >= 40 ? "#34d399" : margin >= 20 ? "#60a5fa" : "#eab308";
-            return `<div class="uikit-row !py-2.5 !px-3">
-              <div class="flex items-center justify-between gap-2">
-                <span class="${c.cat.cls}">${esc(c.cat.label)}</span>
-                <span style="color:${mColor}" class="text-sm font-extrabold tabular-nums">Margin ${margin}%</span>
-              </div>
-              <div class="grid grid-cols-2 gap-2 text-xs pt-1">
-                <span class="text-slate-400">Modal: <strong class="text-slate-200 tabular-nums">${esc(shortRpTick(c.modal))}</strong></span>
-                <span class="text-slate-400 text-right">Omzet: <strong class="text-teal-300 tabular-nums">${esc(shortRpTick(c.omset))}</strong></span>
-              </div>
-            </div>`;
-          }).join("");
-        }
-      }
-
-      // 3. Prediksi Restock (Rata-rata terjual 30 hari terakhir -> perkiraan tanggal habis)
-      const fcEl = document.getElementById("bizForecastList");
-      if (fcEl) {
-        const since30 = shiftDate(today, -29);
-        const sold30 = new Map();
-        for (const tx of transactions) {
-          if (tx.date >= since30) {
-            for (const it of (tx.items || [])) {
-              if (it.inventoryId) sold30.set(it.inventoryId, (sold30.get(it.inventoryId) || 0) + Number(it.qty || 0));
-            }
-          }
-        }
-        const forecasts = active
-          .map(it => {
-            const s30 = sold30.get(it.id) || 0;
-            const stock = Number(it.stock || 0);
-            if (s30 <= 0 || stock <= 0) return null;
-            const perDay = s30 / 30;
-            const perWeek = (s30 / 30) * 7;
-            const daysLeft = Math.max(1, Math.round(stock / perDay));
-            const estDate = shiftDate(today, daysLeft);
-            const fmtDate = parseLocalDate(estDate).toLocaleDateString("id-ID", { day: "numeric", month: "long" });
-            return { it, stock, perWeek, daysLeft, fmtDate };
-          })
-          .filter(Boolean)
-          .sort((a, b) => a.daysLeft - b.daysLeft)
-          .slice(0, 8);
-
-        if (!forecasts.length) {
-          fcEl.innerHTML = `<p class="text-xs text-slate-400 py-6 text-center">Belum ada cukup histori penjualan 30 hari terakhir untuk prediksi restock.</p>`;
-        } else {
-          fcEl.innerHTML = forecasts.map(f => {
-            const urgent = f.daysLeft <= 14;
-            return `<div class="uikit-row !py-2 !px-3">
-              <div class="flex items-center justify-between gap-2">
-                <span class="uikit-row-label">${esc(f.it.name)}</span>
-                <span class="text-xs font-extrabold ${urgent ? "text-amber-400" : "text-emerald-400"} shrink-0">Stok: ${f.stock}</span>
-              </div>
-              <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
-                <span>Rata-rata: <strong class="text-slate-200">${f.perWeek.toFixed(1).replace(".", ",")} pcs/minggu</strong></span>
-                <span>Perkiraan habis: <strong class="${urgent ? "text-rose-400" : "text-blue-300"}">${esc(f.fmtDate)}</strong> (${f.daysLeft} hari)</span>
-              </div>
-            </div>`;
-          }).join("");
-        }
-      }
-
-      // 4. Slow Moving Product (30 / 60 / 90 Hari)
-      const slowEl = document.getElementById("bizSlowList");
-      if (slowEl) {
-        const sinceN = shiftDate(today, -(bizSlowDays - 1));
-        const movedIds = new Set();
-        const movedNames = new Set();
-        for (const tx of transactions) {
-          if (tx.date >= sinceN) {
-            for (const it of (tx.items || [])) {
-              if (it.inventoryId) movedIds.add(it.inventoryId);
-              if (it.name) movedNames.add(String(it.name).trim());
-            }
-          }
-        }
-        const slowItems = active
-          .filter(it => Number(it.stock || 0) >= 1 && !movedIds.has(it.id) && !movedNames.has(String(it.name || "").trim()))
-          .map(it => ({ it, st: Number(it.stock || 0), modal: Number(it.stock || 0) * Number(it.cost || 0) }))
-          .sort((a, b) => b.modal - a.modal || b.st - a.st)
-          .slice(0, 10);
-
-        if (!slowItems.length) {
-          slowEl.innerHTML = `<p class="text-xs text-emerald-400 py-6 text-center">Semua barang aktif bergerak dalam ${bizSlowDays} hari terakhir.</p>`;
-        } else {
-          slowEl.innerHTML = slowItems.map(x => `
-            <div class="uikit-row !py-2 !px-3">
-              <div class="flex items-center justify-between gap-2">
-                <span class="uikit-row-label">${esc(x.it.name)}</span>
-                <span class="text-xs font-extrabold text-amber-400 shrink-0">${x.st} pcs</span>
-              </div>
-              <div class="flex items-center justify-between gap-2 text-[11px] text-slate-400">
-                <span>Tidak terjual ${bizSlowDays} hari</span>
-                <span>Modal mengendap: <strong class="text-rose-400">${esc(shortRpTick(x.modal))}</strong></span>
-              </div>
-            </div>`).join("");
-        }
-      }
-    }
-
-    function renderAllReportsView() {
-      if (!isAdmin) return;
-      renderBusinessAnalytics();
-      const mInput = document.getElementById("allReportsMonth");
-      if (mInput && !mInput.value) {
-        mInput.value = document.getElementById("bookMonth")?.value || todayStr().slice(0, 7);
-      }
-      const month = mInput?.value || todayStr().slice(0, 7);
-      const yearNum = Number(month.slice(0, 4));
-      const monthNum = Number(month.slice(5, 7));
-
-      const monthSales = transactions.filter(t => String(t.date || "").startsWith(month + "-"));
-      const { revenue, cost, spending } = monthlyTotals(month);
-      const gross = Math.max(0, revenue - cost);
-      const beliBulanIni = purchases.filter(p => String(p.date || "").startsWith(month + "-")).reduce((s, p) => s + Number(p.totalCost || 0), 0);
-      const labaPct = revenue > 0 ? Math.round((gross / revenue) * 100) : 0;
-      const modalPct = revenue > 0 ? Math.max(0, 100 - labaPct) : 0;
-
-      const bgG = document.getElementById("repBadgeGauge");
-      if (bgG) bgG.textContent = month;
-      const gw = document.getElementById("repGaugeWrap");
-      if (gw) {
-        const maxBar = Math.max(1, revenue, cost, gross, spending, beliBulanIni);
-        const rows = [
-          { label: "Omzet Penjualan", val: revenue, color: "#1d4ed8" },
-          { label: "Laba Penjualan", val: gross, color: "#8b5cf6" },
-          { label: "Modal Terjual", val: cost, color: "#64748b" },
-          { label: "Belanja Stok", val: beliBulanIni, color: "#eab308" },
-          { label: "Pengeluaran Toko", val: spending, color: "#e11d48" }
-        ];
-        gw.innerHTML = buildSemiGaugeSvg(labaPct, modalPct, "Laba Penjualan", "Modal Barang") + buildUiKitProgressRows(rows, maxBar);
-      }
-
-      const pc = document.getElementById("repPastelOmzetCard");
-      if (pc) {
-        const netProfit = revenue - cost - spending;
-        const netMargin = revenue > 0 ? Math.round((netProfit / revenue) * 100) : 0;
-        const chartHtml = buildRealMiniBarChart([
-          { label: "Omzet", val: revenue, top: shortRpTick(revenue), color: "#1d4ed8", tip: "Omzet: " + rp(revenue) },
-          { label: "Modal+Biaya", val: cost + spending, top: shortRpTick(cost + spending), color: "#8b5cf6", tip: "HPP + Pengeluaran: " + rp(cost + spending) },
-          { label: "Laba Bersih", val: Math.max(0, netProfit), top: shortRpTick(netProfit), color: "#eab308", tip: "Laba Bersih: " + rp(netProfit) }
-        ]);
-        pc.innerHTML = `
-          <div class="flex items-start justify-between gap-2">
-            <div><span class="text-xs font-extrabold uppercase tracking-wider text-blue-900">Laba Bersih ${esc(month)}</span><p class="text-2xl font-black ${netProfit < 0 ? "text-rose-700" : "text-slate-950"} tracking-tight mt-1 tabular-nums">${rp(netProfit)}</p><span class="text-[11px] font-bold text-emerald-700">Margin bersih ${netMargin}% · ${monthSales.length} nota</span></div>
-            <span class="w-10 h-10 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700 text-base shrink-0"><i class="fa-solid fa-wallet" aria-hidden="true"></i></span>
-          </div>
-          ${chartHtml}`;
-      }
-      const spP = document.getElementById("repSpeedoPctPill");
-      if (spP) spP.textContent = labaPct + "%";
-      const spW = document.getElementById("repSpeedoWrap");
-      if (spW) spW.innerHTML = buildKledoSpeedometerSvg(labaPct);
-
-      const months = [];
-      for (let i = 5; i >= 0; i--) {
-        const d = new Date(yearNum, monthNum - 1 - i, 1);
-        months.push(d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0"));
-      }
-      const profitPts = months.map(m => ({
-        label: m.slice(2),
-        value: transactions.filter(t => String(t.date || "").startsWith(m + "-")).reduce((s, t) => s + Number(t.totalProfit || 0), 0)
-      }));
-      const bt = document.getElementById("repBadgeTrend");
-      if (bt) bt.textContent = rp(profitPts[profitPts.length - 1]?.value || 0);
-      const ptW = document.getElementById("repProfitTrendWrap");
-      if (ptW) ptW.innerHTML = renderProfitTrendHtml(profitPts);
-
-      const pay = { Cash: 0, QRIS: 0, Kartu: 0, Transfer: 0 };
-      for (const t of monthSales) { const m = t.paymentMethod || "Cash"; if (m in pay) pay[m] += Number(t.totalOmset || 0); }
-      const payTotal = Object.values(pay).reduce((a, b) => a + b, 0);
-      const pdW = document.getElementById("repPayDonutWrap");
-      if (pdW) {
-        pdW.innerHTML = buildSvgDonut([
-          { label: "Tunai", value: pay.Cash, color: "#1d4ed8", display: rp(pay.Cash) },
-          { label: "QRIS", value: pay.QRIS, color: "#8b5cf6", display: rp(pay.QRIS) },
-          { label: "Kartu", value: pay.Kartu, color: "#facc15", display: rp(pay.Kartu) },
-          { label: "Transfer", value: pay.Transfer, color: "#a78bfa", display: rp(pay.Transfer) }
-        ], "OMZET", shortRpTick(payTotal));
-      }
-
-      const daysInMonth = new Date(yearNum, monthNum, 0).getDate();
-      const dailyItems = Array.from({ length: daysInMonth }, (_, i) => {
-        const d = month + "-" + String(i + 1).padStart(2, "0");
-        const ds = transactions.filter(t => t.date === d);
-        return { label: String(i + 1).padStart(2, "0"), v1: ds.reduce((s, t) => s + Number(t.totalOmset || 0), 0), v2: ds.reduce((s, t) => s + Number(t.totalProfit || 0), 0) };
-      });
-      const bd = document.getElementById("repBadgeDaily");
-      if (bd) bd.textContent = `${month} · ${rp(dailyItems.reduce((a, b) => a + b.v1, 0))}`;
-      const dbW = document.getElementById("repDailyChartWrap");
-      renderDailySalesChart(dbW, dailyItems);
-
-      // Stock Category & Health
-      const active = activeInventory();
-      const catsSell = { "Badminton": 0, "Futsal & Bola": 0, "Catur": 0, "Musik": 0, "Olahraga Lainnya": 0 };
-      let okC = 0, lowC = 0, outC = 0, totPot = 0;
-      for (const item of active) {
-        const st = Math.max(0, Number(item.stock || 0));
-        const vs = st * Number(item.price || 0);
-        totPot += vs;
-        if (st <= 0) outC++; else if (st < LOW_STOCK_LIMIT) lowC++; else okC++;
-        const lbl = detectProductCategoryLabel(item).label;
-        const mk = lbl === "Olahraga" ? "Olahraga Lainnya" : lbl;
-        catsSell[mk] = (catsSell[mk] || 0) + vs;
-      }
-      const bsEl = document.getElementById("repBadgeStock");
-      if (bsEl) bsEl.textContent = `Potensi ${shortRpTick(totPot)}`;
-      const okPct = active.length > 0 ? Math.round((okC / active.length) * 100) : 0;
-      const scW = document.getElementById("repStockCatWrap");
-      if (scW) {
-        const maxCat = Math.max(1, ...Object.values(catsSell));
-        const colors = ["#0f2557", "#1d4ed8", "#3b82f6", "#0ea5e9", "#eab308"];
-        scW.innerHTML = buildSemiGaugeSvg(okPct, 100 - okPct, "Stok Aman", "Perlu Restok") + buildUiKitProgressRows(
-          Object.entries(catsSell).map(([k, v], idx) => ({ label: k, val: v, color: colors[idx % colors.length] })),
-          maxCat
-        );
-      }
-      const sdW = document.getElementById("repStockDonutWrap");
-      if (sdW) {
-        sdW.innerHTML = buildSvgDonut([
-          { label: "Stok Aman (≥5)", value: okC, color: "#0D423F", display: `${okC} item` },
-          { label: "Menipis (1–4)", value: lowC, color: "#D97706", display: `${lowC} item` },
-          { label: "Habis (0)", value: outC, color: "#BE123C", display: `${outC} item` }
-        ], "AMAN", `${okPct}%`);
-      }
-
-      // Top 6 products
-      const prodMap = new Map();
-      for (const tx of monthSales) {
-        for (const it of (tx.items || [])) {
-          const k = String(it.name || "Barang").trim();
-          const cur = prodMap.get(k) || { omset: 0, qty: 0 };
-          cur.omset += Number(it.price || 0) * Number(it.qty || 0);
-          cur.qty += Number(it.qty || 0);
-          prodMap.set(k, cur);
-        }
-      }
-      const top6 = [...prodMap.entries()].sort((a, b) => b[1].omset - a[1].omset).slice(0, 6);
-      const tpW = document.getElementById("repTopProductsWrap");
-      if (tpW) {
-        const maxTop = top6[0]?.[1]?.omset || 1;
-        tpW.innerHTML = top6.length
-          ? `<div class="flex flex-wrap gap-2 pb-1">` + top6.slice(0, 3).map(([n, v]) => `<span class="bento-trending-chip"><span class="truncate max-w-[160px]">${esc(n)}</span><span class="bento-trending-badge">${v.qty}x</span></span>`).join("") + `</div>` +
-            buildUiKitProgressRows(top6.map(([name, v], idx) => ({
-              label: `${idx + 1}. ${name}`,
-              val: v.omset,
-              display: `${rp(v.omset)} · ${v.qty} pcs`,
-              color: idx === 0 ? "#0f2557" : idx === 1 ? "#1d4ed8" : idx === 2 ? "#3b82f6" : "#eab308"
-            })), maxTop)
-          : `<p class="text-sm text-slate-500 py-6 text-center">Belum ada transaksi pada bulan ini.</p>`;
-      }
-    }
-
     function renderOwnerBooks() {
       if (!isAdmin) return;
       const month = document.getElementById("bookMonth").value;
@@ -5603,21 +5447,21 @@
       document.getElementById("ownerMonthlyReport").innerHTML = [
         { l: isLoss ? "Rugi Bersih Bulan Ini" : "Laba Bersih Bulan Ini", v: profit,
           style: isLoss
-            ? "background:rgba(239,68,68,0.14);border:1.5px solid rgba(239,68,68,0.55);border-left:4px solid #ef4444;"
-            : "background:rgba(16,185,129,0.14);border:1.5px solid rgba(16,185,129,0.55);border-left:4px solid #10b981;",
-          lblColor: isLoss ? "#fca5a5" : "#6ee7b7", valColor: isLoss ? "#ef4444" : "#10b981" },
+            ? "background:#FFFFFF;border:1px solid #E2DCCF;border-left:4px solid #ef4444;"
+            : "background:#FFFFFF;border:1px solid #E2DCCF;border-left:4px solid #065F46;",
+          lblColor: "#475569", valColor: isLoss ? "#991b1b" : "#166534" },
         { l: "Omzet Penjualan", v: revenue,
-          style: "background:rgba(59,130,246,0.14);border:1px solid rgba(59,130,246,0.45);border-left:4px solid #3b82f6;",
-          lblColor: "#93c5fd", valColor: "#60a5fa" },
+          style: "background:#FFFFFF;border:1px solid #E2DCCF;border-left:4px solid #065F46;",
+          lblColor: "#475569", valColor: "#1A1F1C" },
         { l: "Laba Kotor", v: revenue - cost,
-          style: "background:rgba(16,185,129,0.09);border:1px solid rgba(16,185,129,0.35);border-left:4px solid #10b981;",
-          lblColor: "#a7f3d0", valColor: "#34d399" },
+          style: "background:#FFFFFF;border:1px solid #E2DCCF;border-left:4px solid #065F46;",
+          lblColor: "#475569", valColor: "#1A1F1C" },
         { l: "Modal Terjual (HPP)", v: cost,
-          style: "background:rgba(100,116,139,0.16);border:1px solid rgba(148,163,184,0.35);border-left:4px solid #64748b;",
-          lblColor: "#94a3b8", valColor: "#cbd5e1" },
+          style: "background:#FFFFFF;border:1px solid #E2DCCF;border-left:4px solid #D97706;",
+          lblColor: "#475569", valColor: "#1A1F1C" },
         { l: "Pengeluaran Toko", v: spending,
-          style: "background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.42);border-left:4px solid #ef4444;",
-          lblColor: "#fca5a5", valColor: "#f87171" }
+          style: "background:#FFFFFF;border:1px solid #E2DCCF;border-left:4px solid #D97706;",
+          lblColor: "#475569", valColor: "#1A1F1C" }
       ].map(c => `<div style="${c.style}" class="rounded-2xl p-3.5"><dt style="color:${c.lblColor}" class="text-xs font-extrabold">${c.l}</dt><dd style="color:${c.valColor}" class="text-lg font-extrabold mt-1 tabular-nums">${rp(c.v)}</dd></div>`).join("");
       const healthEl = document.getElementById("booksHealthBadge");
       if (healthEl) {
@@ -5708,7 +5552,7 @@
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
             <div class="rounded-xl bg-white border border-blue-100 p-3"><span class="text-[11px] font-bold text-slate-500">Kas Masuk Tunai</span><strong class="block text-base font-extrabold text-slate-900 mt-0.5 tabular-nums">${rp(cashIn)}</strong><span class="text-[10px] font-semibold text-slate-500">Keluar laci: ${shortRpTick(cashExp + cashRestock + cashDeposits)}</span></div>
-            <div class="rounded-xl bg-white border border-violet-200 p-3"><span class="text-[11px] font-bold text-violet-800">Saldo Non-Tunai (Rek/QRIS)</span><strong class="block text-base font-extrabold text-violet-900 mt-0.5 tabular-nums">${rp(nonCashIn)}</strong><span class="text-[10px] font-semibold text-slate-500">QRIS + Transfer + Kartu</span></div>
+            <div class="rounded-xl bg-white border border-emerald-200 p-3"><span class="text-[11px] font-bold text-emerald-800">Saldo Non-Tunai (Rek/QRIS)</span><strong class="block text-base font-extrabold text-emerald-900 mt-0.5 tabular-nums">${rp(nonCashIn)}</strong><span class="text-[10px] font-semibold text-slate-500">QRIS + Transfer + Kartu</span></div>
             <div class="rounded-xl bg-white border border-blue-100 p-3"><span class="text-[11px] font-bold text-slate-500">Arus Kas Tunai Laci</span><strong class="block text-base font-extrabold ${netPhysicalCash < 0 ? "text-rose-700" : "text-emerald-700"} mt-0.5 tabular-nums">${rp(netPhysicalCash)}</strong><span class="text-[10px] font-semibold text-slate-500">Tunai &minus; Biaya(${shortRpTick(cashExp)}) &minus; Restok(${shortRpTick(cashRestock)}) &minus; Setor(${shortRpTick(cashDeposits)})</span></div>
             <div class="rounded-xl bg-white border border-emerald-200 p-3"><span class="text-[11px] font-bold text-emerald-800">Saldo Akhir Kas Fisik</span><strong class="block text-base font-extrabold text-emerald-900 mt-0.5 tabular-nums">${rp(closingVal)}</strong><span class="text-[10px] font-semibold text-slate-500">${esc(closingInfo)}</span></div>
           </div>`;
@@ -5737,8 +5581,8 @@
             </div>
           </div>
           <div class="flex flex-wrap items-baseline justify-between gap-2">
-            <div class="text-sm font-extrabold text-slate-900 tabular-nums">Tercapai: <span class="${reached ? "text-emerald-700" : "text-blue-800"}">${rp(revenue)}</span> <span class="text-xs font-bold text-slate-500">/ ${rp(tgt)}</span></div>
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold sjs-status${reached ? " is-good" : ""}">${pctDisp}%</span>
+            <div class="text-sm font-extrabold text-slate-900 tabular-nums">Tercapai: <span class="${reached ? "text-emerald-700" : "text-slate-900"}">${rp(revenue)}</span> <span class="text-xs font-bold text-slate-500">/ ${rp(tgt)}</span></div>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold sjs-status${reached ? " is-good" : " is-warning"}">${pctDisp}%</span>
           </div>
           <div class="w-full h-3 rounded-full bg-white border border-amber-200 overflow-hidden">
             <div style="width:${barW.toFixed(1)}%;background:${barColor}" class="h-full rounded-full transition-all duration-300"></div>
@@ -5828,7 +5672,21 @@
         });
       }
       renderCharts();
-      renderAllReportsView();
+      updateBackupSummaryCards();
+      renderCashClosing();
+    }
+
+    function prefillOpeningCashForDate(form) {
+      if (!form?.elements?.date || !form?.elements?.opening) return;
+      const date = form.elements.date.value;
+      if (!date || books.cashClosings.some(r => r.id === date)) return;
+      if (form.elements.opening.dataset.userEdited === "1" && form.elements.opening.value !== "") return;
+      const prev = books.cashClosings
+        .filter(r => r.id && r.id < date && Number.isFinite(Number(r.counted)))
+        .sort((a, b) => String(b.id).localeCompare(String(a.id)))[0];
+      if (prev && form.elements.opening.value === "") {
+        form.elements.opening.value = String(Math.max(0, Math.round(Number(prev.counted || 0))));
+      }
     }
 
     function cashSnapshot(form) {
@@ -5846,19 +5704,46 @@
     function renderCashClosing() {
       const form = document.getElementById("cashClosingForm");
       const summary = document.getElementById("cashClosingSummary");
+      const breakdown = document.getElementById("cashClosingBreakdown");
+      if (!form || !summary) return;
+      prefillOpeningCashForDate(form);
       const live = cashSnapshot(form);
       const saved = books.cashClosings.find(r => r.id === live.date);
+      const snap = saved || live;
+      const totalOutAuto = (snap.expenses || 0) + (snap.cashPurchases || 0) + (snap.transfers || 0);
+      const hasCounted = Boolean(saved) || (form.elements.counted.value !== "" && form.elements.counted.validity.valid);
+      const diff = snap.difference || 0;
+      const diffBadge = !hasCounted
+        ? `<span class="px-2.5 py-1 rounded-full bg-slate-200 text-slate-700 font-extrabold">Isi uang dihitung untuk cek selisih</span>`
+        : diff === 0
+          ? `<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300 font-extrabold">✓ Pas (Selisih Rp 0)</span>`
+          : diff > 0
+            ? `<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-950 border border-amber-300 font-extrabold">Lebih +${rp(diff)}</span>`
+            : `<span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-900 border border-rose-300 font-extrabold">⚠ Kurang −${rp(Math.abs(diff))}</span>`;
+      if (breakdown) {
+        breakdown.innerHTML = `
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div class="rounded-xl bg-white border border-slate-200 p-2.5"><span class="text-[11px] font-bold text-slate-500 block">Kas Buka</span><strong class="text-sm font-extrabold text-slate-900 tabular-nums">${rp(snap.opening || 0)}</strong></div>
+            <div class="rounded-xl bg-white border border-slate-200 p-2.5"><span class="text-[11px] font-bold text-emerald-800 block">+ Jual Tunai</span><strong class="text-sm font-extrabold text-emerald-800 tabular-nums">${rp(snap.sales || 0)}</strong></div>
+            <div class="rounded-xl bg-white border border-slate-200 p-2.5"><span class="text-[11px] font-bold text-rose-800 block">− Keluar Tunai</span><strong class="text-sm font-extrabold text-rose-800 tabular-nums">${rp(totalOutAuto + (snap.cashOut || 0))}</strong></div>
+            <div class="rounded-xl bg-white border border-emerald-300 p-2.5"><span class="text-[11px] font-extrabold text-emerald-900 block">= Seharusnya di Laci</span><strong class="text-sm font-black text-emerald-950 tabular-nums">${rp(snap.expected || 0)}</strong></div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <span class="font-bold text-slate-600">${saved ? `Ditutup pada ${esc(saved.date)} · Dihitung ${rp(saved.counted)}` : "Hitung fisik uang tunai di laci lalu ketik di kolom atas"}</span>
+            ${diffBadge}
+          </div>`;
+      }
       if (saved) {
-        summary.textContent = `Sudah ditutup · Seharusnya ${rp(saved.expected)} · Dihitung ${rp(saved.counted)} · Selisih ${rp(saved.difference)}`;
+        summary.textContent = `Sudah ditutup · Seharusnya ${rp(saved.expected)} · Dihitung ${rp(saved.counted)} · Selisih ${diff === 0 ? "Pas Rp 0" : (diff > 0 ? "+" : "−") + rp(Math.abs(diff))}`;
         form.querySelector('button[type="submit"]').hidden = true;
         return;
       }
       form.querySelector('button[type="submit"]').hidden = false;
-      if (!form.elements.date.value || !form.elements.opening.validity.valid) {
-        summary.textContent = "Isi tanggal dan uang di laci saat buka.";
+      if (!form.elements.date.value || form.elements.opening.value === "" || !form.elements.opening.validity.valid) {
+        summary.textContent = "Isi tanggal dan uang di laci saat buka untuk menghitung kas seharusnya.";
         return;
       }
-      summary.textContent = "Seharusnya ada " + rp(live.expected) + (form.elements.counted.validity.valid ? " · Selisih " + rp(live.difference) : "");
+      summary.textContent = "Seharusnya ada " + rp(live.expected) + (hasCounted ? " · Selisih " + (diff === 0 ? "Pas Rp 0" : (diff > 0 ? "+" : "−") + rp(Math.abs(diff))) : "");
     }
 
     // ==================== STOK: TAMBAH & BELI ====================
@@ -6427,6 +6312,22 @@
       closeScannerModal();
       showToast(`Ditambahkan (1 pcs): ${found.name}`);
     }
+    // Pustaka pemindai QR (html5-qrcode, 375 KB) dimuat malas: hanya diunduh saat
+    // pertama kali dipakai memindai, bukan saat halaman admin dibuka.
+    let qrLibPromise = null;
+    function ensureQrLib() {
+      if (window.Html5Qrcode) return Promise.resolve();
+      if (!qrLibPromise) {
+        qrLibPromise = new Promise((resolve, reject) => {
+          const s = document.createElement("script");
+          s.src = "https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js";
+          s.onload = () => (window.Html5Qrcode ? resolve() : reject(new Error("QR_LIB_LOAD_FAILED")));
+          s.onerror = () => reject(new Error("QR_LIB_LOAD_FAILED"));
+          document.head.appendChild(s);
+        }).catch(err => { qrLibPromise = null; throw err; });
+      }
+      return qrLibPromise;
+    }
     function stopLiveCamera() {
       document.getElementById("liveScannerWrapper").classList.add("hidden");
       document.getElementById("btnToggleLiveCam").innerHTML = `<i class="fa-solid fa-video"></i> <span>Nyalakan Kamera Live Scanner</span>`;
@@ -6601,6 +6502,112 @@
       });
     }
 
+    // ==================== SERVIS PASANG SENAR + NOTIFIKASI WA ====================
+    const STRINGING_LOCAL_KEY = "sjs-stringing-jobs-v1";
+    let stringingJobs = [];
+    let stringingFilter = "active";
+    try {
+      const cachedJobs = JSON.parse(localStorage.getItem(STRINGING_LOCAL_KEY) || "[]");
+      if (Array.isArray(cachedJobs)) stringingJobs = cachedJobs;
+    } catch {}
+
+    function normalizeWaPhone(raw) {
+      const digits = String(raw || "").replace(/[^\d]/g, "");
+      if (!digits) return "";
+      if (digits.startsWith("0")) return "62" + digits.slice(1);
+      if (digits.startsWith("8")) return "62" + digits;
+      return digits;
+    }
+
+    function buildStringingReadyWaUrl(job) {
+      const msg = [
+        `Halo Kak *${job.customer || "Pelanggan"}*,`,
+        `Raket *${job.racket || "Badminton"}* dengan senar *${job.stringName || "-"}*${job.tension ? ` (tarikan *${job.tension}*)` : ""} sudah *selesai dipasang* dan siap diambil di *${shopName}*.`,
+        job.note ? `Catatan: ${job.note}` : "",
+        `📍 Jl. Ahmad Yani No. 37, Tanjung Redeb (buka setiap hari 08.00–21.00 WITA). Terima kasih! 🏸`
+      ].filter(Boolean).join("\n");
+      const phone = normalizeWaPhone(job.phone);
+      return phone ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    }
+
+    async function persistStringingJobs(nextJobs) {
+      stringingJobs = nextJobs.slice(0, 150);
+      try { localStorage.setItem(STRINGING_LOCAL_KEY, JSON.stringify(stringingJobs)); } catch {}
+      renderStringingQueue();
+      if (!isAdmin) return;
+      try {
+        await setDoc(doc(db, ...paths("settings", "stringingJobs")), {
+          jobs: stringingJobs,
+          updatedAt: new Date().toISOString()
+        }, { merge: true });
+      } catch (e) {
+        console.error("saveStringingJobs", e);
+        showToast(" Disimpan lokal (sinkron cloud tertunda).");
+      }
+    }
+
+    function refreshStringingDatalist() {
+      const dl = document.getElementById("stringingSenarOptions");
+      if (!dl) return;
+      const strings = activeInventory().filter(i => isSenarBadminton(i));
+      dl.innerHTML = [
+        `<option value="Senar Bawa Sendiri (Jasa Pasang)"></option>`,
+        ...strings.map(i => {
+          const v = [i.color, i.size].filter(Boolean).join(" ");
+          const label = `${i.name}${v ? ` (${v})` : ""} — ${rp(i.price)} [Stok ${Number(i.stock || 0)}]`;
+          return `<option value="${esc(label)}"></option>`;
+        })
+      ].join("");
+    }
+
+    function renderStringingQueue() {
+      const badge = document.getElementById("posStringingActiveBadge");
+      const activeJobs = stringingJobs.filter(j => j.status !== "diambil");
+      if (badge) {
+        badge.textContent = String(activeJobs.length);
+        badge.classList.toggle("hidden", activeJobs.length === 0);
+      }
+      const listEl = document.getElementById("stringingQueueList");
+      const countEl = document.getElementById("stringingCountSummary");
+      if (!listEl) return;
+      document.querySelectorAll("#stringingFilterBar [data-str-filter]").forEach(btn => {
+        btn.classList.toggle("is-active", btn.dataset.strFilter === stringingFilter);
+      });
+      const shown = stringingJobs.filter(j => stringingFilter === "done" ? j.status === "diambil" : j.status !== "diambil");
+      if (countEl) countEl.textContent = `${shown.length} ${stringingFilter === "done" ? "riwayat selesai" : "raket aktif"}`;
+      if (!shown.length) {
+        listEl.innerHTML = `<p class="rounded-2xl border border-dashed border-slate-300 bg-slate-50 py-8 px-4 text-center text-xs font-bold text-slate-500">${stringingFilter === "done" ? "Belum ada riwayat servis senar yang sudah diambil." : "Belum ada antrean pasang senar aktif saat ini."}</p>`;
+        return;
+      }
+      listEl.innerHTML = shown.map(j => {
+        const isReady = j.status === "selesai";
+        const isPicked = j.status === "diambil";
+        const statusChip = isPicked
+          ? `<span class="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[11px] font-extrabold">Sudah Diambil</span>`
+          : isReady
+            ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300 text-[11px] font-extrabold">✓ Selesai · Siap Ambil</span>`
+            : `<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-950 border border-amber-300 text-[11px] font-extrabold">⏳ Dalam Antrean / Disenar</span>`;
+        const waUrl = buildStringingReadyWaUrl(j);
+        return `<div class="rounded-2xl border border-slate-200 bg-white p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <strong class="text-sm font-extrabold text-slate-900">${esc(j.customer)}</strong>
+              ${j.phone ? `<span class="text-xs font-mono font-bold text-slate-500">${esc(j.phone)}</span>` : ""}
+              ${statusChip}
+            </div>
+            <p class="text-xs font-bold text-slate-800">🏸 ${esc(j.racket)} · <span class="text-emerald-800">${esc(j.stringName)}</span>${j.tension ? ` · <strong class="text-amber-900">${esc(j.tension)}</strong>` : ""}</p>
+            <p class="text-[11px] font-semibold text-slate-500">${esc(j.date || "")}${j.note ? ` · ${esc(j.note)}` : ""}</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+            ${!isReady && !isPicked ? `<button type="button" data-str-ready="${esc(j.id)}" class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold">✓ Tandai Selesai</button>` : ""}
+            ${!isPicked ? `<a href="${esc(waUrl)}" target="_blank" rel="noopener noreferrer" data-str-wa="${esc(j.id)}" class="px-3 py-1.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 border border-emerald-300 text-emerald-950 text-xs font-extrabold inline-flex items-center gap-1.5"><i class="fa-brands fa-whatsapp text-sm" aria-hidden="true"></i> Kabari WA</a>` : ""}
+            ${isReady ? `<button type="button" data-str-picked="${esc(j.id)}" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-xs font-bold">Sudah Diambil</button>` : ""}
+            <button type="button" data-str-del="${esc(j.id)}" title="Hapus catatan servis" class="w-8 h-8 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-extrabold inline-flex items-center justify-center"><i class="fa-regular fa-trash-can" aria-hidden="true"></i></button>
+          </div>
+        </div>`;
+      }).join("");
+    }
+
     function startAdminListeners() {
       stopAdminListeners();
       const watch = (name, assign, render) => {
@@ -6613,6 +6620,7 @@
         renderInventory();
         renderTransactions();
         renderOwnerBooks();
+        refreshStringingDatalist();
         if (activeQrProduct) {
           const x = inventory.find(i => i.id === activeQrProduct.id);
           if (x) { activeQrProduct = x; renderQrLabel(x); }
@@ -6631,6 +6639,14 @@
       adminUnsubscribers.push(onSnapshot(doc(db, ...paths("settings", "config")), snap => {
         applyConfig(snap.data() || {});
       }, () => {}));
+      adminUnsubscribers.push(onSnapshot(doc(db, ...paths("settings", "stringingJobs")), snap => {
+        const data = snap.data();
+        if (Array.isArray(data?.jobs)) {
+          stringingJobs = data.jobs;
+          try { localStorage.setItem(STRINGING_LOCAL_KEY, JSON.stringify(stringingJobs)); } catch {}
+        }
+        renderStringingQueue();
+      }, () => renderStringingQueue()));
       updateSyncStatus(true, "Cloud Online");
     }
     function stopAdminListeners() {
@@ -6695,7 +6711,6 @@
       sales: { btn: "tabBtnSales", panel: "viewKasir" },
       inventory: { btn: "tabBtnInventory", panel: "viewInventory" },
       books: { btn: "tabBtnBooks", panel: "viewBooks" },
-      reports: { btn: "tabBtnAllReports", panel: "viewAllReports" },
       backup: { btn: "tabBtnBackup", panel: "viewBackup" }
     };
     function switchWorkspace(name) {
@@ -6704,7 +6719,7 @@
         document.getElementById(cfg.btn).setAttribute("aria-current", key === target ? "page" : "false");
       }
       const panel = WORKSPACES[target]?.panel || "viewCatalog";
-      for (const p of ["viewCatalog", "viewDashboard", "viewKasir", "viewInventory", "viewBooks", "viewAllReports", "viewBackup"]) {
+      for (const p of ["viewCatalog", "viewDashboard", "viewKasir", "viewInventory", "viewBooks", "viewBackup"]) {
         document.getElementById(p).classList.toggle("hidden", p !== panel);
       }
       document.getElementById("cashierWorkspace").hidden = target !== "kasir";
@@ -6717,7 +6732,6 @@
         renderOwnerBooks();
         requestAnimationFrame(() => Object.values(charts).forEach(c => c.resize()));
       }
-      if (target === "reports") renderAllReportsView();
       if (target === "backup") updateBackupSummaryCards();
       if (target === "inventory") { renderInventory(); requestAnimationFrame(() => Object.values(charts).forEach(c => c.resize())); }
       if (target === "dashboard") renderDashboard();
@@ -7020,7 +7034,7 @@
         const matches = activeInventory().filter(it => {
           const hay = [it.name, it.code, it.size, it.color].filter(Boolean).join(" ").toLocaleLowerCase("id");
           return hay.includes(q);
-        }).sort((a, b) => (Number(b.stock || 0) > 0) - (Number(a.stock || 0) > 0) || String(a.name || "").localeCompare(String(b.name || ""), "id")).slice(0, 8);
+        }).sort((a, b) => (Number(b.stock || 0) > 0) - (Number(a.stock || 0) > 0) || String(a.name || "").localeCompare(String(b.name || ""), "id")).slice(0, 10);
         if (!matches.length) {
           instantDrop.innerHTML = `<div class="px-3.5 py-3 text-xs font-semibold text-slate-500">Barang tidak ditemukan. Klik "Barang Manual" untuk input manual.</div>`;
           instantDrop.classList.remove("hidden");
@@ -7029,14 +7043,14 @@
         instantDrop.innerHTML = matches.map(it => {
           const st = Number(it.stock || 0);
           const dot = st < 5 ? "🔴" : st <= 10 ? "🟡" : "🟢";
-          const varMeta = [it.size, it.color].filter(Boolean).join(" · ");
-          return `<button type="button" data-instant-pick="${esc(it.id)}" class="w-full px-3.5 py-2.5 text-left hover:bg-blue-50 flex items-center justify-between gap-2 transition">
-            <div class="min-w-0">
-              <span class="block text-xs font-extrabold text-slate-900 truncate">${esc(it.name)}${varMeta ? ` <span class="text-slate-500 font-semibold">(${esc(varMeta)})</span>` : ""}</span>
-              <span class="text-xs font-mono font-bold text-blue-700">${esc(it.code || "-")}</span>
+          const varMeta = [it.color, it.size].filter(v => v && !/^standar$/i.test(v)).join(" · ");
+          return `<button type="button" data-instant-pick="${esc(it.id)}" class="w-full px-3.5 py-2.5 text-left hover:bg-blue-50 flex items-center justify-between gap-3 transition">
+            <div class="min-w-0 flex-1">
+              <span class="block text-xs sm:text-[13px] font-extrabold text-slate-900 leading-snug line-clamp-2">${esc(it.name)}${varMeta ? ` <span class="inline-block ml-1 px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-bold">${esc(varMeta)}</span>` : ""}</span>
+              <span class="text-[11px] font-mono font-bold text-blue-700">${esc(it.code || "-")} · ${esc(detectProductCategoryLabel(it).label)}</span>
             </div>
             <div class="text-right shrink-0">
-              <span class="block text-xs font-extrabold text-emerald-700 tabular-nums">${rp(it.price)}</span>
+              <span class="block text-xs sm:text-[13px] font-extrabold text-emerald-700 tabular-nums">${rp(it.price)}</span>
               <span class="text-[11px] font-extrabold ${st <= 0 ? "text-rose-700" : st < 5 ? "text-amber-700" : "text-slate-500"}">${st <= 0 ? "🔴 Habis" : `${dot} Stok ${st}`}</span>
             </div>
           </button>`;
@@ -7129,8 +7143,104 @@
       });
       document.getElementById("btnPosOpenHistory")?.addEventListener("click", () => switchWorkspace("sales"));
       document.getElementById("btnPosStatLowStock")?.addEventListener("click", () => {
+        const followSel = document.getElementById("inventoryFollowUp");
+        if (followSel) followSel.value = "low";
+        switchInventorySubTab("list");
         switchWorkspace("inventory");
         window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      document.getElementById("invSubTabs")?.addEventListener("click", e => {
+        const btn = e.target.closest("[data-inv-subtab]");
+        if (!btn) return;
+        switchInventorySubTab(btn.dataset.invSubtab);
+      });
+      document.getElementById("btnOpenStringingQueue")?.addEventListener("click", () => {
+        if (!isAdmin) return showToast("Masuk sebagai pemilik terlebih dahulu.");
+        refreshStringingDatalist();
+        renderStringingQueue();
+        openDialog("stringingServiceDialog");
+      });
+      document.getElementById("stringingFilterBar")?.addEventListener("click", e => {
+        const btn = e.target.closest("[data-str-filter]");
+        if (!btn) return;
+        stringingFilter = btn.dataset.strFilter === "done" ? "done" : "active";
+        renderStringingQueue();
+      });
+      document.getElementById("stringingJobForm")?.addEventListener("submit", async e => {
+        e.preventDefault();
+        if (!isAdmin) return;
+        const customer = document.getElementById("strCustomer").value.trim();
+        const phone = document.getElementById("strPhone").value.trim();
+        const racket = document.getElementById("strRacket").value.trim();
+        const rawString = document.getElementById("strStringName").value.trim();
+        const tension = document.getElementById("strTension").value.trim();
+        const note = document.getElementById("strNote").value.trim();
+        const addToCart = Boolean(document.getElementById("strAddToCart")?.checked);
+        if (!customer || !racket || !rawString) return showToast("Lengkapi nama pelanggan, raket, dan senar.");
+        const cleanStringName = rawString.replace(/\s*—\s*Rp\s*[\d.]+\s*\[Stok\s*\d+\]\s*$/i, "").trim();
+        const matchedInv = activeInventory().find(i => isSenarBadminton(i) && (
+          i.name.toLowerCase() === cleanStringName.toLowerCase() ||
+          rawString.toLowerCase().startsWith(i.name.toLowerCase())
+        ));
+        const newJob = {
+          id: "STR-" + Date.now().toString(36).toUpperCase(),
+          date: todayStr(),
+          createdAt: new Date().toISOString(),
+          customer,
+          phone,
+          racket,
+          stringName: cleanStringName,
+          inventoryId: matchedInv?.id || "",
+          tension,
+          note,
+          status: "antre"
+        };
+        await persistStringingJobs([newJob, ...stringingJobs]);
+        if (addToCart && matchedInv) {
+          if (Number(matchedInv.stock || 0) > 0) {
+            const row = mergeOrAddInventoryItem(matchedInv);
+            const noteInp = row?.querySelector(".item-note-input");
+            if (noteInp && !noteInp.value) {
+              noteInp.value = [racket, tension].filter(Boolean).join(" · ").slice(0, 80);
+              calculateSaleTotals();
+            }
+            const custInp = document.getElementById("inputCustomer");
+            if (custInp && !custInp.value.trim()) custInp.value = customer;
+            showToast(`Antrean disimpan & "${matchedInv.name}" masuk Keranjang Kasir.`);
+          } else {
+            showToast("Antrean disimpan (stok senar tersebut sedang 0 di gudang).");
+          }
+        } else {
+          showToast(`Antrean servis raket ${customer} ditambahkan.`);
+        }
+        e.target.reset();
+        stringingFilter = "active";
+        renderStringingQueue();
+      });
+      document.getElementById("stringingQueueList")?.addEventListener("click", async e => {
+        const readyBtn = e.target.closest("[data-str-ready]");
+        if (readyBtn) {
+          const id = readyBtn.dataset.strReady;
+          const next = stringingJobs.map(j => j.id === id ? { ...j, status: "selesai", finishedAt: new Date().toISOString() } : j);
+          await persistStringingJobs(next);
+          showToast("Raket ditandai selesai! Klik 'Kabari WA' untuk mengabari pelanggan.");
+          return;
+        }
+        const pickedBtn = e.target.closest("[data-str-picked]");
+        if (pickedBtn) {
+          const id = pickedBtn.dataset.strPicked;
+          const next = stringingJobs.map(j => j.id === id ? { ...j, status: "diambil", pickedAt: new Date().toISOString() } : j);
+          await persistStringingJobs(next);
+          showToast("Raket ditandai sudah diambil pelanggan.");
+          return;
+        }
+        const delBtn = e.target.closest("[data-str-del]");
+        if (delBtn) {
+          const id = delBtn.dataset.strDel;
+          if (!(await sjsConfirm("Hapus catatan antrean pasang senar ini?", "Hapus Antrean Senar"))) return;
+          await persistStringingJobs(stringingJobs.filter(j => j.id !== id));
+          showToast("Catatan servis dihapus.");
+        }
       });
       document.getElementById("btnToggleCashNumpad")?.addEventListener("click", e => {
         const pad = document.getElementById("posCashNumpad");
@@ -7319,9 +7429,9 @@
         const file = e.target.files?.[0];
         if (!file) return;
         try {
-          if (!html5QrScanner) html5QrScanner = new Html5Qrcode("qrReaderBox");
+          if (!html5QrScanner) { await ensureQrLib(); html5QrScanner = new Html5Qrcode("qrReaderBox"); }
           handleScannedCode(await html5QrScanner.scanFile(file, true));
-        } catch { showToast("QR tidak terbaca dari foto."); }
+        } catch (err) { showToast(err && err.message === "QR_LIB_LOAD_FAILED" ? "Pemindai QR gagal dimuat — periksa koneksi internet, lalu coba lagi." : "QR tidak terbaca dari foto."); }
         e.target.value = "";
       });
       document.getElementById("btnToggleLiveCam").addEventListener("click", async () => {
@@ -7329,13 +7439,13 @@
         document.getElementById("liveScannerWrapper").classList.remove("hidden");
         document.getElementById("btnToggleLiveCam").innerHTML = `<i class="fa-solid fa-stop"></i> <span>Matikan kamera</span>`;
         try {
-          if (!html5QrScanner) html5QrScanner = new Html5Qrcode("qrReaderBox");
+          if (!html5QrScanner) { await ensureQrLib(); html5QrScanner = new Html5Qrcode("qrReaderBox"); }
           isScannerRunning = true;
           scanLocked = false;
           await html5QrScanner.start({ facingMode: "environment" }, { fps: 10, qrbox: 220 }, decoded => handleScannedCode(decoded, true), () => {});
-        } catch {
+        } catch (err) {
           stopLiveCamera();
-          showToast("Kamera tidak tersedia atau izin ditolak.");
+          showToast(err && err.message === "QR_LIB_LOAD_FAILED" ? "Pemindai QR gagal dimuat — periksa koneksi internet, lalu coba lagi." : "Kamera tidak tersedia atau izin ditolak.");
         }
       });
 
@@ -7350,9 +7460,10 @@
         const file = e.target.files?.[0];
         if (!file) return;
         try {
+          await ensureQrLib();
           const tmp = new Html5Qrcode("qrisTempDecoderBox");
           await saveQrisPayload(await tmp.scanFile(file, true));
-        } catch { showToast("Gagal membaca QR dari foto. Tempel teks QRIS manual."); }
+        } catch (err) { showToast(err && err.message === "QR_LIB_LOAD_FAILED" ? "Pemindai QR gagal dimuat — periksa koneksi internet, lalu coba lagi." : "Gagal membaca QR dari foto. Tempel teks QRIS manual."); }
         e.target.value = "";
       });
 
@@ -8115,24 +8226,15 @@
       }
 
       document.getElementById("bookMonth").addEventListener("change", renderOwnerBooks);
-      document.getElementById("allReportsMonth")?.addEventListener("change", renderAllReportsView);
-      document.getElementById("bizTopRankTabs")?.addEventListener("click", e => {
-        const btn = e.target.closest("[data-top-period]");
-        if (!btn) return;
-        bizTopPeriod = btn.dataset.topPeriod || "day";
-        document.querySelectorAll("#bizTopRankTabs .biz-tab-btn").forEach(b => b.classList.toggle("is-active", b === btn));
-        renderBusinessAnalytics();
-      });
-      document.getElementById("bizSlowTabs")?.addEventListener("click", e => {
-        const btn = e.target.closest("[data-slow-days]");
-        if (!btn) return;
-        bizSlowDays = Number(btn.dataset.slowDays || 30);
-        document.querySelectorAll("#bizSlowTabs .biz-tab-btn").forEach(b => b.classList.toggle("is-active", b === btn));
-        renderBusinessAnalytics();
-      });
-      document.getElementById("btnAllReportsPrint")?.addEventListener("click", () => printMode("report"));
       document.getElementById("expenseMonth").addEventListener("change", renderOwnerBooks);
-      document.getElementById("cashClosingForm").addEventListener("input", renderCashClosing);
+      document.getElementById("cashClosingForm").addEventListener("input", e => {
+        if (e.target?.name === "opening") e.target.dataset.userEdited = "1";
+        if (e.target?.name === "date" && e.currentTarget?.elements?.opening) {
+          e.currentTarget.elements.opening.dataset.userEdited = "0";
+          e.currentTarget.elements.opening.value = "";
+        }
+        renderCashClosing();
+      });
       document.getElementById("expenseForm").addEventListener("submit", async e => {
         e.preventDefault();
         if (!isAdmin) return;
@@ -8173,6 +8275,7 @@
             document.getElementById(x.dataset.booksSection).hidden = x !== b;
           }
           document.getElementById("booksCharts").hidden = b.dataset.booksSection !== "booksReport";
+          if (b.dataset.booksSection === "booksClosing") renderCashClosing();
           if (b.dataset.booksSection === "booksReport") {
             requestAnimationFrame(() => Object.values(charts).forEach(c => c.resize()));
           }
@@ -8189,7 +8292,7 @@
           version: 2,
           exportedAt: new Date().toISOString(),
           publicCatalog: pub.docs.map(d => ({ ...d.data(), id: d.id })),
-          settings: { shopName, qrisPayload: savedQrisPayload, costCodeDigits },
+          settings: { shopName, qrisPayload: savedQrisPayload, costCodeDigits, stringingJobs },
           ...Object.fromEntries(entries)
         };
       }
@@ -8372,12 +8475,50 @@
       document.getElementById("backUpBooks").addEventListener("click", async () => {
         if (!isAdmin) return;
         const payload = await buildBackupPayload();
+        const jsonText = JSON.stringify(payload, null, 2);
+        const filename = `cadangan-sjs-${todayStr()}.json`;
         const a = document.createElement("a");
-        a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }));
-        a.download = `cadangan-sjs-${todayStr()}.json`;
+        a.href = URL.createObjectURL(new Blob([jsonText], { type: "application/json" }));
+        a.download = filename;
         a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 2500);
         localStorage.setItem(MANUAL_BACKUP_LAST_KEY, new Date().toISOString());
         renderManualBackupReminder();
+        updateBackupSummaryCards();
+        showToast("Cadangan data JSON berhasil diunduh.");
+      });
+
+      document.getElementById("btnShareBackup")?.addEventListener("click", async () => {
+        if (!isAdmin) return;
+        try {
+          const payload = await buildBackupPayload();
+          const jsonText = JSON.stringify(payload, null, 2);
+          const filename = `cadangan-sjs-${todayStr()}.json`;
+          const blob = new Blob([jsonText], { type: "application/json" });
+          const file = new File([blob], filename, { type: "application/json" });
+          localStorage.setItem(MANUAL_BACKUP_LAST_KEY, new Date().toISOString());
+          renderManualBackupReminder();
+          updateBackupSummaryCards();
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              files: [file],
+              title: `Cadangan Data ${shopName} (${todayStr()})`,
+              text: `Cadangan database ${shopName} per ${todayStr()}`
+            });
+            showToast("Cadangan data berhasil dibagikan.");
+            return;
+          }
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = filename;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(a.href), 2500);
+          showToast(`File ${filename} diunduh. Kirim file tersebut ke WhatsApp / Google Drive Anda.`);
+        } catch (err) {
+          if (err?.name !== "AbortError") showToast("Gagal membagikan cadangan: " + (err.message || "kesalahan"));
+        }
+      });
+
       let pendingRestorePayload = null;
       const restoreInput = document.getElementById("restoreBackupFile");
       const restoreBox = document.getElementById("restoreBackupPreview");
@@ -8429,6 +8570,12 @@
             const { id, ...data } = row;
             ops.push({ ref: doc(db, "publicCatalog", String(id)), data });
           }
+          if (Array.isArray(pendingRestorePayload.settings?.stringingJobs)) {
+            ops.push({
+              ref: doc(db, ...paths("settings", "stringingJobs")),
+              data: { jobs: pendingRestorePayload.settings.stringingJobs, updatedAt: new Date().toISOString() }
+            });
+          }
           const chunkSize = 400;
           for (let i = 0; i < ops.length; i += chunkSize) {
             restoreProg.textContent = `Memulihkan ${Math.min(i + chunkSize, ops.length)}/${ops.length} data...`;
@@ -8449,8 +8596,6 @@
         } finally {
           btn.disabled = false;
         }
-      });
-        showToast("Cadangan data JSON berhasil diunduh.");
       });
       renderManualBackupReminder();
       document.getElementById("publishCatalog").addEventListener("click", async () => {

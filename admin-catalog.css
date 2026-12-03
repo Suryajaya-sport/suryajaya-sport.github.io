@@ -145,7 +145,7 @@
   font-weight: 700;
 }
 
-#invEntryCard :is(input[type="text"], input[type="number"], textarea) {
+#invEntryCard :is(input[type="text"], input[type="number"], select, textarea) {
   width: 100%;
   min-width: 0;
   min-height: 44px;
@@ -161,12 +161,12 @@
   opacity: 1;
 }
 
-#invEntryCard :is(input, textarea)[aria-invalid="true"] {
+#invEntryCard :is(input, select, textarea)[aria-invalid="true"] {
   border-color: #FCA5A5;
   background: #351C26;
 }
 
-#invEntryCard :is(input, textarea, button):focus-visible,
+#invEntryCard :is(input, select, textarea, button):focus-visible,
 #inventoryListPanel :is(input, select, button):focus-visible,
 #invEntryCard input:focus-visible + .inv-editor-section-header label,
 #invEntryCard label:has(input:focus-visible) {
@@ -207,7 +207,7 @@
 
 .inv-editor-button:hover {
   border-color: var(--sj-gold);
-  background: #293852;
+  background: #065F46;
 }
 
 .inv-editor-button-danger {
@@ -346,7 +346,7 @@ body.sjs-admin #invEntryCard #btnSaveInventory:hover:not(:disabled) {
 }
 
 #inventoryListPanel .inv-profit {
-  color: #A7F3D0 !important;
+  color: #065F46 !important;
   font-weight: 700;
 }
 
