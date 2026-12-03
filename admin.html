@@ -2894,7 +2894,7 @@
         border-left: 4px solid #2dd4bf !important;
       }
       body.sjs-admin #salesHistoryWorkspace > .workspace-metrics p {
-        color: #FAF7F2 !important;
+        color: #1A1F1C !important;
       }
 
       /* 2. Kontras teks kecil di dalam kartu gelap pada Penjualan, Stok, Pembukuan, Cadangan Data */
@@ -2949,12 +2949,12 @@
       body.sjs-admin #salesHistoryWorkspace > .workspace-metrics > div,
       body.sjs-admin #salesHistoryWorkspace > .workspace-metrics > div span,
       body.sjs-admin #salesHistoryWorkspace > .workspace-metrics > div p {
-        color: #FAF7F2 !important;
+        color: #1A1F1C !important;
       }
-      body.sjs-admin #salesHistoryWorkspace > .workspace-metrics > div:nth-child(1) span:first-child { color: #34d399 !important; }
-      body.sjs-admin #salesHistoryWorkspace > .workspace-metrics > div:nth-child(2) span:first-child { color: #60a5fa !important; }
-      body.sjs-admin #salesHistoryWorkspace > .workspace-metrics > div:nth-child(3) span:first-child { color: #F59E0B !important; }
-      body.sjs-admin #salesHistoryWorkspace > .workspace-metrics > div:nth-child(4) span:first-child { color: #2dd4bf !important; }
+      body.sjs-admin #salesHistoryWorkspace > .workspace-metrics > div:nth-child(1) span:first-child { color: #065F46 !important; }
+      body.sjs-admin #salesHistoryWorkspace > .workspace-metrics > div:nth-child(2) span:first-child { color: #1e40af !important; }
+      body.sjs-admin #salesHistoryWorkspace > .workspace-metrics > div:nth-child(3) span:first-child { color: #92400E !important; }
+      body.sjs-admin #salesHistoryWorkspace > .workspace-metrics > div:nth-child(4) span:first-child { color: #0f766e !important; }
 
       body.sjs-admin #salesHistoryWorkspace .text-slate-900,
       body.sjs-admin #salesHistoryWorkspace .text-indigo-950,
@@ -2969,13 +2969,13 @@
       body.sjs-admin #viewInventory .text-slate-900,
       body.sjs-admin #viewInventory .text-blue-950,
       body.sjs-admin #viewInventory .text-blue-900 {
-        color: #FAF7F2 !important;
+        color: #1A1F1C !important;
       }
       body.sjs-admin #salesHistoryWorkspace .text-emerald-700,
       body.sjs-admin #salesHistoryWorkspace .text-emerald-800,
       body.sjs-admin #viewBooks .text-emerald-700,
       body.sjs-admin #viewBooks .text-emerald-800 {
-        color: #34d399 !important;
+        color: #065F46 !important;
       }
       body.sjs-admin #salesHistoryWorkspace .text-blue-700,
       body.sjs-admin #salesHistoryWorkspace .text-blue-800,
@@ -3847,9 +3847,9 @@
       body.sjs-admin #badgeSalesTrend,
       body.sjs-admin #badgeTopProducts,
       body.sjs-admin .sjs-chart-pill {
-        background: rgba(77, 141, 255, 0.14) !important;
-        border-color: rgba(77, 141, 255, 0.38) !important;
-        color: var(--blue-info) !important;
+        background: rgba(245, 158, 11, 0.14) !important;
+        border-color: rgba(245, 158, 11, 0.38) !important;
+        color: #92400E !important;
       }
       body.sjs-admin .pos-exact-seg .pay-option-btn[aria-pressed="true"],
       body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Split"][aria-pressed="true"],
@@ -4197,20 +4197,29 @@
         body.sjs-admin #posRecentTxList :is([data-pos-reprint], [data-pos-wa-rcpt], [data-pos-void]) i {
           margin-right: 0;
         }
-        body.sjs-admin #posRecentTxList [data-pos-reprint],
-        body.sjs-admin #cashierWorkspace #btnShowQrisPay {
+        body.sjs-admin #posRecentTxList [data-pos-reprint] {
           background: #1a2d49 !important;
           border: 1px solid #45658d !important;
           color: #c6ddff !important;
         }
-        body.sjs-admin #posRecentTxList [data-pos-reprint]:hover:not(:disabled),
-        body.sjs-admin #cashierWorkspace #btnShowQrisPay:hover:not(:disabled) {
+        body.sjs-admin #cashierWorkspace #btnShowQrisPay {
+          background: #065F46 !important;
+          border: 1px solid #065F46 !important;
+          color: #FFFFFF !important;
+        }
+        body.sjs-admin #posRecentTxList [data-pos-reprint]:hover:not(:disabled) {
           background: #233c5e !important;
           border-color: #78a7e6 !important;
         }
-        body.sjs-admin #posRecentTxList [data-pos-reprint] i,
-        body.sjs-admin #cashierWorkspace #btnShowQrisPay i {
+        body.sjs-admin #cashierWorkspace #btnShowQrisPay:hover:not(:disabled) {
+          background: #064E3B !important;
+          border-color: #064E3B !important;
+        }
+        body.sjs-admin #posRecentTxList [data-pos-reprint] i {
           color: #8ab8ff !important;
+        }
+        body.sjs-admin #cashierWorkspace #btnShowQrisPay i {
+          color: #FFFFFF !important;
         }
         body.sjs-admin #posRecentTxList [data-pos-wa-rcpt] {
           background: #12362d !important;
@@ -4243,7 +4252,7 @@
         }
       }
 
-      body.sjs-admin .sjs-chart-pill { color: #a8ccff !important; }
+      body.sjs-admin .sjs-chart-pill { color: #92400E !important; }
       .sjs-book-waterfall { display: block; width: 100%; height: clamp(170px, 19vw, 220px); }
       .sjs-book-waterfall .is-revenue { --step-color: #5eead4; --step-fill: #0d9488; }
       .sjs-book-waterfall .is-cost { --step-color: #d7e1ef; --step-fill: #8494ae; }
@@ -4429,7 +4438,7 @@
         body.sjs-admin #posSaveActionsSticky button:disabled,
         body.sjs-admin #posSaveActionsSticky button.is-disabled {
           background: #F0EDE7 !important;
-          color: #94a3b8 !important;
+          color: #64748B !important;
           border-color: #E2DCCF !important;
           opacity: 1 !important;
           box-shadow: none !important;
@@ -4445,7 +4454,7 @@
         body.sjs-admin #cashierWorkspace #posSaveActionsSticky button:disabled,
         body.sjs-admin #cashierWorkspace #posSaveActionsSticky button.is-disabled {
           background: #F0EDE7 !important;
-          color: #94a3b8 !important;
+          color: #64748B !important;
           border-color: #E2DCCF !important;
           opacity: 1 !important;
           box-shadow: none !important;
@@ -4559,7 +4568,7 @@
     .vdash-kpi-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; font-size: .78rem; font-weight: 700; opacity: .95; }
     .vdash-kpi-top i { margin-right: .3rem; }
     .vdash-kpi-chip { font-size: .66rem; font-weight: 800; padding: .16rem .5rem; border-radius: 999px; background: rgba(255, 255, 255, .28); color: #fff; white-space: nowrap; }
-    .vdash-kpi-chip.is-red { background: #fee2e2; color: #991b1b; }
+    .vdash-kpi-chip.is-red { background: #FEF3C7; color: #92400E; }
     .vdash-kpi-mid { display: flex; align-items: flex-end; justify-content: space-between; gap: .6rem; margin-top: .35rem; }
     .vdash-kpi-val { font-size: 1.75rem; font-weight: 900; line-height: 1.05; white-space: nowrap; }
     .vdash-kpi-sub { font-size: .74rem; font-weight: 600; opacity: .88; margin-top: .15rem; white-space: nowrap; }
@@ -5450,7 +5459,7 @@
                   <p class="kledo-card-sub mt-1">Klik untuk daftar per produk</p>
                 </div>
                 <div class="text-right shrink-0">
-                  <i class="fa-solid fa-box-open text-blue-600 text-3xl" aria-hidden="true"></i>
+                  <i class="fa-solid fa-box-open text-emerald-600 text-3xl" aria-hidden="true"></i>
                 </div>
               </div>
             </div>
@@ -5564,7 +5573,7 @@
         <h2 id="inventoryWorkspaceTitle" tabindex="-1">Stok &amp; Label QR</h2>
         <div class="workspace-actions">
           <button id="btnOpenRestock" type="button" class="shop-button shop-button-emerald"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i> Barang masuk</button>
-          <button id="btnOpenStockOut" type="button" class="shop-button bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Barang keluar</button>
+          <button id="btnOpenStockOut" type="button" class="shop-button bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Barang keluar</button>
           <button id="btnOpenInventoryEntry" type="button" class="shop-button shop-button-primary"><i class="fa-solid fa-plus" aria-hidden="true"></i> Barang baru</button>
         </div>
       </header>
@@ -6309,7 +6318,7 @@
     </form>
   </section>
 
-  <script type="module" src="./admin.js?v=20261203-02"></script>
+  <script type="module" src="./admin.js?v=20261203-03"></script>
   <script id="sjs-iware-xs80bt-js">
 /* =========================================================================
    SURYA JAYA SPORT — DRIVER WEB ESC/POS IWARE XS80BT (80mm / 48 Kolom)
