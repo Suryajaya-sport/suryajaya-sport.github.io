@@ -15,6 +15,9 @@ export function formatRp(n) {
 
 export function normalizeCatalogProduct(item) {
   const name = String(item.name || "").trim();
+  if (item.code === "SJS-020" && /^memory shuttlecock merah$/i.test(name)) {
+    return { ...item, name: "Memory Shuttlecock", catalogSearchAlias: "Memory Shuttlecock Biru" };
+  }
   if (item.code === "SJS-029" && /^nams? shuttlecock$/i.test(name)) {
     return { ...item, name: "NAMS Shuttlecock", catalogSearchAlias: "Nam Shuttlecock" };
   }
@@ -25,6 +28,30 @@ export function normalizeCatalogProduct(item) {
       catalogSearchAlias: "Catur Jumbo",
       catalogSpec: String(item.catalogSpec || "").trim() || "Ukuran papan 50 × 50 cm"
     };
+  }
+  if (item.code === "SJS-037" && /^catur besar$/i.test(name)) {
+    return { ...item, name: "Papan Catur Kayu Besar", catalogSearchAlias: "Catur Besar" };
+  }
+  if (item.code === "SJS-038" && /^catur kecil$/i.test(name)) {
+    return { ...item, name: "Papan Catur Kayu Kecil", catalogSearchAlias: "Catur kecil" };
+  }
+  if (item.code === "SJS-001" && /^raket anak termurah$/i.test(name)) {
+    return { ...item, name: "Raket Badminton Anak Ekonomis", catalogSearchAlias: "Raket anak termurah" };
+  }
+  if (item.code === "SJS-002" && /^raket anak 70\s*ribu$/i.test(name)) {
+    return { ...item, name: "Raket Badminton Anak Standar", catalogSearchAlias: "Raket Anak 70ribu" };
+  }
+  if (item.code === "SJS-010" && /^sepatu murah$/i.test(name)) {
+    return { ...item, name: "Sepatu Olahraga Ekonomis", catalogSearchAlias: "Sepatu Murah" };
+  }
+  if (item.code === "SJS-051" && /^piala murah$/i.test(name)) {
+    return { ...item, name: "Piala Kejuaraan / Trofi", catalogSearchAlias: "Piala Murah" };
+  }
+  if (item.code === "SJS-024" && /^nassau bola tenis$/i.test(name)) {
+    return { ...item, name: "Nassau Bola Tenis" };
+  }
+  if (item.code === "SJS-065" && /^inova hitam shuttlecock$/i.test(name)) {
+    return { ...item, name: "Inova Hitam Shuttlecock" };
   }
   return item;
 }

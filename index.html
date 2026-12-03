@@ -76,8 +76,8 @@
     gtag('js', new Date());
     gtag('config', 'G-ZS9T9ZJXBK');
   </script>
-  <link rel="stylesheet" href="/sjs-preview-layout.css?v=27">
-  <script type="module" src="/sjs-preview-store.js?v=29"></script>
+  <link rel="stylesheet" href="/sjs-preview-layout.css?v=28">
+  <script type="module" src="/sjs-preview-store.js?v=30"></script>
 </head>
 <body>
   <!-- 1. PROMO BAR (36px, kuning) -->
@@ -95,7 +95,7 @@
           <small lang="en">Sport for a Better Life</small>
         </span>
       </a>
-      <label class="search" id="search-label"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Cari raket, shuttlecock, sepatu, atau gitar..." aria-label="Cari produk"></label>
+      <label class="search" id="search-label"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Cari raket, shuttlecock, sepatu, gitar..." aria-label="Cari produk"></label>
       <nav id="top-actions" aria-label="Menu utama">
         <a class="location-link" href="#toko">📍 Lokasi</a>
         <button id="cart-open" class="outline" type="button">🛒 Keranjang <span id="cart-count">0</span></button>
@@ -214,33 +214,56 @@
     </style>
     <section class="wrap reviews-wrap" id="ulasan" aria-labelledby="review-title">
       <div class="review-box">
-        <div class="review-stars" aria-label="Rating 4,4 dari 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="review-stars" role="img" aria-label="Rating 4,4 dari 5">&#9733;&#9733;&#9733;&#9733;<span class="star-partial" aria-hidden="true">&#9733;</span></div>
         <h2 id="review-title">4,4 dari Google Maps</h2>
-        <p class="review-count">Berdasarkan 40 ulasan pelanggan</p>
+        <p class="review-count">Berdasarkan 40+ ulasan pelanggan di Tanjung Redeb, Berau</p>
         <div class="review-cards">
           <figure class="review-card">
             <div class="review-card-stars" aria-label="5 dari 5 bintang">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
             <blockquote>&ldquo;Layanan dari Surya Jaya Sport mantap, dan saya beli gitar dikasih diskon.&rdquo;</blockquote>
-            <figcaption>Efendy &middot; 10 bulan lalu</figcaption>
+            <figcaption>Efendy &middot; Ulasan Google Maps</figcaption>
           </figure>
           <figure class="review-card">
             <div class="review-card-stars" aria-label="5 dari 5 bintang">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
             <blockquote>&ldquo;Harga terjangkau. Kualitas barang baik semua. Kelengkapan lumayan. Peralatan renang, sepak bola, futsal, voli, basket, tenis, bulu tangkis &mdash; semua ada.&rdquo;</blockquote>
-            <figcaption>sunarya &middot; 5 tahun lalu</figcaption>
+            <figcaption>sunarya &middot; Ulasan Google Maps</figcaption>
           </figure>
           <figure class="review-card">
-            <div class="review-card-stars" aria-label="4 dari 5 bintang">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
-            <blockquote>&ldquo;Memberi 4 bintang di Google Maps, dengan 5 foto toko.&rdquo;</blockquote>
-            <figcaption>ratna. brau &middot; 3 hari lalu</figcaption>
+            <div class="review-card-stars" aria-label="5 dari 5 bintang">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote>&ldquo;Tempat langganan belanja perlengkapan dan aksesori olahraga di Tanjung Redeb, Berau. Pilihan barang lengkap dan bisa langsung cek di toko.&rdquo;</blockquote>
+            <figcaption>FRADIL GAMING &middot; Ulasan Google Maps</figcaption>
           </figure>
         </div>
-        <a class="btn review-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Surya+Jaya+Sport&amp;query_place_id=ChIJPwiXPaT1DTIR4E2dU8PQWpI">Lihat Semua Review</a>
+        <a class="btn review-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Surya+Jaya+Sport&amp;query_place_id=ChIJPwiXPaT1DTIR4E2dU8PQWpI">Lihat Semua Review di Google Maps</a>
+      </div>
+    </section>
+
+    <!-- 10B. LOKASI TOKO FISIK & PETA -->
+    <section class="wrap store-loc-wrap" id="toko" aria-labelledby="store-loc-title">
+      <div class="store-loc-box">
+        <div class="store-loc-info">
+          <span class="local-why-eyebrow">KUNJUNGI TOKO FISIK</span>
+          <h2 id="store-loc-title">Lokasi Surya Jaya Sport</h2>
+          <p class="store-loc-addr"><strong>📍 Jl. Ahmad Yani No. 37</strong><br>Tanjung Redeb, Berau, Kalimantan Timur 77352</p>
+          <ul class="store-loc-meta">
+            <li>🕒 <strong>Jam Buka:</strong> Setiap hari, 08.00 – 21.00 WITA</li>
+            <li>💳 <strong>Pembayaran:</strong> Tunai, QRIS, Debit/Credit Card, Transfer</li>
+            <li>🏸 <strong>Layanan Toko:</strong> Cek barang langsung &amp; pasang senar badminton</li>
+          </ul>
+          <div class="actions store-loc-actions">
+            <a class="btn primary" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Surya+Jaya+Sport&amp;query_place_id=ChIJPwiXPaT1DTIR4E2dU8PQWpI">🗺️ Petunjuk Arah</a>
+            <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/6282320033333?text=Halo%20Surya%20Jaya%20Sport%2C%20saya%20mau%20minta%20info%20lokasi%20toko.">💬 Chat WhatsApp</a>
+          </div>
+        </div>
+        <div class="store-loc-map">
+          <iframe title="Peta lokasi Surya Jaya Sport di Jl. Ahmad Yani 37, Tanjung Redeb, Berau" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=2.1598127,117.4957366&amp;z=16&amp;output=embed"></iframe>
+        </div>
       </div>
     </section>
   </main>
 
   <!-- 11. FOOTER TERSTRUKTUR -->
-  <footer class="bottom" id="toko">
+  <footer class="bottom" id="footer">
     <div class="wrap footer-grid">
       <div class="footer-col">
         <a class="brand footer-brand" href="#top" aria-label="Surya Jaya Sport, beranda">

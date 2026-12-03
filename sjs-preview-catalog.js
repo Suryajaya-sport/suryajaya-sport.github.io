@@ -1,4 +1,4 @@
-import { normalizeCatalogProduct, isCatalogAssortment } from "./sjs-storefront.js?v=home-22";
+import { normalizeCatalogProduct, isCatalogAssortment } from "./sjs-storefront.js?v=home-23";
 
 const FIREBASE_PROJECT = 'suryajayasport-3fd5e';
 const FIREBASE_CATALOG = 'https://firestore.googleapis.com/v1/projects/'+FIREBASE_PROJECT+'/databases/(default)/documents/publicCatalog';
@@ -38,15 +38,22 @@ function isShoeProduct(name, description = '', size = '', rawCategory = '') {
 }
 
 function legacyCategory(name, description = '', size = '', rawCategory = '') {
-  const label = String(name || '').toLowerCase();
+  const raw = String(rawCategory || '').trim();
+  if (/^(Sepatu|Gitar & Aksesori|Jersey|Catur|Bola|Badminton)$/i.test(raw)) {
+    if (/^gitar/i.test(raw)) return 'Gitar & Aksesori';
+    return raw.charAt(0).toUpperCase() + raw.slice(1).toLowerCase();
+  }
+  const label = (String(name || '') + ' ' + String(description || '')).toLowerCase();
   if (isShoeProduct(name, description, size, rawCategory)) return 'Sepatu';
-  if (/\b(gitar|guitar|ukulele|capo|kapo|plektrum|musik|akustik|biola|drum|harmonika)\b/.test(label)) return 'Gitar & Aksesori';
+  if (/\b(gitar|guitar|ukulele|capo|kapo|plektrum|musik|akustik|biola|drum|harmonika|d'?addario|elixir|pyramid)\b/.test(label)) return 'Gitar & Aksesori';
   if (/\b(jersey|baju|kaos|kaus|celana|jaket)\b/.test(label)) return 'Jersey';
   if (/\b(catur|chess)\b/.test(label)) return 'Catur';
-  if (/\b(voli|volley|basket|futsal|bola|sepak)\b/.test(label)) return 'Bola';
-  if (/\b(raket|badminton|bulutangkis|shuttlecock|shutlecock|kok|grip|senar|yonex)\b/.test(label)) return 'Badminton';
+  if (/\b(voli|volley|basket|futsal|bola|sepak|mikasa|molten|spalding|nassau)\b/.test(label)) return 'Bola';
+  if (/\b(raket|badminton|bulutangkis|shuttlecock|shutlecock|kok|grip|senar|yonex|victor|thruster|auraspeed|lining|li-ning|hundred|magnite|exbolt|ultimax|arcsaber|astrox|nanoflare|tectonic|felet|hi-?qua|maxbolt|apacs|flypower|bg\d{1,2})\b/.test(label)) return 'Badminton';
   return 'Aksesori';
 }
+
+const trailingColorRe = new RegExp('\\s+(' + Object.keys(catalogColors).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')$', 'i');
 
 function publicProduct(doc) {
   const fields = doc.fields || {};
@@ -61,14 +68,15 @@ function publicProduct(doc) {
   const lower = name.toLowerCase();
   const colorSuffix = ' '+color.toLowerCase();
   const groupName = color && lower.length > colorSuffix.length+2 && lower.endsWith(colorSuffix)
-    ? name.slice(0,-colorSuffix.length) : name;
+    ? name.slice(0,-colorSuffix.length)
+    : (color && group && trailingColorRe.test(name) ? name.replace(trailingColorRe, '') : name);
   const price = Number(get('price'));
   const rawCompare = Number(get('comparePrice') || get('originalPrice') || get('oldPrice') || get('hargaCoret') || get('priceBefore'));
   const comparePrice = Number.isSafeInteger(rawCompare) && Number.isSafeInteger(price) && rawCompare > price ? rawCompare : null;
   const stock = Number(get('stock'));
   const spec = get('size');
   return {
-    id, name, group, groupName, code:get('code'), description:get('description'),
+    id, name, group, groupName, alias:get('catalogSearchAlias'), code:get('code'), description:get('description'),
     category:legacyCategory(name, get('description'), spec, get('category')), color:color || 'Standar', size:spec || 'Standar',
     swatch:catalogColors[color.toLowerCase()] || '', image:publicImage(get('imageUrl')),
     available:Number.isSafeInteger(stock) && stock>0 ? stock : 0,
@@ -110,7 +118,7 @@ export function normalizeLegacyCatalog(documents) {
       id, name:primary.groupName, category:items.some(v=>v.category==='Sepatu') ? 'Sepatu' : primary.category, image:primary.image,
       description:primary.description, active:1,
       created:items.map(v=>v.created).filter(Boolean).sort().pop() || '',
-      variants:items.map(({id,name,code,color,size,swatch,image,available,price,comparePrice})=>({id,name,code,color,size,swatch,image,available,price:inquiry?null:price,comparePrice:inquiry?null:comparePrice}))
+      variants:items.map(({id,name,alias,code,color,size,swatch,image,available,price,comparePrice})=>({id,name,alias,code,color,size,swatch,image,available,price:inquiry?null:price,comparePrice:inquiry?null:comparePrice}))
     };
   }).sort((a,b)=>a.name.localeCompare(b.name,'id'));
 }
