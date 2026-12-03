@@ -4691,63 +4691,67 @@
     }
 
     /* ---- 2. Tombol bayar selalu berkode warna (gantikan warna tekan lama) ---- */
-    body.sjs-admin #posPaySectionBox .pos-exact-seg .pay-option-btn {
-      border: 1.5px solid transparent !important;
-      border-left-width: 1.5px !important;
-      font-weight: 800 !important;
-      box-shadow: none !important;
-    }
-    /* Tunai: hijau muda */
-    body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-cash:not(:disabled):not(.is-disabled) {
-      background: #DCFCE7 !important; border-color: #86EFAC !important; color: #166534 !important;
-    }
-    body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-cash:not(:disabled):not(.is-disabled):hover {
-      background: #BBF7D0 !important; border-color: #4ADE80 !important;
-    }
-    body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-cash[aria-pressed="true"]:not(:disabled) {
-      background: #16A34A !important; border-color: #16A34A !important; color: #FFFFFF !important;
-      box-shadow: 0 4px 12px rgba(22, 163, 74, .35) !important;
-    }
-    /* QRIS: biru */
-    body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-qris:not(:disabled):not(.is-disabled) {
-      background: #DBEAFE !important; border-color: #93C5FD !important; color: #1D4ED8 !important;
-    }
-    body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-qris:not(:disabled):not(.is-disabled):hover {
-      background: #BFDBFE !important; border-color: #60A5FA !important;
-    }
-    body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-qris[aria-pressed="true"]:not(:disabled) {
-      background: #2563EB !important; border-color: #2563EB !important; color: #FFFFFF !important;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, .35) !important;
-    }
-    /* Transfer: ungu */
-    body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-transfer:not(:disabled):not(.is-disabled) {
-      background: #EDE9FE !important; border-color: #C4B5FD !important; color: #6D28D9 !important;
-    }
-    body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-transfer:not(:disabled):not(.is-disabled):hover {
-      background: #DDD6FE !important; border-color: #A78BFA !important;
-    }
-    body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-transfer[aria-pressed="true"]:not(:disabled) {
-      background: #9333EA !important; border-color: #9333EA !important; color: #FFFFFF !important;
-      box-shadow: 0 4px 12px rgba(147, 51, 234, .35) !important;
-    }
-    /* Kartu: oranye */
-    body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-kartu:not(:disabled):not(.is-disabled) {
-      background: #FFEDD5 !important; border-color: #FDBA74 !important; color: #C2410C !important;
-    }
-    body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-kartu:not(:disabled):not(.is-disabled):hover {
-      background: #FED7AA !important; border-color: #FB923C !important;
-    }
-    body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-kartu[aria-pressed="true"]:not(:disabled) {
-      background: #EA580C !important; border-color: #EA580C !important; color: #FFFFFF !important;
-      box-shadow: 0 4px 12px rgba(234, 88, 12, .35) !important;
-    }
-    /* Ikon + teks ikut putih saat tombol aktif */
-    body.sjs-admin #posPaySectionBox .pay-option-btn[aria-pressed="true"] * { color: #FFFFFF !important; }
-    /* Nonaktif (keranjang kosong): tetap abu-abu */
-    body.sjs-admin #posPaySectionBox .pay-option-btn:disabled,
-    body.sjs-admin #posPaySectionBox .pay-option-btn.is-disabled {
-      background: #F0EDE7 !important; border-color: #E2DCCF !important; color: #64748B !important;
-      box-shadow: none !important;
+    /* WAJIB di dalam @layer sjs-admin-theme: !important berlapis (theme.css) mengalahkan !important tanpa layer. */
+    @layer sjs-admin-theme {
+
+      body.sjs-admin #posPaySectionBox .pos-exact-seg .pay-option-btn {
+        border: 1.5px solid transparent !important;
+        border-left-width: 1.5px !important;
+        font-weight: 800 !important;
+        box-shadow: none !important;
+      }
+      /* Tunai: hijau muda */
+      body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-cash:not(:disabled):not(.is-disabled) {
+        background: #DCFCE7 !important; border-color: #86EFAC !important; color: #166534 !important;
+      }
+      body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-cash:not(:disabled):not(.is-disabled):hover {
+        background: #BBF7D0 !important; border-color: #4ADE80 !important;
+      }
+      body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-cash[aria-pressed="true"]:not(:disabled) {
+        background: #16A34A !important; border-color: #16A34A !important; color: #FFFFFF !important;
+        box-shadow: 0 4px 12px rgba(22, 163, 74, .35) !important;
+      }
+      /* QRIS: biru */
+      body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-qris:not(:disabled):not(.is-disabled) {
+        background: #DBEAFE !important; border-color: #93C5FD !important; color: #1D4ED8 !important;
+      }
+      body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-qris:not(:disabled):not(.is-disabled):hover {
+        background: #BFDBFE !important; border-color: #60A5FA !important;
+      }
+      body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-qris[aria-pressed="true"]:not(:disabled) {
+        background: #2563EB !important; border-color: #2563EB !important; color: #FFFFFF !important;
+        box-shadow: 0 4px 12px rgba(37, 99, 235, .35) !important;
+      }
+      /* Transfer: ungu */
+      body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-transfer:not(:disabled):not(.is-disabled) {
+        background: #EDE9FE !important; border-color: #C4B5FD !important; color: #6D28D9 !important;
+      }
+      body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-transfer:not(:disabled):not(.is-disabled):hover {
+        background: #DDD6FE !important; border-color: #A78BFA !important;
+      }
+      body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-transfer[aria-pressed="true"]:not(:disabled) {
+        background: #9333EA !important; border-color: #9333EA !important; color: #FFFFFF !important;
+        box-shadow: 0 4px 12px rgba(147, 51, 234, .35) !important;
+      }
+      /* Kartu: oranye */
+      body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-kartu:not(:disabled):not(.is-disabled) {
+        background: #FFEDD5 !important; border-color: #FDBA74 !important; color: #C2410C !important;
+      }
+      body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-kartu:not(:disabled):not(.is-disabled):hover {
+        background: #FED7AA !important; border-color: #FB923C !important;
+      }
+      body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-kartu[aria-pressed="true"]:not(:disabled) {
+        background: #EA580C !important; border-color: #EA580C !important; color: #FFFFFF !important;
+        box-shadow: 0 4px 12px rgba(234, 88, 12, .35) !important;
+      }
+      /* Ikon + teks ikut putih saat tombol aktif */
+      body.sjs-admin #posPaySectionBox .pay-option-btn[aria-pressed="true"] * { color: #FFFFFF !important; }
+      /* Nonaktif (keranjang kosong): tetap abu-abu */
+      body.sjs-admin #posPaySectionBox .pay-option-btn:disabled,
+      body.sjs-admin #posPaySectionBox .pay-option-btn.is-disabled {
+        background: #F0EDE7 !important; border-color: #E2DCCF !important; color: #64748B !important;
+        box-shadow: none !important;
+      }
     }
 
     /* ---- 3. Total Bayar jauh lebih dominan (72-80px di tablet) ---- */
@@ -4999,9 +5003,9 @@
             </div>
           </div>
           <div id="booksReportTabs" class="sjs-subtabs no-print" role="tablist" aria-label="Tampilan laporan bulanan">
-            <button type="button" role="tab" aria-selected="true" data-books-tab="ringkasan" class="sjs-subtab-btn"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i><span>Ringkasan</span></button>
-            <button type="button" role="tab" aria-selected="false" data-books-tab="analisis" class="sjs-subtab-btn"><i class="fa-solid fa-chart-column" aria-hidden="true"></i><span>Analisis</span></button>
-            <button type="button" role="tab" aria-selected="false" data-books-tab="pajak" class="sjs-subtab-btn"><i class="fa-solid fa-landmark" aria-hidden="true"></i><span>Pajak</span></button>
+            <button type="button" role="tab" aria-selected="true" data-books-tab="ringkasan" class="sjs-subtab-btn" onclick="switchBooksTab('ringkasan')"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i><span>Ringkasan</span></button>
+            <button type="button" role="tab" aria-selected="false" data-books-tab="analisis" class="sjs-subtab-btn" onclick="switchBooksTab('analisis')"><i class="fa-solid fa-chart-column" aria-hidden="true"></i><span>Analisis</span></button>
+            <button type="button" role="tab" aria-selected="false" data-books-tab="pajak" class="sjs-subtab-btn" onclick="switchBooksTab('pajak')"><i class="fa-solid fa-landmark" aria-hidden="true"></i><span>Pajak</span></button>
           </div>
           <div id="booksTabRingkasan" class="space-y-4" role="tabpanel">
           <dl id="ownerMonthlyReport" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></dl>
