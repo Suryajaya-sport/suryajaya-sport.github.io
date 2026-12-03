@@ -4081,7 +4081,7 @@
       .sjs-daily-chart {
         min-width: 0;
         --daily-omzet: #0d9488;
-        --daily-laba: #8b5cf6;
+        --daily-laba: #15803d;
       }
       .sjs-chart-card:has(> .sjs-daily-chart) { min-width: 0; }
       .sjs-daily-legend {
@@ -4253,11 +4253,11 @@
 
       body.sjs-admin .sjs-chart-pill { color: #92400E !important; }
       .sjs-book-waterfall { display: block; width: 100%; height: clamp(170px, 19vw, 220px); }
-      .sjs-book-waterfall .is-revenue { --step-color: #5eead4; --step-fill: #0d9488; }
-      .sjs-book-waterfall .is-cost { --step-color: #d7e1ef; --step-fill: #8494ae; }
-      .sjs-book-waterfall .is-expense { --step-color: #ffda7a; --step-fill: #D97706; }
-      .sjs-book-waterfall .is-profit { --step-color: #c4b5fd; --step-fill: #8b5cf6; }
-      .sjs-book-waterfall .is-loss { --step-color: #ffb0bd; --step-fill: #f46580; }
+      .sjs-book-waterfall .is-revenue { --step-color: #0f766e; --step-fill: #0d9488; }
+      .sjs-book-waterfall .is-cost { --step-color: #475569; --step-fill: #8494ae; }
+      .sjs-book-waterfall .is-expense { --step-color: #991b1b; --step-fill: #BE123C; }
+      .sjs-book-waterfall .is-profit { --step-color: #166534; --step-fill: #15803d; }
+      .sjs-book-waterfall .is-loss { --step-color: #991b1b; --step-fill: #BE123C; }
       .sjs-waterfall-bar { fill: var(--step-fill); }
       .sjs-waterfall-empty { stroke: var(--step-fill); stroke-width: 2; stroke-linecap: round; }
       .sjs-waterfall-zero { stroke: #7889a5; }
@@ -4698,46 +4698,46 @@
       box-shadow: none !important;
     }
     /* Tunai: hijau muda */
-    body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Cash"]:not(:disabled):not(.is-disabled) {
+    body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-cash:not(:disabled):not(.is-disabled) {
       background: #DCFCE7 !important; border-color: #86EFAC !important; color: #166534 !important;
     }
-    body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Cash"]:not(:disabled):not(.is-disabled):hover {
+    body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-cash:not(:disabled):not(.is-disabled):hover {
       background: #BBF7D0 !important; border-color: #4ADE80 !important;
     }
-    body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Cash"][aria-pressed="true"]:not(:disabled) {
+    body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-cash[aria-pressed="true"]:not(:disabled) {
       background: #16A34A !important; border-color: #16A34A !important; color: #FFFFFF !important;
       box-shadow: 0 4px 12px rgba(22, 163, 74, .35) !important;
     }
     /* QRIS: biru */
-    body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="QRIS"]:not(:disabled):not(.is-disabled) {
+    body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-qris:not(:disabled):not(.is-disabled) {
       background: #DBEAFE !important; border-color: #93C5FD !important; color: #1D4ED8 !important;
     }
-    body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="QRIS"]:not(:disabled):not(.is-disabled):hover {
+    body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-qris:not(:disabled):not(.is-disabled):hover {
       background: #BFDBFE !important; border-color: #60A5FA !important;
     }
-    body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="QRIS"][aria-pressed="true"]:not(:disabled) {
+    body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-qris[aria-pressed="true"]:not(:disabled) {
       background: #2563EB !important; border-color: #2563EB !important; color: #FFFFFF !important;
       box-shadow: 0 4px 12px rgba(37, 99, 235, .35) !important;
     }
     /* Transfer: ungu */
-    body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Transfer"]:not(:disabled):not(.is-disabled) {
+    body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-transfer:not(:disabled):not(.is-disabled) {
       background: #EDE9FE !important; border-color: #C4B5FD !important; color: #6D28D9 !important;
     }
-    body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Transfer"]:not(:disabled):not(.is-disabled):hover {
+    body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-transfer:not(:disabled):not(.is-disabled):hover {
       background: #DDD6FE !important; border-color: #A78BFA !important;
     }
-    body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Transfer"][aria-pressed="true"]:not(:disabled) {
+    body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-transfer[aria-pressed="true"]:not(:disabled) {
       background: #9333EA !important; border-color: #9333EA !important; color: #FFFFFF !important;
       box-shadow: 0 4px 12px rgba(147, 51, 234, .35) !important;
     }
     /* Kartu: oranye */
-    body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Kartu"]:not(:disabled):not(.is-disabled) {
+    body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-kartu:not(:disabled):not(.is-disabled) {
       background: #FFEDD5 !important; border-color: #FDBA74 !important; color: #C2410C !important;
     }
-    body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Kartu"]:not(:disabled):not(.is-disabled):hover {
+    body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-kartu:not(:disabled):not(.is-disabled):hover {
       background: #FED7AA !important; border-color: #FB923C !important;
     }
-    body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Kartu"][aria-pressed="true"]:not(:disabled) {
+    body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-kartu[aria-pressed="true"]:not(:disabled) {
       background: #EA580C !important; border-color: #EA580C !important; color: #FFFFFF !important;
       box-shadow: 0 4px 12px rgba(234, 88, 12, .35) !important;
     }
@@ -4998,8 +4998,14 @@
               <button type="button" id="btnPrintMonthlyBook" class="shop-button shop-button-primary !min-h-10 !py-2 !px-3.5 !text-xs"><i class="fa-solid fa-print" aria-hidden="true"></i> Cetak Tutup Buku A4</button>
             </div>
           </div>
+          <div id="booksReportTabs" class="sjs-subtabs no-print" role="tablist" aria-label="Tampilan laporan bulanan">
+            <button type="button" role="tab" aria-selected="true" data-books-tab="ringkasan" class="sjs-subtab-btn"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i><span>Ringkasan</span></button>
+            <button type="button" role="tab" aria-selected="false" data-books-tab="analisis" class="sjs-subtab-btn"><i class="fa-solid fa-chart-column" aria-hidden="true"></i><span>Analisis</span></button>
+            <button type="button" role="tab" aria-selected="false" data-books-tab="pajak" class="sjs-subtab-btn"><i class="fa-solid fa-landmark" aria-hidden="true"></i><span>Pajak</span></button>
+          </div>
+          <div id="booksTabRingkasan" class="space-y-4" role="tabpanel">
           <dl id="ownerMonthlyReport" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></dl>
-          <div id="booksHealthBadge" class="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs"></div>
+          <div id="booksHealthBadge" class="rounded-2xl border border-slate-200 bg-white px-5 py-4"></div>
           <div id="booksTargetOmzetCard" class="rounded-2xl border border-amber-200 bg-amber-50/40 p-4 space-y-2.5"></div>
           <div id="booksRatioBarCard" class="sjs-ratio-card">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -5007,29 +5013,18 @@
               <span id="booksRatioHeadline" class="text-xs font-extrabold text-slate-600">Belum ada penjualan</span>
             </div>
             <div class="sjs-ratio-track" aria-hidden="true">
-              <div id="booksSegCost" class="sjs-ratio-seg bg-blue-600" style="width:0%"></div>
-              <div id="booksSegProfit" class="sjs-ratio-seg bg-amber-400" style="width:0%"></div>
+              <div id="booksSegCost" class="sjs-ratio-seg bg-rose-700" style="width:0%"></div>
+              <div id="booksSegProfit" class="sjs-ratio-seg bg-green-700" style="width:0%"></div>
             </div>
             <div class="sjs-ratio-legend">
-              <span><span class="sjs-ratio-dot bg-blue-600"></span>Modal Barang Terjual: <strong id="booksLegendCost">Rp 0 (0%)</strong></span>
-              <span><span class="sjs-ratio-dot bg-amber-400"></span>Laba Penjualan: <strong id="booksLegendProfit">Rp 0 (0%)</strong></span>
+              <span><span class="sjs-ratio-dot bg-rose-700"></span>Modal Barang Terjual: <strong id="booksLegendCost">Rp 0 (0%)</strong></span>
+              <span><span class="sjs-ratio-dot bg-green-700"></span>Laba Penjualan: <strong id="booksLegendProfit">Rp 0 (0%)</strong></span>
               <span><span class="sjs-ratio-dot bg-rose-500"></span>Pengeluaran Toko: <strong id="booksLegendExp">Rp 0</strong></span>
             </div>
           </div>
           <div id="booksCashCard" class="rounded-2xl border border-blue-200 bg-blue-50/40 p-4 space-y-2.5"></div>
-          <div id="booksUmkmTaxCard" class="rounded-2xl border border-slate-200 bg-slate-50/80 p-4 space-y-2.5"></div>
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
-            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-2.5">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-800"><i class="fa-solid fa-receipt text-rose-600 mr-1.5" aria-hidden="true"></i>Top Pengeluaran Bulan Ini</h4>
-                <span id="ownerTopExpTotalBadge" class="text-[11px] font-extrabold text-rose-700">Rp 0</span>
-              </div>
-              <div id="ownerTopExpenseTable" class="overflow-x-auto max-h-72 overflow-y-auto"></div>
-            </div>
-            <details class="rounded-2xl border border-slate-200 bg-slate-50 p-4" open><summary class="text-xs font-extrabold uppercase tracking-wider text-slate-800 cursor-pointer"><i class="fa-solid fa-boxes-stacked text-blue-700 mr-1.5" aria-hidden="true"></i>Pembelian stok bulan ini</summary><div id="ownerPurchaseHistory" class="mt-3 overflow-x-auto max-h-72 overflow-y-auto"></div></details>
           </div>
-        </section>
-
+          <div id="booksTabAnalisis" class="space-y-4" role="tabpanel" hidden>
         <section id="booksCharts" class="grid grid-cols-1 lg:grid-cols-3 gap-4">
           <!-- BARIS 2 KIRI (2 KOLOM): Waterfall Omzet -> Modal -> Biaya -> Laba Bersih + Ringkasan Keuangan -->
           <div class="sjs-chart-card lg:col-span-2">
@@ -5119,6 +5114,25 @@
             <div id="svgBookProfitWrap" class="w-full min-h-[200px] flex items-center justify-center"></div>
           </div>
         </section>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-800"><i class="fa-solid fa-receipt text-rose-600 mr-1.5" aria-hidden="true"></i>Top Pengeluaran Bulan Ini</h4>
+                <span id="ownerTopExpTotalBadge" class="text-[11px] font-extrabold text-rose-700">Rp 0</span>
+              </div>
+              <div id="ownerTopExpenseTable" class="overflow-x-auto max-h-72 overflow-y-auto"></div>
+            </div>
+            <details class="rounded-2xl border border-slate-200 bg-slate-50 p-4" open><summary class="text-xs font-extrabold uppercase tracking-wider text-slate-800 cursor-pointer"><i class="fa-solid fa-boxes-stacked text-blue-700 mr-1.5" aria-hidden="true"></i>Pembelian stok bulan ini</summary><div id="ownerPurchaseHistory" class="mt-3 overflow-x-auto max-h-72 overflow-y-auto"></div></details>
+          </div>
+          </div>
+          <div id="booksTabPajak" class="space-y-4" role="tabpanel" hidden>
+          <div id="booksUmkmTaxCard" class="rounded-2xl border border-purple-200 bg-purple-50/60 p-4 space-y-2.5"></div>
+          </div>
+
+
+        </section>
+
+
 
         <section id="booksExpenses" class="space-y-4 no-print" hidden>
           <div class="bg-white rounded-3xl border border-slate-200 p-5">
@@ -5457,10 +5471,10 @@
               <!-- 2. METODE BAYAR (4 UTAMA + SPLIT/BON/QRIS MIN 40PX) -->
               <div id="posPaySectionBox" class="space-y-2">
                 <div class="pos-exact-seg" role="group" aria-label="Cara bayar utama">
-                  <button type="button" data-pay="Cash" aria-pressed="true" class="pay-option-btn"><span class="pay-ic" aria-hidden="true">💵</span>TUNAI</button>
-                  <button type="button" data-pay="QRIS" aria-pressed="false" class="pay-option-btn"><span class="pay-ic" aria-hidden="true">📱</span>QRIS</button>
-                  <button type="button" data-pay="Kartu" aria-pressed="false" class="pay-option-btn"><span class="pay-ic" aria-hidden="true">💳</span>KARTU</button>
-                  <button type="button" data-pay="Transfer" aria-pressed="false" class="pay-option-btn"><span class="pay-ic" aria-hidden="true">🏦</span>TRANSFER</button>
+                  <button type="button" data-pay="Cash" aria-pressed="true" class="pay-option-btn pay-m-cash"><span class="pay-ic" aria-hidden="true">💵</span>TUNAI</button>
+                  <button type="button" data-pay="QRIS" aria-pressed="false" class="pay-option-btn pay-m-qris"><span class="pay-ic" aria-hidden="true">📱</span>QRIS</button>
+                  <button type="button" data-pay="Kartu" aria-pressed="false" class="pay-option-btn pay-m-kartu"><span class="pay-ic" aria-hidden="true">💳</span>KARTU</button>
+                  <button type="button" data-pay="Transfer" aria-pressed="false" class="pay-option-btn pay-m-transfer"><span class="pay-ic" aria-hidden="true">🏦</span>TRANSFER</button>
                 </div>
                 <div class="pt-1"> <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Opsi lain</p> <div class="flex items-center justify-between gap-2 text-xs">
                   <div class="flex items-center gap-1.5">
