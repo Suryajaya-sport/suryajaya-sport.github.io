@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/admin-manifest.webmanifest">
   <meta name="theme-color" content="#0D423F">
-  <link rel="stylesheet" href="/palette.css" media="screen">
+  <link rel="stylesheet" href="/palette.css?v=20261203-01" media="screen">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Surya Jaya Sport">
@@ -60,22 +60,22 @@
   </script>
 
   <style>
-    :root { --sjs-navy: #0b1220; }
+    :root { --sjs-navy: #064E3B; }
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     html, body { overflow-x: clip; max-width: 100%; }
     .shop-main > *, .pos-split > *, .kledo-overview-grid > *, .bento-grid > * { min-width: 0; }
     img, svg { max-width: 100%; }
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f8fafc; color: #0f172a; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: #FAF7F2; color: #065F46; }
     input, select, textarea { font-size: 16px !important; max-width: 100%; }
     [hidden] { display: none !important; }
 
     .shop-header { background: #fff; border-bottom: 2px solid #dbeafe; position: sticky; top: 0; z-index: 35; box-shadow: 0 2px 10px rgba(30,58,138,.06); }
     .shop-header-inner { max-width: 82rem; margin: 0 auto; padding: .7rem 1.15rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
     .shop-brand { display: flex; align-items: center; gap: .8rem; }
-    .shop-brand img { width: 48px; height: 48px; object-fit: contain; border-radius: .9rem; background: #ffffff; padding: 4px; border: 1.5px solid rgba(250,204,21,.75); box-shadow: 0 4px 12px rgba(15,37,87,.16); }
+    .shop-brand img { width: 48px; height: 48px; object-fit: contain; border-radius: .9rem; background: #ffffff; padding: 4px; border: 1.5px solid rgba(245,158,11,.75); box-shadow: 0 4px 12px rgba(15,37,87,.16); }
     .shop-brand h1 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.6rem; font-weight: 800; text-transform: uppercase; color: var(--sjs-navy); line-height: 1.05; }
-    .shop-links { display: flex; gap: .35rem; background: #f1f5f9; padding: .25rem; border-radius: 9999px; }
+    .shop-links { display: flex; gap: .35rem; background: #F0EDE7; padding: .25rem; border-radius: 9999px; }
     .shop-links a { font-size: .8125rem; font-weight: 700; color: #475569; padding: .4rem .9rem; border-radius: 9999px; }
     .shop-links a:hover { background: #fff; color: #2563eb; }
     .shop-header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
@@ -96,8 +96,8 @@
     .shop-button:disabled { opacity: .48; cursor: not-allowed; }
     .shop-button-primary { background: linear-gradient(135deg,#1d4ed8,#2563eb); color: #fff; box-shadow: 0 4px 12px rgba(37,99,235,.24); }
     .shop-button-secondary { background: #fff; color: #1e293b; border: 1.5px solid #cbd5e1; }
-    .shop-button-secondary:hover:not(:disabled) { background: #f8fafc; }
-    .shop-button-accent { background: linear-gradient(135deg,#f59e0b,#fbbf24); color: #0f172a; font-weight: 800; }
+    .shop-button-secondary:hover:not(:disabled) { background: #FAF7F2; }
+    .shop-button-accent { background: linear-gradient(135deg,#f59e0b,#fbbf24); color: #065F46; font-weight: 800; }
     .shop-button-outline { background: rgba(255,255,255,.14); color: #fff; border: 1.5px solid rgba(255,255,255,.35); }
 
     .shop-hero { position: relative; border-radius: 2rem; overflow: hidden; min-height: 300px; background: linear-gradient(125deg,#091124 0%,#172f73 52%,#2563eb 100%); color: #fff; display: flex; align-items: center; }
@@ -114,23 +114,23 @@
     .catalog-toolbar { background: #fff; border: 1.5px solid #dbeafe; border-radius: 1.4rem; padding: 1.1rem; display: flex; flex-direction: column; gap: .9rem; }
     .catalog-search-form { position: relative; display: flex; align-items: center; }
     .catalog-search-form > i { position: absolute; left: 1rem; color: #64748b; }
-    .catalog-search-form input { width: 100%; padding: .75rem 2.75rem; border-radius: .95rem; border: 1.5px solid #cbd5e1; background: #f8fafc; font-weight: 600; }
-    #btnClearCatalogSearch { position: absolute; right: .75rem; width: 2rem; height: 2rem; border-radius: 9999px; background: #e2e8f0; }
+    .catalog-search-form input { width: 100%; padding: .75rem 2.75rem; border-radius: .95rem; border: 1.5px solid #cbd5e1; background: #FAF7F2; font-weight: 600; }
+    #btnClearCatalogSearch { position: absolute; right: .75rem; width: 2rem; height: 2rem; border-radius: 9999px; background: #E2DCCF; }
     .catalog-filter-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
     .catalog-categories { display: flex; flex-wrap: wrap; gap: .45rem; }
-    .catalog-categories label span { display: inline-block; padding: .48rem .95rem; border-radius: 9999px; font-size: .8125rem; font-weight: 700; background: #f1f5f9; color: #475569; cursor: pointer; }
-    .catalog-categories label input:checked + span { background: linear-gradient(135deg,#0f172a,#1d4ed8); color: #fff; }
+    .catalog-categories label span { display: inline-block; padding: .48rem .95rem; border-radius: 9999px; font-size: .8125rem; font-weight: 700; background: #F0EDE7; color: #475569; cursor: pointer; }
+    .catalog-categories label input:checked + span { background: linear-gradient(135deg,#065F46,#1d4ed8); color: #fff; }
     #catalogResultCount { font-size: .8125rem; font-weight: 700; color: #64748b; }
 
     .catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px,1fr)); gap: 1.2rem; }
     .catalog-empty { grid-column: 1 / -1; background: #fff; border: 1.5px dashed #cbd5e1; border-radius: 1.4rem; padding: 2.75rem 1.25rem; text-align: center; font-weight: 600; color: #64748b; }
     .catalog-card { background: #fff; border: 1.5px solid #dbeafe; border-radius: 1.4rem; overflow: hidden; display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
-    .catalog-card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(15,23,42,.08); }
-    .catalog-card-photo { aspect-ratio: 4 / 3; width: 100%; border-bottom: 1px solid #f1f5f9; }
+    .catalog-card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(6,95,70,.08); }
+    .catalog-card-photo { aspect-ratio: 4 / 3; width: 100%; border-bottom: 1px solid #F0EDE7; }
     .catalog-card-body { padding: 1.1rem; display: flex; flex-direction: column; flex: 1; gap: .5rem; }
     .catalog-card-meta { font-family: ui-monospace, monospace; font-size: .72rem; font-weight: 700; color: #2563eb; background: #eff6ff; width: fit-content; padding: .15rem .5rem; border-radius: .45rem; }
     .catalog-card-description { font-size: .8125rem; color: #64748b; }
-    .catalog-card-facts { margin-top: auto; padding-top: .7rem; border-top: 1px solid #f1f5f9; display: flex; align-items: center; justify-content: space-between; }
+    .catalog-card-facts { margin-top: auto; padding-top: .7rem; border-top: 1px solid #F0EDE7; display: flex; align-items: center; justify-content: space-between; }
     .catalog-card-price { font-size: 1.15rem; font-weight: 800; }
     .catalog-stock { padding: .22rem .65rem; border-radius: 9999px; font-size: .75rem; font-weight: 800; background: #ecfdf5; color: #047857; }
     .catalog-card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: .45rem; }
@@ -144,21 +144,21 @@
     .workspace-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
     .workspace-heading h2 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.95rem; font-weight: 800; text-transform: uppercase; }
     .workspace-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
-    .workspace-section-title { font-size: 1rem; font-weight: 800; color: #0f172a; }
+    .workspace-section-title { font-size: 1rem; font-weight: 800; color: #065F46; }
     .workspace-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px,1fr)); gap: .9rem; }
     .workspace-record { background: #fff; border: 1.5px solid #dbeafe; border-radius: 1.35rem; padding: 1.05rem; display: flex; flex-direction: column; gap: .75rem; }
     .pay-option-btn { background: #fff; border: 1.5px solid #cbd5e1; color: #1e293b; font-weight: 800; }
-    .pay-option-btn[aria-pressed="true"] { background: linear-gradient(135deg,#0f172a,#1d4ed8); border-color: #1d4ed8; color: #fff; }
-    .checkout-totals { background: linear-gradient(180deg,#f8fafc 0%,#eff6ff 100%); border: 1.5px solid #dbeafe; border-radius: 1.35rem; padding: 1.15rem 1.35rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+    .pay-option-btn[aria-pressed="true"] { background: linear-gradient(135deg,#065F46,#1d4ed8); border-color: #1d4ed8; color: #fff; }
+    .checkout-totals { background: linear-gradient(180deg,#FAF7F2 0%,#eff6ff 100%); border: 1.5px solid #dbeafe; border-radius: 1.35rem; padding: 1.15rem 1.35rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
     .checkout-amounts { display: flex; flex-wrap: wrap; gap: 1.75rem; }
     .checkout-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
     .stock-indicator { display: inline-block; padding: .25rem .7rem; border-radius: 9999px; font-size: .75rem; font-weight: 800; background: #ecfdf5; color: #047857; }
     .stock-indicator.is-low { background: #fef3c7; color: #b45309; }
     .stock-indicator.is-empty { background: #ffe4e6; color: #be123c; }
 
-    .workspace-dialog { margin: auto; width: min(92vw, 36rem); max-height: 88dvh; border: 1px solid #cbd5e1; border-radius: 1.5rem; padding: 0; box-shadow: 0 25px 50px -12px rgba(15,23,42,.35); }
-    .workspace-dialog::backdrop { background: rgba(15,23,42,.65); }
-    .workspace-dialog-heading { background: linear-gradient(135deg,#0f172a,#1e293b); color: #fff; padding: 1rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+    .workspace-dialog { margin: auto; width: min(92vw, 36rem); max-height: 88dvh; border: 1px solid #cbd5e1; border-radius: 1.5rem; padding: 0; box-shadow: 0 25px 50px -12px rgba(6,95,70,.35); }
+    .workspace-dialog::backdrop { background: rgba(6,95,70,.65); }
+    .workspace-dialog-heading { background: linear-gradient(135deg,#065F46,#047857); color: #fff; padding: 1rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
     .workspace-dialog-heading h2 { font-size: 1.05rem; font-weight: 800; }
     .workspace-dialog-close { padding: .4rem .85rem; border-radius: .75rem; background: rgba(255,255,255,.16); font-size: .8125rem; font-weight: 700; cursor: pointer; }
     .workspace-dialog-status { padding: 0 1.25rem .75rem; font-size: .8125rem; font-weight: 700; color: #1d4ed8; }
@@ -167,7 +167,7 @@
 
     #sjsAiFab { position: fixed !important; bottom: 18px !important; left: 82px !important; right: auto !important; z-index: 40; }
     #sjsAiFab button { background: linear-gradient(135deg,#1e3a8a,#2563eb); color: #fff; height: 44px; padding: 0 15px; border-radius: 9999px; border: 2px solid #fff; box-shadow: 0 10px 26px rgba(29,78,216,.35); display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; cursor: pointer; }
-    #sjsAiBox { position: fixed !important; bottom: 72px !important; left: 82px !important; right: auto !important; width: 400px; max-width: calc(100vw - 28px); height: 540px; max-height: calc(100vh - 108px); background: #fff; border-radius: 1.6rem; border: 1.5px solid #cbd5e1; box-shadow: 0 24px 55px rgba(15,23,42,.28); display: flex; flex-direction: column; overflow: hidden; z-index: 40; }
+    #sjsAiBox { position: fixed !important; bottom: 72px !important; left: 82px !important; right: auto !important; width: 400px; max-width: calc(100vw - 28px); height: 540px; max-height: calc(100vh - 108px); background: #fff; border-radius: 1.6rem; border: 1.5px solid #cbd5e1; box-shadow: 0 24px 55px rgba(6,95,70,.28); display: flex; flex-direction: column; overflow: hidden; z-index: 40; }
     #sjsAiBox.hidden { display: none !important; }
     #sjsAssistantSaleActions[hidden] { display: none !important; }
 
@@ -192,11 +192,11 @@
     }
   .workspace-pane > * { flex-shrink: 0; }
     #receiptPrintSheet, #reportPrintSheet, #stickerPrintSheet { display: none; }
-    .rcpt { max-width: 348px; margin: 0 auto; padding: 18px 16px; background: #fff; border: 1px solid #cbd5e1; border-radius: 14px; box-shadow: 0 8px 24px -12px rgba(15,23,42,.18); font-family: ui-monospace, "Courier New", monospace; font-size: 12px; line-height: 1.48; color: #0f172a; }
+    .rcpt { max-width: 348px; margin: 0 auto; padding: 18px 16px; background: #fff; border: 1px solid #cbd5e1; border-radius: 14px; box-shadow: 0 8px 24px -12px rgba(6,95,70,.18); font-family: ui-monospace, "Courier New", monospace; font-size: 12px; line-height: 1.48; color: #065F46; }
     .rcpt .rc-center { text-align: center; }
     .rcpt .rc-shop { font-size: 16px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #000; }
     .rcpt .rc-sub { font-size: 10.5px; color: #334155; }
-    .rcpt .rc-hr { border: 0; border-top: 1px dashed #334155; margin: 9px 0; }
+    .rcpt .rc-hr { border: 0; border-top: 1px dashed #047857; margin: 9px 0; }
     .rcpt .rc-hr-bold { border: 0; border-top: 2px solid #000; margin: 9px 0; }
     .rcpt .rc-line { display: flex; justify-content: space-between; gap: 8px; }
     .rcpt .rc-line span:last-child { text-align: right; }
@@ -204,10 +204,10 @@
     .rcpt .rc-item { margin-bottom: 7px; padding-bottom: 5px; border-bottom: 1px dotted #cbd5e1; }
     .rcpt .rc-item:last-of-type { border-bottom: 0; margin-bottom: 2px; padding-bottom: 0; }
     .rcpt .rc-name { font-weight: 700; word-break: break-word; color: #000; }
-    .rcpt .rc-total-box { background: #f8fafc; border: 1.5px solid #0f172a; border-radius: 8px; padding: 8px 10px; margin: 8px 0; }
+    .rcpt .rc-total-box { background: #FAF7F2; border: 1.5px solid #065F46; border-radius: 8px; padding: 8px 10px; margin: 8px 0; }
     .rcpt .rc-total { font-size: 15px; font-weight: 800; color: #000; }
     .rcpt .rc-void { font-weight: 800; margin: 6px 0; padding: 4px; border: 1.5px solid #000; }
-    .rcpt .rc-footnote { margin-top: 10px; padding: 8px 9px; border: 1px dashed #64748b; border-radius: 8px; font-size: 10.5px; line-height: 1.45; background: #f8fafc; }
+    .rcpt .rc-footnote { margin-top: 10px; padding: 8px 9px; border: 1px dashed #64748b; border-radius: 8px; font-size: 10.5px; line-height: 1.45; background: #FAF7F2; }
     .rcpt .rc-footnote-title { font-weight: 800; text-transform: uppercase; letter-spacing: .03em; margin-bottom: 4px; text-align: center; }
     .rcpt .rc-footnote ul { margin: 4px 0 0; padding-left: 14px; text-align: left; }
     .rcpt .rc-footnote li { margin-bottom: 2px; }
@@ -298,7 +298,7 @@
         radial-gradient(circle at 85% 20%, rgba(251,191,36,.28), transparent 42%),
         radial-gradient(circle at 15% 85%, rgba(56,189,248,.22), transparent 45%),
         linear-gradient(125deg,#071024 0%,#132968 52%,#1d4ed8 100%);
-      box-shadow: 0 18px 40px -16px rgba(15,23,42,.38);
+      box-shadow: 0 18px 40px -16px rgba(6,95,70,.38);
       padding: 2.2rem 2rem;
       display: grid;
       grid-template-columns: minmax(0, 1.25fr) minmax(0, .9fr);
@@ -331,8 +331,8 @@
     .hero-trust-row { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .25rem; }
     .hero-trust-pill {
       display: inline-flex; align-items: center; gap: .4rem;
-      font-size: .75rem; font-weight: 700; color: #e2e8f0;
-      background: rgba(15,23,42,.38); border: 1px solid rgba(255,255,255,.16);
+      font-size: .75rem; font-weight: 700; color: #E2DCCF;
+      background: rgba(6,95,70,.38); border: 1px solid rgba(255,255,255,.16);
       padding: .3rem .72rem; border-radius: 9999px;
     }
     .hero-trust-pill i { color: #34d399; }
@@ -346,7 +346,7 @@
       text-align: left; cursor: pointer; transition: all .18s ease;
     }
     .quick-cat-btn:hover { border-color: #2563eb; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(37,99,235,.1); }
-    .quick-cat-btn.is-active { background: linear-gradient(135deg,#0f172a,#1d4ed8); border-color: #1d4ed8; color: #fff; }
+    .quick-cat-btn.is-active { background: linear-gradient(135deg,#065F46,#1d4ed8); border-color: #1d4ed8; color: #fff; }
     .quick-cat-btn .quick-cat-icon {
       width: 2.35rem; height: 2.35rem; border-radius: .85rem;
       background: #eff6ff; color: #1d4ed8; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 1rem;
@@ -362,7 +362,7 @@
     .catalog-card-badge {
       position: absolute; top: .65rem; right: .65rem; z-index: 2;
       padding: .22rem .62rem; border-radius: 9999px; font-size: .7rem; font-weight: 800;
-      background: rgba(15,23,42,.82); color: #fff; backdrop-filter: blur(4px);
+      background: rgba(6,95,70,.82); color: #fff; backdrop-filter: blur(4px);
     }
     .catalog-card-badge.is-limited { background: #d97706; color: #fff; }
 
@@ -376,7 +376,7 @@
       background: linear-gradient(135deg,#1d4ed8,#2563eb); color: #fff;
       font-weight: 800; font-size: .9rem; display: inline-flex; align-items: center; justify-content: center;
     }
-    .howto-card h3 { font-size: .95rem; font-weight: 800; color: #0f172a; }
+    .howto-card h3 { font-size: .95rem; font-weight: 800; color: #065F46; }
     .howto-card p { font-size: .82rem; color: #475569; line-height: 1.45; }
 
     #publicWaFab {
@@ -409,10 +409,10 @@
       border: 1.5px solid #dbeafe;
       border-radius: 1.35rem;
       padding: 1rem 1.3rem;
-      box-shadow: 0 6px 18px -12px rgba(15,23,42,.15);
+      box-shadow: 0 6px 18px -12px rgba(6,95,70,.15);
     }
     .workspace-metrics > div {
-      box-shadow: 0 6px 18px -12px rgba(15,23,42,.16);
+      box-shadow: 0 6px 18px -12px rgba(6,95,70,.16);
       transition: transform .16s ease, box-shadow .16s ease;
     }
     .workspace-metrics > div:hover {
@@ -420,21 +420,21 @@
       box-shadow: 0 12px 24px -12px rgba(30,58,138,.2);
     }
     .workspace-record {
-      box-shadow: 0 4px 14px -8px rgba(15,23,42,.12);
+      box-shadow: 0 4px 14px -8px rgba(6,95,70,.12);
     }
     #salesCharts > div, #booksCharts > div {
-      box-shadow: 0 8px 22px -14px rgba(15,23,42,.18);
+      box-shadow: 0 8px 22px -14px rgba(6,95,70,.18);
     }
     #salesEntryCard {
       border-color: #bfdbfe;
       box-shadow: 0 12px 28px -14px rgba(30,58,138,.22);
     }
     #viewKasir table thead th, #viewInventory table thead th {
-      background: #f1f5f9;
+      background: #F0EDE7;
       letter-spacing: .03em;
     }
     #viewKasir table tbody tr:nth-child(even), #viewInventory table tbody tr:nth-child(even) {
-      background: #f8fafc;
+      background: #FAF7F2;
     }
     #viewKasir table tbody tr:hover, #viewInventory table tbody tr:hover {
       background: #eff6ff;
@@ -471,13 +471,13 @@
       border: 1.5px solid #cbd5e1 !important;
       border-bottom: 4px solid #94a3b8 !important;
       background: #ffffff !important;
-      color: #0f172a !important;
+      color: #065F46 !important;
       font-size: 1.22rem !important;
       font-weight: 900 !important;
-      box-shadow: 0 3px 6px rgba(15, 23, 42, .06) !important;
+      box-shadow: 0 3px 6px rgba(6, 95, 70, .06) !important;
       transition: transform .08s ease, box-shadow .08s ease, background-color .12s ease !important;
     }
-    .pos-exact-numpad .pos-num-btn:hover { background: #f8fafc !important; border-color: #94a3b8 !important; }
+    .pos-exact-numpad .pos-num-btn:hover { background: #FAF7F2 !important; border-color: #94a3b8 !important; }
     .pos-exact-numpad .pos-num-btn:active { transform: translateY(2px) scale(.97) !important; border-bottom-width: 2px !important; }
     .pos-exact-numpad .pos-num-btn[data-numpad="C"] {
       background: #ffe4e6 !important;
@@ -492,7 +492,7 @@
       border: 1.5px solid #bfdbfe !important;
       border-bottom: 4px solid #60a5fa !important;
       background: #eff6ff !important;
-      color: #0f2557 !important;
+      color: #065F46 !important;
       font-size: .88rem !important;
       font-weight: 800 !important;
       box-shadow: 0 3px 6px rgba(29, 78, 216, .08) !important;
@@ -513,9 +513,9 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 4px;
       padding: 4px;
-      border: 1px solid #e2e8f0;
+      border: 1px solid #E2DCCF;
       border-radius: 14px;
-      background: #f1f5f9;
+      background: #F0EDE7;
     }
     body.sjs-admin .pos-exact-seg .pay-option-btn {
       border: none !important;
@@ -528,9 +528,9 @@
       font-weight: 800 !important;
       box-shadow: none !important;
     }
-    body.sjs-admin .pos-exact-seg .pay-option-btn:hover { background: rgba(255,255,255,.75) !important; color: #0f2557 !important; }
+    body.sjs-admin .pos-exact-seg .pay-option-btn:hover { background: rgba(255,255,255,.75) !important; color: #065F46 !important; }
     body.sjs-admin .pos-exact-seg .pay-option-btn[aria-pressed="true"] {
-      background: #0f2557 !important;
+      background: #065F46 !important;
       color: #ffffff !important;
       border: none !important;
       box-shadow: 0 3px 8px rgba(15, 37, 87, .25) !important;
@@ -538,7 +538,7 @@
     .pos-exact-fav-pill {
       padding: .35rem .85rem;
       border-radius: 9999px;
-      background: #f1f5f9;
+      background: #F0EDE7;
       border: 1px solid #cbd5e1;
       color: #1e293b;
       font-size: .78rem;
@@ -546,7 +546,7 @@
       cursor: pointer;
       transition: all .13s ease;
     }
-    .pos-exact-fav-pill:hover { background: #e0ecff; border-color: #93c5fd; color: #0f2557; }
+    .pos-exact-fav-pill:hover { background: #e0ecff; border-color: #93c5fd; color: #065F46; }
     #posCashChangeBox.is-change {
       background: #00a86b !important;
       border: none !important;
@@ -569,7 +569,7 @@
       position: relative;
       border: 1.5px solid #cbd5e1;
       border-radius: 16px;
-      background: #f8fafc;
+      background: #FAF7F2;
       padding: .85rem .85rem .65rem;
       text-align: center;
     }
@@ -590,21 +590,21 @@
     }
     .pos-catalog-pane {
       background: #ffffff;
-      border: 1.5px solid #e2e8f0;
+      border: 1.5px solid #E2DCCF;
       border-radius: 1.4rem;
       padding: 1.15rem;
       display: flex;
       flex-direction: column;
       gap: .9rem;
-      box-shadow: 0 6px 20px -14px rgba(15,23,42,.14);
+      box-shadow: 0 6px 20px -14px rgba(6,95,70,.14);
     }
     .pos-cat-tabs { display: flex; flex-wrap: wrap; gap: .4rem; }
     .pos-cat-tab {
       padding: .38rem .82rem; border-radius: 9999px; font-size: .76rem; font-weight: 700;
-      background: #f1f5f9; color: #475569; cursor: pointer; border: 1px solid transparent; transition: all .15s;
+      background: #F0EDE7; color: #475569; cursor: pointer; border: 1px solid transparent; transition: all .15s;
     }
-    .pos-cat-tab:hover { background: #e2e8f0; color: #0f172a; }
-    .pos-cat-tab.is-active { background: #0f172a; color: #ffffff; }
+    .pos-cat-tab:hover { background: #E2DCCF; color: #065F46; }
+    .pos-cat-tab.is-active { background: #065F46; color: #ffffff; }
     .pos-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
@@ -617,7 +617,7 @@
     }
     .pos-card {
       background: #ffffff;
-      border: 1.5px solid #e2e8f0;
+      border: 1.5px solid #E2DCCF;
       border-radius: 1.05rem;
       overflow: hidden;
       display: flex;
@@ -635,7 +635,7 @@
       box-shadow: 0 10px 20px -12px rgba(37,99,235,.32);
     }
     .pos-card:disabled { opacity: .52; cursor: not-allowed; }
-    .pos-card-thumb { position: relative; width: 100%; height: 126px; flex-shrink: 0; background: #ffffff; border-bottom: 1px solid #f1f5f9; overflow: hidden; }
+    .pos-card-thumb { position: relative; width: 100%; height: 126px; flex-shrink: 0; background: #ffffff; border-bottom: 1px solid #F0EDE7; overflow: hidden; }
     .pos-stock-pill {
       position: absolute; top: .4rem; right: .4rem; z-index: 2;
       padding: .14rem .48rem; border-radius: 9999px; font-size: .68rem; font-weight: 800;
@@ -646,7 +646,7 @@
     .pos-stock-pill.out { background: #e11d48; color: #ffffff; }
     .pos-card-body { padding: .6rem .7rem .7rem; display: flex; flex-direction: column; gap: .2rem; flex: 1; }
     .pos-card-code { font-family: ui-monospace, monospace; font-size: .66rem; font-weight: 700; color: #2563eb; }
-    .pos-card-name { font-size: .78rem; font-weight: 800; color: #0f172a; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .pos-card-name { font-size: .78rem; font-weight: 800; color: #065F46; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .pos-card-price { margin-top: auto; padding-top: .3rem; font-size: .88rem; font-weight: 800; font-variant-numeric: tabular-nums; }
     .pos-grid.is-compact { grid-template-columns: repeat(auto-fill, minmax(172px, 1fr)); gap: .55rem; max-height: 68vh; }
     .pos-card.is-compact { padding: .65rem .75rem; gap: .3rem; text-align: left; }
@@ -746,12 +746,12 @@
 
     /* === POS TABLET PRO: GABUNGAN CLICKNSELL + SIGMA POS + PURRWEB (BIRU • PUTIH • KUNING) === */
     :root {
-      --sjs-bpk-navy: #0f2557;
+      --sjs-bpk-navy: #065F46;
       --sjs-bpk-blue: #1d4ed8;
       --sjs-bpk-blue-soft: #eff6ff;
-      --sjs-bpk-yellow: #facc15;
-      --sjs-bpk-yellow-deep: #eab308;
-      --sjs-bpk-yellow-soft: #fef9c3;
+      --sjs-bpk-yellow: #F59E0B;
+      --sjs-bpk-yellow-deep: #D97706;
+      --sjs-bpk-yellow-soft: #FEF3C7;
     }
 
     /* Strip Statistik Cepat Kasir (Gaya Purrweb & ClicknSell) */
@@ -777,7 +777,7 @@
       transition: transform .12s ease, border-color .15s ease, box-shadow .15s ease;
     }
     button.pos-stat-card { cursor: pointer; width: 100%; }
-    button.pos-stat-card:hover { border-color: var(--sjs-bpk-yellow-deep); box-shadow: 0 8px 18px rgba(234, 179, 8, .16); }
+    button.pos-stat-card:hover { border-color: var(--sjs-bpk-yellow-deep); box-shadow: 0 8px 18px rgba(217, 119, 6, .16); }
     button.pos-stat-card:active { transform: scale(.98); }
     .pos-stat-icon {
       width: 46px; height: 46px; border-radius: .95rem;
@@ -785,10 +785,10 @@
       font-size: 1.2rem; flex-shrink: 0;
     }
     .pos-stat-icon.is-blue { background: #dbeafe; color: #1d4ed8; }
-    .pos-stat-icon.is-navy { background: #0f2557; color: #facc15; }
-    .pos-stat-icon.is-yellow { background: #fef08a; color: #854d0e; }
+    .pos-stat-icon.is-navy { background: #065F46; color: #F59E0B; }
+    .pos-stat-icon.is-yellow { background: #FDE68A; color: #065F46; }
     .pos-stat-label { display: block; font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: #64748b; }
-    .pos-stat-val { display: block; font-size: 1.2rem; font-weight: 900; color: #0f172a; line-height: 1.2; margin-top: .12rem; font-variant-numeric: tabular-nums; }
+    .pos-stat-val { display: block; font-size: 1.2rem; font-weight: 900; color: #065F46; line-height: 1.2; margin-top: .12rem; font-variant-numeric: tabular-nums; }
     .pos-stat-sub { display: block; font-size: .72rem; font-weight: 700; color: #1d4ed8; margin-top: .1rem; }
 
     /* Panel Hitung Tunai & Numpad Sentuh (Gaya Sigma POS) */
@@ -806,12 +806,12 @@
       display: grid; grid-template-columns: 1fr 1fr; gap: .6rem;
     }
     .pos-cash-box {
-      background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: .9rem; padding: .55rem .75rem;
+      background: #FAF7F2; border: 1.5px solid #E2DCCF; border-radius: .9rem; padding: .55rem .75rem;
     }
-    .pos-cash-box.is-change { background: #fef9c3; border-color: #facc15; }
+    .pos-cash-box.is-change { background: #FEF3C7; border-color: #F59E0B; }
     .pos-cash-box.is-short { background: #fef2f2; border-color: #fca5a5; }
     .pos-cash-box span { display: block; font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: #475569; }
-    .pos-cash-box strong { display: block; font-size: 1.12rem; font-weight: 900; color: #0f172a; font-variant-numeric: tabular-nums; margin-top: .08rem; }
+    .pos-cash-box strong { display: block; font-size: 1.12rem; font-weight: 900; color: #065F46; font-variant-numeric: tabular-nums; margin-top: .08rem; }
     .pos-cash-box.is-short strong { color: #b91c1c; }
     #posCashChangeBox.is-change {
       background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%) !important;
@@ -831,7 +831,7 @@
     #posCashChangeBox.is-short strong { color: #be123c !important; font-size: 1.45rem !important; line-height: 1.15 !important; }
     #posTotalPayHeroBox {
       background: linear-gradient(135deg, #0b1938 0%, #12285a 100%);
-      border: 2px solid #facc15;
+      border: 2px solid #F59E0B;
       border-radius: 16px;
       padding: .95rem 1.1rem;
     }
@@ -844,7 +844,7 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 4px;
-      background: #e2e8f0;
+      background: #E2DCCF;
       padding: 4px;
       border-radius: 14px;
     }
@@ -861,7 +861,7 @@
     }
     body.sjs-admin .pos-segmented .pay-option-btn:hover {
       background: rgba(255, 255, 255, .65) !important;
-      color: #0f2557 !important;
+      color: #065F46 !important;
     }
     body.sjs-admin .pos-segmented .pay-option-btn[aria-pressed="true"] {
       background: #1d4ed8 !important;
@@ -869,7 +869,7 @@
       box-shadow: 0 3px 10px rgba(29, 78, 216, .32) !important;
     }
     body.sjs-admin .pos-segmented .pay-option-btn[aria-pressed="true"] i {
-      color: #facc15 !important;
+      color: #F59E0B !important;
     }
     .pos-fav-card {
       display: inline-flex;
@@ -879,8 +879,8 @@
       padding: .45rem .75rem;
       border-radius: 14px;
       background: #ffffff;
-      border: 1.5px solid #e2e8f0;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, .04);
+      border: 1.5px solid #E2DCCF;
+      box-shadow: 0 2px 6px rgba(6, 95, 70, .04);
       transition: all .14s ease;
       cursor: pointer;
     }
@@ -892,7 +892,7 @@
     body.sjs-staff-privacy .sjs-owner-only-stat { display: none !important; }
     .pos-item-card {
       background: #ffffff;
-      border: 1.5px solid #e2e8f0;
+      border: 1.5px solid #E2DCCF;
       border-radius: 1.25rem;
       padding: .85rem 1rem;
       box-shadow: 0 4px 14px -8px rgba(15, 37, 87, .12);
@@ -905,7 +905,7 @@
     .pos-svc-chip {
       padding: .18rem .5rem;
       border-radius: 9999px;
-      background: #f1f5f9;
+      background: #F0EDE7;
       border: 1px solid #cbd5e1;
       color: #334155;
       font-size: 10px;
@@ -920,7 +920,7 @@
     }
     @keyframes sjsCashPop {
       0% { transform: scale(1); background-color: #dbeafe; }
-      45% { transform: scale(1.08); background-color: #fef08a; }
+      45% { transform: scale(1.08); background-color: #FDE68A; }
       100% { transform: scale(1); background-color: transparent; }
     }
     .sjs-cash-pop { animation: sjsCashPop .48s ease-out; border-radius: .5rem; }
@@ -935,7 +935,7 @@
     }
     .pos-cash-pill:hover { background: #dbeafe; }
     .pos-cash-pill:active { transform: scale(.96); }
-    .pos-cash-pill.is-exact { background: #facc15; border-color: #eab308; color: #0f172a; }
+    .pos-cash-pill.is-exact { background: #F59E0B; border-color: #D97706; color: #065F46; }
     .pos-numpad-grid {
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem;
     }
@@ -943,21 +943,21 @@
     .pos-num-btn {
       min-height: 48px; border-radius: .9rem;
       border: 1.5px solid #cbd5e1; background: #ffffff;
-      color: #0f172a; font-size: 1.15rem; font-weight: 900; cursor: pointer;
-      box-shadow: 0 2px 4px rgba(15, 23, 42, .05);
+      color: #065F46; font-size: 1.15rem; font-weight: 900; cursor: pointer;
+      box-shadow: 0 2px 4px rgba(6, 95, 70, .05);
       transition: transform .08s ease, background .12s ease;
     }
     .pos-num-btn:hover { background: #eff6ff; border-color: #93c5fd; }
     .pos-num-btn:active { transform: scale(.95); background: #dbeafe; }
-    .pos-num-btn.is-clear { background: #fef9c3; border-color: #facc15; color: #854d0e; font-size: .95rem; }
+    .pos-num-btn.is-clear { background: #FEF3C7; border-color: #F59E0B; color: #065F46; font-size: .95rem; }
 
     /* Sidebar Kiri Vertikal & Tema Biru-Putih-Kuning untuk Admin (PC & Tablet) */
     body.sjs-admin {
-      background: #f1f5f9;
+      background: #F0EDE7;
     }
     body.sjs-admin .shop-header {
-      background: linear-gradient(90deg, #0f2557 0%, #1d4ed8 100%);
-      border-bottom: 3px solid #facc15;
+      background: linear-gradient(90deg, #065F46 0%, #1d4ed8 100%);
+      border-bottom: 3px solid #F59E0B;
     }
     body.sjs-admin { --sjs-header-h: 60px; }
     body.sjs-admin .shop-header-inner { padding: .45rem 1.15rem !important; }
@@ -968,8 +968,8 @@
     body.sjs-admin .shop-links { display: none !important; }
     body.sjs-admin #adminPastelMenu { display: none !important; }
     body.sjs-admin.sjs-tablet-mode .tablet-toggle-btn {
-      background: #facc15; color: #0f172a; border-color: #fde047;
-      box-shadow: 0 3px 10px rgba(250, 204, 21, .35);
+      background: #F59E0B; color: #065F46; border-color: #FBBF24;
+      box-shadow: 0 3px 10px rgba(245, 158, 11, .35);
     }
 
     @media (min-width: 768px) {
@@ -992,8 +992,8 @@
         padding: .75rem .45rem !important;
         border-radius: 0 1.25rem 0 0 !important;
         border: none !important;
-        border-right: 3px solid #facc15 !important;
-        background: linear-gradient(180deg, #0f2557 0%, #1e3a8a 60%, #1d4ed8 100%) !important;
+        border-right: 3px solid #F59E0B !important;
+        background: linear-gradient(180deg, #065F46 0%, #1e3a8a 60%, #1d4ed8 100%) !important;
         box-shadow: 6px 0 24px rgba(15, 37, 87, .22) !important;
         display: flex !important;
         flex-direction: column !important;
@@ -1045,21 +1045,21 @@
         color: #ffffff !important;
       }
       body.sjs-admin #mainNavigation [data-workspace][aria-current="page"] {
-        background: linear-gradient(135deg, #facc15, #fde047) !important;
-        color: #0f172a !important;
-        border-color: #fef08a !important;
-        box-shadow: 0 8px 18px rgba(250, 204, 21, .35) !important;
+        background: linear-gradient(135deg, #F59E0B, #FBBF24) !important;
+        color: #065F46 !important;
+        border-color: #FDE68A !important;
+        box-shadow: 0 8px 18px rgba(245, 158, 11, .35) !important;
       }
       body.sjs-admin #mainNavigation [data-workspace][aria-current="page"] i {
-        color: #0f2557 !important;
+        color: #065F46 !important;
       }
       body.sjs-admin #navStockBadge {
         position: absolute; top: 5px; right: 5px;
-        background: #facc15 !important; color: #0f172a !important;
+        background: #F59E0B !important; color: #065F46 !important;
         font-size: .66rem; font-weight: 900; padding: .08rem .38rem; border-radius: 9999px;
       }
       body.sjs-admin #mainNavigation [data-workspace][aria-current="page"] #navStockBadge {
-        background: #0f2557 !important; color: #facc15 !important;
+        background: #065F46 !important; color: #F59E0B !important;
       }
     }
 
@@ -1106,8 +1106,8 @@
         z-index: 45 !important;
         border-radius: 1.25rem 1.25rem 0 0 !important;
         border: none !important;
-        border-top: 3px solid #facc15 !important;
-        background: #0f2557 !important;
+        border-top: 3px solid #F59E0B !important;
+        background: #065F46 !important;
         padding: .45rem .5rem calc(.45rem + env(safe-area-inset-bottom)) !important;
         display: flex !important;
         flex-wrap: nowrap !important;
@@ -1122,7 +1122,7 @@
         font-size: .72rem !important; padding: .4rem .5rem !important;
       }
       body.sjs-admin #mainNavigation [data-workspace][aria-current="page"] {
-        background: #facc15 !important; color: #0f172a !important;
+        background: #F59E0B !important; color: #065F46 !important;
       }
     }
 
@@ -1148,16 +1148,16 @@
       transition: transform .1s ease, border-color .15s ease, box-shadow .15s ease;
     }
     body.sjs-admin .pos-card:hover {
-      border-color: #facc15;
+      border-color: #F59E0B;
       box-shadow: 0 8px 18px rgba(29, 78, 216, .12);
     }
     body.sjs-admin .pos-card:active { transform: scale(.97); }
     body.sjs-admin .pos-card-price { color: #1d4ed8 !important; font-weight: 900 !important; }
     body.sjs-admin #btnOpenScanner {
-      background: linear-gradient(135deg, #facc15, #eab308) !important;
-      color: #0f172a !important;
-      border: 2px solid #fde047 !important;
-      box-shadow: 0 5px 14px rgba(234, 179, 8, .32) !important;
+      background: linear-gradient(135deg, #F59E0B, #D97706) !important;
+      color: #065F46 !important;
+      border: 2px solid #FBBF24 !important;
+      box-shadow: 0 5px 14px rgba(217, 119, 6, .32) !important;
     }
     body.sjs-admin.sjs-tablet-mode #btnOpenScanner {
       min-height: 50px !important;
@@ -1171,16 +1171,16 @@
     body.sjs-admin .pay-option-btn {
       background: #ffffff !important;
       border: 2px solid #cbd5e1 !important;
-      color: #0f2557 !important;
+      color: #065F46 !important;
     }
     body.sjs-admin .pay-option-btn[aria-pressed="true"] {
-      background: linear-gradient(135deg, #0f2557, #1d4ed8) !important;
-      border: 2.5px solid #facc15 !important;
+      background: linear-gradient(135deg, #065F46, #1d4ed8) !important;
+      border: 2.5px solid #F59E0B !important;
       color: #ffffff !important;
       box-shadow: 0 6px 16px rgba(29, 78, 216, .32) !important;
     }
     body.sjs-admin .pay-option-btn[aria-pressed="true"] i {
-      color: #facc15 !important;
+      color: #F59E0B !important;
     }
     body.sjs-admin #btnSaveAndPrintTx {
       background: linear-gradient(135deg, #059669, #10b981) !important;
@@ -1210,8 +1210,8 @@
       font-size: 1rem !important;
     }
     body.sjs-admin #sjsAiFab button {
-      background: linear-gradient(135deg, #0f2557, #1d4ed8) !important;
-      border: 2px solid #facc15 !important;
+      background: linear-gradient(135deg, #065F46, #1d4ed8) !important;
+      border: 2px solid #F59E0B !important;
       color: #ffffff !important;
     }
     .senar-service-note {
@@ -1228,7 +1228,7 @@
       font-weight: 700;
       line-height: 1.3;
     }
-    .senar-service-note i { color: #eab308; flex-shrink: 0; }
+    .senar-service-note i { color: #D97706; flex-shrink: 0; }
 
     /* === GRAFIS & ANALITIK PRO (BIRU • PUTIH • KUNING) === */
     .sjs-chart-card {
@@ -1265,8 +1265,8 @@
       font-size: 1rem; flex-shrink: 0;
     }
     .sjs-chart-badge-icon.is-blue { background: linear-gradient(135deg, #1d4ed8, #2563eb); color: #ffffff; }
-    .sjs-chart-badge-icon.is-navy { background: linear-gradient(135deg, #0f2557, #1e3a8a); color: #facc15; }
-    .sjs-chart-badge-icon.is-yellow { background: linear-gradient(135deg, #facc15, #eab308); color: #0f172a; }
+    .sjs-chart-badge-icon.is-navy { background: linear-gradient(135deg, #065F46, #1e3a8a); color: #F59E0B; }
+    .sjs-chart-badge-icon.is-yellow { background: linear-gradient(135deg, #F59E0B, #D97706); color: #065F46; }
     .sjs-chart-sub { font-size: .74rem; font-weight: 600; color: #64748b; margin-top: .08rem; }
     .sjs-chart-pill {
       padding: .28rem .7rem; border-radius: 9999px;
@@ -1282,29 +1282,29 @@
       content: "";
       position: absolute;
       top: 0; left: 0; right: 0; height: 4px;
-      background: linear-gradient(90deg, #1d4ed8, #facc15);
+      background: linear-gradient(90deg, #1d4ed8, #F59E0B);
     }
     .pos-margin-bar {
       width: 100%; height: 6px; border-radius: 9999px;
-      background: #e2e8f0; overflow: hidden; margin-top: .35rem;
+      background: #E2DCCF; overflow: hidden; margin-top: .35rem;
     }
     .pos-margin-fill {
       height: 100%; border-radius: 9999px;
-      background: linear-gradient(90deg, #1d4ed8, #facc15);
+      background: linear-gradient(90deg, #1d4ed8, #F59E0B);
       transition: width .35s ease;
       width: 0%;
     }
     .sjs-chart-card.is-dark {
       background: #ffffff;
-      border: 1.5px solid #e2e8f0;
-      color: #0f172a;
+      border: 1.5px solid #E2DCCF;
+      color: #065F46;
       box-shadow: 0 8px 24px -10px rgba(15, 37, 87, .08);
     }
     .sjs-chart-card.is-dark:hover {
       border-color: #bfdbfe;
       box-shadow: 0 12px 28px -10px rgba(29, 78, 216, .14);
     }
-    .sjs-chart-card.is-dark .workspace-section-title { color: #0f2557 !important; }
+    .sjs-chart-card.is-dark .workspace-section-title { color: #065F46 !important; }
     .sjs-chart-card.is-dark .sjs-chart-sub { color: #64748b !important; }
     .sjs-chart-card.is-dark .sjs-chart-pill {
       background: #eff6ff;
@@ -1312,7 +1312,7 @@
       color: #1d4ed8;
     }
     .pos-mini-chart-details {
-      background: linear-gradient(135deg, #071433 0%, #0f2557 65%, #1d4ed8 100%);
+      background: linear-gradient(135deg, #071433 0%, #065F46 65%, #1d4ed8 100%);
       border: 1.5px solid #2563eb;
       border-radius: 1.35rem;
       padding: .75rem 1rem;
@@ -1379,7 +1379,7 @@
     .sjs-ratio-track {
       width: 100%; height: 18px;
       border-radius: 9999px;
-      background: #e2e8f0;
+      background: #E2DCCF;
       overflow: hidden;
       display: flex;
       border: 1.5px solid #cbd5e1;
@@ -1401,7 +1401,7 @@
       background:
         radial-gradient(circle at 18% 0%, rgba(219, 234, 254, 0.65), transparent 38%),
         radial-gradient(circle at 95% 12%, rgba(254, 240, 138, 0.35), transparent 28%),
-        #f1f5f9 !important;
+        #F0EDE7 !important;
     }
     body.sjs-admin .shop-header {
       background: linear-gradient(90deg, rgba(15, 37, 87, 0.96) 0%, rgba(29, 78, 216, 0.95) 100%) !important;
@@ -1420,7 +1420,7 @@
       box-shadow: 0 6px 18px -6px rgba(15, 37, 87, 0.08);
     }
     body.sjs-admin .pos-card-thumb {
-      background: radial-gradient(circle at 50% 45%, #ffffff 0%, #f1f5f9 100%) !important;
+      background: radial-gradient(circle at 50% 45%, #ffffff 0%, #F0EDE7 100%) !important;
     }
     body.sjs-admin .pos-cart-sticky {
       border-radius: 1.65rem !important;
@@ -1433,7 +1433,7 @@
     /* === BENTO REPORT GAYA FIGMA (GAUGE, PASTEL KPI, RING CALLOUT, PILL BARS) === */
     .bento-pastel-card {
       background: #ffffff;
-      border: 1.5px solid #e2e8f0;
+      border: 1.5px solid #E2DCCF;
       border-radius: 1.45rem;
       padding: 1.25rem 1.35rem;
       position: relative;
@@ -1444,7 +1444,7 @@
       box-shadow: 0 8px 24px -10px rgba(15, 37, 87, .07);
     }
     .uikit-row {
-      background: #f8fafc;
+      background: #FAF7F2;
       border: 1px solid #eef2f7;
       border-radius: .95rem;
       padding: .62rem .85rem;
@@ -1468,7 +1468,7 @@
     }
     .uikit-row-val {
       font-weight: 800;
-      color: #0f2557;
+      color: #065F46;
       font-variant-numeric: tabular-nums;
       flex-shrink: 0;
     }
@@ -1476,7 +1476,7 @@
       width: 100%;
       height: 6px;
       border-radius: 9999px;
-      background: #e2e8f0;
+      background: #E2DCCF;
       overflow: hidden;
     }
     .uikit-bar-fill {
@@ -1486,7 +1486,7 @@
     }
     .bento-pill-track {
       display: flex; align-items: center; justify-content: space-between; gap: .6rem;
-      background: #f8fafc; border: 1px solid #eef2f7; border-radius: .95rem; padding: .45rem .75rem;
+      background: #FAF7F2; border: 1px solid #eef2f7; border-radius: .95rem; padding: .45rem .75rem;
     }
     .bento-pill-fill {
       border-radius: 9999px; padding: .22rem .65rem; color: #ffffff;
@@ -1496,13 +1496,13 @@
     .bento-trending-chip {
       display: inline-flex; align-items: center; gap: .45rem;
       padding: .42rem .78rem; border-radius: 9999px;
-      background: #0f2557; color: #ffffff;
+      background: #065F46; color: #ffffff;
       font-size: .76rem; font-weight: 800;
       box-shadow: 0 4px 10px rgba(15, 37, 87, .18);
     }
     .bento-trending-badge {
       padding: .1rem .45rem; border-radius: 9999px;
-      background: #facc15; color: #0f172a; font-size: .68rem; font-weight: 900;
+      background: #F59E0B; color: #065F46; font-size: .68rem; font-weight: 900;
     }
 
     /* === MENU PINTASAN PASTEL (GAYA JURNAL/KLEDO) === */
@@ -1534,25 +1534,25 @@
       padding: .5rem .25rem; border-radius: 1.1rem; cursor: pointer;
       transition: transform .15s cubic-bezier(.34,1.56,.64,1), background .15s ease;
     }
-    .sjs-pastel-btn:hover { background: #f8fafc; transform: translateY(-2px); }
+    .sjs-pastel-btn:hover { background: #FAF7F2; transform: translateY(-2px); }
     .sjs-pastel-btn:active { transform: scale(.94); }
     .sjs-pastel-tile {
       width: 54px; height: 54px; border-radius: 1.05rem;
       display: inline-flex; align-items: center; justify-content: center;
       font-size: 1.35rem;
-      box-shadow: 0 4px 10px rgba(15, 23, 42, .06);
+      box-shadow: 0 4px 10px rgba(6, 95, 70, .06);
     }
     .sjs-pastel-btn span:last-child {
       font-size: .78rem; font-weight: 700; color: #334155; text-align: center; line-height: 1.2;
     }
-    .tile-peach { background: #0b1120; color: #facc15; }
-    .tile-sky { background: #0b1120; color: #facc15; }
-    .tile-lime { background: #0b1120; color: #facc15; }
-    .tile-amber { background: #0b1120; color: #facc15; }
-    .tile-pink { background: #0b1120; color: #facc15; }
-    .tile-lav { background: #0b1120; color: #facc15; }
-    .tile-mint { background: #0b1120; color: #facc15; }
-    .tile-cream { background: #0b1120; color: #facc15; }
+    .tile-peach { background: #064E3B; color: #F59E0B; }
+    .tile-sky { background: #064E3B; color: #F59E0B; }
+    .tile-lime { background: #064E3B; color: #F59E0B; }
+    .tile-amber { background: #064E3B; color: #F59E0B; }
+    .tile-pink { background: #064E3B; color: #F59E0B; }
+    .tile-lav { background: #064E3B; color: #F59E0B; }
+    .tile-mint { background: #064E3B; color: #F59E0B; }
+    .tile-cream { background: #064E3B; color: #F59E0B; }
 
     /* === KLEDO OVERVIEW PENJUALAN GRID (2x2 KPI + SPEEDOMETER GAUGE) === */
     .kledo-overview-grid {
@@ -1569,7 +1569,7 @@
     @media (max-width: 600px) { .kledo-kpi-grid { grid-template-columns: 1fr; } }
     .kledo-card {
       background: #ffffff;
-      border: 1.5px solid #e2e8f0;
+      border: 1.5px solid #E2DCCF;
       border-radius: 1.35rem;
       padding: 1.1rem 1.25rem;
       box-shadow: 0 8px 24px -10px rgba(15, 37, 87, .08);
@@ -1582,7 +1582,7 @@
       font-size: .74rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: #64748b;
     }
     .kledo-card-val {
-      font-size: 1.48rem; font-weight: 900; color: #0f172a; font-variant-numeric: tabular-nums; line-height: 1.15;
+      font-size: 1.48rem; font-weight: 900; color: #065F46; font-variant-numeric: tabular-nums; line-height: 1.15;
     }
     .kledo-card-sub { font-size: .78rem; font-weight: 600; color: #64748b; }
     .inv-sort-btn {
@@ -1594,16 +1594,16 @@
     .inv-sort-btn:hover { color: #1d4ed8; background: #eff6ff; }
     .inv-sort-btn.is-active { color: #1d4ed8; background: #dbeafe; }
 
-    /* === TEMA POS EXECUTIVE MASKULIN: NAVY DEEP + NAVY + GOLD + WHITE === */
+    /* === TEMA POS: HIJAU TUA + HIJAU + AMBER + KREM === */
     :root {
-      --sjs-navy-deep: #0F172A;
-      --sjs-navy: #142850;
-      --sjs-gold: #F5B700;
-      --sjs-gold-text: #C58F00;
+      --sjs-navy-deep: #064E3B;
+      --sjs-navy: #065F46;
+      --sjs-gold: #F59E0B;
+      --sjs-gold-text: #B45309;
       --sjs-success: #16A34A;
       --sjs-success-bg: #DCFCE7;
       --sjs-danger: #DC2626;
-      --sjs-bg: #F4F6F8;
+      --sjs-bg: #FAF7F2;
     }
     body.sjs-admin,
     body.sjs-admin button,
@@ -1614,7 +1614,7 @@
     }
     body.sjs-admin {
       background: #F4F6F8 !important;
-      color: #0F172A;
+      color: #065F46;
     }
     body.sjs-admin .tabular-nums,
     body.sjs-admin strong,
@@ -1625,21 +1625,21 @@
     }
     /* Header & Sidebar: Navy Deep -> Navy dengan aksen emas tipis */
     body.sjs-admin .shop-header {
-      background: linear-gradient(90deg, #0F172A 0%, #142850 100%) !important;
-      border-bottom: 2px solid #F5B700 !important;
+      background: linear-gradient(90deg, #065F46 0%, #047857 100%) !important;
+      border-bottom: 2px solid #F59E0B !important;
     }
     @media (min-width: 768px) {
       body.sjs-admin #mainNavigation:not([hidden]) {
-        background: linear-gradient(180deg, #0F172A 0%, #142850 100%) !important;
-        border-right: 2px solid #F5B700 !important;
+        background: linear-gradient(180deg, #065F46 0%, #047857 100%) !important;
+        border-right: 2px solid #F59E0B !important;
       }
     }
     /* Tombol Scan QR: Gold Accent solid maskulin */
     body.sjs-admin #btnOpenScanner {
-      background: #F5B700 !important;
-      color: #0F172A !important;
-      border: 1.5px solid #E0A800 !important;
-      box-shadow: 0 2px 8px rgba(245, 183, 0, .28) !important;
+      background: #F59E0B !important;
+      color: #065F46 !important;
+      border: 1.5px solid #D97706 !important;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, .28) !important;
       font-weight: 700 !important;
     }
     body.sjs-admin #btnOpenScanner:hover {
@@ -1656,30 +1656,30 @@
       padding: .5rem .85rem;
       border-radius: 12px;
       background: #FFFFFF;
-      border: 1px solid #E2E8F0;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, .06);
+      border: 1px solid #E2DCCF;
+      box-shadow: 0 2px 6px rgba(6, 95, 70, .06);
       cursor: pointer;
       transition: transform .12s ease, border-color .15s ease, box-shadow .15s ease;
       text-align: left;
     }
     .pos-fav-pro-card:hover {
-      border-color: #F5B700;
-      box-shadow: 0 10px 22px rgba(15, 23, 42, .14);
+      border-color: #F59E0B;
+      box-shadow: 0 10px 22px rgba(6, 95, 70, .14);
       transform: translateY(-2px);
     }
     .pos-fav-pro-card:active { transform: scale(.97); }
     .pos-fav-pro-name {
       font-size: 13px;
       font-weight: 700;
-      color: #0F172A;
+      color: #065F46;
       line-height: 1.25;
       white-space: nowrap;
     }
     body.sjs-admin .pos-fav-pro-card .pos-fav-pro-price {
       display: inline-block !important;
       align-self: center !important;
-      background: #facc15 !important;
-      color: #0f172a !important;
+      background: #F59E0B !important;
+      color: #065F46 !important;
       font-size: 14px !important;
       font-weight: 800 !important;
       padding: 2px 10px !important;
@@ -1689,18 +1689,18 @@
     /* Panel Pembayaran Kanan */
     body.sjs-admin .pos-cart-sticky {
       background: #FFFFFF !important;
-      border: 1px solid #E2E8F0 !important;
+      border: 1px solid #E2DCCF !important;
       border-radius: 20px !important;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, .08) !important;
+      box-shadow: 0 10px 28px rgba(6, 95, 70, .08) !important;
     }
     /* 1. Header TOTAL BAYAR: Navy gelap, teks putih, garis emas tipis */
     body.sjs-admin #posTotalPayHeroBox {
-      background: linear-gradient(135deg, #0F172A 0%, #142850 100%) !important;
-      border: 1px solid rgba(245, 183, 0, .35) !important;
-      border-top: 3px solid #F5B700 !important;
+      background: linear-gradient(135deg, #065F46 0%, #047857 100%) !important;
+      border: 1px solid rgba(245, 158, 11, .35) !important;
+      border-top: 3px solid #F59E0B !important;
       border-radius: 14px !important;
       padding: .95rem 1.15rem !important;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, .18) !important;
+      box-shadow: 0 6px 18px rgba(6, 95, 70, .18) !important;
     }
     body.sjs-admin #previewTotalOmsetRight {
       color: #FFFFFF !important;
@@ -1769,41 +1769,41 @@
       border-radius: 11px !important;
       background: #FFFFFF !important;
       border: 1.5px solid #CBD5E1 !important;
-      color: #0F172A !important;
+      color: #065F46 !important;
       font-size: 12.5px !important;
       font-weight: 700 !important;
       letter-spacing: .06em !important;
       text-transform: uppercase !important;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, .05) !important;
+      box-shadow: 0 1px 2px rgba(6, 95, 70, .05) !important;
       transition: all .14s ease !important;
     }
     body.sjs-admin .pos-exact-seg .pay-option-btn:hover {
-      border-color: #142850 !important;
-      background: #F8FAFC !important;
-      color: #142850 !important;
+      border-color: #047857 !important;
+      background: #FAF7F2 !important;
+      color: #047857 !important;
     }
     body.sjs-admin .pos-exact-seg .pay-option-btn[aria-pressed="true"] {
-      background: #142850 !important;
+      background: #047857 !important;
       color: #FFFFFF !important;
-      border: 2px solid #F5B700 !important;
+      border: 2px solid #F59E0B !important;
       box-shadow: 0 4px 12px rgba(20, 40, 80, .24) !important;
     }
     /* 4. Numpad Premium POS: Putih, shadow halus, hover navy, tombol C merah */
     body.sjs-admin .pos-exact-numpad .pos-num-btn {
       min-height: 50px !important;
       border-radius: 11px !important;
-      border: 1px solid #E2E8F0 !important;
+      border: 1px solid #E2DCCF !important;
       border-bottom: 1px solid #CBD5E1 !important;
       background: #FFFFFF !important;
-      color: #0F172A !important;
+      color: #065F46 !important;
       font-size: 1.15rem !important;
       font-weight: 700 !important;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, .07) !important;
+      box-shadow: 0 1px 3px rgba(6, 95, 70, .07) !important;
       transition: background-color .12s ease, color .12s ease, border-color .12s ease, transform .08s ease !important;
     }
     body.sjs-admin .pos-exact-numpad .pos-num-btn:hover {
-      background: #142850 !important;
-      border-color: #142850 !important;
+      background: #047857 !important;
+      border-color: #047857 !important;
       color: #FFFFFF !important;
     }
     body.sjs-admin .pos-exact-numpad .pos-num-btn:active {
@@ -1826,15 +1826,15 @@
       border: 1px solid #CBD5E1 !important;
       border-bottom: 1px solid #CBD5E1 !important;
       background: #FFFFFF !important;
-      color: #142850 !important;
+      color: #047857 !important;
       font-size: 12.5px !important;
       font-weight: 700 !important;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, .06) !important;
+      box-shadow: 0 1px 3px rgba(6, 95, 70, .06) !important;
       transition: background-color .12s ease, color .12s ease, border-color .12s ease, transform .08s ease !important;
     }
     body.sjs-admin .pos-exact-numpad .pos-cash-pill:hover {
-      background: #142850 !important;
-      border-color: #142850 !important;
+      background: #047857 !important;
+      border-color: #047857 !important;
       color: #FFFFFF !important;
     }
     body.sjs-admin .pos-exact-numpad .pos-cash-pill:active {
@@ -1842,14 +1842,14 @@
     }
     body.sjs-admin .pos-exact-numpad .pos-cash-pill[data-cash-exact] {
       background: #FFFBEB !important;
-      border: 1.5px solid #F5B700 !important;
-      color: #0F172A !important;
+      border: 1.5px solid #F59E0B !important;
+      color: #065F46 !important;
       font-weight: 700 !important;
     }
     body.sjs-admin .pos-exact-numpad .pos-cash-pill[data-cash-exact]:hover {
-      background: #F5B700 !important;
-      border-color: #E0A800 !important;
-      color: #0F172A !important;
+      background: #F59E0B !important;
+      border-color: #D97706 !important;
+      color: #065F46 !important;
     }
     /* 5. Tombol Simpan & Cetak: Success Green #16A34A */
     body.sjs-admin #btnSaveAndPrintTx {
@@ -1865,17 +1865,17 @@
     }
     /* 6. Floating Asisten Toko: Navy Gelap (bukan biru terang) */
     body.sjs-admin #sjsAiFab button {
-      background: linear-gradient(135deg, #0F172A 0%, #142850 100%) !important;
-      border: 1.5px solid #F5B700 !important;
+      background: linear-gradient(135deg, #065F46 0%, #047857 100%) !important;
+      border: 1.5px solid #F59E0B !important;
       color: #FFFFFF !important;
-      box-shadow: 0 8px 22px rgba(15, 23, 42, .32) !important;
+      box-shadow: 0 8px 22px rgba(6, 95, 70, .32) !important;
       font-weight: 600 !important;
     }
     body.sjs-admin #sjsAiFab button:hover {
-      background: #0F172A !important;
+      background: #065F46 !important;
     }
     body.sjs-admin #sjsAiFab button i {
-      color: #F5B700 !important;
+      color: #F59E0B !important;
     }
 
 
@@ -1888,16 +1888,16 @@
       padding: 5px 12px;
       border-radius: 9999px;
       background: #FFFFFF;
-      border: 1px solid #E2E8F0;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, .05);
-      color: #0F172A;
+      border: 1px solid #E2DCCF;
+      box-shadow: 0 1px 2px rgba(6, 95, 70, .05);
+      color: #065F46;
       font-size: 12px;
       font-weight: 600;
       line-height: 1.2;
     }
-    .pos-hdr-badge strong { font-weight: 700; color: #0F172A; }
+    .pos-hdr-badge strong { font-weight: 700; color: #065F46; }
     .pos-hdr-badge.pos-hdr-omzet { border-color: #CBD5E1; }
-    .pos-hdr-badge.pos-hdr-nota { color: #142850; }
+    .pos-hdr-badge.pos-hdr-nota { color: #047857; }
     .pos-hdr-badge.pos-hdr-warn {
       background: #FEF2F2;
       border-color: #FECACA;
@@ -1911,24 +1911,24 @@
     /* 2. Tombol Scan QR: Navy Deep + Gold Left Accent */
     body.sjs-admin #btnOpenScanner {
       min-height: 54px !important;
-      background: #0F172A !important;
+      background: #065F46 !important;
       color: #FFFFFF !important;
-      border: 1px solid #1E293B !important;
-      border-left: 4px solid #F5B700 !important;
-      border-bottom: 1px solid #1E293B !important;
+      border: 1px solid #047857 !important;
+      border-left: 4px solid #F59E0B !important;
+      border-bottom: 1px solid #047857 !important;
       border-radius: 14px !important;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, .16) !important;
+      box-shadow: 0 2px 8px rgba(6, 95, 70, .16) !important;
       font-weight: 700 !important;
       transition: background-color .14s ease, transform .08s ease !important;
     }
     body.sjs-admin #btnOpenScanner:hover {
-      background: #142850 !important;
+      background: #047857 !important;
     }
     body.sjs-admin #btnOpenScanner:active {
       transform: scale(.98) !important;
     }
     body.sjs-admin #btnOpenScanner i {
-      color: #F5B700 !important;
+      color: #F59E0B !important;
     }
 
     /* 3. Search Bar: Shopify POS style (54px, radius 16px, subtle shadow) */
@@ -1938,10 +1938,10 @@
       border-radius: 16px;
       border: 1.5px solid #CBD5E1;
       background: #FFFFFF;
-      color: #0F172A;
+      color: #065F46;
       font-size: 14px;
       font-weight: 600;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, .05);
+      box-shadow: 0 2px 8px rgba(6, 95, 70, .05);
       transition: border-color .15s ease, box-shadow .15s ease;
     }
     .pos-shopify-search::placeholder {
@@ -1950,22 +1950,22 @@
     }
     .pos-shopify-search:focus {
       outline: none;
-      border-color: #142850;
-      box-shadow: 0 0 0 3px rgba(20, 40, 80, .12), 0 4px 12px rgba(15, 23, 42, .07);
+      border-color: #047857;
+      box-shadow: 0 0 0 3px rgba(20, 40, 80, .12), 0 4px 12px rgba(6, 95, 70, .07);
     }
 
     /* 4. Cart Item Card: Modern white card with soft shadow */
     .pos-cart-item-card {
       background: #FFFFFF;
-      border: 1px solid #E2E8F0;
+      border: 1px solid #E2DCCF;
       border-radius: 14px;
       padding: 12px 14px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, .04);
+      box-shadow: 0 2px 6px rgba(6, 95, 70, .04);
       transition: border-color .14s ease, box-shadow .14s ease;
     }
     .pos-cart-item-card:hover {
       border-color: #CBD5E1;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, .07);
+      box-shadow: 0 4px 12px rgba(6, 95, 70, .07);
     }
 
     /* 5. Kembalian: Stripe Success Panel */
@@ -1999,14 +1999,14 @@
     .pos-fav-pro-card { max-width: 210px; }
     .pos-fav-pro-name { white-space: normal !important; word-break: break-word; line-height: 1.25; }
     .pos-received-frame { cursor: text; }
-    .pos-received-frame input::placeholder { color: #0F172A; opacity: 1; }
+    .pos-received-frame input::placeholder { color: #065F46; opacity: 1; }
 
 
     /* === FINAL POLISH: SCAN QR CONSISTENT BORDER + UNIFORM FAVORIT HEIGHT (2-LINE CLAMP) === */
     body.sjs-admin #btnOpenScanner {
-      border: 1.5px solid #F5B700 !important;
-      border-left: 1.5px solid #F5B700 !important;
-      border-bottom: 1.5px solid #F5B700 !important;
+      border: 1.5px solid #F59E0B !important;
+      border-left: 1.5px solid #F59E0B !important;
+      border-bottom: 1.5px solid #F59E0B !important;
     }
     .pos-fav-pro-card {
       height: 132px !important;
@@ -2021,13 +2021,13 @@
       padding: .55rem .65rem !important;
       text-align: left !important;
       border-radius: 16px !important;
-      border-top: 3px solid #facc15 !important;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, .10) !important;
+      border-top: 3px solid #F59E0B !important;
+      box-shadow: 0 4px 14px rgba(6, 95, 70, .10) !important;
     }
     .pos-fav-pro-thumb {
       width: 48px; height: 48px; flex-shrink: 0;
-      border-radius: 12px; object-fit: contain; background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      border-radius: 12px; object-fit: contain; background: #FAF7F2;
+      border: 1px solid #E2DCCF;
     }
     .pos-fav-pro-thumb--emoji {
       display: inline-flex; align-items: center; justify-content: center;
@@ -2054,7 +2054,7 @@
       padding: 0 18px 0 46px !important;
       font-size: 15px !important;
       border-radius: 16px !important;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, .06) !important;
+      box-shadow: 0 3px 10px rgba(6, 95, 70, .06) !important;
     }
     body.sjs-admin #btnOpenScanner {
       min-height: 56px !important;
@@ -2069,32 +2069,32 @@
       line-height: 1.08 !important;
       color: #15803D !important;
     }
-    /* Tombol Simpan & Cetak: Kuning Brand (#facc15) saat keranjang berisi barang, abu-abu saat kosong */
+    /* Tombol Simpan & Cetak: Kuning Brand (#F59E0B) saat keranjang berisi barang, abu-abu saat kosong */
     body.sjs-admin #btnSaveAndPrintTx:not(:disabled):not(.is-disabled) {
-      background: #facc15 !important;
-      border: 1.5px solid #eab308 !important;
+      background: #F59E0B !important;
+      border: 1.5px solid #D97706 !important;
       color: #020817 !important;
       min-height: 52px !important;
       font-size: 14.5px !important;
       font-weight: 900 !important;
       letter-spacing: .04em !important;
-      box-shadow: 0 6px 18px rgba(250, 204, 21, 0.32) !important;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.32) !important;
       transition: transform .08s ease, box-shadow .14s ease, background .14s ease !important;
     }
     body.sjs-admin #btnSaveAndPrintTx:not(:disabled):not(.is-disabled) i {
       color: #020817 !important;
     }
     body.sjs-admin #btnSaveAndPrintTx:not(:disabled):not(.is-disabled):hover {
-      background: #fde047 !important;
-      border-color: #facc15 !important;
-      box-shadow: 0 8px 22px rgba(250, 204, 21, 0.42) !important;
+      background: #FBBF24 !important;
+      border-color: #F59E0B !important;
+      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.42) !important;
     }
     body.sjs-admin #btnSaveAndPrintTx:active:not(:disabled) {
       transform: scale(.985) !important;
     }
     body.sjs-admin #btnSaveAndPrintTx:disabled {
       opacity: .72 !important;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, .16) !important;
+      box-shadow: 0 4px 12px rgba(6, 95, 70, .16) !important;
       cursor: not-allowed !important;
     }
 
@@ -2103,16 +2103,16 @@
     .pos-svc-chip {
       background: #FFFFFF !important;
       border: 1px solid #CBD5E1 !important;
-      color: #0F172A !important;
+      color: #065F46 !important;
       font-size: 11px !important;
       font-weight: 600 !important;
       padding: 4px 10px !important;
       border-radius: 9999px !important;
     }
     .pos-svc-chip:hover {
-      background: #F1F5F9 !important;
-      border-color: #142850 !important;
-      color: #142850 !important;
+      background: #F0EDE7 !important;
+      border-color: #047857 !important;
+      color: #047857 !important;
     }
 
 
@@ -2120,7 +2120,7 @@
     .opt { font-weight: 400; color: #64748B; font-size: .88em; }
     .f-chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 3px; scrollbar-width: thin; }
     .f-chips .pos-svc-chip { flex: 0 0 auto; white-space: nowrap; }
-    .f-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 6px; padding-top: 8px; border-top: 1px solid #E2E8F0; }
+    .f-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 6px; padding-top: 8px; border-top: 1px solid #E2DCCF; }
     .f-info { margin: 0; font-size: 11.5px; color: #64748B; }
     .f-warn { margin: 0; font-size: 11.5px; font-weight: 700; color: #B91C1C; background: #FEE2E2; padding: 5px 10px; border-radius: 8px; }
     .btn-done {
@@ -2128,20 +2128,20 @@
         min-height: 44px;
         padding: 0 22px;
         border-radius: 10px;
-        background: #facc15;
-        color: #0f172a;
+        background: #F59E0B;
+        color: #065F46;
         font-size: 12.5px;
         font-weight: 800;
-        border: 1.5px solid #facc15;
+        border: 1.5px solid #F59E0B;
         cursor: pointer;
         transition: background-color .14s ease, transform .08s ease;
       }
-      .btn-done:hover { background: #eab308; }
+      .btn-done:hover { background: #D97706; }
       .btn-done:active { transform: scale(.97); }
     .btn-done:active { transform: scale(.97); }
     body.sjs-admin #btnSaveAndPrintTx.is-disabled,
     body.sjs-admin #btnSaveAndPrintTx:disabled {
-      background: #334155 !important;
+      background: #047857 !important;
       border-color: #475569 !important;
       color: #94a3b8 !important;
       opacity: .85 !important;
@@ -2158,20 +2158,20 @@
 
     /* === TOMBOL SIMPAN TANPA CETAK: AKSI SEKUNDER ABU TUA RINGAN === */
     body.sjs-admin #btnSaveTx {
-      background: #F8FAFC !important;
+      background: #FAF7F2 !important;
       border: 1px solid #CBD5E1 !important;
       color: #334155 !important;
       font-weight: 700 !important;
       transition: background-color .14s ease, border-color .14s ease, color .14s ease !important;
     }
     body.sjs-admin #btnSaveTx:hover:not(:disabled) {
-      background: #F1F5F9 !important;
+      background: #F0EDE7 !important;
       border-color: #94A3B8 !important;
-      color: #0F172A !important;
+      color: #065F46 !important;
     }
     body.sjs-admin #btnSaveTx:disabled {
-      background: #F8FAFC !important;
-      border-color: #E2E8F0 !important;
+      background: #FAF7F2 !important;
+      border-color: #E2DCCF !important;
       color: #64748B !important;
       opacity: .8 !important;
     }
@@ -2231,18 +2231,18 @@
     /* Hal kecil #3: Tombol Simpan tanpa cetak - outline navy tegas saat aktif, tetap jelas saat nonaktif */
     body.sjs-admin #btnSaveTx {
       background: #FFFFFF !important;
-      border: 1.5px solid #142850 !important;
-      color: #142850 !important;
+      border: 1.5px solid #047857 !important;
+      color: #047857 !important;
       font-weight: 700 !important;
       border-radius: 12px !important;
     }
     body.sjs-admin #btnSaveTx:hover:not(:disabled) {
-      background: #142850 !important;
-      border-color: #142850 !important;
+      background: #047857 !important;
+      border-color: #047857 !important;
       color: #FFFFFF !important;
     }
     body.sjs-admin #btnSaveTx:disabled {
-      background: #F8FAFC !important;
+      background: #FAF7F2 !important;
       border: 1.5px solid #CBD5E1 !important;
       color: #475569 !important;
       opacity: 1 !important;
@@ -2250,8 +2250,8 @@
     }
     /* Hal kecil #4: Kotak Kembalian netral abu muda saat keranjang kosong / belum ada pembayaran */
     body.sjs-admin #posCashChangeBox.is-idle {
-      background: #F8FAFC !important;
-      border: 1.5px solid #E2E8F0 !important;
+      background: #FAF7F2 !important;
+      border: 1.5px solid #E2DCCF !important;
       border-radius: 14px !important;
       padding: .85rem 1rem !important;
       text-align: center !important;
@@ -2292,11 +2292,11 @@
       font-weight: 700 !important;
     }
     body.sjs-admin #btnAddItemRow {
-      border: 1.5px solid #142850 !important;
-      color: #142850 !important;
+      border: 1.5px solid #047857 !important;
+      color: #047857 !important;
     }
     body.sjs-admin #btnAddItemRow:hover {
-      background: #142850 !important;
+      background: #047857 !important;
       color: #FFFFFF !important;
     }
 
@@ -2325,7 +2325,7 @@
       background: #FFFFFF;
       padding: 8px 0 6px;
       margin-top: auto !important;
-      border-top: 1px solid #F1F5F9;
+      border-top: 1px solid #F0EDE7;
       z-index: 6;
     }
     /* Numpad lebih ringkas (44px) agar muat nyaman di 1366x768 */
@@ -2384,7 +2384,7 @@
       padding: 10px 0 4px !important;
     }
     body.sjs-admin #btnSaveTx.is-disabled {
-      background: #F8FAFC !important;
+      background: #FAF7F2 !important;
       border: 1.5px solid #CBD5E1 !important;
       color: #475569 !important;
       opacity: 1 !important;
@@ -2396,16 +2396,16 @@
       min-height: 56px !important;
       min-width: 172px !important;
       justify-content: center !important;
-      background: linear-gradient(135deg, #F5B700 0%, #E5A700 100%) !important;
-      color: #0F172A !important;
+      background: linear-gradient(135deg, #F59E0B 0%, #E5A700 100%) !important;
+      color: #065F46 !important;
       border: 1.5px solid #D99B00 !important;
-      box-shadow: 0 4px 12px rgba(245, 183, 0, .28) !important;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, .28) !important;
       font-weight: 800 !important;
     }
     body.sjs-admin #btnAddItemRow:hover {
-      background: linear-gradient(135deg, #FFC61A 0%, #EAB308 100%) !important;
-      color: #0F172A !important;
-      box-shadow: 0 6px 16px rgba(245, 183, 0, .38) !important;
+      background: linear-gradient(135deg, #FFC61A 0%, #D97706 100%) !important;
+      color: #065F46 !important;
+      box-shadow: 0 6px 16px rgba(245, 158, 11, .38) !important;
     }
     body.sjs-admin #btnAddItemRow:active {
       transform: scale(.98) !important;
@@ -2501,7 +2501,7 @@
       }
       body.sjs-admin #mainNavigation [data-workspace] {
         background: rgba(255, 255, 255, 0.04) !important;
-        color: #e2e8f0 !important;
+        color: #E2DCCF !important;
         border-color: rgba(255, 255, 255, 0.08) !important;
       }
       body.sjs-admin #mainNavigation [data-workspace]:hover {
@@ -2518,23 +2518,23 @@
       }
 
       /* Katalog yang tampil sebelum pemilik login */
-      #viewCatalog .shop-button-accent { background: linear-gradient(135deg,#facc15,#eab308) !important; color: var(--sj-navy) !important; border: 1px solid #fde047 !important; font-weight: 800 !important; box-shadow: 0 6px 18px rgba(234, 179, 8, 0.25); }
+      #viewCatalog .shop-button-accent { background: linear-gradient(135deg,#F59E0B,#D97706) !important; color: var(--sj-navy) !important; border: 1px solid #FBBF24 !important; font-weight: 800 !important; box-shadow: 0 6px 18px rgba(217, 119, 6, 0.25); }
       #viewCatalog .shop-button-wa { background: linear-gradient(135deg,#16a34a,#15803d) !important; color: #fff !important; border: 1px solid #22c55e !important; }
       #viewCatalog .shop-button-outline { background: rgba(255,255,255,.12) !important; color: #fff !important; border: 1.5px solid rgba(255,255,255,.32) !important; }
       #viewCatalog .shop-button-primary { background: linear-gradient(135deg,#1d4ed8,#2563eb) !important; color: #ffffff !important; border: 1px solid #3b82f6 !important; }
       #viewCatalog .shop-button-secondary { background: var(--dark-elev) !important; color: var(--dark-text) !important; border: 1px solid var(--sj-dark-border) !important; }
-      #viewCatalog .shop-hero { position: relative; border-radius: 1.75rem; overflow: hidden; min-height: 320px; max-height: 380px; background: radial-gradient(circle at 80% 45%, rgba(250,204,21,0.16), transparent 44%), linear-gradient(105deg, rgba(7,16,38,.97) 0%, rgba(15,37,87,.92) 56%, rgba(29,78,216,.78) 100%) !important; color: #fff; border: 1.5px solid var(--dark-border); display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,.75fr); gap: 1.4rem; align-items: center; padding: 48px 2rem; }
+      #viewCatalog .shop-hero { position: relative; border-radius: 1.75rem; overflow: hidden; min-height: 320px; max-height: 380px; background: radial-gradient(circle at 80% 45%, rgba(245,158,11,0.16), transparent 44%), linear-gradient(105deg, rgba(7,16,38,.97) 0%, rgba(15,37,87,.92) 56%, rgba(29,78,216,.78) 100%) !important; color: #fff; border: 1.5px solid var(--dark-border); display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,.75fr); gap: 1.4rem; align-items: center; padding: 48px 2rem; }
       @media (max-width: 900px) { #viewCatalog .shop-hero { grid-template-columns: 1fr; max-height: none; padding: 36px 1.25rem; } }
       #viewCatalog .shop-hero-content { position: relative; z-index: 2; display: flex; flex-direction: column; gap: .75rem; }
       #viewCatalog .shop-eyebrow { display: inline-flex; align-items: center; gap: .4rem; width: fit-content; padding: .28rem .75rem; border-radius: 9999px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18); font-size: .73rem; font-weight: 700; color: #fde68a; }
       #viewCatalog .shop-hero h2 { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(2.15rem,4.5vw,3.15rem); font-weight: 800; line-height: .96; text-transform: uppercase; letter-spacing: .01em; }
-      #viewCatalog .shop-hero-accent { color: #facc15; }
+      #viewCatalog .shop-hero-accent { color: #F59E0B; }
       #viewCatalog .shop-hero-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
       #viewCatalog .hero-trust-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .45rem; }
       @media (max-width: 640px) { #viewCatalog .hero-trust-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-      #viewCatalog .hero-trust-stat { display: flex; align-items: center; gap: .38rem; padding: .4rem .6rem; border-radius: .8rem; background: rgba(11, 14, 20, 0.55); border: 1px solid rgba(250, 204, 21, 0.25); font-size: .74rem; font-weight: 800; color: #f8fafc; white-space: nowrap; }
+      #viewCatalog .hero-trust-stat { display: flex; align-items: center; gap: .38rem; padding: .4rem .6rem; border-radius: .8rem; background: rgba(11, 14, 20, 0.55); border: 1px solid rgba(245, 158, 11, 0.25); font-size: .74rem; font-weight: 800; color: #FAF7F2; white-space: nowrap; }
       #viewCatalog .hero-visual-stage { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; }
-      #viewCatalog .hero-visual-card { position: relative; width: 100%; max-width: 340px; height: 224px; border-radius: 1.35rem; overflow: hidden; border: 2px solid rgba(250, 204, 21, 0.45); box-shadow: 0 18px 36px rgba(0, 0, 0, 0.48); background: var(--sj-navy); }
+      #viewCatalog .hero-visual-card { position: relative; width: 100%; max-width: 340px; height: 224px; border-radius: 1.35rem; overflow: hidden; border: 2px solid rgba(245, 158, 11, 0.45); box-shadow: 0 18px 36px rgba(0, 0, 0, 0.48); background: var(--sj-navy); }
       #viewCatalog .hero-visual-card img { width: 100%; height: 100%; object-fit: contain; display: block; }
       #viewCatalog .hero-visual-caption { position: absolute; left: .6rem; right: .6rem; bottom: .6rem; padding: .45rem .7rem; border-radius: .8rem; background: rgba(11, 14, 20, 0.88); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.14); display: flex; align-items: center; justify-content: space-between; gap: .4rem; }
 
@@ -2553,8 +2553,8 @@
       @media (max-width: 560px) { #viewCatalog .quick-cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
       #viewCatalog .quick-cat-btn { background: var(--dark-card); border: 1.5px solid var(--dark-border); border-radius: 1rem; padding: .65rem .8rem; min-height: 82px; max-height: 98px; display: flex; align-items: center; justify-content: center; gap: .5rem; text-align: left; cursor: pointer; transition: all .15s; }
       #viewCatalog .quick-cat-btn:hover { border-color: #60a5fa; transform: translateY(-2px); }
-      #viewCatalog .quick-cat-btn.is-active { background: linear-gradient(135deg,#1b2232,#0f172a) !important; border-color: #facc15 !important; color: #fff !important; }
-      #viewCatalog .quick-cat-btn.is-active strong { color: #facc15 !important; }
+      #viewCatalog .quick-cat-btn.is-active { background: linear-gradient(135deg,#1b2232,#065F46) !important; border-color: #F59E0B !important; color: #fff !important; }
+      #viewCatalog .quick-cat-btn.is-active strong { color: #F59E0B !important; }
       #viewCatalog .quick-cat-emoji { font-size: 1.35rem; line-height: 1; flex-shrink: 0; }
       #viewCatalog .quick-cat-btn strong { font-size: .88rem; font-weight: 800; line-height: 1.2; white-space: nowrap; }
 
@@ -2566,14 +2566,14 @@
       #viewCatalog .catalog-card-photo img { background: var(--dark-bg) !important; object-fit: contain !important; }
       #viewCatalog .catalog-card-badge { display: inline-flex; align-items: center; padding: .24rem .62rem; border-radius: 9999px; font-size: .7rem; font-weight: 800; letter-spacing: .01em; background: #064e3b !important; color: #ecfdf5 !important; border: 1.5px solid #34d399 !important; box-shadow: 0 4px 10px rgba(0,0,0,.45); }
       #viewCatalog .catalog-card-badge.is-featured { background: linear-gradient(135deg,#9a3412,#ea580c) !important; color: #fff7ed !important; border-color: #fdba74 !important; }
-      #viewCatalog .catalog-card-badge.is-limited { background: #78350f !important; color: #fef3c7 !important; border-color: #facc15 !important; }
+      #viewCatalog .catalog-card-badge.is-limited { background: #78350f !important; color: #fef3c7 !important; border-color: #F59E0B !important; }
       #viewCatalog .catalog-card-badge.is-out { background: #881337 !important; color: #ffe4e6 !important; border-color: #fb7185 !important; }
       #viewCatalog .catalog-card-body { padding: .8rem .9rem; display: flex; flex-direction: column; flex: 1; gap: .35rem; }
-      #viewCatalog .catalog-card-title { font-size: .9rem; font-weight: 800; line-height: 1.28; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.3em; cursor: pointer; color: #f8fafc !important; }
+      #viewCatalog .catalog-card-title { font-size: .9rem; font-weight: 800; line-height: 1.28; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.3em; cursor: pointer; color: #FAF7F2 !important; }
       #viewCatalog .senar-service-note { display: inline-flex; align-items: center; gap: .3rem; padding: .2rem .48rem; border-radius: .5rem; background: rgba(37, 99, 235, 0.14) !important; border: 1px solid rgba(96, 165, 250, 0.35) !important; color: #bfdbfe !important; font-size: .68rem; font-weight: 700; line-height: 1.25; }
       #viewCatalog .senar-service-note i { color: #60a5fa !important; flex-shrink: 0; }
       #viewCatalog .catalog-card-facts { margin-top: auto; padding-top: .45rem; border-top: 1px solid var(--dark-border); display: flex; align-items: center; justify-content: space-between; gap: .4rem; }
-      #viewCatalog .catalog-card-price { font-size: 1rem; font-weight: 800; color: #f8fafc !important; }
+      #viewCatalog .catalog-card-price { font-size: 1rem; font-weight: 800; color: #FAF7F2 !important; }
       #viewCatalog .catalog-stock { padding: .16rem .52rem; border-radius: 9999px; font-size: .7rem; font-weight: 800; background: rgba(16, 185, 129, 0.14) !important; color: #34d399 !important; white-space: nowrap; }
       #viewCatalog .catalog-card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; margin-top: .3rem; }
       #viewCatalog .catalog-card-actions .shop-button { padding: .38rem .5rem; font-size: .76rem; min-height: 2.15rem; border-radius: .75rem; }
@@ -2593,7 +2593,7 @@
       #viewCatalog .pay-methods-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .4rem; padding-top: .35rem; }
       @media (max-width: 640px) { #viewCatalog .pay-methods-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
       @media (max-width: 400px) { #viewCatalog .pay-methods-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-      #viewCatalog .pay-method-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: .3rem; padding: .5rem .3rem; border-radius: .8rem; background: var(--dark-bg); border: 1px solid var(--sj-dark-border); color: #f8fafc; }
+      #viewCatalog .pay-method-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: .3rem; padding: .5rem .3rem; border-radius: .8rem; background: var(--dark-bg); border: 1px solid var(--sj-dark-border); color: #FAF7F2; }
       #viewCatalog .pay-method-tile svg { width: 34px; height: 24px; flex-shrink: 0; border-radius: .35rem; }
       #viewCatalog .pay-method-tile div { min-width: 0; line-height: 1.15; }
       #viewCatalog .pay-method-tile strong { display: block; font-size: .71rem; font-weight: 800; color: #ffffff; white-space: nowrap; }
@@ -2602,7 +2602,7 @@
       #viewCatalog .testimonials-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
       @media (max-width: 820px) { #viewCatalog .testimonials-grid { grid-template-columns: 1fr; } }
       #viewCatalog .testimonial-card { background: var(--dark-card); border: 1.5px solid var(--dark-border); border-radius: 1.35rem; padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between; gap: .75rem; }
-      #viewCatalog .testimonial-stars { color: #facc15; font-size: .95rem; letter-spacing: .1em; }
+      #viewCatalog .testimonial-stars { color: #F59E0B; font-size: .95rem; letter-spacing: .1em; }
 
       /* Dialog, Modal & Asisten Toko */
       dialog,
@@ -2668,7 +2668,7 @@
         background: #131c2e !important;
         background-image: none !important;
         border-color: #1f2937 !important;
-        color: #f8fafc !important;
+        color: #FAF7F2 !important;
         box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.55) !important;
       }
       body.sjs-admin .uikit-row,
@@ -2677,9 +2677,9 @@
       body.sjs-admin #ownerTopExpenseTable .bg-white,
       body.sjs-admin #booksCashCard .bg-white,
       body.sjs-admin #booksUmkmTaxCard .bg-white {
-        background: #0f172a !important;
+        background: #065F46 !important;
         border-color: #1f2937 !important;
-        color: #e2e8f0 !important;
+        color: #E2DCCF !important;
       }
       body.sjs-admin .uikit-row-label,
       body.sjs-admin .uikit-row-val,
@@ -2689,7 +2689,7 @@
       body.sjs-admin #inventoryMobileList .text-slate-900,
       body.sjs-admin #tableStockPriorityWrap .text-slate-900,
       body.sjs-admin #svgSalesGaugeWrap .text-slate-900 {
-        color: #f8fafc !important;
+        color: #FAF7F2 !important;
       }
       body.sjs-admin .uikit-row-head .text-slate-400,
       body.sjs-admin .sjs-chart-sub,
@@ -2711,7 +2711,7 @@
       body.sjs-admin #viewInventory table tbody td {
         background: #111827 !important;
         border-color: #1f2937 !important;
-        color: #e2e8f0 !important;
+        color: #E2DCCF !important;
       }
       body.sjs-admin #viewInventory table tbody tr:hover,
       body.sjs-admin #viewInventory table tbody tr:nth-child(even):hover {
@@ -2720,7 +2720,7 @@
       body.sjs-admin #viewInventory table thead,
       body.sjs-admin #viewInventory table thead tr,
       body.sjs-admin #viewInventory table thead th {
-        background: #0f172a !important;
+        background: #065F46 !important;
         border-color: #1f2937 !important;
         color: #cbd5e1 !important;
       }
@@ -2729,17 +2729,17 @@
       }
       body.sjs-admin .inv-sort-btn:hover {
         background: var(--sj-dark-card) !important;
-        color: #facc15 !important;
+        color: #F59E0B !important;
       }
       body.sjs-admin .inv-sort-btn.is-active {
-        background: rgba(250, 204, 21, 0.16) !important;
-        color: #facc15 !important;
+        background: rgba(245, 158, 11, 0.16) !important;
+        color: #F59E0B !important;
       }
 
-      /* 3. Pertahankan Sidebar & Kuning Aktif (#facc15 / #000) */
+      /* 3. Pertahankan Sidebar & Kuning Aktif (#F59E0B / #000) */
       body.sjs-admin #mainNavigation [data-workspace][aria-current="page"],
       body.sjs-admin #mainNavigation [data-workspace][aria-current="page"] span:not(#navStockBadge) {
-        background: #facc15 !important;
+        background: #F59E0B !important;
         color: #000000 !important;
         opacity: 1 !important;
       }
@@ -2762,9 +2762,9 @@
       body.sjs-admin #inventorySortSelect {
         height: 48px !important;
         min-height: 48px !important;
-        background: #0f172a !important;
+        background: #065F46 !important;
         border: 1px solid var(--sj-dark-border) !important;
-        color: #f8fafc !important;
+        color: #FAF7F2 !important;
         border-radius: 0.85rem !important;
         transition: border-color .15s ease, box-shadow .15s ease !important;
       }
@@ -2773,15 +2773,15 @@
       body.sjs-admin #inventoryFollowUp:focus,
       body.sjs-admin #inventorySortSelect:focus {
         outline: none !important;
-        border-color: #facc15 !important;
-        box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.22) !important;
+        border-color: #F59E0B !important;
+        box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22) !important;
       }
       body.sjs-admin #viewInventory label:has(#invMissingPhotoOnly) {
         height: 48px !important;
         min-height: 48px !important;
-        background: #0f172a !important;
+        background: #065F46 !important;
         border: 1px solid var(--sj-dark-border) !important;
-        color: #e2e8f0 !important;
+        color: #E2DCCF !important;
         border-radius: 0.85rem !important;
       }
 
@@ -2796,8 +2796,8 @@
       #viewCatalog .catalog-search-form input::placeholder { color: #94a3b8; }
       #viewCatalog .catalog-search-form input:focus {
         outline: none;
-        border-color: #facc15 !important;
-        box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.22);
+        border-color: #F59E0B !important;
+        box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22);
       }
 
 
@@ -2818,13 +2818,13 @@
       body.sjs-admin #salesHistoryWorkspace > section.bg-white,
       body.sjs-admin .workspace-heading,
       body.sjs-admin .workspace-record {
-        background: #0f172a !important;
+        background: #065F46 !important;
         border-color: var(--sj-dark-card) !important;
       }
 
-      /* 2. Penjualan KPI Cards: Omzet (Biru #3b82f6), Laba Kotor (Hijau #10b981), HPP (Abu-biru #64748b), Barang Terjual (Kuning #facc15) */
+      /* 2. Penjualan KPI Cards: Omzet (Biru #3b82f6), Laba Kotor (Hijau #10b981), HPP (Abu-biru #64748b), Barang Terjual (Kuning #F59E0B) */
       body.sjs-admin .kledo-kpi-grid > .kledo-card:nth-child(1) {
-        background: linear-gradient(135deg, rgba(59, 130, 246, 0.14) 0%, #0f172a 75%) !important;
+        background: linear-gradient(135deg, rgba(59, 130, 246, 0.14) 0%, #065F46 75%) !important;
         border: 1px solid rgba(59, 130, 246, 0.45) !important;
         border-left: 4px solid #3b82f6 !important;
       }
@@ -2833,7 +2833,7 @@
         color: #60a5fa !important;
       }
       body.sjs-admin .kledo-kpi-grid > .kledo-card:nth-child(2) {
-        background: linear-gradient(135deg, rgba(16, 185, 129, 0.14) 0%, #0f172a 75%) !important;
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.14) 0%, #065F46 75%) !important;
         border: 1px solid rgba(16, 185, 129, 0.45) !important;
         border-left: 4px solid #10b981 !important;
       }
@@ -2842,7 +2842,7 @@
         color: #10b981 !important;
       }
       body.sjs-admin .kledo-kpi-grid > .kledo-card:nth-child(3) {
-        background: linear-gradient(135deg, rgba(100, 116, 139, 0.16) 0%, #0f172a 75%) !important;
+        background: linear-gradient(135deg, rgba(100, 116, 139, 0.16) 0%, #065F46 75%) !important;
         border: 1px solid rgba(148, 163, 184, 0.35) !important;
         border-left: 4px solid #64748b !important;
       }
@@ -2850,13 +2850,13 @@
         color: #cbd5e1 !important;
       }
       body.sjs-admin .kledo-kpi-grid > .kledo-card:nth-child(4) {
-        background: linear-gradient(135deg, rgba(250, 204, 21, 0.13) 0%, #0f172a 75%) !important;
-        border: 1px solid rgba(250, 204, 21, 0.45) !important;
-        border-left: 4px solid #facc15 !important;
+        background: linear-gradient(135deg, rgba(245, 158, 11, 0.13) 0%, #065F46 75%) !important;
+        border: 1px solid rgba(245, 158, 11, 0.45) !important;
+        border-left: 4px solid #F59E0B !important;
       }
       body.sjs-admin .kledo-kpi-grid > .kledo-card:nth-child(4) .kledo-card-title,
       body.sjs-admin .kledo-kpi-grid > .kledo-card:nth-child(4) #totalTerjual {
-        color: #facc15 !important;
+        color: #F59E0B !important;
       }
 
       /* 3. Dead Stock Card & Items: rgba(239, 68, 68, .10) & border 1px solid rgba(239, 68, 68, .35) */
@@ -2877,9 +2877,9 @@
 
       /* 1. Metode Pembayaran di Riwayat Penjualan (#salesHistoryWorkspace > .workspace-metrics) */
       body.sjs-admin #salesHistoryWorkspace > .workspace-metrics > div {
-        background: #0f172a !important;
+        background: #065F46 !important;
         border: 1px solid var(--sj-dark-card) !important;
-        color: #f8fafc !important;
+        color: #FAF7F2 !important;
       }
       body.sjs-admin #salesHistoryWorkspace > .workspace-metrics > div:nth-child(1) {
         border-left: 4px solid #10b981 !important;
@@ -2888,13 +2888,13 @@
         border-left: 4px solid #3b82f6 !important;
       }
       body.sjs-admin #salesHistoryWorkspace > .workspace-metrics > div:nth-child(3) {
-        border-left: 4px solid #facc15 !important;
+        border-left: 4px solid #F59E0B !important;
       }
       body.sjs-admin #salesHistoryWorkspace > .workspace-metrics > div:nth-child(4) {
         border-left: 4px solid #2dd4bf !important;
       }
       body.sjs-admin #salesHistoryWorkspace > .workspace-metrics p {
-        color: #f8fafc !important;
+        color: #FAF7F2 !important;
       }
 
       /* 2. Kontras teks kecil di dalam kartu gelap pada Penjualan, Stok, Pembukuan, Cadangan Data */
@@ -2906,7 +2906,7 @@
       body.sjs-admin #viewBackup .text-slate-700,
       body.sjs-admin #viewInventory .text-slate-800,
       body.sjs-admin #viewInventory .text-slate-700 {
-        color: #e2e8f0 !important;
+        color: #E2DCCF !important;
       }
       body.sjs-admin #salesHistoryWorkspace .text-slate-600,
       body.sjs-admin #salesHistoryWorkspace .text-slate-500,
@@ -2923,7 +2923,7 @@
       body.sjs-admin #viewBackup .bg-slate-100,
       body.sjs-admin #viewInventory .bg-slate-100 {
         background: var(--sj-dark-card) !important;
-        color: #e2e8f0 !important;
+        color: #E2DCCF !important;
       }
       body.sjs-admin #salesHistoryWorkspace .bg-slate-50,
       body.sjs-admin #viewBooks .bg-slate-50,
@@ -2939,7 +2939,7 @@
       body.sjs-admin select,
       body.sjs-admin #searchInput {
         background: #131c2e !important;
-        color: #f8fafc !important;
+        color: #FAF7F2 !important;
         border-color: var(--sj-dark-border) !important;
         color-scheme: dark;
       }
@@ -2949,11 +2949,11 @@
       body.sjs-admin #salesHistoryWorkspace > .workspace-metrics > div,
       body.sjs-admin #salesHistoryWorkspace > .workspace-metrics > div span,
       body.sjs-admin #salesHistoryWorkspace > .workspace-metrics > div p {
-        color: #f8fafc !important;
+        color: #FAF7F2 !important;
       }
       body.sjs-admin #salesHistoryWorkspace > .workspace-metrics > div:nth-child(1) span:first-child { color: #34d399 !important; }
       body.sjs-admin #salesHistoryWorkspace > .workspace-metrics > div:nth-child(2) span:first-child { color: #60a5fa !important; }
-      body.sjs-admin #salesHistoryWorkspace > .workspace-metrics > div:nth-child(3) span:first-child { color: #facc15 !important; }
+      body.sjs-admin #salesHistoryWorkspace > .workspace-metrics > div:nth-child(3) span:first-child { color: #F59E0B !important; }
       body.sjs-admin #salesHistoryWorkspace > .workspace-metrics > div:nth-child(4) span:first-child { color: #2dd4bf !important; }
 
       body.sjs-admin #salesHistoryWorkspace .text-slate-900,
@@ -2969,7 +2969,7 @@
       body.sjs-admin #viewInventory .text-slate-900,
       body.sjs-admin #viewInventory .text-blue-950,
       body.sjs-admin #viewInventory .text-blue-900 {
-        color: #f8fafc !important;
+        color: #FAF7F2 !important;
       }
       body.sjs-admin #salesHistoryWorkspace .text-emerald-700,
       body.sjs-admin #salesHistoryWorkspace .text-emerald-800,
@@ -2987,11 +2987,11 @@
       body.sjs-admin #salesHistoryWorkspace .text-amber-800,
       body.sjs-admin #viewBooks .text-amber-700,
       body.sjs-admin #viewBooks .text-amber-800 {
-        color: #facc15 !important;
+        color: #F59E0B !important;
       }
       body.sjs-admin #salesHistoryWorkspace table tbody td,
       body.sjs-admin #salesHistoryWorkspace table thead th {
-        color: #e2e8f0 !important;
+        color: #E2DCCF !important;
         border-color: var(--sj-dark-card) !important;
       }
       body.sjs-admin #salesHistoryWorkspace table tbody tr:hover {
@@ -3274,8 +3274,8 @@
         border-color: var(--sj-dark-border) !important;
       }
       body.sjs-admin #cashierWorkspace .item-edit-drawer {
-        background: #f8fafc !important;
-        border-color: #e2e8f0 !important;
+        background: #FAF7F2 !important;
+        border-color: #E2DCCF !important;
       }
       body.sjs-admin #posInstantSearch {
         background: var(--sj-dark-bg) !important;
@@ -3324,12 +3324,12 @@
       body.sjs-admin #btnPosShortcutHelp {
         background: #111827 !important;
         border: 1px solid var(--sj-dark-border) !important;
-        color: #e2e8f0 !important;
+        color: #E2DCCF !important;
       }
       body.sjs-admin #btnHoldSale:hover,
       body.sjs-admin #btnToggleStaffPrivacy:hover,
       body.sjs-admin #btnPosQuickClosing:hover {
-        border-color: #facc15 !important;
+        border-color: #F59E0B !important;
         color: #ffffff !important;
       }
       body.sjs-admin .pos-hdr-badge {
@@ -3357,10 +3357,10 @@
         color: var(--sj-text-light) !important;
       }
       body.sjs-admin .pos-fav-pro-card .pos-fav-pro-price {
-        color: #facc15 !important;
+        color: #F59E0B !important;
       }
       body.sjs-admin .pos-fav-pro-card:hover {
-        border-color: #facc15 !important;
+        border-color: #F59E0B !important;
         background: #162238 !important;
       }
 
@@ -3409,7 +3409,7 @@
         border: 2px solid #22c55e !important;
       }
       body.sjs-admin .pos-received-legend {
-        background: #0f172a !important;
+        background: #065F46 !important;
         color: var(--sj-text-dim) !important;
       }
       body.sjs-admin #posCashReceivedInput {
@@ -3458,7 +3458,7 @@
       }
       body.sjs-admin .pos-exact-numpad .pos-num-btn:hover {
         background: var(--sj-dark-card) !important;
-        border-color: #facc15 !important;
+        border-color: #F59E0B !important;
         color: #ffffff !important;
       }
       body.sjs-admin .pos-exact-numpad .pos-num-btn[data-numpad="C"] {
@@ -3481,12 +3481,12 @@
         color: #ffffff !important;
       }
       body.sjs-admin .pos-exact-numpad .pos-cash-pill[data-cash-exact] {
-        background: rgba(250, 204, 21, 0.14) !important;
+        background: rgba(245, 158, 11, 0.14) !important;
         border: 1.5px solid var(--sj-gold) !important;
-        color: #facc15 !important;
+        color: #F59E0B !important;
       }
       body.sjs-admin .pos-exact-numpad .pos-cash-pill[data-cash-exact]:hover {
-        background: #facc15 !important;
+        background: #F59E0B !important;
         color: var(--sj-navy) !important;
       }
 
@@ -3496,20 +3496,20 @@
         color: var(--sj-warning) !important;
       }
 
-      /* Tombol SIMPAN & CETAK: Kuning merek (#facc15) saat aktif, Abu-abu (var(--sj-dark-border)) saat nonaktif */
+      /* Tombol SIMPAN & CETAK: Kuning merek (#F59E0B) saat aktif, Abu-abu (var(--sj-dark-border)) saat nonaktif */
       body.sjs-admin #btnSaveAndPrintTx:not(:disabled):not(.is-disabled) {
-        background: #facc15 !important;
+        background: #F59E0B !important;
         border: 1.5px solid var(--sj-gold) !important;
         color: #020817 !important;
         font-weight: 900 !important;
-        box-shadow: 0 6px 18px rgba(250, 204, 21, 0.30) !important;
+        box-shadow: 0 6px 18px rgba(245, 158, 11, 0.30) !important;
       }
       body.sjs-admin #btnSaveAndPrintTx:not(:disabled):not(.is-disabled) i {
         color: #020817 !important;
       }
       body.sjs-admin #btnSaveAndPrintTx:not(:disabled):not(.is-disabled):hover {
-        background: #fde047 !important;
-        border-color: #fde047 !important;
+        background: #FBBF24 !important;
+        border-color: #FBBF24 !important;
       }
       body.sjs-admin #btnSaveAndPrintTx:disabled,
       body.sjs-admin #btnSaveAndPrintTx.is-disabled {
@@ -3579,16 +3579,16 @@
         background: rgba(16, 185, 129, 0.28) !important;
       }
       body.sjs-admin #btnOpenRecap {
-        background: rgba(250, 204, 21, 0.14) !important;
-        color: #facc15 !important;
-        border: 1px solid rgba(250, 204, 21, 0.45) !important;
+        background: rgba(245, 158, 11, 0.14) !important;
+        color: #F59E0B !important;
+        border: 1px solid rgba(245, 158, 11, 0.45) !important;
       }
       body.sjs-admin #btnOpenRecap:hover {
-        background: rgba(250, 204, 21, 0.25) !important;
+        background: rgba(245, 158, 11, 0.25) !important;
       }
       body.sjs-admin #btnPrintReport {
         background: var(--sj-dark-card) !important;
-        color: #f8fafc !important;
+        color: #FAF7F2 !important;
         border: 1px solid var(--sj-dark-border) !important;
       }
       body.sjs-admin #btnPrintReport:hover {
@@ -3635,12 +3635,12 @@
       #viewCatalog .catalog-toolbar label:has(#toggleShowOutOfStock) {
         background: var(--sj-navy) !important;
         border: 1px solid var(--sj-dark-border) !important;
-        color: #e2e8f0 !important;
+        color: #E2DCCF !important;
       }
       #viewCatalog #catalogSort {
         background: var(--sj-navy) !important;
         border: 1px solid var(--sj-dark-border) !important;
-        color: #f8fafc !important;
+        color: #FAF7F2 !important;
       }
       #viewCatalog #catalogResultCount {
         color: #a9b8d0 !important;
@@ -3660,19 +3660,19 @@
         cursor: pointer; transition: border-color .15s, background .15s;
       }
       .inv-more-btn:hover, .inv-more-btn[aria-expanded="true"] {
-        border-color: #facc15; background: #263449; color: #facc15;
+        border-color: #F59E0B; background: #263449; color: #F59E0B;
       }
       .inv-more-menu {
         position: absolute; right: 0; top: calc(100% + 6px); z-index: 40;
         min-width: 158px; padding: 5px;
-        border-radius: 12px; background: #0f172a; border: 1px solid var(--sj-dark-border);
+        border-radius: 12px; background: #065F46; border: 1px solid var(--sj-dark-border);
         box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
         display: flex; flex-direction: column; gap: 2px; text-align: left;
       }
       .inv-more-menu[hidden] { display: none !important; }
       .inv-more-menu button {
         width: 100%; padding: 7px 10px; border-radius: 8px;
-        font-size: 12px; font-weight: 700; color: #e2e8f0;
+        font-size: 12px; font-weight: 700; color: #E2DCCF;
         display: flex; align-items: center; gap: 8px;
         background: transparent; border: 0; cursor: pointer; text-align: left;
       }
@@ -3752,7 +3752,7 @@
         background: var(--sj-navy); border: 1px solid var(--sj-dark-border); color: #94a3b8; cursor: pointer;
       }
       .biz-tab-btn.is-active {
-        background: #facc15; border-color: #facc15; color: var(--sj-navy);
+        background: #F59E0B; border-color: #F59E0B; color: var(--sj-navy);
       }
       /* Kontras tombol + Masuk & - Keluar di tema gelap */
       body.sjs-admin [data-quick-in] {
@@ -4069,7 +4069,7 @@
       body.sjs-admin .sjs-status.is-neutral {
         background-color: #27354a;
         border-color: #485975;
-        color: #e2e8f0;
+        color: #E2DCCF;
       }
       body.sjs-admin .sjs-status.is-danger {
         background-color: #482330;
@@ -4247,7 +4247,7 @@
       .sjs-book-waterfall { display: block; width: 100%; height: clamp(170px, 19vw, 220px); }
       .sjs-book-waterfall .is-revenue { --step-color: #5eead4; --step-fill: #0d9488; }
       .sjs-book-waterfall .is-cost { --step-color: #d7e1ef; --step-fill: #8494ae; }
-      .sjs-book-waterfall .is-expense { --step-color: #ffda7a; --step-fill: #eab308; }
+      .sjs-book-waterfall .is-expense { --step-color: #ffda7a; --step-fill: #D97706; }
       .sjs-book-waterfall .is-profit { --step-color: #c4b5fd; --step-fill: #8b5cf6; }
       .sjs-book-waterfall .is-loss { --step-color: #ffb0bd; --step-fill: #f46580; }
       .sjs-waterfall-bar { fill: var(--step-fill); }
@@ -4259,7 +4259,7 @@
       .sjs-waterfall-label { fill: var(--text); }
       .sjs-book-waterfall + .sjs-bep-summary { border-color: var(--line); }
   </style>
-  <link rel="stylesheet" href="./admin-catalog.css?v=3" media="screen">
+  <link rel="stylesheet" href="./admin-catalog.css?v=4" media="screen">
   <style id="sjs-iware-xs80bt-css">
 /* =========================================================
    SURYA JAYA SPORT — MODUL CETAK THERMAL 80MM IWARE XS80BT
@@ -4272,9 +4272,9 @@
   gap: 6px;
   padding: 4px 8px;
   border-radius: 12px;
-  background: #0b1220;
-  border: 1px solid rgba(245, 184, 0, 0.45);
-  color: #f8fafc;
+  background: #064E3B;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #FAF7F2;
   font-size: 12px;
 }
 
@@ -4283,8 +4283,8 @@
   padding: 0 8px;
   border-radius: 8px;
   background: #020817;
-  color: #f8fafc;
-  border: 1px solid #334155;
+  color: #FAF7F2;
+  border: 1px solid #047857;
   font-size: 12px !important;
   font-weight: 700;
   cursor: pointer;
@@ -4294,8 +4294,8 @@
   height: 30px;
   padding: 0 10px;
   border-radius: 8px;
-  border: 1px solid #f5b800;
-  background: #f5b800;
+  border: 1px solid #F59E0B;
+  background: #F59E0B;
   color: #020817;
   font-size: 11.5px;
   font-weight: 800;
@@ -4316,14 +4316,14 @@
 
 .sjs-xs80-btn-ghost {
   background: #151922;
-  color: #facc15;
-  border: 1px solid rgba(250, 204, 21, 0.45);
+  color: #F59E0B;
+  border: 1px solid rgba(245, 158, 11, 0.45);
 }
 
 .sjs-xs80-status {
   font-size: 11px;
   font-weight: 700;
-  color: #facc15;
+  color: #F59E0B;
   padding: 0 4px;
 }
 
@@ -4376,7 +4376,7 @@
   }
 }
   </style>
-  <link rel="stylesheet" href="./sjs-admin-theme.css?v=20" media="screen">
+  <link rel="stylesheet" href="./sjs-admin-theme.css?v=21" media="screen">
   <style id="sjs-pos-refinements">
     /* POS refinements 2026-12-01: metode bayar berkode warna + menu aksi transaksi terakhir */
     body.sjs-admin #posPaySectionBox .pay-option-btn {
@@ -4385,37 +4385,37 @@
     }
     body.sjs-admin #posPaySectionBox .pay-option-btn .pay-ic { font-size: 1.05rem; line-height: 1; }
     body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Cash"] {
-      background: #ffffff !important; border: 1.5px solid #cbd5e1 !important; color: #0f172a !important;
+      background: #ffffff !important; border: 1.5px solid #cbd5e1 !important; color: #065F46 !important;
     }
     body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Cash"][aria-pressed="true"] {
       background: #16a34a !important; border-color: #16a34a !important; color: #ffffff !important;
     }
     body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="QRIS"] {
-      background: #ffffff !important; border: 1.5px solid #cbd5e1 !important; color: #0f172a !important;
+      background: #ffffff !important; border: 1.5px solid #cbd5e1 !important; color: #065F46 !important;
     }
     body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="QRIS"][aria-pressed="true"] {
       background: #2563eb !important; border-color: #2563eb !important; color: #ffffff !important;
     }
     body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Kartu"] {
-      background: #ffffff !important; border: 1.5px solid #cbd5e1 !important; color: #0f172a !important;
+      background: #ffffff !important; border: 1.5px solid #cbd5e1 !important; color: #065F46 !important;
     }
     body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Kartu"][aria-pressed="true"] {
       background: #9333ea !important; border-color: #9333ea !important; color: #ffffff !important;
     }
     body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Transfer"] {
-      background: #ffffff !important; border: 1.5px solid #cbd5e1 !important; color: #0f172a !important;
+      background: #ffffff !important; border: 1.5px solid #cbd5e1 !important; color: #065F46 !important;
     }
     body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Transfer"][aria-pressed="true"] {
       background: #ea580c !important; border-color: #ea580c !important; color: #ffffff !important;
     }
     body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Split"] {
-      background: #ffffff !important; border: 1.5px solid #cbd5e1 !important; color: #0f172a !important;
+      background: #ffffff !important; border: 1.5px solid #cbd5e1 !important; color: #065F46 !important;
     }
     body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Split"][aria-pressed="true"] {
       background: #475569 !important; border-color: #475569 !important; color: #ffffff !important;
     }
     body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Bon"] {
-      background: #ffffff !important; border: 1.5px solid #cbd5e1 !important; color: #0f172a !important;
+      background: #ffffff !important; border: 1.5px solid #cbd5e1 !important; color: #065F46 !important;
     }
     body.sjs-admin #posPaySectionBox .pay-option-btn[data-pay="Bon"][aria-pressed="true"] {
       background: #d97706 !important; border-color: #d97706 !important; color: #ffffff !important;
@@ -4428,9 +4428,9 @@
         body.sjs-admin #posCashOnlyWrap button:disabled,
         body.sjs-admin #posSaveActionsSticky button:disabled,
         body.sjs-admin #posSaveActionsSticky button.is-disabled {
-          background: #f1f5f9 !important;
+          background: #F0EDE7 !important;
           color: #94a3b8 !important;
-          border-color: #e2e8f0 !important;
+          border-color: #E2DCCF !important;
           opacity: 1 !important;
           box-shadow: none !important;
         }
@@ -4444,22 +4444,22 @@
         body.sjs-admin .shop-main { padding-bottom: 7.5rem !important; }
         body.sjs-admin #cashierWorkspace #posSaveActionsSticky button:disabled,
         body.sjs-admin #cashierWorkspace #posSaveActionsSticky button.is-disabled {
-          background: #f1f5f9 !important;
+          background: #F0EDE7 !important;
           color: #94a3b8 !important;
-          border-color: #e2e8f0 !important;
+          border-color: #E2DCCF !important;
           opacity: 1 !important;
           box-shadow: none !important;
         }    .tx-actions { position: relative; }
     .tx-actions-btn {
-      width: 34px; height: 34px; border-radius: 10px; border: 1px solid #e2e8f0;
+      width: 34px; height: 34px; border-radius: 10px; border: 1px solid #E2DCCF;
       background: #ffffff; color: #334155; font-size: 1.15rem; font-weight: 800; line-height: 1;
       cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
     }
-    .tx-actions-btn:hover { background: #f1f5f9; }
+    .tx-actions-btn:hover { background: #F0EDE7; }
     .tx-actions-menu {
       position: absolute; right: 0; top: calc(100% + 4px); z-index: 30; min-width: 150px;
-      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;
-      box-shadow: 0 10px 24px rgba(15, 23, 42, .16); padding: 4px;
+      background: #ffffff; border: 1px solid #E2DCCF; border-radius: 12px;
+      box-shadow: 0 10px 24px rgba(6, 95, 70, .16); padding: 4px;
       display: flex; flex-direction: column; gap: 2px;
     }
     .tx-actions-menu[hidden] { display: none; }
@@ -4468,7 +4468,7 @@
     .sjs-xs80-bar.sjs-xs80-collapsed .sjs-xs80-details { display: none !important; }
     .sjs-xs80-bar.sjs-xs80-collapsed { padding: 2px !important; gap: 0 !important; }
     .sjs-xs80-details { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-    .sjs-xs80-toggle { display: inline-flex; align-items: center; gap: 6px; background: transparent; border: none; color: #f8fafc; cursor: pointer; font-size: 15px; line-height: 1; padding: 5px 7px; border-radius: 8px; }
+    .sjs-xs80-toggle { display: inline-flex; align-items: center; gap: 6px; background: transparent; border: none; color: #FAF7F2; cursor: pointer; font-size: 15px; line-height: 1; padding: 5px 7px; border-radius: 8px; }
     .sjs-xs80-toggle:hover { background: rgba(255, 255, 255, .12); }
     .sjs-xs80-dot { width: 9px; height: 9px; border-radius: 9999px; background: #64748b; flex-shrink: 0; }
     .sjs-xs80-dot.is-ok { background: #22c55e; }
@@ -4546,7 +4546,7 @@
     .tx-pay-chip.is-qris { background: #EDE9FE; color: #6D28D9; border: 1px solid #C4B5FD; }
     .tx-pay-chip.is-transfer { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
     .tx-pay-chip.is-kartu { background: #EDE9FE; color: #5B21B6; border: 1px solid #DDD6FE; }
-    .tx-pay-chip.is-other { background: #E2E8F0; color: #334155; border: 1px solid #CBD5E1; }
+    .tx-pay-chip.is-other { background: #E2DCCF; color: #334155; border: 1px solid #CBD5E1; }
     body.sjs-admin .sjs-xs80-bar { background: #0D423F !important; border-color: #2B7069 !important; }
     body.sjs-admin .sjs-xs80-select { background: #09302D !important; border-color: #2B7069 !important; }
   </style>
@@ -4565,11 +4565,11 @@
     .vdash-kpi-sub { font-size: .74rem; font-weight: 600; opacity: .88; margin-top: .15rem; white-space: nowrap; }
     .vdash-spark { display: flex; align-items: flex-end; gap: 3px; height: 36px; width: 92px; flex-shrink: 0; }
     .vdash-spark span { flex: 1 1 0; border-radius: 2px; min-height: 2px; }
-    .vdash-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 1.5rem; padding: 1.1rem 1.2rem; box-shadow: 0 1px 3px rgba(15, 23, 42, .06); }
+    .vdash-card { background: #fff; border: 1px solid #E2DCCF; border-radius: 1.5rem; padding: 1.1rem 1.2rem; box-shadow: 0 1px 3px rgba(6, 95, 70, .06); }
     .vdash-card-head { display: flex; align-items: flex-start; gap: .7rem; margin-bottom: .7rem; }
     .vdash-ico { width: 40px; height: 40px; border-radius: .8rem; background: #dcf5ef; color: #0f766e; display: inline-flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
     .vdash-ico-warn { background: rgba(255, 255, 255, .16); color: #fff; }
-    .vdash-card-title h3 { font-size: 1.05rem; font-weight: 900; color: #0f172a; line-height: 1.2; margin: 0; }
+    .vdash-card-title h3 { font-size: 1.05rem; font-weight: 900; color: #065F46; line-height: 1.2; margin: 0; }
     .vdash-card-title p { font-size: .8rem; color: #64748b; font-weight: 600; margin: .1rem 0 0; }
     .vdash-restock .vdash-card-title h3 { color: #fff; }
     .vdash-restock .vdash-card-title p { color: #fff; opacity: .85; }
@@ -4577,7 +4577,7 @@
     .vdash-toggle button { border: 0; background: transparent; padding: .35rem .8rem; border-radius: 999px; font-size: .8rem; font-weight: 800; color: #475569; cursor: pointer; }
     .vdash-toggle button.is-active { background: #0D423F; color: #fff; }
     .vdash-bigrow { display: flex; align-items: baseline; flex-wrap: wrap; gap: .5rem .7rem; }
-    .vdash-big { font-size: 1.9rem; font-weight: 900; color: #0f172a; line-height: 1.1; }
+    .vdash-big { font-size: 1.9rem; font-weight: 900; color: #065F46; line-height: 1.1; }
     .vdash-big-sub { font-size: .9rem; font-weight: 700; color: #64748b; }
     .vdash-chip { font-size: .75rem; font-weight: 800; padding: .2rem .6rem; border-radius: 999px; white-space: nowrap; }
     .vdash-chip.is-up { background: #dcfce7; color: #166534; }
@@ -4597,11 +4597,11 @@
     .vdash-restock-name { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; font-size: .86rem; }
     .vdash-restock-name span { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .vdash-restock-name strong { font-weight: 900; }
-    .vdash-bar-track { height: 10px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
+    .vdash-bar-track { height: 10px; border-radius: 999px; background: #E2DCCF; overflow: hidden; }
     .vdash-bar-track-dark { background: rgba(255, 255, 255, .22); }
     .vdash-bar-fill { height: 100%; border-radius: 999px; }
     .vdash-restock-foot { display: flex; align-items: center; gap: .7rem; }
-    .vdash-restock-pill { flex: 1; min-width: 0; display: flex; align-items: center; gap: .6rem; background: #fff; color: #0f172a; border-radius: 1rem; padding: .6rem .8rem; }
+    .vdash-restock-pill { flex: 1; min-width: 0; display: flex; align-items: center; gap: .6rem; background: #fff; color: #065F46; border-radius: 1rem; padding: .6rem .8rem; }
     .vdash-warn-dot { width: 26px; height: 26px; border-radius: 999px; background: #fee2e2; color: #b91c1c; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; flex-shrink: 0; }
     .vdash-restock-pill strong { display: block; font-size: .86rem; font-weight: 900; line-height: 1.2; }
     .vdash-restock-pill span span { font-size: .74rem; color: #64748b; font-weight: 600; }
@@ -4610,21 +4610,21 @@
     .vdash-strip-cell { min-width: 0; }
     .vdash-strip-label { display: flex; align-items: center; gap: .35rem; font-size: .72rem; font-weight: 700; color: #475569; }
     .vdash-strip-label i { width: 8px; height: 8px; border-radius: 999px; display: inline-block; flex-shrink: 0; }
-    .vdash-strip-cell strong { display: block; font-size: 1.05rem; font-weight: 900; color: #0f172a; margin-top: .1rem; }
+    .vdash-strip-cell strong { display: block; font-size: 1.05rem; font-weight: 900; color: #065F46; margin-top: .1rem; }
     .vdash-nota-count { font-size: .9rem; font-weight: 700; color: #475569; margin-bottom: .6rem; }
-    .vdash-nota-count strong { font-size: 1.9rem; font-weight: 900; color: #0f172a; line-height: 1; margin-right: .15rem; }
-    .vdash-stack { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: #e2e8f0; }
+    .vdash-nota-count strong { font-size: 1.9rem; font-weight: 900; color: #065F46; line-height: 1; margin-right: .15rem; }
+    .vdash-stack { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: #E2DCCF; }
     .vdash-stack-seg { height: 100%; min-width: 0; }
     .vdash-stack-legend { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin: .6rem 0 .2rem; }
     .vdash-stack-item { min-width: 0; }
-    .vdash-stack-item strong { display: block; font-size: 1.05rem; font-weight: 900; color: #0f172a; margin-top: .1rem; }
-    .vdash-tx-row { display: flex; align-items: center; gap: .75rem; padding: .6rem .7rem; border: 1px solid #e2e8f0; border-radius: 1rem; }
+    .vdash-stack-item strong { display: block; font-size: 1.05rem; font-weight: 900; color: #065F46; margin-top: .1rem; }
+    .vdash-tx-row { display: flex; align-items: center; gap: .75rem; padding: .6rem .7rem; border: 1px solid #E2DCCF; border-radius: 1rem; }
     .vdash-tx-row + .vdash-tx-row { margin-top: .55rem; }
     .vdash-tx-ava { width: 40px; height: 40px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: .85rem; font-weight: 900; flex-shrink: 0; }
     .vdash-tx-main { flex: 1; min-width: 0; }
-    .vdash-tx-main strong { display: block; font-size: .9rem; font-weight: 800; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .vdash-tx-main strong { display: block; font-size: .9rem; font-weight: 800; color: #065F46; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .vdash-tx-main span { font-size: .76rem; font-weight: 600; color: #64748b; }
-    .vdash-tx-amt { font-size: .92rem; font-weight: 900; color: #0f172a; white-space: nowrap; }
+    .vdash-tx-amt { font-size: .92rem; font-weight: 900; color: #065F46; white-space: nowrap; }
     .vdash-empty { padding: 1.2rem 0; text-align: center; color: #64748b; font-weight: 700; font-size: .88rem; }
     .vdash-empty-light { padding: .6rem 0; color: rgba(255, 255, 255, .85); font-weight: 700; font-size: .86rem; }
     @media (max-width: 900px) {
@@ -4996,19 +4996,19 @@
     <section id="viewBackup" class="hidden no-print flex flex-col gap-4">
       <h2 class="workspace-heading text-3xl font-extrabold uppercase">Cadangan Data</h2>
       <div id="backupSummaryCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" aria-label="Ringkasan cadangan data">
-        <div style="background:#0f172a;border:1px solid #1e293b;border-left:4px solid #facc15" class="rounded-2xl p-4">
+        <div style="background:#065F46;border:1px solid #047857;border-left:4px solid #F59E0B" class="rounded-2xl p-4">
           <span class="text-xs font-extrabold uppercase text-slate-400">Cadangan terakhir</span>
           <p id="backupCardLastDate" class="text-xl font-extrabold text-amber-300 mt-1">Belum pernah</p>
         </div>
-        <div style="background:#0f172a;border:1px solid #1e293b;border-left:4px solid #3b82f6" class="rounded-2xl p-4">
+        <div style="background:#065F46;border:1px solid #047857;border-left:4px solid #3b82f6" class="rounded-2xl p-4">
           <span class="text-xs font-extrabold uppercase text-slate-400">Estimasi ukuran file</span>
           <p id="backupCardFileSize" class="text-xl font-extrabold text-blue-400 mt-1 tabular-nums">0 KB</p>
         </div>
-        <div style="background:#0f172a;border:1px solid #1e293b;border-left:4px solid #10b981" class="rounded-2xl p-4">
+        <div style="background:#065F46;border:1px solid #047857;border-left:4px solid #10b981" class="rounded-2xl p-4">
           <span class="text-xs font-extrabold uppercase text-slate-400">Jumlah produk</span>
           <p id="backupCardProductCount" class="text-xl font-extrabold text-emerald-400 mt-1 tabular-nums">0</p>
         </div>
-        <div style="background:#0f172a;border:1px solid #1e293b;border-left:4px solid #3b82f6" class="rounded-2xl p-4">
+        <div style="background:#065F46;border:1px solid #047857;border-left:4px solid #3b82f6" class="rounded-2xl p-4">
           <span class="text-xs font-extrabold uppercase text-slate-400">Jumlah transaksi</span>
           <p id="backupCardTxCount" class="text-xl font-extrabold text-sky-400 mt-1 tabular-nums">0</p>
         </div>
@@ -5258,7 +5258,7 @@
               <!-- 1. TOTAL BAYAR (KARTU KHUSUS NAVY DOMINAN) -->
               <div id="posTotalPayHeroBox" class="text-white shadow-sm !py-3 !px-4">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="text-[11px] font-bold uppercase tracking-widest" style="color:#F5B700">Total Bayar</span>
+                  <span class="text-[11px] font-bold uppercase tracking-widest" style="color:#F59E0B">Total Bayar</span>
                   <span id="posTotalSubtotalHint" class="text-[11px] font-semibold text-blue-200 tabular-nums"></span>
                 </div>
                 <strong id="previewTotalOmsetRight" class="block text-3xl sm:text-4xl font-black text-white tabular-nums mt-0.5 leading-tight">Rp 0</strong>
@@ -5592,7 +5592,7 @@
         <div class="bg-amber-50 p-4 rounded-2xl border-2 border-amber-300"><span class="text-xs font-extrabold uppercase text-amber-900">Stok menipis &amp; habis</span><p id="invLowStockCount" class="text-2xl font-extrabold text-amber-950 mt-1.5">0 Barang</p></div>
       </section>
 
-      <section id="stockTodayPriorityCard" style="background:#0f172a;border:1.5px solid #334155;border-left:4px solid #facc15" class="rounded-2xl p-4 space-y-3 no-print" aria-label="Prioritas Hari Ini">
+      <section id="stockTodayPriorityCard" style="background:#065F46;border:1.5px solid #047857;border-left:4px solid #F59E0B" class="rounded-2xl p-4 space-y-3 no-print" aria-label="Prioritas Hari Ini">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-xs font-black uppercase">Prioritas Hari Ini</span>
@@ -7098,11 +7098,11 @@
       const style = document.createElement("style");
       style.id = "sjs-xs80-inline-css";
       style.textContent = `
-        .sjs-xs80-bar{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;padding:4px 8px;border-radius:12px;background:#0b1220;border:1px solid rgba(245,184,0,.45);color:#f8fafc;font-size:12px}
-        .sjs-xs80-select{height:30px;padding:0 8px;border-radius:8px;background:#020817;color:#f8fafc;border:1px solid #334155;font-size:12px!important;font-weight:700;cursor:pointer}
-        .sjs-xs80-btn{height:30px;padding:0 10px;border-radius:8px;border:1px solid #f5b800;background:#f5b800;color:#020817;font-size:11.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
-        .sjs-xs80-btn-ghost{background:#151922;color:#facc15;border:1px solid rgba(250,204,21,.45)}
-        .sjs-xs80-status{font-size:11px;font-weight:700;color:#facc15;padding:0 4px}
+        .sjs-xs80-bar{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;padding:4px 8px;border-radius:12px;background:#064E3B;border:1px solid rgba(245,158,11,.45);color:#FAF7F2;font-size:12px}
+        .sjs-xs80-select{height:30px;padding:0 8px;border-radius:8px;background:#020817;color:#FAF7F2;border:1px solid #047857;font-size:12px!important;font-weight:700;cursor:pointer}
+        .sjs-xs80-btn{height:30px;padding:0 10px;border-radius:8px;border:1px solid #F59E0B;background:#F59E0B;color:#020817;font-size:11.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+        .sjs-xs80-btn-ghost{background:#151922;color:#F59E0B;border:1px solid rgba(245,158,11,.45)}
+        .sjs-xs80-status{font-size:11px;font-weight:700;color:#F59E0B;padding:0 4px}
         .sjs-xs80-status.is-ok{color:#34d399}.sjs-xs80-status.is-err{color:#fb7185}
         #area-struk-80mm{display:none}
         @media print{
@@ -7124,7 +7124,7 @@
       bar.innerHTML = `
         <button type="button" id="btnTogglePrinterXS80" class="sjs-xs80-toggle" aria-expanded="false" aria-label="Status printer — ketuk untuk pengaturan" title="Printer XS80BT — ketuk untuk pengaturan"><i class="fa-solid fa-print" aria-hidden="true"></i><span class="sjs-xs80-dot" id="printerXs80Dot"></span></button>
         <span class="sjs-xs80-details">
-        <span style="font-weight:800;color:#facc15;">XS80BT</span>
+        <span style="font-weight:800;color:#F59E0B;">XS80BT</span>
         <select id="modePrinterXS80" class="sjs-xs80-select" aria-label="Mode printer Iware XS80BT">
           <option value="rawbt">Bluetooth Android (RawBT)</option>
           <option value="ble">Web Bluetooth (Langsung)</option>
@@ -7132,8 +7132,8 @@
         </select>
         <button type="button" id="btnHubungkanXS80" class="sjs-xs80-btn">Hubungkan</button>
         <button type="button" id="btnTesCetakXS80" class="sjs-xs80-btn sjs-xs80-btn-ghost">Tes Cetak</button>
-        <label style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#e2e8f0;cursor:pointer;" title="Otomatis cetak ke XS80BT saat tekan Simpan & Cetak (Enter)"><input type="checkbox" id="chkAutoPrintXS80" style="width:14px;height:14px;accent-color:#f5b800;">Auto</label>
-        <label style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#e2e8f0;cursor:pointer;" title="Cetak nota sebagai gambar (sama seperti pratinjau). Matikan untuk cetak teks bawaan printer."><input type="checkbox" id="chkGambarXS80" style="width:14px;height:14px;accent-color:#f5b800;">Gambar</label>
+        <label style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#E2DCCF;cursor:pointer;" title="Otomatis cetak ke XS80BT saat tekan Simpan & Cetak (Enter)"><input type="checkbox" id="chkAutoPrintXS80" style="width:14px;height:14px;accent-color:#F59E0B;">Auto</label>
+        <label style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#E2DCCF;cursor:pointer;" title="Cetak nota sebagai gambar (sama seperti pratinjau). Matikan untuk cetak teks bawaan printer."><input type="checkbox" id="chkGambarXS80" style="width:14px;height:14px;accent-color:#F59E0B;">Gambar</label>
         <span id="statusPrinterXS80" class="sjs-xs80-status"></span>
         </span>
       `;
@@ -7157,7 +7157,7 @@
       btn.id = "btnPrintXS80Modal";
       btn.className = "shop-button w-full !px-2 !text-xs";
       btn.style.cssText =
-        "grid-column:1 / -1; background:#F5B800; color:#020817; border:1px solid #eab308; font-weight:800; margin-bottom:2px;";
+        "grid-column:1 / -1; background:#F59E0B; color:#020817; border:1px solid #D97706; font-weight:800; margin-bottom:2px;";
       btn.innerHTML = '<i class="fa-solid fa-receipt" aria-hidden="true"></i> Cetak Thermal Iware XS80BT (80mm)';
       btn.addEventListener("click", () => {
         if (global.__sjsLastReceiptTx) {
