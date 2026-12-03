@@ -3259,21 +3259,21 @@
           <div class="inv-more-wrap">
             <button type="button" data-inv-more-btn aria-expanded="false" aria-label="Aksi lainnya untuk ${esc(item.name)}" title="Aksi lainnya" class="inv-more-btn">⋮</button>
             <div class="inv-more-menu" hidden>
-              <button type="button" data-quick-out="${id}"><i class="fa-solid fa-arrow-right-from-bracket text-rose-400 w-4 text-center"></i><span>Keluar</span></button> <button type="button" data-edit-item="${id}"><i class="fa-solid fa-pen-to-square text-blue-400 w-4 text-center"></i><span>Ubah</span></button> <button type="button" data-share-wa="${id}"><i class="fa-brands fa-whatsapp text-emerald-400 w-4 text-center"></i><span>WhatsApp</span></button>
+              <button type="button" data-quick-out="${id}"><i class="fa-solid fa-arrow-right-from-bracket text-rose-400 w-4 text-center"></i><span>Keluar</span></button> <button type="button" data-edit-item="${id}"><i class="fa-solid fa-pen-to-square text-emerald-600 w-4 text-center"></i><span>Ubah</span></button> <button type="button" data-share-wa="${id}"><i class="fa-brands fa-whatsapp text-emerald-400 w-4 text-center"></i><span>WhatsApp</span></button>
               <button type="button" data-qr-item="${id}"><i class="fa-solid fa-qrcode text-amber-400 w-4 text-center"></i><span>Cetak QR</span></button> <button type="button" data-stock-card="${id}"><i class="fa-solid fa-clock-rotate-left text-amber-400 w-4 text-center"></i><span>Riwayat</span></button>
               ${item.archivedAt
-                ? `<button type="button" data-restore-item="${id}"><i class="fa-solid fa-rotate-left text-blue-400 w-4 text-center"></i><span>Pulihkan</span></button>`
+                ? `<button type="button" data-restore-item="${id}"><i class="fa-solid fa-rotate-left text-emerald-600 w-4 text-center"></i><span>Pulihkan</span></button>`
                 : `<button type="button" data-archive-item="${id}" class="is-danger"><i class="fa-solid fa-box-archive w-4 text-center"></i><span>Hapus / Arsip</span></button>`}
             </div>
           </div>` : "";
 
         const row = document.createElement("tr");
-        row.className = "hover:bg-blue-50/50 transition-colors" + (groupKey ? " inv-child-row" + (open ? "" : " hidden") : "");
+        row.className = "hover:bg-emerald-50/60 transition-colors" + (groupKey ? " inv-child-row" + (open ? "" : " hidden") : "");
         if (groupKey) { row.dataset.invChildOf = groupKey; row.style.background = "rgba(148,163,184,.08)"; }
         row.innerHTML = `
           <td class="py-3 px-3" ${groupKey ? 'style="padding-left:2.25rem"' : ""}>
             <div class="flex items-center gap-2.5">
-              <div class="flex flex-col items-center gap-1 shrink-0"><input type="checkbox" data-qr-select="${id}" ${selectedQrQty.has(item.id) ? "checked" : ""} aria-label="Pilih ${esc(item.name)} untuk cetak QR" class="h-4 w-4 rounded border-slate-300 cursor-pointer">${selectedQrQty.has(item.id) ? `<input type="number" min="1" max="50" value="${selectedQrQty.get(item.id)}" data-qr-qty="${id}" title="Jumlah label QR" class="w-11 px-1 py-0.5 text-[11px] font-extrabold text-center border border-blue-300 rounded-md bg-blue-50">` : ""}</div>
+              <div class="flex flex-col items-center gap-1 shrink-0"><input type="checkbox" data-qr-select="${id}" ${selectedQrQty.has(item.id) ? "checked" : ""} aria-label="Pilih ${esc(item.name)} untuk cetak QR" class="h-4 w-4 rounded border-slate-300 cursor-pointer">${selectedQrQty.has(item.id) ? `<input type="number" min="1" max="50" value="${selectedQrQty.get(item.id)}" data-qr-qty="${id}" title="Jumlah label QR" class="w-11 px-1 py-0.5 text-[11px] font-extrabold text-center border border-emerald-300 rounded-md bg-emerald-50">` : ""}</div>
               ${productImageMarkup(item, "w-12 h-12 rounded-xl border border-slate-200 shrink-0", 140)}
               <div class="min-w-0">
                 <p class="font-extrabold text-slate-900 leading-snug">${esc(titleText)}</p>
@@ -3299,7 +3299,7 @@
         if (groupKey) { card.dataset.invChildOf = groupKey; card.style.marginLeft = "1rem"; }
         card.innerHTML = `
           <div class="inv-list-card-heading">
-            <div class="flex flex-col items-center gap-1 shrink-0"><input type="checkbox" data-qr-select="${id}" ${selectedQrQty.has(item.id) ? "checked" : ""} aria-label="Pilih ${esc(item.name)} untuk cetak QR" class="h-4 w-4 rounded border-slate-300 cursor-pointer">${selectedQrQty.has(item.id) ? `<input type="number" min="1" max="50" value="${selectedQrQty.get(item.id)}" data-qr-qty="${id}" title="Jumlah label QR" class="w-11 px-1 py-0.5 text-[11px] font-extrabold text-center border border-blue-300 rounded-md bg-blue-50">` : ""}</div>
+            <div class="flex flex-col items-center gap-1 shrink-0"><input type="checkbox" data-qr-select="${id}" ${selectedQrQty.has(item.id) ? "checked" : ""} aria-label="Pilih ${esc(item.name)} untuk cetak QR" class="h-4 w-4 rounded border-slate-300 cursor-pointer">${selectedQrQty.has(item.id) ? `<input type="number" min="1" max="50" value="${selectedQrQty.get(item.id)}" data-qr-qty="${id}" title="Jumlah label QR" class="w-11 px-1 py-0.5 text-[11px] font-extrabold text-center border border-emerald-300 rounded-md bg-emerald-50">` : ""}</div>
             ${productImageMarkup(item, "w-14 h-14 rounded-2xl border border-slate-200 shrink-0", 140)}
             <div class="min-w-0 flex-1">
               <p class="font-extrabold break-words leading-snug">${esc(titleText)}</p>
@@ -3341,9 +3341,9 @@
         const groupCb = `<div class="flex flex-col items-center gap-1 shrink-0"><input type="checkbox" data-qr-select-group="${esc(key)}" data-qr-members="${esc(memberIds)}" ${allSel ? "checked" : ""} aria-label="Pilih semua varian ${esc(primary.name)} untuk cetak QR" class="h-4 w-4 rounded border-slate-300 cursor-pointer"></div>`;
         const toggle = `<button type="button" data-inv-group-toggle="${esc(key)}" aria-expanded="${open}" class="inv-editor-button" style="min-height:0;padding:.2rem .55rem"><span class="inv-caret" aria-hidden="true">${open ? "▾" : "▸"}</span> ${members.length} varian</button>`;
         const variantBtn = isAdmin ? `<button type="button" data-inv-group-toggle="${esc(key)}" aria-expanded="${open}" title="Atur varian" class="px-2 py-1.5 rounded-lg bg-teal-100 hover:bg-teal-200 text-teal-900 font-extrabold text-xs whitespace-nowrap"><span class="inv-caret" aria-hidden="true">${open ? "▾" : "▸"}</span> Atur Varian</button>` : "";
-        const editBtn = isAdmin ? `<div class="inv-more-wrap"><button type="button" data-inv-more-btn aria-expanded="false" aria-label="Aksi lainnya untuk ${esc(primary.name)} dan variannya" title="Aksi lainnya" class="inv-more-btn">⋮</button><div class="inv-more-menu" hidden><button type="button" data-edit-item="${id}"><i class="fa-solid fa-pen-to-square text-blue-400 w-4 text-center"></i><span>Ubah</span></button> <button type="button" data-qr-item="${id}"><i class="fa-solid fa-qrcode text-amber-400 w-4 text-center"></i><span>Cetak QR</span></button> <button type="button" data-stock-card="${id}"><i class="fa-solid fa-clock-rotate-left text-amber-400 w-4 text-center"></i><span>Riwayat</span></button></div></div>` : "";
+        const editBtn = isAdmin ? `<div class="inv-more-wrap"><button type="button" data-inv-more-btn aria-expanded="false" aria-label="Aksi lainnya untuk ${esc(primary.name)} dan variannya" title="Aksi lainnya" class="inv-more-btn">⋮</button><div class="inv-more-menu" hidden><button type="button" data-edit-item="${id}"><i class="fa-solid fa-pen-to-square text-emerald-600 w-4 text-center"></i><span>Ubah</span></button> <button type="button" data-qr-item="${id}"><i class="fa-solid fa-qrcode text-amber-400 w-4 text-center"></i><span>Cetak QR</span></button> <button type="button" data-stock-card="${id}"><i class="fa-solid fa-clock-rotate-left text-amber-400 w-4 text-center"></i><span>Riwayat</span></button></div></div>` : "";
         const row = document.createElement("tr");
-        row.className = "hover:bg-blue-50/50 transition-colors";
+        row.className = "hover:bg-emerald-50/60 transition-colors";
         row.innerHTML = `
           <td class="py-3 px-3">
             <div class="flex items-center gap-2.5">
@@ -6103,16 +6103,19 @@
         // Outer border
         drawRoundedRect(ctx, 8, 8, 575, 338, 18);
         ctx.lineWidth = 4;
-        ctx.strokeStyle = "#0f172a";
+        ctx.strokeStyle = "#064E3B";
         ctx.stroke();
 
         // Top branded header strip
         ctx.save();
         drawRoundedRect(ctx, 8, 8, 575, 58, 16);
         ctx.clip();
-        ctx.fillStyle = "#0f172a";
+        ctx.fillStyle = "#064E3B";
         ctx.fillRect(8, 8, 575, 58);
         ctx.restore();
+        // Thin amber accent line under the header strip
+        ctx.fillStyle = "#F59E0B";
+        ctx.fillRect(8, 66, 575, 4);
         ctx.fillStyle = "#ffffff";
         ctx.font = "bold 26px Arial, sans-serif";
         ctx.textAlign = "left";
@@ -6125,14 +6128,14 @@
         // Left framed QR box
         drawRoundedRect(ctx, 22, 80, 232, 250, 12);
         ctx.lineWidth = 2.5;
-        ctx.strokeStyle = "#0f172a";
+        ctx.strokeStyle = "#064E3B";
         ctx.stroke();
         try {
           SjsQR.drawTo(ctx, productQrUrl(item), 34, 90, 208, 2);
         } catch (err) {
           console.error("QR stiker gagal:", err);
         }
-        ctx.fillStyle = "#0f172a";
+        ctx.fillStyle = "#064E3B";
         ctx.font = "bold 15px Arial, sans-serif";
         ctx.textAlign = "center";
         ctx.fillText("SCAN CEK PRODUK", 138, 320);
@@ -6181,7 +6184,7 @@
         const textBlockH = nameLines.length * lineH + (variant ? 26 : 0);
         let curY = Math.round(topZoneStart + Math.max(10, (topZoneEnd - topZoneStart - textBlockH) / 2)) + lineH * 0.72;
 
-        ctx.fillStyle = "#0f172a";
+        ctx.fillStyle = "#064E3B";
         ctx.font = nameFont;
         for (const ln of nameLines) {
           ctx.fillText(ln, rightX, curY);
@@ -6195,7 +6198,7 @@
 
         // High-contrast price pill
         drawRoundedRect(ctx, rightX, pillY, rightW, pillH, 12);
-        ctx.fillStyle = "#0f172a";
+        ctx.fillStyle = "#064E3B";
         ctx.fill();
         ctx.fillStyle = "#ffffff";
         ctx.font = pillH >= 64 ? "bold 36px Arial, sans-serif" : "bold 33px Arial, sans-serif";
@@ -6204,7 +6207,7 @@
         ctx.textAlign = "left";
 
         // SKU code & secret 3-digit cost code footer
-        ctx.fillStyle = "#0f172a";
+        ctx.fillStyle = "#064E3B";
         ctx.font = "bold 20px monospace";
         ctx.fillText("KODE: " + (item.code || "-"), rightX, 326);
         const showCostCode = document.getElementById("qrIncludeCostCode")?.checked !== false;
