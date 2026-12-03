@@ -2404,8 +2404,8 @@ body.sjs-admin #saleExtraDetails #inputSaleDiscount {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: .35rem;
-  padding: .35rem;
+  gap: .8rem;
+  padding: .5rem;
   border-radius: .95rem;
   background: #F0EDE7;
   border: 1px solid #E2DCCF;
