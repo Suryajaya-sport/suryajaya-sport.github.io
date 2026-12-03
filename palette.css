@@ -1,17 +1,17 @@
 :root {
-  --sj-navy: #0F172A;
+  --sj-navy: #064E3B;
   --sj-charcoal: #141416;
   --sj-blue: #1D4ED8;
   --sj-blue-dark: #1E40AF;
-  --sj-gold: #D4AF37;
-  --sj-gold-bright: #EAB308;
+  --sj-gold: #F59E0B;
+  --sj-gold-bright: #FBBF24;
 
   --sj-storefront-bg: #E8EEF6;
   --sj-light-bg: #F8FAFC;
   --sj-light-surface: #FFFFFF;
   --sj-light-studio: #F3F4F6;
   --sj-light-border: #E2E8F0;
-  --sj-text-dark: #0F172A;
+  --sj-text-dark: #1A1F1C;
   --sj-text-muted: #64748B;
 
   --sj-dark-bg: #0B1120;
