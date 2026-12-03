@@ -6,8 +6,8 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Admin POS | Surya Jaya Sport Berau</title>
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Katalog toko olahraga dan musik Surya Jaya Sport di Tanjung Redeb, Berau.">
-  <link rel="canonical" href="https://suryajayasport.com/">
+  <meta name="description" content="Panel kasir, stok inventaris, dan pembukuan internal Surya Jaya Sport Berau.">
+  <link rel="canonical" href="https://suryajayasport.com/admin.html">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -4268,7 +4268,7 @@
       .sjs-waterfall-label { fill: var(--text); }
       .sjs-book-waterfall + .sjs-bep-summary { border-color: var(--line); }
   </style>
-  <link rel="stylesheet" href="./admin-catalog.css" media="screen">
+  <link rel="stylesheet" href="./admin-catalog.css?v=2" media="screen">
   <style id="sjs-iware-xs80bt-css">
 /* =========================================================
    SURYA JAYA SPORT — MODUL CETAK THERMAL 80MM IWARE XS80BT
@@ -4385,7 +4385,7 @@
   }
 }
   </style>
-  <link rel="stylesheet" href="./sjs-admin-theme.css?v=16" media="screen">
+  <link rel="stylesheet" href="./sjs-admin-theme.css?v=17" media="screen">
   <style id="sjs-pos-refinements">
     /* POS refinements 2026-12-01: metode bayar berkode warna + menu aksi transaksi terakhir */
     body.sjs-admin #posPaySectionBox .pay-option-btn {
@@ -4669,15 +4669,15 @@
           <p class="admin-brand-tagline" lang="en">Sport for a Better Life</p>
         </div>
       </div>
-      <a class="admin-store-link" href="/">Lihat Katalog</a>
       <div class="shop-header-actions">
+        <a class="admin-store-link" href="/"><i class="fa-solid fa-store" aria-hidden="true"></i><span>Lihat Katalog</span></a>
         <button type="button" id="btnToggleTabletMode" class="hidden tablet-toggle-btn" aria-pressed="false" title="Aktifkan ikon & tombol besar ramah sentuh">
           <i class="fa-solid fa-tablet-screen-button" aria-hidden="true"></i>
           <span id="tabletModeText">Mode Tablet</span>
         </button>
         <button type="button" id="adminModeBadge" class="shop-owner-button">
           <i id="adminModeIcon" class="fa-solid fa-lock" aria-hidden="true"></i>
-          <span id="adminModeText">Login Pemilik</span>
+          <span id="adminModeText">Masuk Pemilik</span>
         </button>
         <button type="button" id="syncStatusBadge" class="hidden shop-status">
           <span id="syncStatusDot" class="w-2.5 h-2.5 rounded-full bg-amber-300 shrink-0"></span>
@@ -4693,11 +4693,12 @@
   <main class="shop-main flex-grow">
     <section id="adminWelcome" class="admin-welcome no-print" aria-labelledby="adminWelcomeTitle">
       <div class="admin-welcome-copy">
-        <h2 id="adminWelcomeTitle">Panel Toko</h2>
-        <p>Kelola kasir, stok produk, dan pembukuan Surya Jaya Sport dalam satu tempat.</p>
+        <span class="admin-welcome-eyebrow"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Panel Kasir &amp; Inventaris</span>
+        <h2 id="adminWelcomeTitle">Panel Toko Surya Jaya Sport</h2>
+        <p>Kelola kasir, stok produk, label QR, dan pembukuan harian dalam satu ruang kerja terpadu.</p>
         <div class="admin-welcome-actions">
-          <button type="button" id="adminWelcomeLogin" class="shop-button shop-button-primary">Masuk sebagai Pemilik</button>
-          <a class="shop-button shop-button-secondary" href="/">Kembali ke Katalog</a>
+          <button type="button" id="adminWelcomeLogin" class="shop-button shop-button-primary"><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i> Masuk Pemilik</button>
+          <a class="shop-button shop-button-secondary" href="/"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Kembali ke Katalog</a>
         </div>
       </div>
     </section>
@@ -4715,7 +4716,7 @@
       <button type="button" id="tabBtnInventory" data-workspace="inventory" aria-controls="viewInventory"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i><span>Stok &amp; QR</span><span id="navStockBadge" title="0 produk aktif di katalog · 0 menipis">0 aktif</span></button>
       <button type="button" id="tabBtnBooks" data-workspace="books" aria-controls="viewBooks"><i class="fa-solid fa-book" aria-hidden="true"></i><span>Pembukuan</span></button>
       <button type="button" id="tabBtnAllReports" data-workspace="reports" aria-controls="viewAllReports"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i><span>Semua Laporan</span></button>
-      <button type="button" id="tabBtnBackup" data-workspace="backup" aria-controls="viewBackup"><i class="fa-solid fa-database" aria-hidden="true"></i><span>Cadangan data</span></button>
+      <button type="button" id="tabBtnBackup" data-workspace="backup" aria-controls="viewBackup"><i class="fa-solid fa-database" aria-hidden="true"></i><span>Cadangan Data</span></button>
       <a href="./" target="_blank" rel="noopener" id="tabBtnCatalog" data-workspace="catalog" title="Buka beranda publik di tab baru"><i class="fa-solid fa-store" aria-hidden="true"></i><span>Mode Pelanggan</span></a>
     </nav>
 
@@ -5187,7 +5188,7 @@
 
     <!-- CADANGAN -->
     <section id="viewBackup" class="hidden no-print flex flex-col gap-4">
-      <h2 class="workspace-heading text-3xl font-extrabold uppercase">Cadangan data</h2>
+      <h2 class="workspace-heading text-3xl font-extrabold uppercase">Cadangan Data</h2>
       <div id="backupSummaryCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" aria-label="Ringkasan cadangan data">
         <div style="background:#0f172a;border:1px solid #1e293b;border-left:4px solid #facc15" class="rounded-2xl p-4">
           <span class="text-xs font-extrabold uppercase text-slate-400">Cadangan terakhir</span>
@@ -5754,7 +5755,7 @@
     <!-- STOK & QR -->
     <div id="viewInventory" class="hidden workspace-pane">
       <header class="workspace-heading">
-        <h2 id="inventoryWorkspaceTitle" tabindex="-1">Stok &amp; label QR</h2>
+        <h2 id="inventoryWorkspaceTitle" tabindex="-1">Stok &amp; Label QR</h2>
         <div class="workspace-actions">
           <button id="btnOpenRestock" type="button" class="shop-button shop-button-emerald"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i> Barang masuk</button>
           <button id="btnOpenStockOut" type="button" class="shop-button bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Barang keluar</button>
@@ -6241,17 +6242,36 @@
 
   <!-- MODAL: LOGIN ADMIN -->
   <div id="adminAuthModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-4 no-print">
-    <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden">
+    <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl">
       <div class="bg-slate-900 px-5 py-4 text-white flex items-center justify-between">
-        <h3 class="font-extrabold text-lg"><i class="fa-solid fa-key text-amber-400 mr-2"></i>Masuk sebagai Pemilik</h3>
-        <button type="button" id="btnCloseAdminModal" class="px-3.5 py-2 rounded-xl bg-white/15 font-extrabold text-sm">Tutup</button>
+        <h3 class="font-extrabold text-lg"><i class="fa-solid fa-key text-amber-400 mr-2"></i>Masuk Pemilik</h3>
+        <button type="button" id="btnCloseAdminModal" class="px-3.5 py-2 rounded-xl bg-white/15 font-extrabold text-sm" aria-label="Tutup dialog login">Tutup</button>
       </div>
       <form id="adminLoginPanel" class="p-5 space-y-4">
-        <label class="block text-sm font-bold text-slate-700">Email pemilik<input id="ownerEmail" type="email" autocomplete="username" required class="mt-1 block w-full border border-slate-300 rounded-xl p-2.5"></label>
-        <label class="block text-sm font-bold text-slate-700">Kata sandi<input id="ownerPassword" type="password" autocomplete="current-password" required class="mt-1 block w-full border border-slate-300 rounded-xl p-2.5"></label>
-        <label class="flex items-center gap-2 text-sm font-semibold"><input id="rememberDevice" type="checkbox" class="h-4 w-4"> Ingat perangkat ini</label>
-        <button class="w-full rounded-xl bg-emerald-700 hover:bg-emerald-800 p-3 font-bold text-white">Masuk</button>
+        <label class="block text-sm font-bold text-slate-700">Email pemilik<input id="ownerEmail" type="email" autocomplete="username" placeholder="nama@email.com" required class="mt-1 block w-full border border-slate-300 rounded-xl p-2.5"></label>
+        <label class="block text-sm font-bold text-slate-700">Kata sandi
+          <span class="pw-field-wrap">
+            <input id="ownerPassword" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" required class="block w-full border border-slate-300 rounded-xl p-2.5">
+            <button type="button" id="toggleOwnerPw" aria-label="Tampilkan kata sandi" title="Tampilkan / sembunyikan kata sandi"><i class="fa-regular fa-eye" aria-hidden="true"></i></button>
+          </span>
+        </label>
+        <label class="flex items-center gap-2 text-sm font-semibold cursor-pointer"><input id="rememberDevice" type="checkbox" class="h-4 w-4 accent-[#0D423F]"> Ingat perangkat ini</label>
+        <button type="submit" class="w-full rounded-xl bg-emerald-700 hover:bg-emerald-800 p-3 font-bold text-white">Masuk</button>
       </form>
+      <script>
+        (function () {
+          var btn = document.getElementById("toggleOwnerPw");
+          var inp = document.getElementById("ownerPassword");
+          if (btn && inp) {
+            btn.addEventListener("click", function () {
+              var show = inp.type === "password";
+              inp.type = show ? "text" : "password";
+              btn.setAttribute("aria-label", show ? "Sembunyikan kata sandi" : "Tampilkan kata sandi");
+              btn.innerHTML = show ? '<i class="fa-regular fa-eye-slash" aria-hidden="true"></i>' : '<i class="fa-regular fa-eye" aria-hidden="true"></i>';
+            });
+          }
+        })();
+      </script>
       <div id="adminActivePanel" class="hidden p-5 space-y-4">
         <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-sm text-emerald-950">
           <p class="font-extrabold"><i class="fa-solid fa-circle-check text-emerald-600 mr-1.5"></i> Mode Admin Sedang Aktif</p>
@@ -6374,7 +6394,7 @@
   <div id="cloudConfigModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4 no-print">
     <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden">
       <div class="bg-slate-900 px-5 py-4 text-white flex items-center justify-between">
-        <h3 class="font-extrabold text-base"><i class="fa-solid fa-cloud text-emerald-400 mr-2"></i>Status cloud</h3>
+        <h3 class="font-extrabold text-base"><i class="fa-solid fa-cloud text-emerald-400 mr-2"></i>Status Cloud</h3>
         <button type="button" id="btnCloseCloudModal" class="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="p-5">
@@ -6483,7 +6503,7 @@
     </form>
   </section>
 
-  <script type="module" src="./admin.js?v=20261202-03"></script>
+  <script type="module" src="./admin.js?v=20261203-01"></script>
   <script id="sjs-iware-xs80bt-js">
 /* =========================================================================
    SURYA JAYA SPORT — DRIVER WEB ESC/POS IWARE XS80BT (80mm / 48 Kolom)

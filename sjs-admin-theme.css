@@ -1817,3 +1817,280 @@ body.sjs-admin .shop-main #inventoryMobileList .inv-list-meta {
   color: #334155 !important;
   font-weight: 600 !important;
 }
+
+/* === V17: PENYATUAN PENUH PINE TEAL (#0D423F), KONTRAS TOMBOL TEGAS, LAYOUT LOGIN & MOBILE RAPI === */
+#publicWaFab {
+  display: none !important;
+}
+
+/* Header & Footer seragam Pine Teal baik sebelum maupun sesudah login */
+body .shop-header {
+  background: linear-gradient(120deg, #0D423F 0%, #145B57 62%, #1E6F68 100%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, .18) !important;
+  color: #FFFFFF !important;
+}
+body .shop-footer {
+  background-color: #0D423F !important;
+  background-image: none !important;
+  color: #D8ECE8 !important;
+  border-top: 1px solid #1B5E59 !important;
+}
+body .shop-footer strong,
+body .shop-footer span {
+  color: #FFFFFF !important;
+}
+
+/* Tautan Lihat Katalog rapi di sisi kanan berdampingan dengan Masuk Pemilik */
+.admin-store-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: .4rem !important;
+  padding: .48rem .95rem !important;
+  border-radius: 9999px !important;
+  border: 1.5px solid rgba(255, 255, 255, .36) !important;
+  background: rgba(255, 255, 255, .10) !important;
+  color: #FFFFFF !important;
+  font-size: .8125rem !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  transition: background-color .15s ease, border-color .15s ease !important;
+}
+.admin-store-link:hover {
+  background: rgba(255, 255, 255, .20) !important;
+  border-color: rgba(255, 255, 255, .65) !important;
+}
+
+/* Tombol Masuk Pemilik di Header (sebelum login): Putih bersih kontras tinggi di atas Header Pine Teal */
+body:not(.sjs-admin) #adminModeBadge {
+  background: #FFFFFF !important;
+  color: #0D423F !important;
+  border: 1.5px solid #FFFFFF !important;
+  font-weight: 800 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .14) !important;
+}
+body:not(.sjs-admin) #adminModeBadge:hover {
+  background: #E6F4F0 !important;
+  border-color: #E6F4F0 !important;
+}
+body:not(.sjs-admin) #adminModeBadge i {
+  color: #0D423F !important;
+}
+
+/* Kartu Panel Toko (#adminWelcome) proporsional, hirarki judul tegas, responsif di HP */
+body:not(.sjs-admin) {
+  background: #EEF5F3 !important;
+  color: #0F2928 !important;
+}
+.admin-welcome {
+  max-width: 35rem !important;
+  width: 100% !important;
+  margin: clamp(2rem, 9vh, 5rem) auto !important;
+  border: 1px solid #CFE2DD !important;
+  border-top: 4px solid #0D423F !important;
+  border-radius: 1.35rem !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 16px 38px -14px rgba(13, 66, 63, .14) !important;
+}
+.admin-welcome-copy {
+  padding: clamp(1.5rem, 4vw, 2.35rem) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: .65rem !important;
+}
+.admin-welcome-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  width: fit-content;
+  padding: .28rem .72rem;
+  border-radius: 9999px;
+  background: #E6F4F0;
+  border: 1px solid #B6DFD5;
+  color: #0D423F;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.admin-welcome h2 {
+  font: 800 clamp(1.5rem, 3vw, 1.95rem)/1.18 "Plus Jakarta Sans", system-ui, sans-serif !important;
+  letter-spacing: -.03em !important;
+  color: #0F2928 !important;
+  margin: .1rem 0 0 !important;
+}
+.admin-welcome p {
+  margin: 0 0 .65rem !important;
+  color: #4E6866 !important;
+  font-size: .95rem !important;
+  line-height: 1.55 !important;
+}
+.admin-welcome-actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: .65rem !important;
+}
+.admin-welcome .shop-button-primary {
+  background: #0D423F !important;
+  border: 1.5px solid #0D423F !important;
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  box-shadow: 0 6px 16px -4px rgba(13, 66, 63, .30) !important;
+}
+.admin-welcome .shop-button-primary:hover {
+  background: #145B57 !important;
+  border-color: #145B57 !important;
+}
+.admin-welcome .shop-button-secondary {
+  background: #FFFFFF !important;
+  border: 1.5px solid #A8C5BE !important;
+  color: #0D423F !important;
+  font-weight: 700 !important;
+}
+.admin-welcome .shop-button-secondary:hover {
+  background: #EEF5F3 !important;
+  border-color: #0D423F !important;
+}
+@media (max-width: 560px) {
+  .admin-welcome-actions {
+    flex-direction: column !important;
+  }
+  .admin-welcome-actions > * {
+    width: 100% !important;
+  }
+}
+
+/* Modal Login (#adminAuthModal): Header & Tombol Masuk Solid Pine Teal + Toggle Password */
+#adminAuthModal > div > .bg-slate-900 {
+  background: #0D423F !important;
+  color: #FFFFFF !important;
+}
+#adminAuthModal > div > .bg-slate-900 h3 i {
+  color: #A7F3D0 !important;
+}
+#adminAuthModal #btnCloseAdminModal {
+  background: rgba(255, 255, 255, .16) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, .28) !important;
+}
+#adminAuthModal #btnCloseAdminModal:hover {
+  background: rgba(255, 255, 255, .26) !important;
+}
+#adminAuthModal #adminLoginPanel button[type="submit"] {
+  background: #0D423F !important;
+  border: 1.5px solid #0D423F !important;
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+}
+#adminAuthModal #adminLoginPanel button[type="submit"]:hover {
+  background: #145B57 !important;
+  border-color: #145B57 !important;
+}
+#adminAuthModal .pw-field-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-top: .25rem;
+}
+#adminAuthModal .pw-field-wrap input {
+  margin-top: 0 !important;
+  padding-right: 2.75rem !important;
+}
+#adminAuthModal #toggleOwnerPw {
+  position: absolute;
+  right: .45rem;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: .55rem;
+  border: 0 !important;
+  background: transparent !important;
+  color: #4E6866 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+#adminAuthModal #toggleOwnerPw:hover {
+  background: #EEF5F3 !important;
+  color: #0D423F !important;
+}
+
+/* Selaraskan warna sisa modul internal (Dashboard, Modal Produk/QR/Konfirmasi, Cadangan Data, Asisten Toko) ke Pine Teal */
+body.sjs-admin .vdash-kpis {
+  background: linear-gradient(120deg, #0D423F 0%, #115E59 55%, #0F766E 100%) !important;
+}
+body.sjs-admin .vdash-restock {
+  background: linear-gradient(135deg, #09302D 0%, #0D423F 58%, #145B57 100%) !important;
+}
+body.sjs-admin .vdash-restock-btn {
+  background: #FFFFFF !important;
+  color: #0D423F !important;
+}
+#invEntryCard .workspace-dialog-heading,
+#productQrModal .bg-slate-900,
+#dailyRecapModal > div > div:first-child,
+#productBreakdownModal .bg-slate-900,
+#cloudConfigModal .bg-slate-900,
+#shopNameModal .bg-slate-900,
+#sjsConfirmDialog > div:first-child,
+#sjsAiBox > div:first-child {
+  background: #0D423F !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+  border-bottom: 2px solid #5FA69C !important;
+}
+#dailyRecapModal #btnCloseRecapModal {
+  background: rgba(255, 255, 255, .16) !important;
+  color: #FFFFFF !important;
+}
+#invEntryCard .inv-editor-section-title,
+#invEntryCard .inv-editor-label,
+#productQrModal label,
+#productQrModal label span {
+  color: #0F2928 !important;
+}
+#invEntryCard input[type="text"]:focus,
+#invEntryCard input[type="number"]:focus,
+#invEntryCard textarea:focus,
+#invEntryCard select:focus {
+  border-color: #0D423F !important;
+  box-shadow: 0 0 0 3px rgba(13, 66, 63, .15) !important;
+}
+#invEntryCard .inv-editor-button {
+  background: #EEF5F3 !important;
+  border: 1px solid #5FA69C !important;
+  color: #0D423F !important;
+}
+#invEntryCard .inv-editor-button:hover {
+  background: #0D423F !important;
+  border-color: #0D423F !important;
+  color: #FFFFFF !important;
+}
+#btnSaveInventory,
+#productQrModal #btnDownloadStickerPng,
+#sjsAiFab button,
+#btnSaveShopName {
+  background: #0D423F !important;
+  background-image: none !important;
+  border-color: #0D423F !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 14px rgba(13, 66, 63, .25) !important;
+}
+#btnSaveInventory:hover,
+#productQrModal #btnDownloadStickerPng:hover,
+#sjsAiFab button:hover,
+#btnSaveShopName:hover {
+  background: #145B57 !important;
+  border-color: #145B57 !important;
+}
+#backupSummaryCards > div {
+  background: #FFFFFF !important;
+  border: 1px solid #D8E6E2 !important;
+  border-left: 4px solid #0D423F !important;
+  box-shadow: 0 2px 8px rgba(13, 66, 63, .06) !important;
+}
+#backupSummaryCards > div > span {
+  color: #4E6866 !important;
+}
+#backupSummaryCards > div > p {
+  color: #0D423F !important;
+}

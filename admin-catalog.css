@@ -3,7 +3,7 @@
   max-width: none;
   max-height: calc(100dvh - 1.5rem);
   overflow: hidden;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 #invEntryCard[open] {
@@ -134,13 +134,13 @@
 
 .inv-editor-help {
   margin-top: .22rem;
-  color: #CBD5E1;
+  color: #4E6866;
   font-size: .8rem;
   line-height: 1.4;
 }
 
 .inv-editor-error {
-  color: #FECACA;
+  color: #B91C1C;
   font-size: .8rem;
   font-weight: 700;
 }

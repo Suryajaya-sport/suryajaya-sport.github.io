@@ -6655,7 +6655,7 @@
         window.__sjsStickyResizeBound = true;
         window.addEventListener("resize", syncStickyOffsets);
       }
-      document.getElementById("adminModeText").textContent = isAdmin ? "Admin Aktif" : "Login Pemilik";
+      document.getElementById("adminModeText").textContent = isAdmin ? "Admin Aktif" : "Masuk Pemilik";
       document.getElementById("adminModeIcon").className = isAdmin ? "fa-solid fa-unlock-keyhole" : "fa-solid fa-lock";
       document.getElementById("mainNavigation").hidden = !isAdmin;
       const qm = document.getElementById("adminPastelMenu"); if (qm) qm.hidden = !isAdmin;
