@@ -346,7 +346,7 @@ body.sjs-admin #invEntryCard #btnSaveInventory:hover:not(:disabled) {
 }
 
 #inventoryListPanel .inv-profit {
-  color: #A7F3D0 !important;
+  color: #D4AF37 !important;
   font-weight: 700;
 }
 
