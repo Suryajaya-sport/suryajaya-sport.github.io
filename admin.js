@@ -3115,6 +3115,25 @@
       });
     }
 
+    // Tab Laporan Bulanan (Pembukuan): Ringkasan / Analisis / Pajak.
+    let activeBooksTab = "ringkasan";
+    try { const savedBooksTab = sessionStorage.getItem("sjs-books-tab"); if (savedBooksTab === "analisis" || savedBooksTab === "pajak") activeBooksTab = savedBooksTab; } catch {}
+    function switchBooksTab(tab) {
+      activeBooksTab = tab === "analisis" ? "analisis" : tab === "pajak" ? "pajak" : "ringkasan";
+      try { sessionStorage.setItem("sjs-books-tab", activeBooksTab); } catch {}
+      const map = { ringkasan: "booksTabRingkasan", analisis: "booksTabAnalisis", pajak: "booksTabPajak" };
+      for (const [key, id] of Object.entries(map)) {
+        const el = document.getElementById(id);
+        if (el) el.hidden = key !== activeBooksTab;
+      }
+      document.querySelectorAll("#booksReportTabs [data-books-tab]").forEach(btn => {
+        btn.setAttribute("aria-selected", String(btn.dataset.booksTab === activeBooksTab));
+      });
+      if (activeBooksTab === "analisis") {
+        requestAnimationFrame(() => Object.values(charts).forEach(c => { try { c.resize(); } catch {} }));
+      }
+    }
+
     function updateBackupSummaryCards() {
       try {
         const lastRaw = localStorage.getItem("sjs-manual-backup-last") || localStorage.getItem("sjs-auto-backup-last") || localStorage.getItem("sjs-last-manual-backup-at") || localStorage.getItem("sjs-last-auto-backup-at") || "";
@@ -4095,6 +4114,29 @@
       }).join("") + `</div>`;
 
       return `${svg}${rows}`;
+    }
+
+    // Bar horizontal metode pembayaran (Pembukuan): lebih cepat dibaca daripada donut.
+    // Warna tiap metode sama dengan donut lama; bar diurutkan dari porsi terbesar.
+    // Metode 0% (mis. Kartu) tetap tampil sebagai baris dengan track kosong.
+    function buildPayBarsHtml(segments, centerTop, centerMain) {
+      const total = segments.reduce((s, seg) => s + Math.max(0, Number(seg.value) || 0), 0);
+      const rows = [...segments].sort((a, b) => (Number(b.value) || 0) - (Number(a.value) || 0)).map(seg => {
+        const pct = total > 0 ? Math.round((Number(seg.value) || 0) / total * 100) : 0;
+        const empty = (Number(seg.value) || 0) <= 0;
+        return `<div class="uikit-row !py-2 !px-2.5${empty ? " opacity-60" : ""}">
+          <div class="uikit-row-head">
+            <span class="flex items-center gap-1.5 font-bold text-slate-700"><span class="w-2 h-2 rounded-full shrink-0" style="background:${seg.color}"></span>${esc(seg.label)}</span>
+            <span class="font-extrabold text-slate-900 tabular-nums">${esc(seg.display || seg.value)} <span class="text-slate-400 font-bold">(${pct}%)</span></span>
+          </div>
+          <div class="uikit-bar-track !h-2.5"><div class="uikit-bar-fill" style="width:${pct}%; background:${seg.color}"></div></div>
+        </div>`;
+      }).join("");
+      return `<div class="flex flex-wrap items-baseline justify-between gap-2 px-1 pt-1">
+        <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">${esc(centerTop)}</span>
+        <strong class="text-lg font-black text-slate-900 tabular-nums">${esc(centerMain)}</strong>
+      </div>
+      <div class="w-full space-y-2 pt-1">${rows}</div>`;
     }
 
     function buildKledoSpeedometerSvg(pct) {
@@ -5290,7 +5332,7 @@
             : (bepReached ? `Tercapai (+${rp(bepDiff)} di atas BEP)` : `Kurang omzet ${rp(Math.abs(bepDiff))} lagi`);
         gaugeWrap.innerHTML = buildBookWaterfallSvg(revenue, cost, spending, netProfit) + `
           <div class="sjs-bep-summary grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 border-t">
-            <div class="uikit-row"><div class="uikit-row-head"><span class="uikit-row-label">Margin Kotor</span><span class="uikit-row-val text-blue-800">${grossMargin}%</span></div><span class="text-[10px] text-slate-500 font-semibold">Laba Kotor &divide; Omzet</span></div>
+            <div class="uikit-row"><div class="uikit-row-head"><span class="uikit-row-label">Margin Kotor</span><span class="uikit-row-val text-emerald-700">${grossMargin}%</span></div><span class="text-[10px] text-slate-500 font-semibold">Laba Kotor &divide; Omzet</span></div>
             <div class="uikit-row"><div class="uikit-row-head"><span class="uikit-row-label">Margin Bersih</span><span class="uikit-row-val ${netProfit < 0 ? "text-rose-700" : "text-emerald-700"}">${netMargin}%</span></div><span class="text-[10px] text-slate-500 font-semibold">Laba Bersih &divide; Omzet</span></div>
             <div class="uikit-row"><div class="uikit-row-head"><span class="uikit-row-label">Titik Impas (BEP)</span><span class="text-xs font-extrabold ${bepReached ? "text-emerald-700" : "text-rose-700"}">${bepLabel}</span></div><span class="text-[10px] font-bold ${bepReached ? "text-emerald-700" : "text-rose-700"}">${esc(bepStatus)}</span></div>
           </div>
@@ -5308,7 +5350,7 @@
       if (badgePay) badgePay.textContent = rp(payTotal);
       const payWrap = document.getElementById("svgBookPayWrap");
       if (payWrap) {
-        payWrap.innerHTML = buildSvgDonut([
+        payWrap.innerHTML = buildPayBarsHtml([
           { label: "Tunai", value: pay.Cash, color: "#1d4ed8", display: rp(pay.Cash) },
           { label: "Transfer", value: pay.Transfer, color: "#a78bfa", display: rp(pay.Transfer) },
           { label: "QRIS", value: pay.QRIS, color: "#8b5cf6", display: rp(pay.QRIS) },
@@ -5400,7 +5442,7 @@
           ? `<div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">` + topExp.map(([lbl, val], idx) => {
               const pct = Math.max(8, Math.round((val / (topExp[0][1] || 1)) * 100));
               const share = spending > 0 ? Math.round((val / spending) * 100) : 0;
-              const clr = idx === 0 ? "#e11d48" : idx === 1 ? "#eab308" : "#1d4ed8";
+              const clr = "#e11d48"; // biaya = merah (semua bar pengeluaran)
               return `<div class="uikit-row">
                 <div class="uikit-row-head">
                   <span class="uikit-row-label">${idx + 1}. ${esc(lbl)} (${share}%)</span>
@@ -5455,34 +5497,33 @@
           lblColor: "#475569", valColor: "#1A1F1C" },
         { l: "Laba Kotor", v: revenue - cost,
           style: "background:#FFFFFF;border:1px solid #E2DCCF;border-left:4px solid #065F46;",
-          lblColor: "#475569", valColor: "#1A1F1C" },
+          lblColor: "#475569", valColor: "#166534" },
         { l: "Modal Terjual (HPP)", v: cost,
-          style: "background:#FFFFFF;border:1px solid #E2DCCF;border-left:4px solid #D97706;",
-          lblColor: "#475569", valColor: "#1A1F1C" },
+          style: "background:#FFFFFF;border:1px solid #E2DCCF;border-left:4px solid #BE123C;",
+          lblColor: "#475569", valColor: "#991b1b" },
         { l: "Pengeluaran Toko", v: spending,
-          style: "background:#FFFFFF;border:1px solid #E2DCCF;border-left:4px solid #D97706;",
-          lblColor: "#475569", valColor: "#1A1F1C" }
+          style: "background:#FFFFFF;border:1px solid #E2DCCF;border-left:4px solid #BE123C;",
+          lblColor: "#475569", valColor: "#991b1b" }
       ].map(c => `<div style="${c.style}" class="rounded-2xl p-3.5"><dt style="color:${c.lblColor}" class="text-xs font-extrabold">${c.l}</dt><dd style="color:${c.valColor}" class="text-lg font-extrabold mt-1 tabular-nums">${rp(c.v)}</dd></div>`).join("");
       const healthEl = document.getElementById("booksHealthBadge");
       if (healthEl) {
         const grossPct = revenue > 0 ? Math.round((gross / revenue) * 100) : 0;
         const netPct = revenue > 0 ? Math.round((profit / revenue) * 100) : 0;
-        let statusDot = "⚪", statusLabel = "Belum Ada Penjualan", badgeCls = "sjs-status is-neutral";
+        let statusDot = "⚪", statusLabel = "Belum Ada Penjualan", heroCls = "text-slate-500", heroLabel = "BELUM ADA PENJUALAN";
         if (revenue > 0) {
-          if (profit < 0 || netPct < 0) { statusDot = "🔴"; statusLabel = "Rugi"; badgeCls = "sjs-status is-danger"; }
-          else if (netPct > 20) { statusDot = "🟢"; statusLabel = "Sangat Sehat"; badgeCls = "sjs-status is-good"; }
-          else if (netPct >= 10) { statusDot = "🟡"; statusLabel = "Cukup Sehat"; badgeCls = "sjs-status is-warning"; }
-          else { statusDot = "🟠"; statusLabel = "Perlu Perhatian"; badgeCls = "sjs-status is-warning"; }
+          if (profit < 0 || netPct < 0) { statusDot = "🔴"; statusLabel = "Rugi"; heroCls = "text-rose-700"; heroLabel = "BISNIS RUGI"; }
+          else if (netPct > 20) { statusDot = "🟢"; statusLabel = "Sangat Sehat"; heroCls = "text-emerald-700"; heroLabel = "BISNIS SANGAT SEHAT"; }
+          else if (netPct >= 10) { statusDot = "🟡"; statusLabel = "Cukup Sehat"; heroCls = "text-amber-700"; heroLabel = "BISNIS CUKUP SEHAT"; }
+          else { statusDot = "🟠"; statusLabel = "Perlu Perhatian"; heroCls = "text-amber-700"; heroLabel = "BISNIS PERLU PERHATIAN"; }
         }
         const zeroExpNote = revenue > 0 && spending === 0
           ? `<span style="background:rgba(251,146,60,0.16);border:1px solid rgba(251,146,60,0.55);color:#FB923C" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-extrabold">⚠ Belum ada pengeluaran operasional tercatat, laba bersih belum akurat</span>`
           : "";
-        healthEl.innerHTML = `<div class="flex flex-wrap items-center gap-2">
-          <span class="font-extrabold text-slate-700">Kesehatan Bisnis:</span>
-          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border font-extrabold ${badgeCls}">${statusDot} ${statusLabel}</span>
-          <span class="text-slate-600 font-bold">Margin Kotor: <strong class="text-slate-900">${grossPct}%</strong></span>
-          <span class="text-slate-600 font-bold">Margin Bersih: <strong class="${netPct < 0 ? "text-rose-700" : "text-emerald-700"}">${netPct}%</strong></span>
-        </div>${zeroExpNote}`;
+        healthEl.innerHTML = `<div class="space-y-1">
+          <div class="text-[11px] font-extrabold uppercase tracking-widest text-slate-500">Kesehatan Bisnis</div>
+          <div class="text-2xl sm:text-3xl font-black tracking-tight ${heroCls}">${statusDot} ${heroLabel}</div>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-bold text-slate-600"><span>Margin Kotor: <strong class="text-slate-900">${grossPct}%</strong></span><span>Margin Bersih: <strong class="${netPct < 0 ? "text-rose-700" : "text-emerald-700"}">${netPct}%</strong></span></div>
+        </div>${zeroExpNote ? `<div class="mt-2.5">${zeroExpNote}</div>` : ""}`;
       }
 
       const em = document.getElementById("expenseMonth").value;
@@ -5567,7 +5608,7 @@
         const barW = Math.min(100, Math.max(0, pctRaw));
         const diff = tgt - revenue;
         const reached = revenue >= tgt;
-        const barColor = reached ? "#16a34a" : pctDisp >= 70 ? "#1d4ed8" : "#eab308";
+        const barColor = "#eab308"; // target = oranye di semua tingkat capaian
         targetCard.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -5651,7 +5692,7 @@
         taxCard.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-800"><i class="fa-solid fa-landmark text-blue-700 mr-1.5" aria-hidden="true"></i>Estimasi Pajak UMKM 0,5% (PP 55/2022 jo. PP 20/2026)</h4>
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-800"><i class="fa-solid fa-landmark text-purple-700 mr-1.5" aria-hidden="true"></i>Estimasi Pajak UMKM 0,5% (PP 55/2022 jo. PP 20/2026)</h4>
               <p class="text-[11px] font-semibold text-slate-500 mt-0.5">${umkmTaxType === "op" ? (remainingFree > 0 ? `Sisa kuota bebas pajak tahun ${yearStr}: ${rp(remainingFree)} dari Rp 500 jt` : `Omzet tahun ${yearStr} telah melewati batas Rp 500 jt`) : "Tarif 0,5% berlaku dari seluruh omzet (Badan Usaha)"}</p>
             </div>
             <select id="umkmTaxTypeSelect" aria-label="Jenis Wajib Pajak UMKM" class="rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-extrabold text-slate-800">
@@ -5662,8 +5703,8 @@
           <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
             <div class="rounded-xl bg-white border border-slate-200 p-3"><span class="text-[11px] font-bold text-slate-500">Akumulasi Omzet ${esc(yearStr)}</span><strong class="block text-base font-extrabold text-slate-900 mt-0.5 tabular-nums">${rp(yearOmzet)}</strong></div>
             <div class="rounded-xl bg-white border border-slate-200 p-3"><span class="text-[11px] font-bold text-slate-500">Omzet Kena Pajak ${esc(yearStr)}</span><strong class="block text-base font-extrabold text-slate-800 mt-0.5 tabular-nums">${rp(taxableYear)}</strong></div>
-            <div class="rounded-xl bg-white border border-blue-200 p-3"><span class="text-[11px] font-bold text-blue-800">Est. Pajak Bulan ${esc(month)}</span><strong class="block text-base font-extrabold text-blue-900 mt-0.5 tabular-nums">${rp(estTaxMonth)}</strong></div>
-            <div class="rounded-xl bg-white border border-amber-200 p-3"><span class="text-[11px] font-bold text-amber-800">Est. Pajak Tahun ${esc(yearStr)}</span><strong class="block text-base font-extrabold text-amber-900 mt-0.5 tabular-nums">${rp(estTaxYear)}</strong></div>
+            <div class="rounded-xl bg-white border border-purple-200 p-3"><span class="text-[11px] font-bold text-purple-800">Est. Pajak Bulan ${esc(month)}</span><strong class="block text-base font-extrabold text-purple-900 mt-0.5 tabular-nums">${rp(estTaxMonth)}</strong></div>
+            <div class="rounded-xl bg-white border border-purple-200 p-3"><span class="text-[11px] font-bold text-purple-800">Est. Pajak Tahun ${esc(yearStr)}</span><strong class="block text-base font-extrabold text-purple-900 mt-0.5 tabular-nums">${rp(estTaxYear)}</strong></div>
           </div>`;
         taxCard.querySelector("#umkmTaxTypeSelect")?.addEventListener("change", e => {
           umkmTaxType = e.target.value === "badan" ? "badan" : "op";
@@ -8288,6 +8329,10 @@
           }
         });
       }
+      document.querySelectorAll("#booksReportTabs [data-books-tab]").forEach(btn => {
+        btn.addEventListener("click", () => switchBooksTab(btn.dataset.booksTab));
+      });
+      switchBooksTab(activeBooksTab);
       async function buildBackupPayload() {
         const names = ["inventory", "transactions", "purchases", "expenses", "cashClosings"];
         const entries = await Promise.all(names.map(async name => {
