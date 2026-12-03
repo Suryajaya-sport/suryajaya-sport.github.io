@@ -3063,7 +3063,7 @@
 
     function updateBackupSummaryCards() {
       try {
-        const lastRaw = localStorage.getItem("sjs-last-manual-backup-at") || localStorage.getItem("sjs-last-auto-backup-at") || "";
+        const lastRaw = localStorage.getItem("sjs-manual-backup-last") || localStorage.getItem("sjs-auto-backup-last") || localStorage.getItem("sjs-last-manual-backup-at") || localStorage.getItem("sjs-last-auto-backup-at") || "";
         const lastEl = document.getElementById("backupCardLastDate");
         const lastCard = lastEl?.closest("div");
         if (lastEl) {
@@ -4411,7 +4411,7 @@
                 return `<tr>
                   <td class="py-2 pr-2">
                     <span class="font-bold text-slate-900 block leading-snug">${idx + 1}. ${esc(p.name)}</span>
-                    <div class="w-full h-1.5 rounded-full bg-slate-100 mt-1 overflow-hidden"><div style="width:${wPct}%;background:${idx === 0 ? "#8dc3ff" : idx === 1 ? "#609df9" : "#3b82f6"}" class="h-full rounded-full"></div></div>
+                    <div class="w-full h-1.5 rounded-full bg-slate-100 mt-1 overflow-hidden"><div style="width:${wPct}%;background:${idx === 0 ? "#065F46" : idx === 1 ? "#059669" : "#D97706"}" class="h-full rounded-full"></div></div>
                   </td>
                   <td class="py-2 px-2 text-right tabular-nums text-slate-600 whitespace-nowrap">${p.qty} pcs</td>
                   <td class="py-2 px-2 text-right tabular-nums text-slate-600 whitespace-nowrap">${esc(shortRpTick(p.omset))}</td>
@@ -4497,8 +4497,8 @@
               <span class="text-[11px] font-bold text-slate-600">${pcsLabel} · ${peakNote}</span>
             </div>
             <div class="flex items-center gap-1 shrink-0">
-              <button type="button" data-hour-metric="omset" class="px-2 py-1 rounded-full text-[10px] font-extrabold border ${byOmset ? "bg-blue-900 text-white border-blue-900" : "bg-white text-slate-600 border-slate-200"}">Omzet</button>
-              <button type="button" data-hour-metric="nota" class="px-2 py-1 rounded-full text-[10px] font-extrabold border ${!byOmset ? "bg-blue-900 text-white border-blue-900" : "bg-white text-slate-600 border-slate-200"}">Nota</button>
+              <button type="button" data-hour-metric="omset" class="px-2 py-1 rounded-full text-[10px] font-extrabold border ${byOmset ? "bg-emerald-800 text-white border-emerald-800" : "bg-white text-slate-600 border-slate-200"}">Omzet</button>
+              <button type="button" data-hour-metric="nota" class="px-2 py-1 rounded-full text-[10px] font-extrabold border ${!byOmset ? "bg-emerald-800 text-white border-emerald-800" : "bg-white text-slate-600 border-slate-200"}">Nota</button>
             </div>
           </div>
           ${chartHtml}${top3RevHtml}`;
@@ -4708,7 +4708,7 @@
         const chips = [
           `<span style="background:rgba(251,146,60,0.16);border:1px solid rgba(251,146,60,0.55);color:#FB923C" class="px-3 py-1.5 rounded-xl">⚠ ${lowCount} menipis (stok 1–4)</span>`,
           `<span style="background:rgba(239,68,68,0.14);border:1px solid rgba(239,68,68,0.45);color:#fca5a5" class="px-3 py-1.5 rounded-xl">⛔ ${outCount} habis (stok 0)</span>`,
-          `<span style="background:rgba(59,130,246,0.14);border:1px solid rgba(59,130,246,0.45);color:#93c5fd" class="px-3 py-1.5 rounded-xl">💎 ${highMarginCount} produk margin tinggi perlu restok</span>`
+          `<span style="background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.45);color:#92400E" class="px-3 py-1.5 rounded-xl">💎 ${highMarginCount} produk margin tinggi perlu restok</span>`
         ];
         if (transactions.length > 0) {
           chips.push(`<span style="background:rgba(148,163,184,0.14);border:1px solid rgba(148,163,184,0.35);color:#cbd5e1" class="px-3 py-1.5 rounded-xl">⏳ ${slowMovingList.length} barang slow moving (30 hari)</span>`);
@@ -5281,21 +5281,21 @@
       document.getElementById("ownerMonthlyReport").innerHTML = [
         { l: isLoss ? "Rugi Bersih Bulan Ini" : "Laba Bersih Bulan Ini", v: profit,
           style: isLoss
-            ? "background:rgba(239,68,68,0.14);border:1.5px solid rgba(239,68,68,0.55);border-left:4px solid #ef4444;"
-            : "background:rgba(16,185,129,0.14);border:1.5px solid rgba(16,185,129,0.55);border-left:4px solid #10b981;",
-          lblColor: isLoss ? "#fca5a5" : "#6ee7b7", valColor: isLoss ? "#ef4444" : "#10b981" },
+            ? "background:#FFFFFF;border:1px solid #E2DCCF;border-left:4px solid #ef4444;"
+            : "background:#FFFFFF;border:1px solid #E2DCCF;border-left:4px solid #065F46;",
+          lblColor: "#475569", valColor: isLoss ? "#991b1b" : "#166534" },
         { l: "Omzet Penjualan", v: revenue,
-          style: "background:rgba(59,130,246,0.14);border:1px solid rgba(59,130,246,0.45);border-left:4px solid #3b82f6;",
-          lblColor: "#93c5fd", valColor: "#60a5fa" },
+          style: "background:#FFFFFF;border:1px solid #E2DCCF;border-left:4px solid #065F46;",
+          lblColor: "#475569", valColor: "#1A1F1C" },
         { l: "Laba Kotor", v: revenue - cost,
-          style: "background:rgba(16,185,129,0.09);border:1px solid rgba(16,185,129,0.35);border-left:4px solid #10b981;",
-          lblColor: "#a7f3d0", valColor: "#34d399" },
+          style: "background:#FFFFFF;border:1px solid #E2DCCF;border-left:4px solid #065F46;",
+          lblColor: "#475569", valColor: "#1A1F1C" },
         { l: "Modal Terjual (HPP)", v: cost,
-          style: "background:rgba(100,116,139,0.16);border:1px solid rgba(148,163,184,0.35);border-left:4px solid #64748b;",
-          lblColor: "#94a3b8", valColor: "#cbd5e1" },
+          style: "background:#FFFFFF;border:1px solid #E2DCCF;border-left:4px solid #D97706;",
+          lblColor: "#475569", valColor: "#1A1F1C" },
         { l: "Pengeluaran Toko", v: spending,
-          style: "background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.42);border-left:4px solid #ef4444;",
-          lblColor: "#fca5a5", valColor: "#f87171" }
+          style: "background:#FFFFFF;border:1px solid #E2DCCF;border-left:4px solid #D97706;",
+          lblColor: "#475569", valColor: "#1A1F1C" }
       ].map(c => `<div style="${c.style}" class="rounded-2xl p-3.5"><dt style="color:${c.lblColor}" class="text-xs font-extrabold">${c.l}</dt><dd style="color:${c.valColor}" class="text-lg font-extrabold mt-1 tabular-nums">${rp(c.v)}</dd></div>`).join("");
       const healthEl = document.getElementById("booksHealthBadge");
       if (healthEl) {
@@ -5386,7 +5386,7 @@
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
             <div class="rounded-xl bg-white border border-blue-100 p-3"><span class="text-[11px] font-bold text-slate-500">Kas Masuk Tunai</span><strong class="block text-base font-extrabold text-slate-900 mt-0.5 tabular-nums">${rp(cashIn)}</strong><span class="text-[10px] font-semibold text-slate-500">Keluar laci: ${shortRpTick(cashExp + cashRestock + cashDeposits)}</span></div>
-            <div class="rounded-xl bg-white border border-violet-200 p-3"><span class="text-[11px] font-bold text-violet-800">Saldo Non-Tunai (Rek/QRIS)</span><strong class="block text-base font-extrabold text-violet-900 mt-0.5 tabular-nums">${rp(nonCashIn)}</strong><span class="text-[10px] font-semibold text-slate-500">QRIS + Transfer + Kartu</span></div>
+            <div class="rounded-xl bg-white border border-emerald-200 p-3"><span class="text-[11px] font-bold text-emerald-800">Saldo Non-Tunai (Rek/QRIS)</span><strong class="block text-base font-extrabold text-emerald-900 mt-0.5 tabular-nums">${rp(nonCashIn)}</strong><span class="text-[10px] font-semibold text-slate-500">QRIS + Transfer + Kartu</span></div>
             <div class="rounded-xl bg-white border border-blue-100 p-3"><span class="text-[11px] font-bold text-slate-500">Arus Kas Tunai Laci</span><strong class="block text-base font-extrabold ${netPhysicalCash < 0 ? "text-rose-700" : "text-emerald-700"} mt-0.5 tabular-nums">${rp(netPhysicalCash)}</strong><span class="text-[10px] font-semibold text-slate-500">Tunai &minus; Biaya(${shortRpTick(cashExp)}) &minus; Restok(${shortRpTick(cashRestock)}) &minus; Setor(${shortRpTick(cashDeposits)})</span></div>
             <div class="rounded-xl bg-white border border-emerald-200 p-3"><span class="text-[11px] font-bold text-emerald-800">Saldo Akhir Kas Fisik</span><strong class="block text-base font-extrabold text-emerald-900 mt-0.5 tabular-nums">${rp(closingVal)}</strong><span class="text-[10px] font-semibold text-slate-500">${esc(closingInfo)}</span></div>
           </div>`;
@@ -5415,8 +5415,8 @@
             </div>
           </div>
           <div class="flex flex-wrap items-baseline justify-between gap-2">
-            <div class="text-sm font-extrabold text-slate-900 tabular-nums">Tercapai: <span class="${reached ? "text-emerald-700" : "text-blue-800"}">${rp(revenue)}</span> <span class="text-xs font-bold text-slate-500">/ ${rp(tgt)}</span></div>
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold sjs-status${reached ? " is-good" : ""}">${pctDisp}%</span>
+            <div class="text-sm font-extrabold text-slate-900 tabular-nums">Tercapai: <span class="${reached ? "text-emerald-700" : "text-slate-900"}">${rp(revenue)}</span> <span class="text-xs font-bold text-slate-500">/ ${rp(tgt)}</span></div>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold sjs-status${reached ? " is-good" : " is-warning"}">${pctDisp}%</span>
           </div>
           <div class="w-full h-3 rounded-full bg-white border border-amber-200 overflow-hidden">
             <div style="width:${barW.toFixed(1)}%;background:${barColor}" class="h-full rounded-full transition-all duration-300"></div>
