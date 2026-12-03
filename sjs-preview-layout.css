@@ -1830,6 +1830,9 @@ body {
   border-color: #15803D !important;
 }
 .store-loc-map {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
   border-radius: 14px;
   overflow: hidden;
   border: 1px solid #E2E8F0;
@@ -1913,9 +1916,13 @@ body {
   background: #FEE2E2;
 }
 
-/* Toast tidak tertutup tombol Tanya Produk, navigasi Lokasi tablet tetap tampil, footer mobile lega */
+/* Toast tidak tertutup tombol Tanya Produk, header selalu di atas iframe peta, footer mobile lega */
+.top {
+  z-index: 80 !important;
+  transform: translateZ(0);
+}
 .toast {
-  z-index: 60 !important;
+  z-index: 95 !important;
 }
 @media (min-width: 601px) {
   .toast {

@@ -872,7 +872,7 @@ export function openCustomerProductModal({ publicCatalog, id, onAddCart }) {
   });
   const copyBtn = dlg.querySelector("[data-copy-link]");
   copyBtn?.addEventListener("click", async () => {
-    const shareUrl = `https://suryajaya-sport.github.io/produk/?id=${encodeURIComponent(item.id)}`;
+    const shareUrl = `https://suryajayasport.com/produk/?id=${encodeURIComponent(item.id)}`;
     try {
       await navigator.clipboard.writeText(shareUrl);
     } catch {
