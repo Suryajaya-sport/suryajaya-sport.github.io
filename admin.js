@@ -2346,7 +2346,7 @@
         <div class="rc-center rc-thanks" style="margin-top:8px">Terima kasih atas kepercayaan Anda</div>
         <div class="rc-center rc-sub" style="margin-top:12px">WhatsApp:</div>
         <div class="rc-center rc-meta">0823-200-33333</div>
-        <div class="rc-center rc-sub" style="margin-top:12px">suryajaya-sport.github.io</div>
+        <div class="rc-center rc-sub" style="margin-top:12px">suryajayasport.com</div>
       </div>`;
     }
     let lastPreviewedReceiptTx = null;
@@ -2506,7 +2506,7 @@
       centerText("Terima kasih atas kepercayaan Anda", fontBold); y += 40;
       centerText("WhatsApp:", fontSub, "#334155"); y += 26;
       centerText("0823-200-33333", fontMono); y += 40;
-      centerText("suryajaya-sport.github.io", fontSub, "#334155");
+      centerText("suryajayasport.com", fontSub, "#334155");
 
       return canvas.toDataURL("image/png");
     }
@@ -2631,7 +2631,7 @@
         </table>
         <div class="rpt-foot">
           <span>Dokumen internal ${esc(shopName)}</span>
-          <span>suryajaya-sport.github.io</span>
+          <span>suryajayasport.com</span>
         </div>`;
     }
     async function printMode(mode, html) {
@@ -6133,7 +6133,7 @@
 
     // ==================== QR & STIKER ====================
     function productQrUrl(product) {
-      const url = new URL("/produk/", location.origin.startsWith("http") ? location.origin : "https://suryajaya-sport.github.io");
+      const url = new URL("/produk/", location.origin.startsWith("http") ? location.origin : "https://suryajayasport.com");
       url.searchParams.set("id", product.id);
       return url.toString();
     }
@@ -7577,7 +7577,7 @@
           if (!item) return;
           const spec = [item.size, item.color].filter(Boolean).join(", ");
           const senarLine = isSenarBadminton(item) ? "\nSudah termasuk jasa pasang senar!" : "";
-          const promoText = `*${item.name}*${spec ? ` (${spec})` : ""}\nHarga: ${rp(item.price)}${senarLine}\nCek foto & stok: https://suryajaya-sport.github.io/produk/?id=${encodeURIComponent(item.id)}\n\nSurya Jaya Sport — Jl. Ahmad Yani 37, Tanjung Redeb, Berau\nWA: 0823-200-33333`;
+          const promoText = `*${item.name}*${spec ? ` (${spec})` : ""}\nHarga: ${rp(item.price)}${senarLine}\nCek foto & stok: https://suryajayasport.com/produk/?id=${encodeURIComponent(item.id)}\n\nSurya Jaya Sport — Jl. Ahmad Yani 37, Tanjung Redeb, Berau\nWA: 0823-200-33333`;
           try { await navigator.clipboard.writeText(promoText); } catch {
             const ta = document.createElement("textarea");
             ta.value = promoText; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
@@ -7741,7 +7741,7 @@
             <thead><tr><th class="r">No</th><th>Tanggal</th><th>Kategori</th><th>Keterangan Pengeluaran</th><th class="r">Jumlah</th></tr></thead>
             <tbody>${expRows}</tbody>
           </table>
-          <div class="rpt-foot"><span>Dokumen tutup buku ${esc(shopName)}</span><span>suryajaya-sport.github.io</span></div>`;
+          <div class="rpt-foot"><span>Dokumen tutup buku ${esc(shopName)}</span><span>suryajayasport.com</span></div>`;
         printMode("report", monthlyHtml);
       });
       document.getElementById("btnExportCSV").addEventListener("click", () => {
