@@ -777,6 +777,12 @@
       body.sjs-admin #adminPastelMenu { grid-area: 1 / 2; }
       body.sjs-admin .shop-main > :is(#viewDashboard, #viewKasir, #viewInventory, #viewBooks, #viewBackup) { grid-area: 2 / 2; min-width: 0; }
     }
+    /* POS MODERN v1: sidebar 11rem (176px) di lebar tablet 1110-1365px; desktop >=1366px tetap 13rem */
+    @media (min-width: 1110px) and (max-width: 1365px) {
+      body.sjs-admin .shop-main {
+        grid-template-columns: 11rem minmax(0, 1fr) !important;
+      }
+    }
     @media (max-width: 1109px) {
       body.sjs-admin #mainNavigation:not([hidden]) {
         display: flex !important;
