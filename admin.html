@@ -4385,7 +4385,7 @@
   }
 }
   </style>
-  <link rel="stylesheet" href="./sjs-admin-theme.css?v=17" media="screen">
+  <link rel="stylesheet" href="./sjs-admin-theme.css?v=18" media="screen">
   <style id="sjs-pos-refinements">
     /* POS refinements 2026-12-01: metode bayar berkode warna + menu aksi transaksi terakhir */
     body.sjs-admin #posPaySectionBox .pay-option-btn {
@@ -4706,6 +4706,22 @@
       document.getElementById("adminWelcomeLogin").addEventListener("click", function () {
         document.getElementById("adminModeBadge").click();
       });
+      // Geser tab menu admin yang diklik ke tengah layar secara mulus di HP/tablet, dan sinkronkan tinggi header sticky
+      (function () {
+        var hdr = document.querySelector(".shop-header");
+        function syncHdrHeight() {
+          if (hdr) document.documentElement.style.setProperty("--sjs-header-h", hdr.offsetHeight + "px");
+        }
+        window.addEventListener("resize", syncHdrHeight, { passive: true });
+        if (window.ResizeObserver && hdr) new ResizeObserver(syncHdrHeight).observe(hdr);
+        syncHdrHeight();
+        document.addEventListener("click", function (ev) {
+          var tab = ev.target.closest && ev.target.closest("#mainNavigation [data-workspace]");
+          if (tab && window.innerWidth < 1110 && tab.scrollIntoView) {
+            tab.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+          }
+        });
+      })();
     </script>
 
     <nav id="mainNavigation" hidden class="no-print" aria-label="Navigasi pemilik">

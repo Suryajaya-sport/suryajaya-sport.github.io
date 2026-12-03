@@ -769,7 +769,7 @@
       }
       body.sjs-admin #mainNavigation [data-workspace] > span { display: inline !important; }
       body.sjs-admin #adminPastelMenu { grid-area: 1 / 2; }
-      body.sjs-admin .shop-main > :is(#viewKasir, #viewInventory, #viewBooks, #viewAllReports, #viewBackup) { grid-area: 2 / 2; min-width: 0; }
+      body.sjs-admin .shop-main > :is(#viewDashboard, #viewKasir, #viewInventory, #viewBooks, #viewAllReports, #viewBackup) { grid-area: 2 / 2; min-width: 0; }
     }
     @media (max-width: 1109px) {
       body.sjs-admin #mainNavigation:not([hidden]) {
@@ -1818,7 +1818,9 @@ body.sjs-admin .shop-main #inventoryMobileList .inv-list-meta {
   font-weight: 600 !important;
 }
 
-/* === V17: PENYATUAN PENUH PINE TEAL (#0D423F), KONTRAS TOMBOL TEGAS, LAYOUT LOGIN & MOBILE RAPI === */
+/* === V17 + V18: PENYATUAN PENUH PINE TEAL (#0D423F) + MENU ADMIN MOBILE-FRIENDLY === */
+@layer sjs-admin-layout {
+@media screen {
 #publicWaFab {
   display: none !important;
 }
@@ -2093,4 +2095,159 @@ body.sjs-admin .vdash-restock-btn {
 }
 #backupSummaryCards > div > p {
   color: #0D423F !important;
+}
+
+/* === V18: MENU ADMIN & RUANG KERJA RAMAH HP (MOBILE-FRIENDLY) === */
+@media (max-width: 1109px) {
+  body.sjs-admin #mainNavigation:not([hidden]) {
+    position: sticky !important;
+    top: calc(var(--sjs-header-h, 64px) + 4px) !important;
+    z-index: 34 !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    scroll-snap-type: x proximity;
+    gap: .35rem !important;
+    padding: .42rem .5rem !important;
+    border-radius: .9rem !important;
+  }
+  body.sjs-admin #mainNavigation::-webkit-scrollbar {
+    display: none !important;
+  }
+  body.sjs-admin #mainNavigation .workspace-nav-title {
+    display: none !important;
+  }
+  body.sjs-admin #mainNavigation [data-workspace] {
+    flex: 0 0 auto !important;
+    scroll-snap-align: center;
+    min-height: 42px !important;
+    padding: .48rem .85rem !important;
+    font-size: .83rem !important;
+    gap: .42rem !important;
+    border-radius: .65rem !important;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Ringkaskan header saat login di HP agar tidak memakan 3 baris tinggi layar */
+  body.sjs-admin .shop-header .shop-header-inner {
+    min-height: 58px !important;
+    padding-block: .45rem !important;
+    gap: .45rem !important;
+  }
+  body.sjs-admin .shop-header #currentDateBadge,
+  body.sjs-admin .shop-header #btnToggleTabletMode,
+  body.sjs-admin .shop-header .admin-store-link {
+    display: none !important;
+  }
+  body.sjs-admin .shop-header .admin-brand-tagline {
+    display: none !important;
+  }
+  body.sjs-admin .shop-header .shop-brand img {
+    width: 34px !important;
+    height: 34px !important;
+  }
+  body.sjs-admin .shop-header #shopNameDisplay {
+    font-size: .95rem !important;
+  }
+  body.sjs-admin .shop-header :is(.shop-owner-button, .shop-status) {
+    padding: .38rem .7rem !important;
+    font-size: .75rem !important;
+    min-height: 36px !important;
+  }
+
+  /* Ruang kerja, judul seksi, dan tombol aksi rapi di layar sempit */
+  body.sjs-admin .shop-main {
+    padding: .65rem .65rem 5.25rem !important;
+    gap: .75rem !important;
+  }
+  body.sjs-admin .workspace-heading {
+    padding: .85rem 1rem !important;
+    gap: .6rem !important;
+  }
+  body.sjs-admin .workspace-heading h2 {
+    font-size: 1.35rem !important;
+  }
+  body.sjs-admin .workspace-actions {
+    width: 100%;
+  }
+  body.sjs-admin .workspace-actions > * {
+    flex: 1 1 auto;
+    min-height: 42px !important;
+    font-size: .82rem !important;
+    padding-inline: .75rem !important;
+  }
+
+  /* Perbaiki popup Asisten Toko (#sjsAiFab & #sjsAiBox) agar tidak terpotong di kanan layar HP */
+  #sjsAiFab {
+    left: 12px !important;
+    bottom: 12px !important;
+  }
+  #sjsAiFab button {
+    height: 40px !important;
+    padding: 0 13px !important;
+    font-size: 12px !important;
+  }
+  #sjsAiBox {
+    left: 10px !important;
+    right: 10px !important;
+    bottom: 60px !important;
+    width: auto !important;
+    max-width: none !important;
+    height: min(460px, calc(100dvh - 84px)) !important;
+    border-radius: 1.25rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Di layar HP kecil, sembunyikan teks status sinkronisasi (cukup titik warna indikator) agar header tetap 1 baris */
+  body.sjs-admin .shop-header #syncStatusText {
+    display: none !important;
+  }
+  body.sjs-admin .shop-header #syncStatusBadge {
+    padding: .4rem .5rem !important;
+    min-width: 34px !important;
+    justify-content: center !important;
+  }
+  body.sjs-admin #mainNavigation [data-workspace] {
+    padding: .45rem .72rem !important;
+    font-size: .8rem !important;
+  }
+  body.sjs-admin .vdash-kpis {
+    grid-template-columns: 1fr !important;
+    padding: .75rem !important;
+    gap: .55rem !important;
+  }
+  body.sjs-admin .pos-live-stats {
+    grid-template-columns: 1fr 1fr !important;
+    gap: .5rem !important;
+  }
+  body.sjs-admin .pos-stat-card {
+    padding: .65rem .7rem !important;
+    gap: .5rem !important;
+  }
+  body.sjs-admin .pos-stat-icon {
+    width: 36px !important;
+    height: 36px !important;
+    font-size: .95rem !important;
+  }
+  body.sjs-admin .pos-stat-val {
+    font-size: 1rem !important;
+  }
+}
+
+/* Rapikan badge stok sidebar & tombol Asisten Toko agar seragam Pine Teal */
+body.sjs-admin #mainNavigation #navStockBadge {
+  background-color: #DCF2EC !important;
+  color: #0D423F !important;
+}
+body.sjs-admin #mainNavigation [aria-current="page"] #navStockBadge {
+  background-color: #0D423F !important;
+  color: #FFFFFF !important;
+}
+}
 }
