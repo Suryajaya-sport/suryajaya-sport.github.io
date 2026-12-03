@@ -1520,7 +1520,7 @@
     @media (max-width: 1024px) {
       .sjs-pastel-menu-card { position: static; }
     }
-    #viewKasir, #salesHistoryWorkspace, #viewInventory, #viewBooks, #viewAllReports, #viewBackup, #viewCatalog, #restockCard, #expensesCard, #closingCard {
+    #viewKasir, #salesHistoryWorkspace, #viewInventory, #viewBooks, #viewBackup, #viewCatalog, #restockCard, #expensesCard, #closingCard {
       scroll-margin-top: calc(var(--sjs-header-h, 74px) + var(--sjs-pastel-h, 114px) + 16px);
     }
     .sjs-pastel-grid {
@@ -2897,13 +2897,11 @@
         color: #f8fafc !important;
       }
 
-      /* 2. Kontras teks kecil di dalam kartu gelap pada Penjualan, Stok, Pembukuan, Semua Laporan, Cadangan Data */
+      /* 2. Kontras teks kecil di dalam kartu gelap pada Penjualan, Stok, Pembukuan, Cadangan Data */
       body.sjs-admin #salesHistoryWorkspace .text-slate-800,
       body.sjs-admin #salesHistoryWorkspace .text-slate-700,
       body.sjs-admin #viewBooks .text-slate-800,
       body.sjs-admin #viewBooks .text-slate-700,
-      body.sjs-admin #viewAllReports .text-slate-800,
-      body.sjs-admin #viewAllReports .text-slate-700,
       body.sjs-admin #viewBackup .text-slate-800,
       body.sjs-admin #viewBackup .text-slate-700,
       body.sjs-admin #viewInventory .text-slate-800,
@@ -2914,8 +2912,6 @@
       body.sjs-admin #salesHistoryWorkspace .text-slate-500,
       body.sjs-admin #viewBooks .text-slate-600,
       body.sjs-admin #viewBooks .text-slate-500,
-      body.sjs-admin #viewAllReports .text-slate-600,
-      body.sjs-admin #viewAllReports .text-slate-500,
       body.sjs-admin #viewBackup .text-slate-600,
       body.sjs-admin #viewBackup .text-slate-500,
       body.sjs-admin #viewInventory .text-slate-600,
@@ -2924,7 +2920,6 @@
       }
       body.sjs-admin #salesHistoryWorkspace .bg-slate-100,
       body.sjs-admin #viewBooks .bg-slate-100,
-      body.sjs-admin #viewAllReports .bg-slate-100,
       body.sjs-admin #viewBackup .bg-slate-100,
       body.sjs-admin #viewInventory .bg-slate-100 {
         background: var(--sj-dark-card) !important;
@@ -2932,7 +2927,6 @@
       }
       body.sjs-admin #salesHistoryWorkspace .bg-slate-50,
       body.sjs-admin #viewBooks .bg-slate-50,
-      body.sjs-admin #viewAllReports .bg-slate-50,
       body.sjs-admin #viewBackup .bg-slate-50,
       body.sjs-admin #viewInventory .bg-slate-50 {
         background: #131c2e !important;
@@ -2972,9 +2966,6 @@
       body.sjs-admin #viewBooks .text-blue-950,
       body.sjs-admin #viewBooks .text-blue-900,
       body.sjs-admin #viewBooks .text-amber-950,
-      body.sjs-admin #viewAllReports .text-slate-900,
-      body.sjs-admin #viewAllReports .text-blue-950,
-      body.sjs-admin #viewAllReports .text-blue-900,
       body.sjs-admin #viewInventory .text-slate-900,
       body.sjs-admin #viewInventory .text-blue-950,
       body.sjs-admin #viewInventory .text-blue-900 {
@@ -4731,7 +4722,6 @@
       <button type="button" id="tabBtnSales" data-workspace="sales" aria-controls="salesHistoryWorkspace"><i class="fa-solid fa-chart-column" aria-hidden="true"></i><span>Penjualan</span></button>
       <button type="button" id="tabBtnInventory" data-workspace="inventory" aria-controls="viewInventory"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i><span>Stok &amp; QR</span><span id="navStockBadge" title="0 produk aktif di katalog · 0 menipis">0 aktif</span></button>
       <button type="button" id="tabBtnBooks" data-workspace="books" aria-controls="viewBooks"><i class="fa-solid fa-book" aria-hidden="true"></i><span>Pembukuan</span></button>
-      <button type="button" id="tabBtnAllReports" data-workspace="reports" aria-controls="viewAllReports"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i><span>Semua Laporan</span></button>
       <button type="button" id="tabBtnBackup" data-workspace="backup" aria-controls="viewBackup"><i class="fa-solid fa-database" aria-hidden="true"></i><span>Cadangan Data</span></button>
       <a href="./" target="_blank" rel="noopener" id="tabBtnCatalog" data-workspace="catalog" title="Buka beranda publik di tab baru"><i class="fa-solid fa-store" aria-hidden="true"></i><span>Mode Pelanggan</span></a>
     </nav>
@@ -4770,10 +4760,6 @@
           <span class="sjs-pastel-tile tile-mint"><i class="fa-solid fa-building-columns" aria-hidden="true"></i></span>
           <span>Tutup Kas</span>
         </button>
-        <button type="button" class="sjs-pastel-btn" data-quick-jump="reports">
-          <span class="sjs-pastel-tile tile-sky"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i></span>
-          <span>Semua Laporan</span>
-        </button>
         <button type="button" class="sjs-pastel-btn" data-quick-jump="backup">
           <span class="sjs-pastel-tile tile-cream"><i class="fa-solid fa-database" aria-hidden="true"></i></span>
           <span>Cadangan</span>
@@ -4781,202 +4767,6 @@
       </div>
     </section>
 
-    <!-- SEMUA LAPORAN (PUSAT GRAFIK BENTO) -->
-    <section id="viewAllReports" class="hidden no-print flex flex-col gap-5" aria-labelledby="allReportsTitle">
-      <header class="workspace-heading">
-        <div>
-          <h2 id="allReportsTitle" tabindex="-1">Semua Laporan</h2>
-          <span class="text-xs font-bold text-slate-500">Pusat seluruh grafik penjualan, laba rugi, pembayaran, dan kesehatan stok</span>
-        </div>
-        <div class="flex flex-wrap items-center gap-2.5">
-          <label class="text-xs font-extrabold text-slate-700 flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-3 py-2">
-            <span>Bulan</span>
-            <input type="month" id="allReportsMonth" class="font-extrabold text-blue-900 bg-transparent outline-none">
-          </label>
-          <button type="button" id="btnAllReportsPrint" class="shop-button shop-button-primary"><i class="fa-solid fa-print" aria-hidden="true"></i> Cetak Laporan 1 Hal A4</button>
-        </div>
-      </header>
-
-      <!-- ANALITIK BISNIS PREMIUM: RANKING TOP 10, SLOW MOVING 30/60/90, PREDIKSI RESTOCK, ANALISIS KATEGORI -->
-      <section id="bizAnalyticsSection" class="grid grid-cols-1 lg:grid-cols-2 gap-4" aria-label="Analitik bisnis lanjutan">
-        <!-- 1. Ranking Produk Terlaris (Hari Ini / Bulan Ini / Tahun Ini) -->
-        <div class="sjs-chart-card">
-          <div class="sjs-chart-head">
-            <div class="sjs-chart-title-wrap">
-              <span class="sjs-chart-badge-icon is-yellow"><i class="fa-solid fa-trophy" aria-hidden="true"></i></span>
-              <div>
-                <h3 class="workspace-section-title">Ranking Produk Terlaris (Top 10)</h3>
-                <p class="sjs-chart-sub">Produk paling laku berdasarkan jumlah terjual &amp; omzet</p>
-              </div>
-            </div>
-            <div class="flex items-center gap-1" id="bizTopRankTabs">
-              <button type="button" class="biz-tab-btn is-active" data-top-period="day">Hari Ini</button>
-              <button type="button" class="biz-tab-btn" data-top-period="month">Bulan Ini</button>
-              <button type="button" class="biz-tab-btn" data-top-period="year">Tahun Ini</button>
-            </div>
-          </div>
-          <div id="bizTopRankList" class="w-full space-y-2 max-h-80 overflow-y-auto"></div>
-        </div>
-
-        <!-- 2. Analisis Kategori (Modal, Omzet, Margin) -->
-        <div class="sjs-chart-card">
-          <div class="sjs-chart-head">
-            <div class="sjs-chart-title-wrap">
-              <span class="sjs-chart-badge-icon is-blue"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i></span>
-              <div>
-                <h3 class="workspace-section-title">Analisis Profitabilitas Kategori</h3>
-                <p class="sjs-chart-sub">Perbandingan Modal (HPP), Omzet, dan Margin per kategori</p>
-              </div>
-            </div>
-            <span id="bizCatPeriodBadge" class="sjs-chart-pill">Semua data</span>
-          </div>
-          <div id="bizCatProfitWrap" class="w-full space-y-2.5"></div>
-        </div>
-
-        <!-- 3. Prediksi Restock (Forecast Stok Habis) -->
-        <div class="sjs-chart-card">
-          <div class="sjs-chart-head">
-            <div class="sjs-chart-title-wrap">
-              <span class="sjs-chart-badge-icon is-navy"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span>
-              <div>
-                <h3 class="workspace-section-title">Prediksi Restock (Perkiraan Habis)</h3>
-                <p class="sjs-chart-sub">Berdasarkan rata-rata penjualan 30 hari terakhir</p>
-              </div>
-            </div>
-            <span id="bizForecastBadge" class="sjs-chart-pill">30 hari</span>
-          </div>
-          <div id="bizForecastList" class="w-full space-y-2 max-h-80 overflow-y-auto"></div>
-        </div>
-
-        <!-- 4. Slow Moving Product (30 / 60 / 90 Hari) -->
-        <div class="sjs-chart-card">
-          <div class="sjs-chart-head">
-            <div class="sjs-chart-title-wrap">
-              <span class="sjs-chart-badge-icon" style="background:rgba(251,146,60,0.18);color:#fb923c"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i></span>
-              <div>
-                <h3 class="workspace-section-title">Slow Moving Product (Stok Mengendap)</h3>
-                <p class="sjs-chart-sub">Barang aktif berstok yang tidak terjual dalam rentang hari</p>
-              </div>
-            </div>
-            <div class="flex items-center gap-1" id="bizSlowTabs">
-              <button type="button" class="biz-tab-btn is-active" data-slow-days="30">30 Hari</button>
-              <button type="button" class="biz-tab-btn" data-slow-days="60">60 Hari</button>
-              <button type="button" class="biz-tab-btn" data-slow-days="90">90 Hari</button>
-            </div>
-          </div>
-          <div id="bizSlowList" class="w-full space-y-2 max-h-80 overflow-y-auto"></div>
-        </div>
-      </section>
-
-
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <div class="sjs-chart-card lg:col-span-2">
-          <div class="sjs-chart-head">
-            <div class="sjs-chart-title-wrap">
-              <span class="sjs-chart-badge-icon is-blue"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i></span>
-              <div>
-                <h3 class="workspace-section-title">Rasio Laba &amp; Arus Kas Bulanan</h3>
-                <p class="sjs-chart-sub">Persentase laba penjualan vs modal, belanja stok &amp; pengeluaran</p>
-              </div>
-            </div>
-            <span id="repBadgeGauge" class="sjs-chart-pill">Bulan ini</span>
-          </div>
-          <div id="repGaugeWrap" class="w-full space-y-4"></div>
-        </div>
-
-        <div class="flex flex-col gap-4">
-          <div id="repPastelOmzetCard" class="bento-pastel-card"></div>
-          <div class="kledo-card items-center text-center justify-between flex-1">
-            <div class="w-full flex items-center justify-between">
-              <span class="kledo-card-title">Speedometer Laba</span>
-              <span id="repSpeedoPctPill" class="text-xs font-extrabold text-blue-800 bg-blue-50 px-2 py-0.5 rounded-full">0%</span>
-            </div>
-            <div id="repSpeedoWrap" class="w-full flex flex-col items-center justify-center py-1"></div>
-          </div>
-        </div>
-
-        <div class="sjs-chart-card lg:col-span-2">
-          <div class="sjs-chart-head">
-            <div class="sjs-chart-title-wrap">
-              <span class="sjs-chart-badge-icon is-yellow"><i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i></span>
-              <div>
-                <h3 class="workspace-section-title">Tren Laba Penjualan (6 Bulan Terakhir)</h3>
-                <p class="sjs-chart-sub">Laba bersih penjualan barang (Omzet − Modal Terjual)</p>
-              </div>
-            </div>
-            <span id="repBadgeTrend" class="sjs-chart-pill">Rp 0</span>
-          </div>
-          <div id="repProfitTrendWrap" class="w-full min-h-[220px] flex items-center justify-center"></div>
-        </div>
-
-        <div class="sjs-chart-card">
-          <div class="sjs-chart-head">
-            <div class="sjs-chart-title-wrap">
-              <span class="sjs-chart-badge-icon is-navy"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i></span>
-              <div>
-                <h3 class="workspace-section-title">Komposisi Pembayaran</h3>
-                <p class="sjs-chart-sub">Tunai, QRIS, Kartu &amp; Transfer</p>
-              </div>
-            </div>
-          </div>
-          <div id="repPayDonutWrap" class="w-full flex flex-col gap-2"></div>
-        </div>
-
-        <div class="sjs-chart-card lg:col-span-3">
-          <div class="sjs-chart-head">
-            <div class="sjs-chart-title-wrap">
-              <span class="sjs-chart-badge-icon is-blue"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></span>
-              <div>
-                <h3 class="workspace-section-title">Omzet &amp; Laba Harian</h3>
-                <p class="sjs-chart-sub">Omzet dan laba penjualan per tanggal</p>
-              </div>
-            </div>
-            <span id="repBadgeDaily" class="sjs-chart-pill">Bulan ini</span>
-          </div>
-          <div id="repDailyChartWrap" class="sjs-daily-chart w-full"></div>
-        </div>
-
-        <div class="sjs-chart-card lg:col-span-2">
-          <div class="sjs-chart-head">
-            <div class="sjs-chart-title-wrap">
-              <span class="sjs-chart-badge-icon is-blue"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
-              <div>
-                <h3 class="workspace-section-title">Potensi Jual &amp; Kesehatan Stok Kategori</h3>
-                <p class="sjs-chart-sub">Nilai jual stok aktif tiap kategori</p>
-              </div>
-            </div>
-            <span id="repBadgeStock" class="sjs-chart-pill">Rp 0</span>
-          </div>
-          <div id="repStockCatWrap" class="w-full space-y-4"></div>
-        </div>
-
-        <div class="sjs-chart-card">
-          <div class="sjs-chart-head">
-            <div class="sjs-chart-title-wrap">
-              <span class="sjs-chart-badge-icon is-yellow"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i></span>
-              <div>
-                <h3 class="workspace-section-title">Kesehatan Stok</h3>
-                <p class="sjs-chart-sub">Aman vs Menipis vs Habis</p>
-              </div>
-            </div>
-          </div>
-          <div id="repStockDonutWrap" class="w-full flex flex-col gap-2"></div>
-        </div>
-
-        <div class="sjs-chart-card lg:col-span-3">
-          <div class="sjs-chart-head">
-            <div class="sjs-chart-title-wrap">
-              <span class="sjs-chart-badge-icon is-yellow"><i class="fa-solid fa-fire" aria-hidden="true"></i></span>
-              <div>
-                <h3 class="workspace-section-title">Top 6 Barang Terlaris Bulan Ini</h3>
-                <p class="sjs-chart-sub">Produk paling laku berdasarkan total omzet</p>
-              </div>
-            </div>
-          </div>
-          <div id="repTopProductsWrap" class="w-full space-y-2.5"></div>
-        </div>
-      </div>
-    </section>
 
     <!-- KATALOG PUBLIK (DIRENDER OTOMATIS DARI customer-view.js AGAR 100% SAMA DENGAN FRONTPAGE) -->
     <section id="viewCatalog" class="flex flex-col gap-7"></section>
@@ -6519,7 +6309,7 @@
     </form>
   </section>
 
-  <script type="module" src="./admin.js?v=20261203-01"></script>
+  <script type="module" src="./admin.js?v=20261203-02"></script>
   <script id="sjs-iware-xs80bt-js">
 /* =========================================================================
    SURYA JAYA SPORT — DRIVER WEB ESC/POS IWARE XS80BT (80mm / 48 Kolom)
