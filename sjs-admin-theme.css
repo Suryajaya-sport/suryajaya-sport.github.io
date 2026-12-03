@@ -2448,9 +2448,9 @@ body.sjs-admin #saleExtraDetails #inputSaleDiscount {
   border-radius: 999px;
   font-size: .7rem;
   font-weight: 900;
-  background: #FEF3C7;
-  color: #92400E;
-  border: 1px solid #FDE68A;
+  background: #064E3B;
+  color: #FFFFFF;
+  border: 1px solid #064E3B;
 }
 .sjs-subtab-btn[aria-selected="true"] .sjs-subtab-badge {
   background: #FBBF24;
