@@ -1928,10 +1928,37 @@ body {
     padding: 9px 14px !important;
   }
 }
-@media (min-width: 601px) and (max-width: 840px) {
+body {
+  overflow-x: clip;
+}
+@media (min-width: 601px) and (max-width: 860px) {
   .location-link {
     display: inline-flex !important;
   }
+}
+@media (max-width: 860px) {
+  html {
+    scroll-padding-top: 8.5rem !important;
+  }
+  .top-inner {
+    grid-template-columns: 1fr auto !important;
+    gap: .55rem !important;
+  }
+  .search {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    max-width: none !important;
+  }
+  #top-actions {
+    gap: .5rem !important;
+  }
+  #cart-open {
+    padding: .45rem .75rem;
+    font-size: .88rem;
+  }
+}
+#cart-open {
+  white-space: nowrap;
 }
 @media (max-width: 600px) {
   .mobile-nav {
