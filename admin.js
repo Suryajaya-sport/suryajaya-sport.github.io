@@ -5258,328 +5258,6 @@
 
 
     // ==================== ANALITIK BISNIS PREMIUM (TOP 10, SLOW MOVING 30/60/90, FORECAST RESTOCK, KATEGORI) ====================
-    let bizTopPeriod = "day";
-    let bizSlowDays = 30;
-
-    function renderBusinessAnalytics() {
-      if (!isAdmin) return;
-      const today = todayStr();
-      const thisMonth = today.slice(0, 7);
-      const thisYear = today.slice(0, 4);
-      const active = activeInventory();
-
-      // 1. Ranking Produk Terlaris (Top 10: Hari Ini / Bulan Ini / Tahun Ini)
-      const topListEl = document.getElementById("bizTopRankList");
-      if (topListEl) {
-        const filteredTx = transactions.filter(tx => {
-          const d = String(tx.date || "");
-          if (bizTopPeriod === "day") return d === today;
-          if (bizTopPeriod === "month") return d.startsWith(thisMonth + "-");
-          return d.startsWith(thisYear + "-");
-        });
-        const map = new Map();
-        for (const tx of filteredTx) {
-          for (const it of (tx.items || [])) {
-            const nm = cleanDisplayItemName(it.name);
-            const cur = map.get(nm) || { qty: 0, omset: 0 };
-            cur.qty += Number(it.qty || 0);
-            cur.omset += Number(it.subtotal ?? Number(it.price || 0) * Number(it.qty || 0));
-            map.set(nm, cur);
-          }
-        }
-        const top10 = [...map.entries()].sort((a, b) => b[1].qty - a[1].qty || b[1].omset - a[1].omset).slice(0, 10);
-        if (!top10.length) {
-          topListEl.innerHTML = `<p class="text-xs text-slate-400 py-6 text-center">Belum ada penjualan pada periode ini.</p>`;
-        } else {
-          const maxQ = Math.max(1, top10[0][1].qty);
-          topListEl.innerHTML = top10.map(([nm, v], idx) => {
-            const pct = Math.max(8, Math.round((v.qty / maxQ) * 100));
-            return `<div class="uikit-row !py-2 !px-2.5">
-              <div class="uikit-row-head">
-                <span class="uikit-row-label">${idx + 1}. ${esc(nm)}</span>
-                <span class="text-xs font-extrabold text-amber-400 tabular-nums shrink-0">${v.qty} pcs · ${esc(shortRpTick(v.omset))}</span>
-              </div>
-              <div class="uikit-bar-track !h-1.5"><div class="uikit-bar-fill" style="width:${pct}%;background:${idx < 3 ? "#F5B700" : "#2F6BFF"}"></div></div>
-            </div>`;
-          }).join("");
-        }
-      }
-
-      // 2. Analisis Profitabilitas Kategori (Modal, Omzet, Margin)
-      const catWrap = document.getElementById("bizCatProfitWrap");
-      if (catWrap) {
-        const invById = new Map(inventory.map(i => [i.id, i]));
-        const catMap = new Map();
-        for (const tx of transactions) {
-          for (const it of (tx.items || [])) {
-            const ref = invById.get(it.inventoryId) || { name: it.name };
-            const cat = detectProductCategoryLabel(ref);
-            const cur = catMap.get(cat.label) || { cat, modal: 0, omset: 0 };
-            const qty = Number(it.qty || 0);
-            cur.modal += Number(it.cost || 0) * qty;
-            cur.omset += Number(it.subtotal ?? Number(it.price || 0) * qty);
-            catMap.set(cat.label, cur);
-          }
-        }
-        const cats = [...catMap.values()].sort((a, b) => b.omset - a.omset);
-        if (!cats.length) {
-          catWrap.innerHTML = `<p class="text-xs text-slate-400 py-6 text-center">Belum ada data penjualan kategori.</p>`;
-        } else {
-          catWrap.innerHTML = cats.map(c => {
-            const margin = c.omset > 0 ? Math.round(((c.omset - c.modal) / c.omset) * 100) : 0;
-            const mColor = margin >= 40 ? "#34d399" : margin >= 20 ? "#60a5fa" : "#eab308";
-            return `<div class="uikit-row !py-2.5 !px-3">
-              <div class="flex items-center justify-between gap-2">
-                <span class="${c.cat.cls}">${esc(c.cat.label)}</span>
-                <span style="color:${mColor}" class="text-sm font-extrabold tabular-nums">Margin ${margin}%</span>
-              </div>
-              <div class="grid grid-cols-2 gap-2 text-xs pt-1">
-                <span class="text-slate-400">Modal: <strong class="text-slate-200 tabular-nums">${esc(shortRpTick(c.modal))}</strong></span>
-                <span class="text-slate-400 text-right">Omzet: <strong class="text-teal-300 tabular-nums">${esc(shortRpTick(c.omset))}</strong></span>
-              </div>
-            </div>`;
-          }).join("");
-        }
-      }
-
-      // 3. Prediksi Restock (Rata-rata terjual 30 hari terakhir -> perkiraan tanggal habis)
-      const fcEl = document.getElementById("bizForecastList");
-      if (fcEl) {
-        const since30 = shiftDate(today, -29);
-        const sold30 = new Map();
-        for (const tx of transactions) {
-          if (tx.date >= since30) {
-            for (const it of (tx.items || [])) {
-              if (it.inventoryId) sold30.set(it.inventoryId, (sold30.get(it.inventoryId) || 0) + Number(it.qty || 0));
-            }
-          }
-        }
-        const forecasts = active
-          .map(it => {
-            const s30 = sold30.get(it.id) || 0;
-            const stock = Number(it.stock || 0);
-            if (s30 <= 0 || stock <= 0) return null;
-            const perDay = s30 / 30;
-            const perWeek = (s30 / 30) * 7;
-            const daysLeft = Math.max(1, Math.round(stock / perDay));
-            const estDate = shiftDate(today, daysLeft);
-            const fmtDate = parseLocalDate(estDate).toLocaleDateString("id-ID", { day: "numeric", month: "long" });
-            return { it, stock, perWeek, daysLeft, fmtDate };
-          })
-          .filter(Boolean)
-          .sort((a, b) => a.daysLeft - b.daysLeft)
-          .slice(0, 8);
-
-        if (!forecasts.length) {
-          fcEl.innerHTML = `<p class="text-xs text-slate-400 py-6 text-center">Belum ada cukup histori penjualan 30 hari terakhir untuk prediksi restock.</p>`;
-        } else {
-          fcEl.innerHTML = forecasts.map(f => {
-            const urgent = f.daysLeft <= 14;
-            return `<div class="uikit-row !py-2 !px-3">
-              <div class="flex items-center justify-between gap-2">
-                <span class="uikit-row-label">${esc(f.it.name)}</span>
-                <span class="text-xs font-extrabold ${urgent ? "text-amber-400" : "text-emerald-400"} shrink-0">Stok: ${f.stock}</span>
-              </div>
-              <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
-                <span>Rata-rata: <strong class="text-slate-200">${f.perWeek.toFixed(1).replace(".", ",")} pcs/minggu</strong></span>
-                <span>Perkiraan habis: <strong class="${urgent ? "text-rose-400" : "text-blue-300"}">${esc(f.fmtDate)}</strong> (${f.daysLeft} hari)</span>
-              </div>
-            </div>`;
-          }).join("");
-        }
-      }
-
-      // 4. Slow Moving Product (30 / 60 / 90 Hari)
-      const slowEl = document.getElementById("bizSlowList");
-      if (slowEl) {
-        const sinceN = shiftDate(today, -(bizSlowDays - 1));
-        const movedIds = new Set();
-        const movedNames = new Set();
-        for (const tx of transactions) {
-          if (tx.date >= sinceN) {
-            for (const it of (tx.items || [])) {
-              if (it.inventoryId) movedIds.add(it.inventoryId);
-              if (it.name) movedNames.add(String(it.name).trim());
-            }
-          }
-        }
-        const slowItems = active
-          .filter(it => Number(it.stock || 0) >= 1 && !movedIds.has(it.id) && !movedNames.has(String(it.name || "").trim()))
-          .map(it => ({ it, st: Number(it.stock || 0), modal: Number(it.stock || 0) * Number(it.cost || 0) }))
-          .sort((a, b) => b.modal - a.modal || b.st - a.st)
-          .slice(0, 10);
-
-        if (!slowItems.length) {
-          slowEl.innerHTML = `<p class="text-xs text-emerald-400 py-6 text-center">Semua barang aktif bergerak dalam ${bizSlowDays} hari terakhir.</p>`;
-        } else {
-          slowEl.innerHTML = slowItems.map(x => `
-            <div class="uikit-row !py-2 !px-3">
-              <div class="flex items-center justify-between gap-2">
-                <span class="uikit-row-label">${esc(x.it.name)}</span>
-                <span class="text-xs font-extrabold text-amber-400 shrink-0">${x.st} pcs</span>
-              </div>
-              <div class="flex items-center justify-between gap-2 text-[11px] text-slate-400">
-                <span>Tidak terjual ${bizSlowDays} hari</span>
-                <span>Modal mengendap: <strong class="text-rose-400">${esc(shortRpTick(x.modal))}</strong></span>
-              </div>
-            </div>`).join("");
-        }
-      }
-    }
-
-    function renderAllReportsView() {
-      if (!isAdmin) return;
-      renderBusinessAnalytics();
-      const mInput = document.getElementById("allReportsMonth");
-      if (mInput && !mInput.value) {
-        mInput.value = document.getElementById("bookMonth")?.value || todayStr().slice(0, 7);
-      }
-      const month = mInput?.value || todayStr().slice(0, 7);
-      const yearNum = Number(month.slice(0, 4));
-      const monthNum = Number(month.slice(5, 7));
-
-      const monthSales = transactions.filter(t => String(t.date || "").startsWith(month + "-"));
-      const { revenue, cost, spending } = monthlyTotals(month);
-      const gross = Math.max(0, revenue - cost);
-      const beliBulanIni = purchases.filter(p => String(p.date || "").startsWith(month + "-")).reduce((s, p) => s + Number(p.totalCost || 0), 0);
-      const labaPct = revenue > 0 ? Math.round((gross / revenue) * 100) : 0;
-      const modalPct = revenue > 0 ? Math.max(0, 100 - labaPct) : 0;
-
-      const bgG = document.getElementById("repBadgeGauge");
-      if (bgG) bgG.textContent = month;
-      const gw = document.getElementById("repGaugeWrap");
-      if (gw) {
-        const maxBar = Math.max(1, revenue, cost, gross, spending, beliBulanIni);
-        const rows = [
-          { label: "Omzet Penjualan", val: revenue, color: "#1d4ed8" },
-          { label: "Laba Penjualan", val: gross, color: "#8b5cf6" },
-          { label: "Modal Terjual", val: cost, color: "#64748b" },
-          { label: "Belanja Stok", val: beliBulanIni, color: "#eab308" },
-          { label: "Pengeluaran Toko", val: spending, color: "#e11d48" }
-        ];
-        gw.innerHTML = buildSemiGaugeSvg(labaPct, modalPct, "Laba Penjualan", "Modal Barang") + buildUiKitProgressRows(rows, maxBar);
-      }
-
-      const pc = document.getElementById("repPastelOmzetCard");
-      if (pc) {
-        const netProfit = revenue - cost - spending;
-        const netMargin = revenue > 0 ? Math.round((netProfit / revenue) * 100) : 0;
-        const chartHtml = buildRealMiniBarChart([
-          { label: "Omzet", val: revenue, top: shortRpTick(revenue), color: "#1d4ed8", tip: "Omzet: " + rp(revenue) },
-          { label: "Modal+Biaya", val: cost + spending, top: shortRpTick(cost + spending), color: "#8b5cf6", tip: "HPP + Pengeluaran: " + rp(cost + spending) },
-          { label: "Laba Bersih", val: Math.max(0, netProfit), top: shortRpTick(netProfit), color: "#eab308", tip: "Laba Bersih: " + rp(netProfit) }
-        ]);
-        pc.innerHTML = `
-          <div class="flex items-start justify-between gap-2">
-            <div><span class="text-xs font-extrabold uppercase tracking-wider text-blue-900">Laba Bersih ${esc(month)}</span><p class="text-2xl font-black ${netProfit < 0 ? "text-rose-700" : "text-slate-950"} tracking-tight mt-1 tabular-nums">${rp(netProfit)}</p><span class="text-[11px] font-bold text-emerald-700">Margin bersih ${netMargin}% · ${monthSales.length} nota</span></div>
-            <span class="w-10 h-10 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700 text-base shrink-0"><i class="fa-solid fa-wallet" aria-hidden="true"></i></span>
-          </div>
-          ${chartHtml}`;
-      }
-      const spP = document.getElementById("repSpeedoPctPill");
-      if (spP) spP.textContent = labaPct + "%";
-      const spW = document.getElementById("repSpeedoWrap");
-      if (spW) spW.innerHTML = buildKledoSpeedometerSvg(labaPct);
-
-      const months = [];
-      for (let i = 5; i >= 0; i--) {
-        const d = new Date(yearNum, monthNum - 1 - i, 1);
-        months.push(d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0"));
-      }
-      const profitPts = months.map(m => ({
-        label: m.slice(2),
-        value: transactions.filter(t => String(t.date || "").startsWith(m + "-")).reduce((s, t) => s + Number(t.totalProfit || 0), 0)
-      }));
-      const bt = document.getElementById("repBadgeTrend");
-      if (bt) bt.textContent = rp(profitPts[profitPts.length - 1]?.value || 0);
-      const ptW = document.getElementById("repProfitTrendWrap");
-      if (ptW) ptW.innerHTML = renderProfitTrendHtml(profitPts);
-
-      const pay = { Cash: 0, QRIS: 0, Kartu: 0, Transfer: 0 };
-      for (const t of monthSales) { const m = t.paymentMethod || "Cash"; if (m in pay) pay[m] += Number(t.totalOmset || 0); }
-      const payTotal = Object.values(pay).reduce((a, b) => a + b, 0);
-      const pdW = document.getElementById("repPayDonutWrap");
-      if (pdW) {
-        pdW.innerHTML = buildSvgDonut([
-          { label: "Tunai", value: pay.Cash, color: "#1d4ed8", display: rp(pay.Cash) },
-          { label: "QRIS", value: pay.QRIS, color: "#8b5cf6", display: rp(pay.QRIS) },
-          { label: "Kartu", value: pay.Kartu, color: "#facc15", display: rp(pay.Kartu) },
-          { label: "Transfer", value: pay.Transfer, color: "#a78bfa", display: rp(pay.Transfer) }
-        ], "OMZET", shortRpTick(payTotal));
-      }
-
-      const daysInMonth = new Date(yearNum, monthNum, 0).getDate();
-      const dailyItems = Array.from({ length: daysInMonth }, (_, i) => {
-        const d = month + "-" + String(i + 1).padStart(2, "0");
-        const ds = transactions.filter(t => t.date === d);
-        return { label: String(i + 1).padStart(2, "0"), v1: ds.reduce((s, t) => s + Number(t.totalOmset || 0), 0), v2: ds.reduce((s, t) => s + Number(t.totalProfit || 0), 0) };
-      });
-      const bd = document.getElementById("repBadgeDaily");
-      if (bd) bd.textContent = `${month} · ${rp(dailyItems.reduce((a, b) => a + b.v1, 0))}`;
-      const dbW = document.getElementById("repDailyChartWrap");
-      renderDailySalesChart(dbW, dailyItems);
-
-      // Stock Category & Health
-      const active = activeInventory();
-      const catsSell = { "Badminton": 0, "Futsal & Bola": 0, "Catur": 0, "Musik": 0, "Olahraga Lainnya": 0 };
-      let okC = 0, lowC = 0, outC = 0, totPot = 0;
-      for (const item of active) {
-        const st = Math.max(0, Number(item.stock || 0));
-        const vs = st * Number(item.price || 0);
-        totPot += vs;
-        if (st <= 0) outC++; else if (st < LOW_STOCK_LIMIT) lowC++; else okC++;
-        const lbl = detectProductCategoryLabel(item).label;
-        const mk = lbl === "Olahraga" ? "Olahraga Lainnya" : lbl;
-        catsSell[mk] = (catsSell[mk] || 0) + vs;
-      }
-      const bsEl = document.getElementById("repBadgeStock");
-      if (bsEl) bsEl.textContent = `Potensi ${shortRpTick(totPot)}`;
-      const okPct = active.length > 0 ? Math.round((okC / active.length) * 100) : 0;
-      const scW = document.getElementById("repStockCatWrap");
-      if (scW) {
-        const maxCat = Math.max(1, ...Object.values(catsSell));
-        const colors = ["#0f2557", "#1d4ed8", "#3b82f6", "#0ea5e9", "#eab308"];
-        scW.innerHTML = buildSemiGaugeSvg(okPct, 100 - okPct, "Stok Aman", "Perlu Restok") + buildUiKitProgressRows(
-          Object.entries(catsSell).map(([k, v], idx) => ({ label: k, val: v, color: colors[idx % colors.length] })),
-          maxCat
-        );
-      }
-      const sdW = document.getElementById("repStockDonutWrap");
-      if (sdW) {
-        sdW.innerHTML = buildSvgDonut([
-          { label: "Stok Aman (≥5)", value: okC, color: "#0D423F", display: `${okC} item` },
-          { label: "Menipis (1–4)", value: lowC, color: "#D97706", display: `${lowC} item` },
-          { label: "Habis (0)", value: outC, color: "#BE123C", display: `${outC} item` }
-        ], "AMAN", `${okPct}%`);
-      }
-
-      // Top 6 products
-      const prodMap = new Map();
-      for (const tx of monthSales) {
-        for (const it of (tx.items || [])) {
-          const k = String(it.name || "Barang").trim();
-          const cur = prodMap.get(k) || { omset: 0, qty: 0 };
-          cur.omset += Number(it.price || 0) * Number(it.qty || 0);
-          cur.qty += Number(it.qty || 0);
-          prodMap.set(k, cur);
-        }
-      }
-      const top6 = [...prodMap.entries()].sort((a, b) => b[1].omset - a[1].omset).slice(0, 6);
-      const tpW = document.getElementById("repTopProductsWrap");
-      if (tpW) {
-        const maxTop = top6[0]?.[1]?.omset || 1;
-        tpW.innerHTML = top6.length
-          ? `<div class="flex flex-wrap gap-2 pb-1">` + top6.slice(0, 3).map(([n, v]) => `<span class="bento-trending-chip"><span class="truncate max-w-[160px]">${esc(n)}</span><span class="bento-trending-badge">${v.qty}x</span></span>`).join("") + `</div>` +
-            buildUiKitProgressRows(top6.map(([name, v], idx) => ({
-              label: `${idx + 1}. ${name}`,
-              val: v.omset,
-              display: `${rp(v.omset)} · ${v.qty} pcs`,
-              color: idx === 0 ? "#0f2557" : idx === 1 ? "#1d4ed8" : idx === 2 ? "#3b82f6" : "#eab308"
-            })), maxTop)
-          : `<p class="text-sm text-slate-500 py-6 text-center">Belum ada transaksi pada bulan ini.</p>`;
-      }
-    }
-
     function renderOwnerBooks() {
       if (!isAdmin) return;
       const month = document.getElementById("bookMonth").value;
@@ -5828,7 +5506,6 @@
         });
       }
       renderCharts();
-      renderAllReportsView();
     }
 
     function cashSnapshot(form) {
@@ -6695,7 +6372,6 @@
       sales: { btn: "tabBtnSales", panel: "viewKasir" },
       inventory: { btn: "tabBtnInventory", panel: "viewInventory" },
       books: { btn: "tabBtnBooks", panel: "viewBooks" },
-      reports: { btn: "tabBtnAllReports", panel: "viewAllReports" },
       backup: { btn: "tabBtnBackup", panel: "viewBackup" }
     };
     function switchWorkspace(name) {
@@ -6704,7 +6380,7 @@
         document.getElementById(cfg.btn).setAttribute("aria-current", key === target ? "page" : "false");
       }
       const panel = WORKSPACES[target]?.panel || "viewCatalog";
-      for (const p of ["viewCatalog", "viewDashboard", "viewKasir", "viewInventory", "viewBooks", "viewAllReports", "viewBackup"]) {
+      for (const p of ["viewCatalog", "viewDashboard", "viewKasir", "viewInventory", "viewBooks", "viewBackup"]) {
         document.getElementById(p).classList.toggle("hidden", p !== panel);
       }
       document.getElementById("cashierWorkspace").hidden = target !== "kasir";
@@ -6717,7 +6393,6 @@
         renderOwnerBooks();
         requestAnimationFrame(() => Object.values(charts).forEach(c => c.resize()));
       }
-      if (target === "reports") renderAllReportsView();
       if (target === "backup") updateBackupSummaryCards();
       if (target === "inventory") { renderInventory(); requestAnimationFrame(() => Object.values(charts).forEach(c => c.resize())); }
       if (target === "dashboard") renderDashboard();
@@ -8115,22 +7790,6 @@
       }
 
       document.getElementById("bookMonth").addEventListener("change", renderOwnerBooks);
-      document.getElementById("allReportsMonth")?.addEventListener("change", renderAllReportsView);
-      document.getElementById("bizTopRankTabs")?.addEventListener("click", e => {
-        const btn = e.target.closest("[data-top-period]");
-        if (!btn) return;
-        bizTopPeriod = btn.dataset.topPeriod || "day";
-        document.querySelectorAll("#bizTopRankTabs .biz-tab-btn").forEach(b => b.classList.toggle("is-active", b === btn));
-        renderBusinessAnalytics();
-      });
-      document.getElementById("bizSlowTabs")?.addEventListener("click", e => {
-        const btn = e.target.closest("[data-slow-days]");
-        if (!btn) return;
-        bizSlowDays = Number(btn.dataset.slowDays || 30);
-        document.querySelectorAll("#bizSlowTabs .biz-tab-btn").forEach(b => b.classList.toggle("is-active", b === btn));
-        renderBusinessAnalytics();
-      });
-      document.getElementById("btnAllReportsPrint")?.addEventListener("click", () => printMode("report"));
       document.getElementById("expenseMonth").addEventListener("change", renderOwnerBooks);
       document.getElementById("cashClosingForm").addEventListener("input", renderCashClosing);
       document.getElementById("expenseForm").addEventListener("submit", async e => {
