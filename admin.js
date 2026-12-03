@@ -3134,6 +3134,9 @@
       }
     }
 
+    // Diekspos ke window agar onclick inline pada tab Pembukuan tetap jalan walau init wireEvents belum/ tidak mencapai binding.
+    window.switchBooksTab = switchBooksTab;
+
     function updateBackupSummaryCards() {
       try {
         const lastRaw = localStorage.getItem("sjs-manual-backup-last") || localStorage.getItem("sjs-auto-backup-last") || localStorage.getItem("sjs-last-manual-backup-at") || localStorage.getItem("sjs-last-auto-backup-at") || "";
