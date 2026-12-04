@@ -1201,16 +1201,22 @@
       ]);
       FB = {
         app: appM.getApps().length ? appM.getApps()[0] : appM.initializeApp(EMBEDDED_FIREBASE_CONFIG),
-        auth: null, db: null, fns: fsM,
+        auth: null, db: null,
+        // FIX 2026-12-04: fsM is a frozen module-namespace object — assigning
+        // auth functions onto it throws TypeError in strict mode, which broke
+        // initFirebase AND every login (generic "Email atau kata sandi salah").
+        // Copy the Firestore functions into a plain extensible object instead.
+        fns: Object.assign({}, fsM, {
+          signInWithEmailAndPassword: authM.signInWithEmailAndPassword,
+          signOut: authM.signOut,
+          setPersistence: authM.setPersistence,
+          browserLocalPersistence: authM.browserLocalPersistence,
+          browserSessionPersistence: authM.browserSessionPersistence,
+          onAuthStateChanged: authM.onAuthStateChanged,
+        }),
       };
       FB.auth = authM.getAuth(FB.app);
       FB.db = fsM.getFirestore(FB.app);
-      FB.fns.signInWithEmailAndPassword = authM.signInWithEmailAndPassword;
-      FB.fns.signOut = authM.signOut;
-      FB.fns.setPersistence = authM.setPersistence;
-      FB.fns.browserLocalPersistence = authM.browserLocalPersistence;
-      FB.fns.browserSessionPersistence = authM.browserSessionPersistence;
-      FB.fns.onAuthStateChanged = authM.onAuthStateChanged;
       state.firebaseReady = true;
       FB.fns.onAuthStateChanged(FB.auth, function (user) {
         if (user && user.uid === OWNER_UID) { startListeners(); showApp(user); }
