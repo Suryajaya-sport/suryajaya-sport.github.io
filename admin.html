@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <title>Admin | Surya Jaya Sport</title>
+  <link rel="icon" href="images/logo-sjs.png">
   <meta name="description" content="Panel admin baru Surya Jaya Sport Berau — dashboard, pesanan, produk, stok, pembelian, kas, laporan, pelanggan, pengaturan.">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -21,6 +22,9 @@
   </script>
   <style>
     body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    /* Wordmark resmi Surya Jaya Sport — sama seperti di halaman depan (serif miring tebal). */
+    .wordmark { font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 700; }
+    .wordmark-sub { font-family: Georgia, 'Times New Roman', serif; font-style: italic; }
     .nav-item { display:flex; align-items:center; gap:.65rem; width:100%; text-align:left; padding:.65rem .9rem; border-radius:.6rem; color:#C7D2E4; font-weight:600; font-size:.925rem; }
     .nav-item:hover { background:rgba(255,255,255,.08); color:#fff; }
     .nav-item.active { background:#FF6B00; color:#fff; }
@@ -56,10 +60,10 @@
   <div id="loginView" class="min-h-screen flex items-center justify-center px-4">
     <div class="card w-full max-w-sm p-8 shadow-sm">
       <div class="flex items-center gap-3 mb-6">
-        <div class="w-11 h-11 rounded-xl bg-navy text-white flex items-center justify-center font-extrabold text-lg">SJ</div>
+        <img src="images/logo-sjs.png" alt="Surya Jaya Sport" class="w-11 h-11 object-contain">
         <div>
-          <p class="font-extrabold text-navy leading-tight">SURYA JAYA SPORT</p>
-          <p class="text-xs text-slate-500 font-semibold">ADMIN &middot; Area Pemilik</p>
+          <p class="wordmark text-navy leading-tight">SURYA JAYA SPORT</p>
+          <p class="wordmark-sub text-xs text-slate-500">Sport for a Better Life</p>
         </div>
       </div>
       <h1 class="text-xl font-extrabold text-navy mb-1">Masuk Admin</h1>
@@ -89,9 +93,9 @@
     <aside id="sidebar" class="fixed lg:sticky top-0 z-40 h-screen w-64 shrink-0 bg-navy text-white flex flex-col">
       <div class="px-5 pt-5 pb-4 flex items-center justify-between">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-orange text-white flex items-center justify-center font-extrabold">SJ</div>
+          <img src="images/logo-sjs.png" alt="Surya Jaya Sport" class="w-10 h-10 object-contain">
           <div>
-            <p class="font-extrabold leading-tight text-[15px]">SURYA JAYA SPORT</p>
+            <p class="wordmark leading-tight text-[15px] text-white">SURYA JAYA SPORT</p>
             <p class="text-[11px] text-slate-400 font-semibold">ADMIN</p>
           </div>
         </div>
@@ -124,8 +128,9 @@
       <header class="sticky top-0 z-20 bg-white border-b border-slate-200">
         <div class="flex items-center gap-3 px-4 sm:px-6 py-3">
           <button id="hamburger" class="lg:hidden text-2xl leading-none text-navy" aria-label="Buka menu">☰</button>
+          <img src="images/logo-sjs.png" alt="Surya Jaya Sport" class="w-8 h-8 object-contain shrink-0">
           <div class="min-w-0">
-            <h1 class="font-extrabold text-navy text-base sm:text-lg leading-tight truncate">SURYA JAYA SPORT ADMIN</h1>
+            <h1 class="text-navy text-base sm:text-lg leading-tight truncate"><span class="wordmark">SURYA JAYA SPORT</span> <span class="text-xs font-bold text-slate-500 align-middle">ADMIN</span></h1>
             <p id="pageSubtitle" class="text-xs text-slate-500 font-medium truncate">Dashboard</p>
           </div>
           <div class="ml-auto flex items-center gap-2">
