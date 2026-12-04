@@ -1073,7 +1073,7 @@
     html += '<div class="card p-5"><h3 class="font-extrabold text-navy mb-4">Cadangan &amp; Admin Lama</h3>' +
       '<div class="flex flex-wrap gap-3">' +
       '<button class="btn btn-navy" data-action="backup">⬇ Unduh Cadangan (JSON)</button>' +
-      '<a href="admin.html" class="btn btn-ghost">← Kembali ke Admin Lama</a></div>' +
+      '<a href="https://suryajayasport.com/admin.html" class="btn btn-ghost">← Kembali ke Admin Lama</a></div>' +
       '<p class="text-xs text-slate-500 mt-3">Cadangan berisi seluruh data Firebase (produk, transaksi, pembelian, pengeluaran, pesanan, pelanggan, pengaturan).</p></div>';
     pageEl().innerHTML = html;
     bindForm("settingsForm", function (f) {
@@ -1176,7 +1176,15 @@
       return { ok: true };
     } catch (e) {
       const lockMs = recordLoginFail();
-      showErr(lockMs ? "Terlalu banyak percobaan gagal. Akun dikunci 30 detik." : "Email atau kata sandi salah. (" + loginFailCount() + "/5)");
+      const code = (e && e.code) || "";
+      let msg;
+      if (lockMs) msg = "Terlalu banyak percobaan gagal. Akun dikunci 30 detik.";
+      else if (code === "auth/too-many-requests") msg = "Terlalu banyak percobaan login — Firebase mengunci sementara. Tunggu beberapa saat, lalu coba sekali lagi.";
+      else if (code === "auth/user-not-found" || code === "auth/invalid-email") msg = "Email admin tidak ditemukan. Periksa emailnya.";
+      else if (code === "auth/unauthorized-domain") msg = "Domain ini belum diizinkan untuk login. Buka dari suryajayasport.com, atau daftarkan domain ini di Firebase (Authentication → Authorized domains).";
+      else if (code === "auth/network-request-failed") msg = "Jaringan bermasalah. Periksa koneksi lalu coba lagi.";
+      else msg = "Email atau kata sandi salah. (" + loginFailCount() + "/5)";
+      showErr(msg);
       return { ok: false, error: (e && e.message) || "login-failed" };
     }
   }
