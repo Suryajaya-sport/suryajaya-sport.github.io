@@ -208,9 +208,9 @@ service cloud.firestore {
 
     match /artifacts/suryajayasport-3fd5e-app/public/data/{group}/{id} {
       allow read: if owner() && group in [
-        'settings', 'inventory', 'transactions', 'purchases', 'expenses', 'cashClosings'
+        'settings', 'inventory', 'transactions', 'purchases', 'expenses', 'cashClosings', 'orders', 'customers'
       ];
-      allow write: if owner() && group in ['settings', 'purchases', 'expenses', 'cashClosings'];
+      allow write: if owner() && group in ['settings', 'purchases', 'expenses', 'cashClosings', 'orders', 'customers'];
     }
 
     match /artifacts/suryajayasport-3fd5e-app/public/data/inventory/{id} {
