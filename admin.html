@@ -22,12 +22,11 @@
   </script>
   <style>
     body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
-    /* Wordmark resmi Surya Jaya Sport — sama seperti di halaman depan (serif miring tebal). */
-    .wordmark { font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 700; }
-    .wordmark-sub { font-family: Georgia, 'Times New Roman', serif; font-style: italic; }
-    .nav-item { display:flex; align-items:center; gap:.65rem; width:100%; text-align:left; padding:.65rem .9rem; border-radius:.6rem; color:#C7D2E4; font-weight:600; font-size:.925rem; }
+    .nav-item { display:flex; align-items:center; gap:.65rem; width:100%; text-align:left; padding:.55rem .9rem; border-radius:.6rem; color:#C7D2E4; font-weight:600; font-size:.925rem; }
     .nav-item:hover { background:rgba(255,255,255,.08); color:#fff; }
-    .nav-item.active { background:#FF6B00; color:#fff; }
+    .nav-item i { width:1.15rem; text-align:center; color:#94A3B8; flex:none; }
+    .nav-item.active { background:rgba(255,107,0,.15); color:#fff; box-shadow: inset 4px 0 0 #FF6B00; }
+    .nav-item.active i { color:#FF6B00; }
     .card { background:#fff; border:1px solid #E5E7EB; border-radius:1rem; }
     .pill { display:inline-flex; align-items:center; gap:.3rem; font-size:.75rem; font-weight:700; padding:.2rem .6rem; border-radius:9999px; }
     .bar-wrap { display:flex; align-items:flex-end; gap:10px; height:160px; padding-top:8px; }
@@ -61,10 +60,7 @@
     <div class="card w-full max-w-sm p-8 shadow-sm">
       <div class="flex items-center gap-3 mb-6">
         <img src="images/logo-sjs.png" alt="Surya Jaya Sport" class="w-11 h-11 object-contain">
-        <div>
-          <p class="wordmark text-navy leading-tight">SURYA JAYA SPORT</p>
-          <p class="wordmark-sub text-xs text-slate-500">Sport for a Better Life</p>
-        </div>
+        <img src="images/wordmark-navy.png" alt="Surya Jaya Sport — Sport for a Better Life" style="height:44px;width:auto">
       </div>
       <h1 class="text-xl font-extrabold text-navy mb-1">Masuk Admin</h1>
       <p class="text-sm text-slate-500 mb-5">Hanya pemilik toko yang dapat masuk.</p>
@@ -91,26 +87,27 @@
   <div id="appView" class="hidden min-h-screen lg:flex">
     <!-- Sidebar -->
     <aside id="sidebar" class="fixed lg:sticky top-0 z-40 h-screen w-64 shrink-0 bg-navy text-white flex flex-col">
-      <div class="px-5 pt-5 pb-4 flex items-center justify-between">
+      <div class="px-5 pt-4 pb-3 flex items-center justify-between">
         <div class="flex items-center gap-3">
-          <img src="images/logo-sjs.png" alt="Surya Jaya Sport" class="w-10 h-10 object-contain">
+          <img src="images/logo-sjs.png" alt="Surya Jaya Sport" class="w-9 h-9 object-contain">
           <div>
-            <p class="wordmark leading-tight text-[15px] text-white">SURYA JAYA SPORT</p>
+            <img src="images/wordmark-white.png" alt="Surya Jaya Sport — Sport for a Better Life" style="height:30px;width:auto">
             <p class="text-[11px] text-slate-400 font-semibold">ADMIN</p>
           </div>
         </div>
         <button id="sidebarClose" class="lg:hidden text-slate-300 text-xl leading-none" aria-label="Tutup menu">&times;</button>
       </div>
       <nav id="mainNav" class="flex-1 overflow-y-auto px-3 pb-4 space-y-1">
-        <button class="nav-item active" data-nav="dashboard"><span>🏠</span> Dashboard</button>
-        <button class="nav-item" data-nav="pesanan"><span>📦</span> Pesanan</button>
-        <button class="nav-item" data-nav="produk"><span>🛒</span> Produk</button>
-        <button class="nav-item" data-nav="stok"><span>📊</span> Stok</button>
-        <button class="nav-item" data-nav="pembelian"><span>🚚</span> Pembelian</button>
-        <button class="nav-item" data-nav="kas"><span>💰</span> Kas</button>
-        <button class="nav-item" data-nav="laporan"><span>📈</span> Laporan</button>
-        <button class="nav-item" data-nav="pelanggan"><span>👥</span> Pelanggan</button>
-        <button class="nav-item" data-nav="pengaturan"><span>⚙️</span> Pengaturan</button>
+        <button class="nav-item active" data-nav="dashboard"><i class="fa-solid fa-house fa-fw"></i> Dashboard</button>
+        <button class="nav-item" data-nav="pesanan"><i class="fa-solid fa-box fa-fw"></i> Pesanan</button>
+        <button class="nav-item" data-nav="produk"><i class="fa-solid fa-cart-shopping fa-fw"></i> Produk</button>
+        <button class="nav-item" data-nav="stok"><i class="fa-solid fa-boxes-stacked fa-fw"></i> Stok</button>
+        <button class="nav-item" data-nav="pembelian"><i class="fa-solid fa-truck fa-fw"></i> Pembelian</button>
+        <button class="nav-item" data-nav="pelanggan"><i class="fa-solid fa-users fa-fw"></i> Pelanggan</button>
+        <button class="nav-item" data-nav="kas"><i class="fa-solid fa-wallet fa-fw"></i> Kas</button>
+        <div class="mx-2 my-2 border-t border-white/10"></div>
+        <button class="nav-item" data-nav="laporan"><i class="fa-solid fa-chart-line fa-fw"></i> Laporan</button>
+        <button class="nav-item" data-nav="pengaturan"><i class="fa-solid fa-gear fa-fw"></i> Pengaturan</button>
       </nav>
       <div class="px-4 py-4 border-t border-white/10">
         <p id="ownerLabel" class="text-xs text-slate-300 font-semibold truncate">Pemilik</p>
@@ -130,7 +127,7 @@
           <button id="hamburger" class="lg:hidden text-2xl leading-none text-navy" aria-label="Buka menu">☰</button>
           <img src="images/logo-sjs.png" alt="Surya Jaya Sport" class="w-8 h-8 object-contain shrink-0">
           <div class="min-w-0">
-            <h1 class="text-navy text-base sm:text-lg leading-tight truncate"><span class="wordmark">SURYA JAYA SPORT</span> <span class="text-xs font-bold text-slate-500 align-middle">ADMIN</span></h1>
+            <h1 class="text-navy text-base sm:text-lg leading-tight truncate"><img src="images/wordmark-navy.png" alt="Surya Jaya Sport — Sport for a Better Life" class="inline-block align-middle" style="height:28px;width:auto"> <span class="text-xs font-bold text-slate-500 align-middle">ADMIN</span></h1>
             <p id="pageSubtitle" class="text-xs text-slate-500 font-medium truncate">Dashboard</p>
           </div>
           <div class="ml-auto flex items-center gap-2">
@@ -144,6 +141,6 @@
     </main>
   </div>
 
-  <script src="admin.js?v=20261204-03"></script>
+  <script src="admin.js?v=20261204-04"></script>
 </body>
 </html>

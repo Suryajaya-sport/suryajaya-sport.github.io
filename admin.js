@@ -704,7 +704,7 @@
 
     html += '<div id="orderFormWrap" class="card p-5 mb-6 hidden"><h3 class="font-extrabold text-navy mb-4">Tambah Pesanan</h3>' +
       '<form id="orderForm" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">' +
-      '<div><label class="lbl">Produk</label><select id="ordProduct" class="input">' + productOptions("") + '</select></div>' +
+      '<div><label class="lbl">Produk</label><input id="ordProductSearch" class="input" placeholder="Ketik kode / nama produk…" style="margin-bottom:.4rem"><select id="ordProduct" class="input">' + productOptions("") + '</select></div>' +
       '<div><label class="lbl">Qty</label><input id="ordQty" type="number" min="1" value="1" class="input" required></div>' +
       '<div><label class="lbl">Nama Pelanggan</label><input id="ordCustomer" class="input" placeholder="Nama pelanggan" required></div>' +
       '<div><label class="lbl">Channel</label><select id="ordChannel" class="input"><option>Website</option><option>WA</option><option selected>Toko</option></select></div>' +
@@ -727,6 +727,22 @@
         }).join("") + '</tbody></table></div>';
     }
     pageEl().innerHTML = html;
+    (function () {
+      const search = document.getElementById("ordProductSearch");
+      const sel = document.getElementById("ordProduct");
+      if (!search || !sel) return;
+      search.addEventListener("input", function () {
+        const q = search.value.trim().toLowerCase();
+        const prev = sel.value;
+        const list = activeInventory().filter(function (p) {
+          return !q || (p.code || "").toLowerCase().indexOf(q) !== -1 || (p.name || "").toLowerCase().indexOf(q) !== -1;
+        });
+        sel.innerHTML = list.length ? list.map(function (p) {
+          return '<option value="' + esc(p.id) + '">' + esc(p.code || "") + ' — ' + esc(p.name || "") + ' (stok ' + (Number(p.stock) || 0) + ')</option>';
+        }).join("") : '<option value="">— tidak ada produk yang cocok —</option>';
+        if (prev && sel.querySelector('option[value="' + prev + '"]')) sel.value = prev;
+      });
+    })();
     bindForm("orderForm", function (f) {
       const r = addOrder({
         inventoryId: f.querySelector("#ordProduct").value,
