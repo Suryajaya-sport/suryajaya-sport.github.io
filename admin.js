@@ -71,6 +71,7 @@
     laporanTopBy: "qty",
     detailId: null,
     restokPrefill: null,
+    productFormOpen: false, // form "Tambah Produk" di halaman Produk
     firebaseReady: false,
     loaded: false,
   };
@@ -312,6 +313,17 @@
     const max = state.orders.reduce(function (m, o) { return Math.max(m, Number(o.orderNo) || 0); }, 0);
     return max + 1;
   }
+  // Kode SKU produk berikutnya: SJS-### tertinggi yang ada + 1. Dihitung dari
+  // SEMUA produk (termasuk varian "-A" — regex hanya mengambil angka dasar),
+  // jadi kode yang sudah dipakai, termasuk produk yang diarsipkan, tidak
+  // akan dipakai ulang. Produk tertinggi saat ini SJS-078 → berikutnya SJS-079.
+  function nextProductCode() {
+    const max = state.inventory.reduce(function (m, p) {
+      const mt = String(p.code || "").match(/^SJS-(\d+)/i);
+      return mt ? Math.max(m, Number(mt[1]) || 0) : m;
+    }, 0);
+    return "SJS-" + String(max + 1).padStart(3, "0");
+  }
   function aggregateCustomers() {
     const map = {};
     liveTransactions().forEach(function (t) {
@@ -487,6 +499,48 @@
       })();
     }
     return { ok: true, record: p };
+  }
+  // Tambah produk BARU (induk, tanpa varian). Menulis ke inventory DAN
+  // publicCatalog dengan doc ID yang sama, dalam satu transaksi — sama
+  // seperti updateProduct. Produk dibuat AKTIF (langsung tampil di katalog);
+  // v2 tidak punya status "Belum terbit". Kategori disimpan sebagai tag
+  // "[Kategori: X]" di awal deskripsi, sama seperti produk yang sudah ada.
+  // Foto: tidak ada upload gambar di admin v2 — form hanya menerima URL foto
+  // (boleh kosong; foto katalog yang benar disiapkan lewat alur katalog).
+  function addProduct(input) {
+    const name = String(input.name || "").trim();
+    if (!name) return { ok: false, error: "Nama produk wajib diisi." };
+    const price = Number(input.price) || 0;
+    if (price <= 0) return { ok: false, error: "Harga jual harus lebih dari 0." };
+    const cost = Math.max(0, Number(input.cost) || 0);
+    const stock = Math.max(0, Math.floor(Number(input.stock) || 0));
+    const category = String(input.category || "").trim();
+    if (!category) return { ok: false, error: "Pilih kategori produk." };
+    const descText = String(input.description || "").trim();
+    const description = "[Kategori: " + category + "]" + (descText ? " " + descText : "");
+    const imageUrl = String(input.imageUrl || "").trim();
+    const code = nextProductCode();
+    const id = uid();
+    const rec = {
+      id: id, code: code, name: name, description: description,
+      size: "", color: "", price: price, cost: cost, stock: stock,
+      imageUrl: imageUrl, variantGroup: "",
+      createdAt: nowISO(), updatedAt: nowISO(),
+    };
+    state.inventory.push(rec);
+    if (FB) {
+      (async function () {
+        try {
+          await FB.fns.runTransaction(FB.db, async function (tx) {
+            const invRef = FB.fns.doc(FB.db, PATHS.inventory, id);
+            const catRef = FB.fns.doc(FB.db, "publicCatalog", id);
+            tx.set(invRef, { code: rec.code, name: rec.name, description: rec.description, size: rec.size, color: rec.color, price: rec.price, cost: rec.cost, stock: rec.stock, imageUrl: rec.imageUrl, variantGroup: rec.variantGroup, createdAt: rec.createdAt, updatedAt: rec.updatedAt });
+            tx.set(catRef, { code: rec.code, name: rec.name, description: rec.description, size: rec.size, color: rec.color, price: rec.price, stock: rec.stock, imageUrl: rec.imageUrl, variantGroup: rec.variantGroup });
+          });
+        } catch (e) { toast("Gagal menyimpan produk: " + (e.message || e)); }
+      })();
+    }
+    return { ok: true, record: rec };
   }
   function addCustomer(input) {
     const name = String(input.name || "").trim();
@@ -700,12 +754,30 @@
       return okCat && okQ;
     }).sort(function (a, b) { return String(a.name || "").localeCompare(String(b.name || "")); });
 
-    let html = '<div class="mb-5"><h2 class="text-xl font-extrabold text-navy">Produk</h2>' +
-      '<p class="text-sm text-slate-500 font-medium">' + rows.length + ' produk &middot; Klik baris untuk melihat detail.</p></div>';
+    let html = '<div class="flex items-start justify-between gap-3 mb-5"><div><h2 class="text-xl font-extrabold text-navy">Produk</h2>' +
+      '<p class="text-sm text-slate-500 font-medium">' + rows.length + ' produk &middot; Klik baris untuk melihat detail.</p></div>' +
+      '<button class="btn btn-primary ml-auto" data-action="toggle-product-form">+ Tambah Produk</button></div>';
     html += '<div class="flex flex-wrap gap-2 mb-4"><input id="prodSearch" class="input !w-64" placeholder="Cari nama / SKU…" value="' + esc(state.productSearch) + '">' +
       chipList.map(function (c) {
         return '<button class="chip' + (state.productCategory === c ? " active" : "") + '" data-action="prod-chip" data-chip="' + esc(c) + '">' + esc(c) + '</button>';
       }).join("") + '</div>';
+
+    // Form tambah produk: kategori dari kategori yang sudah ada di data
+    // (categoryChips().all = string kategori asli dari deskripsi produk).
+    const catOptions = Object.keys(chips.all).map(function (k) { return chips.all[k]; })
+      .sort(function (a, b) { return a.localeCompare(b); });
+    html += '<div id="productFormWrap" class="card p-5 mb-6' + (state.productFormOpen ? "" : " hidden") + '"><h3 class="font-extrabold text-navy mb-4">Tambah Produk</h3>' +
+      '<form id="productForm" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">' +
+      '<div><label class="lbl">Nama Produk</label><input id="npName" class="input" placeholder="Contoh: Raket Yonex Astrox 99" required></div>' +
+      '<div><label class="lbl">Kategori</label><select id="npCategory" class="input"><option value="">Pilih kategori…</option>' +
+      catOptions.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + '</option>'; }).join("") + '</select></div>' +
+      '<div><label class="lbl">Harga Jual (Rp)</label><input id="npPrice" type="number" min="0" class="input" placeholder="0" required></div>' +
+      '<div><label class="lbl">Harga Beli / Modal (Rp)</label><input id="npCost" type="number" min="0" class="input" placeholder="0"></div>' +
+      '<div><label class="lbl">Stok (pcs)</label><input id="npStock" type="number" min="0" class="input" value="0"></div>' +
+      '<div><label class="lbl">URL Foto (opsional)</label><input id="npImage" class="input" placeholder="https://… (foto disiapkan lewat katalog)"></div>' +
+      '<div class="sm:col-span-2 lg:col-span-3"><label class="lbl">Deskripsi (opsional)</label><input id="npDesc" class="input" placeholder="Keterangan singkat produk"></div>' +
+      '<div class="sm:col-span-2 lg:col-span-3"><button type="submit" class="btn btn-primary">Simpan Produk</button></div>' +
+      '</form></div>';
 
     if (!rows.length) html += '<div class="card">' + emptyState("Belum ada data — tidak ada produk yang cocok.") + '</div>';
     else {
@@ -725,6 +797,21 @@
     pageEl().innerHTML = html;
     const si = document.getElementById("prodSearch");
     if (si) si.addEventListener("input", function () { state.productSearch = si.value; renderProduk(); const n = document.getElementById("prodSearch"); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } });
+    bindForm("productForm", function (f) {
+      const r = addProduct({
+        name: f.querySelector("#npName").value,
+        category: f.querySelector("#npCategory").value,
+        price: f.querySelector("#npPrice").value,
+        cost: f.querySelector("#npCost").value,
+        stock: f.querySelector("#npStock").value,
+        description: f.querySelector("#npDesc").value,
+        imageUrl: f.querySelector("#npImage").value,
+      });
+      if (!r.ok) { toast(r.error); return; }
+      state.productFormOpen = false;
+      toast("Produk " + r.record.code + " disimpan.");
+      renderPage("produk");
+    });
   }
   function renderProdukDetail(id) {
     const p = productById(id);
@@ -1302,6 +1389,10 @@
       } else if (action === "toggle-order-form") {
         const w = document.getElementById("orderFormWrap");
         if (w) w.classList.toggle("hidden");
+      } else if (action === "toggle-product-form") {
+        state.productFormOpen = !state.productFormOpen;
+        const w = document.getElementById("productFormWrap");
+        if (w) w.classList.toggle("hidden", !state.productFormOpen);
       } else if (action === "product-detail") {
         state.detailId = el.getAttribute("data-id");
         renderPage("produk");
@@ -1337,11 +1428,11 @@
     stockGroup: stockGroup, stockGroupLabel: stockGroupLabel, marginOf: marginOf,
     monthlyTotals: monthlyTotals, todayKPIs: todayKPIs, cashReceivedOnDate: cashReceivedOnDate,
     saldoKas: saldoKas, weekData: weekData, topProducts: topProducts, deadStock: deadStock,
-    deadStockAction: deadStockAction, combinedOrders: combinedOrders, nextOrderNo: nextOrderNo,
+    deadStockAction: deadStockAction, combinedOrders: combinedOrders, nextOrderNo: nextOrderNo, nextProductCode: nextProductCode,
     aggregateCustomers: aggregateCustomers, latestSupplierFor: latestSupplierFor,
     isMonthLocked: isMonthLocked, mapExpenseCategory: mapExpenseCategory, expenseKind: expenseKind,
     savePurchase: savePurchase, saveExpense: saveExpense, addOrder: addOrder,
-    setOrderStatus: setOrderStatus, updateProduct: updateProduct, addCustomer: addCustomer,
+    setOrderStatus: setOrderStatus, updateProduct: updateProduct, addProduct: addProduct, addCustomer: addCustomer,
     saveSettings: saveSettings, renderPage: renderPage, showApp: showApp,
     setTestData: function (data) {
       Object.keys(data).forEach(function (k) { if (k in state) state[k] = data[k]; });
