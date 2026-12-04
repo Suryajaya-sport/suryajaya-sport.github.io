@@ -134,13 +134,13 @@
 
 .inv-editor-help {
   margin-top: .22rem;
-  color: #4E6866;
+  color: var(--sj-text-dim);
   font-size: .8rem;
   line-height: 1.4;
 }
 
 .inv-editor-error {
-  color: #B91C1C;
+  color: #DC2626;
   font-size: .8rem;
   font-weight: 700;
 }
@@ -346,12 +346,17 @@ body.sjs-admin #invEntryCard #btnSaveInventory:hover:not(:disabled) {
 }
 
 #inventoryListPanel .inv-profit {
-  color: #065F46 !important;
+  color: #34D399 !important;
   font-weight: 700;
 }
 
-#inventoryListPanel .inv-profit.is-negative {
-  color: #FECACA !important;
+body.sjs-admin #inventoryListPanel .inv-profit {
+  color: #065F46 !important;
+}
+
+#inventoryListPanel .inv-profit.is-negative,
+body.sjs-admin #inventoryListPanel .inv-profit.is-negative {
+  color: #BE123C !important;
 }
 
 @media (max-width: 760px) {

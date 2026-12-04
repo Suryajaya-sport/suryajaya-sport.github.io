@@ -12,21 +12,18 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/admin-manifest.webmanifest">
-  <meta name="theme-color" content="#0D423F">
-  <link rel="stylesheet" href="/palette.css?v=20261203-01" media="screen">
+  <meta name="theme-color" content="#064E3B">
+  <link rel="stylesheet" href="/palette.css?v=20261204-01" media="screen">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Surya Jaya Sport">
+  <meta name="apple-mobile-web-app-title" content="SJS Admin POS">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="id_ID">
   <meta property="og:site_name" content="Surya Jaya Sport">
-  <meta property="og:url" content="https://suryajayasport.com/">
-  <meta property="og:description" content="Perlengkapan badminton, futsal, catur, dan aksesori gitar di Tanjung Redeb, Berau. Cek harga dan stok, konfirmasi lewat WhatsApp.">
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"SportingGoodsStore","name":"Surya Jaya Sport","url":"https://suryajayasport.com/","telephone":"+6282320033333","image":"https://suryajayasport.com/sjs-mark.png","address":{"@type":"PostalAddress","streetAddress":"Jl. Ahmad Yani 37","addressLocality":"Tanjung Redeb","addressRegion":"Kalimantan Timur","addressCountry":"ID"}}
-  </script>
-  <meta property="og:title" content="Surya Jaya Sport | Toko Olahraga &amp; Musik di Berau">
-  <meta property="og:image" content="https://suryajayasport.com/sjs-mark.png">
+  <meta property="og:url" content="https://suryajayasport.com/admin.html">
+  <meta property="og:description" content="Panel kasir, stok inventaris, dan pembukuan internal Surya Jaya Sport Berau.">
+  <meta property="og:title" content="Admin POS | Surya Jaya Sport Berau">
+  <meta property="og:image" content="https://suryajayasport.com/sjs-mark-512-optimized.png">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -4081,7 +4078,7 @@
       .sjs-daily-chart {
         min-width: 0;
         --daily-omzet: #0d9488;
-        --daily-laba: #15803d;
+        --daily-laba: #8b5cf6;
       }
       .sjs-chart-card:has(> .sjs-daily-chart) { min-width: 0; }
       .sjs-daily-legend {
@@ -4253,11 +4250,11 @@
 
       body.sjs-admin .sjs-chart-pill { color: #92400E !important; }
       .sjs-book-waterfall { display: block; width: 100%; height: clamp(170px, 19vw, 220px); }
-      .sjs-book-waterfall .is-revenue { --step-color: #0f766e; --step-fill: #0d9488; }
-      .sjs-book-waterfall .is-cost { --step-color: #475569; --step-fill: #8494ae; }
-      .sjs-book-waterfall .is-expense { --step-color: #991b1b; --step-fill: #BE123C; }
-      .sjs-book-waterfall .is-profit { --step-color: #166534; --step-fill: #15803d; }
-      .sjs-book-waterfall .is-loss { --step-color: #991b1b; --step-fill: #BE123C; }
+      .sjs-book-waterfall .is-revenue { --step-color: #5eead4; --step-fill: #0d9488; }
+      .sjs-book-waterfall .is-cost { --step-color: #d7e1ef; --step-fill: #8494ae; }
+      .sjs-book-waterfall .is-expense { --step-color: #ffda7a; --step-fill: #D97706; }
+      .sjs-book-waterfall .is-profit { --step-color: #c4b5fd; --step-fill: #8b5cf6; }
+      .sjs-book-waterfall .is-loss { --step-color: #ffb0bd; --step-fill: #f46580; }
       .sjs-waterfall-bar { fill: var(--step-fill); }
       .sjs-waterfall-empty { stroke: var(--step-fill); stroke-width: 2; stroke-linecap: round; }
       .sjs-waterfall-zero { stroke: #7889a5; }
@@ -4267,7 +4264,7 @@
       .sjs-waterfall-label { fill: var(--text); }
       .sjs-book-waterfall + .sjs-bep-summary { border-color: var(--line); }
   </style>
-  <link rel="stylesheet" href="./admin-catalog.css?v=5" media="screen">
+  <link rel="stylesheet" href="./admin-catalog.css?v=20261204-01" media="screen">
   <style id="sjs-iware-xs80bt-css">
 /* =========================================================
    SURYA JAYA SPORT — MODUL CETAK THERMAL 80MM IWARE XS80BT
@@ -4384,7 +4381,7 @@
   }
 }
   </style>
-  <link rel="stylesheet" href="./sjs-admin-theme.css?v=26" media="screen">
+  <link rel="stylesheet" href="./sjs-admin-theme.css?v=20261204-01" media="screen">
   <style id="sjs-pos-refinements">
     /* POS refinements 2026-12-01: metode bayar berkode warna + menu aksi transaksi terakhir */
     body.sjs-admin #posPaySectionBox .pay-option-btn {
@@ -4554,6 +4551,7 @@
     .tx-pay-chip.is-qris { background: #EDE9FE; color: #6D28D9; border: 1px solid #C4B5FD; }
     .tx-pay-chip.is-transfer { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
     .tx-pay-chip.is-kartu { background: #EDE9FE; color: #5B21B6; border: 1px solid #DDD6FE; }
+    .tx-pay-chip.is-bon { background: #FFE4E6; color: #9F1239; border: 1px solid #FDA4AF; }
     .tx-pay-chip.is-other { background: #E2DCCF; color: #334155; border: 1px solid #CBD5E1; }
     body.sjs-admin .sjs-xs80-bar { background: #0D423F !important; border-color: #2B7069 !important; }
     body.sjs-admin .sjs-xs80-select { background: #09302D !important; border-color: #2B7069 !important; }
@@ -4648,224 +4646,6 @@
       .vdash-restock-foot { flex-wrap: wrap; }
       .vdash-restock-btn { width: 100%; }
     }
-  </style>
-  <style id="sjs-pos-modern-v1">
-    /* === POS MODERN v1 (2026-12-03): tampilan Shopify-POS, touch-first tablet ===
-       Semua aturan di sini khusus Kasir (#cashierWorkspace). Blok ini PALING AKHIR
-       di <head> supaya menang atas blok refinements / dark-koreksi / tema. */
-
-    /* ---- 1. Kurangi outline abu-abu: kartu tanpa border, shadow lembut, ruang lebih lega ---- */
-    body.sjs-admin #posLiveStatsStrip {
-      border: 0 !important;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, .06) !important;
-      padding: .65rem 1rem !important;
-    }
-    body.sjs-admin #cashierWorkspace .sjs-pos-cart,
-    body.sjs-admin #cashierWorkspace #posRecentTxCard,
-    body.sjs-admin #cashierWorkspace .pos-cart-sticky {
-      border: 0 !important;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, .06) !important;
-    }
-    body.sjs-admin #cashierWorkspace .pos-cart-sticky {
-      box-shadow: 0 2px 12px rgba(0, 0, 0, .08) !important;
-      padding: 1.15rem !important;
-    }
-    /* Pembatas dalam kartu: sangat tipis, warna krem */
-    body.sjs-admin #cashierWorkspace .sjs-pos-cart .sjs-pos-divider {
-      border-color: #F0EDE7 !important;
-    }
-    body.sjs-admin #cashierWorkspace #saleExtraDetails summary {
-      border-color: #F0EDE7 !important;
-      background: #FAF7F2 !important;
-    }
-    /* Ruang antar panel & antar blok */
-    body.sjs-admin #cashierWorkspace .pos-split {
-      gap: 1.5rem !important;
-    }
-    body.sjs-admin #cashierWorkspace .pos-cart-sticky > :not([hidden]) ~ :not([hidden]),
-    body.sjs-admin #cashierWorkspace .sjs-pos-cart > :not([hidden]) ~ :not([hidden]) {
-      margin-top: 1rem !important;
-    }
-    body.sjs-admin #cashierWorkspace #salesEntryCard > :not([hidden]) ~ :not([hidden]) {
-      margin-top: .9rem !important;
-    }
-
-    /* ---- 2. Tombol bayar selalu berkode warna (gantikan warna tekan lama) ---- */
-    /* WAJIB di dalam @layer sjs-admin-theme: !important berlapis (theme.css) mengalahkan !important tanpa layer. */
-    @layer sjs-admin-theme {
-
-      body.sjs-admin #posPaySectionBox .pos-exact-seg .pay-option-btn {
-        border: 1.5px solid transparent !important;
-        border-left-width: 1.5px !important;
-        font-weight: 800 !important;
-        box-shadow: none !important;
-      }
-      /* Tunai: hijau muda */
-      body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-cash:not(:disabled):not(.is-disabled) {
-        background: #DCFCE7 !important; border-color: #86EFAC !important; color: #166534 !important;
-      }
-      body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-cash:not(:disabled):not(.is-disabled):hover {
-        background: #BBF7D0 !important; border-color: #4ADE80 !important;
-      }
-      body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-cash[aria-pressed="true"]:not(:disabled) {
-        background: #16A34A !important; border-color: #16A34A !important; color: #FFFFFF !important;
-        box-shadow: 0 4px 12px rgba(22, 163, 74, .35) !important;
-      }
-      /* QRIS: biru */
-      body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-qris:not(:disabled):not(.is-disabled) {
-        background: #DBEAFE !important; border-color: #93C5FD !important; color: #1D4ED8 !important;
-      }
-      body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-qris:not(:disabled):not(.is-disabled):hover {
-        background: #BFDBFE !important; border-color: #60A5FA !important;
-      }
-      body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-qris[aria-pressed="true"]:not(:disabled) {
-        background: #2563EB !important; border-color: #2563EB !important; color: #FFFFFF !important;
-        box-shadow: 0 4px 12px rgba(37, 99, 235, .35) !important;
-      }
-      /* Transfer: ungu */
-      body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-transfer:not(:disabled):not(.is-disabled) {
-        background: #EDE9FE !important; border-color: #C4B5FD !important; color: #6D28D9 !important;
-      }
-      body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-transfer:not(:disabled):not(.is-disabled):hover {
-        background: #DDD6FE !important; border-color: #A78BFA !important;
-      }
-      body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-transfer[aria-pressed="true"]:not(:disabled) {
-        background: #9333EA !important; border-color: #9333EA !important; color: #FFFFFF !important;
-        box-shadow: 0 4px 12px rgba(147, 51, 234, .35) !important;
-      }
-      /* Kartu: oranye */
-      body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-kartu:not(:disabled):not(.is-disabled) {
-        background: #FFEDD5 !important; border-color: #FDBA74 !important; color: #C2410C !important;
-      }
-      body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-kartu:not(:disabled):not(.is-disabled):hover {
-        background: #FED7AA !important; border-color: #FB923C !important;
-      }
-      body.sjs-admin #posPaySectionBox .pay-option-btn.pay-m-kartu[aria-pressed="true"]:not(:disabled) {
-        background: #EA580C !important; border-color: #EA580C !important; color: #FFFFFF !important;
-        box-shadow: 0 4px 12px rgba(234, 88, 12, .35) !important;
-      }
-      /* Ikon + teks ikut putih saat tombol aktif */
-      body.sjs-admin #posPaySectionBox .pay-option-btn[aria-pressed="true"] * { color: #FFFFFF !important; }
-      /* Nonaktif (keranjang kosong): tetap abu-abu */
-      body.sjs-admin #posPaySectionBox .pay-option-btn:disabled,
-      body.sjs-admin #posPaySectionBox .pay-option-btn.is-disabled {
-        background: #F0EDE7 !important; border-color: #E2DCCF !important; color: #64748B !important;
-        box-shadow: none !important;
-      }
-
-      /* ---- 7. Menu Pembukuan: satu navigasi untuk laporan, arus kas, uang keluar, tutup kas ---- */
-      body.sjs-admin #booksMenu {
-        display: flex !important; flex-wrap: wrap !important; align-items: center !important;
-        gap: .6rem .9rem !important;
-        padding: .65rem .9rem !important;
-        background: #FFFFFF !important;
-        border: 1px solid #E2DCCF !important;
-        border-radius: 1rem !important;
-        box-shadow: 0 1px 3px rgba(15, 23, 42, .06) !important;
-      }
-      body.sjs-admin #booksMenu .sjs-books-menu-label {
-        display: inline-flex !important; align-items: center !important; gap: .45rem !important;
-        font-size: .68rem !important; font-weight: 900 !important;
-        letter-spacing: .09em !important; text-transform: uppercase !important;
-        color: #065F46 !important; white-space: nowrap !important;
-      }
-      body.sjs-admin #booksMenu .sjs-books-menu-label i { color: #F59E0B !important; }
-      body.sjs-admin #booksMenu .sjs-books-menu-group {
-        display: inline-flex !important; flex-wrap: wrap !important; align-items: center !important; gap: .5rem !important;
-      }
-      body.sjs-admin #booksMenu .sjs-books-menu-sep {
-        width: 1px !important; align-self: stretch !important; background: #E2DCCF !important;
-      }
-      /* Tombol bagian (Arus Kas / Uang Keluar / Tutup Kas): aktif = hijau seperti tab */
-      body.sjs-admin #booksMenu .sjs-subtab-btn.is-active {
-        background: #065F46 !important; color: #FFFFFF !important; border-color: #065F46 !important;
-        box-shadow: 0 3px 10px rgba(6, 95, 70, .2) !important;
-      }
-      body.sjs-admin #booksMenu .sjs-subtab-btn.is-active i { color: #FFFFFF !important; }
-      /* Sorot kartu Arus Kas saat dibuka dari menu */
-      body.sjs-admin #booksCashCard.sjs-flash {
-        border-color: #F59E0B !important;
-        animation: sjs-books-flash 2s ease-out 1 !important;
-      }
-      @keyframes sjs-books-flash {
-        0% { box-shadow: 0 0 0 4px rgba(245, 158, 11, .45); }
-        100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
-      }
-      @media (max-width: 640px) {
-        body.sjs-admin #booksMenu .sjs-books-menu-sep { display: none !important; }
-      }
-    }
-
-    /* ---- 3. Total Bayar jauh lebih dominan (72-80px di tablet) ---- */
-    body.sjs-admin #posTotalPayHeroBox {
-      padding: 1.1rem 1.25rem !important;
-    }
-    body.sjs-admin #previewTotalOmsetRight {
-      font-size: clamp(3.25rem, 7vw, 4.5rem) !important;
-      line-height: 1.05 !important;
-    }
-    @media (min-width: 768px) and (max-width: 1366px) {
-      body.sjs-admin #previewTotalOmsetRight {
-        font-size: clamp(4.5rem, 8vw, 5rem) !important;
-      }
-    }
-
-    /* ---- 4. Simpan & Cetak: hijau solid, penuh, menonjol; sekunder tetap putih ---- */
-    body.sjs-admin #cashierWorkspace #btnSaveAndPrintTx:not(:disabled):not(.is-disabled) {
-      background: #065F46 !important; background-color: #065F46 !important;
-      border: 1.5px solid #065F46 !important; border-bottom: 1.5px solid #065F46 !important;
-      color: #FFFFFF !important;
-      min-height: 58px !important; font-size: 15.5px !important;
-      border-radius: 14px !important;
-      box-shadow: 0 8px 20px rgba(6, 95, 70, .28) !important;
-    }
-    body.sjs-admin #cashierWorkspace #btnSaveAndPrintTx:not(:disabled):not(.is-disabled) * { color: #FFFFFF !important; }
-    body.sjs-admin #cashierWorkspace #btnSaveAndPrintTx:not(:disabled):not(.is-disabled):hover {
-      background: #047857 !important; background-color: #047857 !important; border-color: #047857 !important;
-      box-shadow: 0 10px 24px rgba(6, 95, 70, .34) !important;
-    }
-    body.sjs-admin #cashierWorkspace #btnSaveTx:not(:disabled) {
-      background: #FFFFFF !important;
-      border: 1.5px solid #E2DCCF !important;
-      color: #475569 !important;
-      min-height: 48px !important; font-size: 13px !important;
-      border-radius: 12px !important;
-    }
-    body.sjs-admin #cashierWorkspace #btnSaveTx:not(:disabled):hover {
-      background: #F0EDE7 !important; border-color: #CBD5E1 !important; color: #065F46 !important;
-    }
-
-    /* ---- 6. Menu Operasional (gantikan 3 tombol di header Kasir) ---- */
-    body.sjs-admin #posLiveStatsStrip .pos-ops-menu { position: relative; }
-    body.sjs-admin #posLiveStatsStrip .pos-ops-menu > summary {
-      list-style: none; cursor: pointer;
-      display: inline-flex; align-items: center; gap: .4rem;
-      min-height: 32px; padding: .25rem .65rem;
-      border-radius: .5rem; border: 1px solid #E2DCCF;
-      background: #FFFFFF; color: #334155;
-      font-size: .75rem; font-weight: 800; line-height: 1.2;
-      user-select: none;
-    }
-    body.sjs-admin #posLiveStatsStrip .pos-ops-menu > summary::-webkit-details-marker { display: none; }
-    body.sjs-admin #posLiveStatsStrip .pos-ops-menu > summary:hover { background: #F0EDE7; border-color: #CBD5E1; }
-    body.sjs-admin #posLiveStatsStrip .pos-ops-menu[open] > summary {
-      background: #065F46; border-color: #065F46; color: #FFFFFF;
-    }
-    body.sjs-admin #posLiveStatsStrip .pos-ops-panel {
-      position: absolute; right: 0; top: calc(100% + 6px); z-index: 60;
-      min-width: 230px; padding: 6px;
-      display: flex; flex-direction: column; gap: 4px;
-      background: #FFFFFF; border: 1px solid #E2DCCF; border-radius: 14px;
-      box-shadow: 0 12px 28px rgba(6, 95, 70, .18);
-    }
-    body.sjs-admin #posLiveStatsStrip .pos-ops-panel > button {
-      width: 100% !important; justify-content: flex-start !important;
-      min-height: 42px !important; padding: .5rem .75rem !important;
-      background: #FFFFFF !important; border: 1px solid transparent !important;
-      border-radius: 10px !important; color: #334155 !important;
-      font-size: .8rem !important; font-weight: 700 !important;
-    }
-    body.sjs-admin #posLiveStatsStrip .pos-ops-panel > button:hover { background: #F0EDE7 !important; }
   </style>
 </head>
 <body class="antialiased min-h-screen flex flex-col">
@@ -5020,30 +4800,21 @@
 
     <dialog id="inventoryToolDialog" class="m-auto max-h-[85dvh] w-11/12 max-w-xl rounded-3xl border border-slate-200 bg-white p-5 shadow-2xl">
       <div class="mb-3 flex items-center justify-between gap-3"><h2 id="inventoryToolTitle" class="text-lg font-extrabold"></h2><form method="dialog"><button class="min-h-11 rounded-xl bg-slate-100 px-3.5 text-sm font-bold">Tutup</button></form></div>
+      <p class="workspace-dialog-status mb-2 rounded-xl" data-dialog-status role="status"></p>
       <div id="inventoryToolContent"></div>
     </dialog>
 
     <!-- PEMBUKUAN -->
     <section id="viewBooks" class="hidden">
       <section id="ownerBooks" class="space-y-4">
-        <div class="no-print">
+        <div class="flex flex-wrap items-center justify-between gap-3 no-print">
           <h2 class="font-display text-3xl font-extrabold uppercase">Pembukuan</h2>
-          <p class="text-sm text-slate-600 mt-1">Laporan bulanan, arus kas, uang keluar, dan tutup kas — semua dari satu menu.</p>
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Tugas pembukuan">
+            <button type="button" class="shop-button shop-button-secondary" data-books-section="booksReport" aria-pressed="true">Laporan</button>
+            <button type="button" class="shop-button shop-button-secondary" data-books-section="booksExpenses" aria-pressed="false">Uang keluar</button>
+            <button type="button" class="shop-button shop-button-secondary" data-books-section="booksClosing" aria-pressed="false">Tutup kas</button>
+          </div>
         </div>
-        <nav id="booksMenu" class="sjs-books-menu no-print" aria-label="Menu pembukuan">
-          <span class="sjs-books-menu-label"><i class="fa-solid fa-book-open" aria-hidden="true"></i>Menu Pembukuan</span>
-          <div class="sjs-books-menu-group" role="group" aria-label="Laporan bulanan">
-            <button type="button" role="tab" aria-selected="true" data-books-menu="ringkasan" data-books-tab="ringkasan" data-books-section="booksReport" class="sjs-subtab-btn"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i><span>Ringkasan</span></button>
-            <button type="button" role="tab" aria-selected="false" data-books-menu="analisis" data-books-tab="analisis" class="sjs-subtab-btn"><i class="fa-solid fa-chart-column" aria-hidden="true"></i><span>Analisis</span></button>
-            <button type="button" role="tab" aria-selected="false" data-books-menu="pajak" data-books-tab="pajak" class="sjs-subtab-btn"><i class="fa-solid fa-landmark" aria-hidden="true"></i><span>Pajak</span></button>
-            <button type="button" aria-pressed="false" data-books-menu="arus-kas" class="sjs-subtab-btn"><i class="fa-solid fa-wallet" aria-hidden="true"></i><span>Arus Kas</span></button>
-          </div>
-          <span class="sjs-books-menu-sep" aria-hidden="true"></span>
-          <div class="sjs-books-menu-group" role="group" aria-label="Kas dan catatan">
-            <button type="button" aria-pressed="false" data-books-menu="uang-keluar" data-books-section="booksExpenses" class="sjs-subtab-btn"><i class="fa-solid fa-money-bill-transfer" aria-hidden="true"></i><span>Uang Keluar</span></button>
-            <button type="button" aria-pressed="false" data-books-menu="tutup-kas" data-books-section="booksClosing" class="sjs-subtab-btn"><i class="fa-solid fa-cash-register" aria-hidden="true"></i><span>Tutup Kas</span></button>
-          </div>
-        </nav>
 
         <section id="booksReport" class="bg-white rounded-3xl border border-slate-200 p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
@@ -5054,10 +4825,8 @@
               <button type="button" id="btnPrintMonthlyBook" class="shop-button shop-button-primary !min-h-10 !py-2 !px-3.5 !text-xs"><i class="fa-solid fa-print" aria-hidden="true"></i> Cetak Tutup Buku A4</button>
             </div>
           </div>
-          <!-- Tab laporan (Ringkasan / Analisis / Pajak) kini di Menu Pembukuan di atas. -->
-          <div id="booksTabRingkasan" class="space-y-4" role="tabpanel">
           <dl id="ownerMonthlyReport" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></dl>
-          <div id="booksHealthBadge" class="rounded-2xl border border-slate-200 bg-white px-5 py-4"></div>
+          <div id="booksHealthBadge" class="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs"></div>
           <div id="booksTargetOmzetCard" class="rounded-2xl border border-amber-200 bg-amber-50/40 p-4 space-y-2.5"></div>
           <div id="booksRatioBarCard" class="sjs-ratio-card">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -5065,18 +4834,29 @@
               <span id="booksRatioHeadline" class="text-xs font-extrabold text-slate-600">Belum ada penjualan</span>
             </div>
             <div class="sjs-ratio-track" aria-hidden="true">
-              <div id="booksSegCost" class="sjs-ratio-seg bg-rose-700" style="width:0%"></div>
-              <div id="booksSegProfit" class="sjs-ratio-seg bg-green-700" style="width:0%"></div>
+              <div id="booksSegCost" class="sjs-ratio-seg bg-blue-600" style="width:0%"></div>
+              <div id="booksSegProfit" class="sjs-ratio-seg bg-amber-400" style="width:0%"></div>
             </div>
             <div class="sjs-ratio-legend">
-              <span><span class="sjs-ratio-dot bg-rose-700"></span>Modal Barang Terjual: <strong id="booksLegendCost">Rp 0 (0%)</strong></span>
-              <span><span class="sjs-ratio-dot bg-green-700"></span>Laba Penjualan: <strong id="booksLegendProfit">Rp 0 (0%)</strong></span>
+              <span><span class="sjs-ratio-dot bg-blue-600"></span>Modal Barang Terjual: <strong id="booksLegendCost">Rp 0 (0%)</strong></span>
+              <span><span class="sjs-ratio-dot bg-amber-400"></span>Laba Penjualan: <strong id="booksLegendProfit">Rp 0 (0%)</strong></span>
               <span><span class="sjs-ratio-dot bg-rose-500"></span>Pengeluaran Toko: <strong id="booksLegendExp">Rp 0</strong></span>
             </div>
           </div>
           <div id="booksCashCard" class="rounded-2xl border border-blue-200 bg-blue-50/40 p-4 space-y-2.5"></div>
+          <div id="booksUmkmTaxCard" class="rounded-2xl border border-slate-200 bg-slate-50/80 p-4 space-y-2.5"></div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-800"><i class="fa-solid fa-receipt text-rose-600 mr-1.5" aria-hidden="true"></i>Top Pengeluaran Bulan Ini</h4>
+                <span id="ownerTopExpTotalBadge" class="text-[11px] font-extrabold text-rose-700">Rp 0</span>
+              </div>
+              <div id="ownerTopExpenseTable" class="overflow-x-auto max-h-72 overflow-y-auto"></div>
+            </div>
+            <details class="rounded-2xl border border-slate-200 bg-slate-50 p-4" open><summary class="text-xs font-extrabold uppercase tracking-wider text-slate-800 cursor-pointer"><i class="fa-solid fa-boxes-stacked text-blue-700 mr-1.5" aria-hidden="true"></i>Pembelian stok bulan ini</summary><div id="ownerPurchaseHistory" class="mt-3 overflow-x-auto max-h-72 overflow-y-auto"></div></details>
           </div>
-          <div id="booksTabAnalisis" class="space-y-4" role="tabpanel" hidden>
+        </section>
+
         <section id="booksCharts" class="grid grid-cols-1 lg:grid-cols-3 gap-4">
           <!-- BARIS 2 KIRI (2 KOLOM): Waterfall Omzet -> Modal -> Biaya -> Laba Bersih + Ringkasan Keuangan -->
           <div class="sjs-chart-card lg:col-span-2">
@@ -5166,25 +4946,6 @@
             <div id="svgBookProfitWrap" class="w-full min-h-[200px] flex items-center justify-center"></div>
           </div>
         </section>
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
-            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-2.5">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-800"><i class="fa-solid fa-receipt text-rose-600 mr-1.5" aria-hidden="true"></i>Top Pengeluaran Bulan Ini</h4>
-                <span id="ownerTopExpTotalBadge" class="text-[11px] font-extrabold text-rose-700">Rp 0</span>
-              </div>
-              <div id="ownerTopExpenseTable" class="overflow-x-auto max-h-72 overflow-y-auto"></div>
-            </div>
-            <details class="rounded-2xl border border-slate-200 bg-slate-50 p-4" open><summary class="text-xs font-extrabold uppercase tracking-wider text-slate-800 cursor-pointer"><i class="fa-solid fa-boxes-stacked text-blue-700 mr-1.5" aria-hidden="true"></i>Pembelian stok bulan ini</summary><div id="ownerPurchaseHistory" class="mt-3 overflow-x-auto max-h-72 overflow-y-auto"></div></details>
-          </div>
-          </div>
-          <div id="booksTabPajak" class="space-y-4" role="tabpanel" hidden>
-          <div id="booksUmkmTaxCard" class="rounded-2xl border border-purple-200 bg-purple-50/60 p-4 space-y-2.5"></div>
-          </div>
-
-
-        </section>
-
-
 
         <section id="booksExpenses" class="space-y-4 no-print" hidden>
           <div class="bg-white rounded-3xl border border-slate-200 p-5">
@@ -5405,14 +5166,9 @@
               </button>
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
-              <details id="posOpsMenu" class="pos-ops-menu">
-                <summary><i class="fa-solid fa-gear" aria-hidden="true"></i><span>Operasional</span></summary>
-                <div class="pos-ops-panel">
-                  <button type="button" id="btnOpenStringingQueue" class="min-h-[32px] px-2.5 py-1 rounded-lg border text-xs font-extrabold inline-flex items-center gap-1.5"><span>🏸 Pasang Senar</span><span id="posStringingActiveBadge" class="hidden px-1.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black tabular-nums">0</span></button>
-                  <button type="button" id="btnToggleStaffPrivacy" aria-pressed="false" class="min-h-[32px] px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-amber-50 border border-slate-200 text-xs font-bold text-slate-700"><i class="fa-regular fa-eye-slash mr-1" aria-hidden="true"></i><span>Sembunyi Omzet</span></button>
-                  <button type="button" id="btnPosQuickClosing" class="min-h-[32px] px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 border border-slate-200 text-xs font-bold text-slate-800"><i class="fa-solid fa-vault text-slate-700 mr-1" aria-hidden="true"></i>Tutup Kas</button>
-                </div>
-              </details>
+              <button type="button" id="btnOpenStringingQueue" class="min-h-[32px] px-2.5 py-1 rounded-lg border text-xs font-extrabold inline-flex items-center gap-1.5"><span>🏸 Pasang Senar</span><span id="posStringingActiveBadge" class="hidden px-1.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black tabular-nums">0</span></button>
+              <button type="button" id="btnToggleStaffPrivacy" aria-pressed="false" class="min-h-[32px] px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-amber-50 border border-slate-200 text-xs font-bold text-slate-700"><i class="fa-regular fa-eye-slash mr-1" aria-hidden="true"></i><span>Sembunyi Omzet</span></button>
+              <button type="button" id="btnPosQuickClosing" class="min-h-[32px] px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-50 border border-slate-200 text-xs font-bold text-slate-800"><i class="fa-solid fa-vault text-slate-700 mr-1" aria-hidden="true"></i>Tutup Kas</button>
               <button type="button" id="btnPosShortcutHelp" class="hidden xl:inline-flex items-center gap-1 min-h-[32px] px-2.5 py-1 bg-transparent border-0 text-[11.5px] font-medium text-slate-400">F2 Scan · F3 Hold · Enter Cetak · F4 Simpan</button>
             </div>
           </div>
@@ -5523,10 +5279,10 @@
               <!-- 2. METODE BAYAR (4 UTAMA + SPLIT/BON/QRIS MIN 40PX) -->
               <div id="posPaySectionBox" class="space-y-2">
                 <div class="pos-exact-seg" role="group" aria-label="Cara bayar utama">
-                  <button type="button" data-pay="Cash" aria-pressed="true" class="pay-option-btn pay-m-cash"><span class="pay-ic" aria-hidden="true">💵</span>TUNAI</button>
-                  <button type="button" data-pay="QRIS" aria-pressed="false" class="pay-option-btn pay-m-qris"><span class="pay-ic" aria-hidden="true">📱</span>QRIS</button>
-                  <button type="button" data-pay="Kartu" aria-pressed="false" class="pay-option-btn pay-m-kartu"><span class="pay-ic" aria-hidden="true">💳</span>KARTU</button>
-                  <button type="button" data-pay="Transfer" aria-pressed="false" class="pay-option-btn pay-m-transfer"><span class="pay-ic" aria-hidden="true">🏦</span>TRANSFER</button>
+                  <button type="button" data-pay="Cash" aria-pressed="true" class="pay-option-btn"><span class="pay-ic" aria-hidden="true">💵</span>TUNAI</button>
+                  <button type="button" data-pay="QRIS" aria-pressed="false" class="pay-option-btn"><span class="pay-ic" aria-hidden="true">📱</span>QRIS</button>
+                  <button type="button" data-pay="Kartu" aria-pressed="false" class="pay-option-btn"><span class="pay-ic" aria-hidden="true">💳</span>KARTU</button>
+                  <button type="button" data-pay="Transfer" aria-pressed="false" class="pay-option-btn"><span class="pay-ic" aria-hidden="true">🏦</span>TRANSFER</button>
                 </div>
                 <div class="pt-1"> <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">Opsi lain</p> <div class="flex items-center justify-between gap-2 text-xs">
                   <div class="flex items-center gap-1.5">
@@ -5619,6 +5375,7 @@
             <h2>🏸 Antrean Servis Pasang Senar</h2>
             <form method="dialog"><button class="workspace-dialog-close" type="submit">Tutup</button></form>
           </div>
+          <p class="workspace-dialog-status" data-dialog-status role="status"></p>
           <div class="p-4 sm:p-5 space-y-4 overflow-y-auto max-h-[80dvh]">
             <form id="stringingJobForm" class="rounded-2xl border border-slate-200 bg-white p-4 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
@@ -5864,7 +5621,7 @@
             <table class="w-full text-left border-collapse text-sm">
               <thead>
                 <tr class="bg-slate-50 border-b border-slate-200 text-xs font-extrabold uppercase text-slate-600">
-                  <th class="py-3 px-3">Tanggal</th><th class="py-3 px-3">Nama Barang</th><th class="py-3 px-3 text-right">Harga</th><th class="py-3 px-3 text-right">Subtotal</th><th class="py-3 px-3 text-center">Bayar</th><th class="py-3 px-3 text-right">Modal</th><th class="py-3 px-3 text-right">Untung</th><th class="py-3 px-3 text-center no-print">Aksi</th>
+                  <th class="py-3 px-3">Tanggal</th><th class="py-3 px-3">Nama Barang</th><th class="py-3 px-3 text-right">Harga</th><th class="py-3 px-3 text-right">Subtotal</th><th class="py-3 px-3 text-center">Bayar</th><th class="py-3 px-3 text-right sjs-priv-sensitive">Modal</th><th class="py-3 px-3 text-right sjs-priv-sensitive">Untung</th><th class="py-3 px-3 text-center no-print">Aksi</th>
                 </tr>
               </thead>
               <tbody id="transactionTableBody"></tbody>
@@ -5881,7 +5638,7 @@
     <!-- STOK & QR -->
     <div id="viewInventory" class="hidden workspace-pane">
       <header class="workspace-heading">
-        <h2 id="inventoryWorkspaceTitle" tabindex="-1">Stok &amp; QR</h2>
+        <h2 id="inventoryWorkspaceTitle" tabindex="-1">Stok &amp; Label QR</h2>
         <div class="workspace-actions">
           <button id="btnOpenRestock" type="button" class="shop-button shop-button-emerald"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i> Barang masuk</button>
           <button id="btnOpenStockOut" type="button" class="shop-button bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Barang keluar</button>
@@ -5907,7 +5664,7 @@
 
       <section class="workspace-metrics" aria-label="Ringkasan stok">
         <div class="bg-white p-4 rounded-2xl border border-slate-200"><span class="text-xs font-extrabold uppercase text-slate-500">Jenis barang (SKU)</span><p id="invTotalTypes" class="text-2xl font-extrabold mt-1.5">0 Aktif</p></div>
-        <div class="bg-white p-4 rounded-2xl border border-slate-200"><span class="text-xs font-extrabold uppercase text-emerald-900">Jumlah stok</span><p id="invTotalUnits" class="text-2xl font-extrabold mt-1.5">0 Pcs</p></div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200"><span class="text-xs font-extrabold uppercase text-blue-900">Jumlah stok</span><p id="invTotalUnits" class="text-2xl font-extrabold mt-1.5">0 Pcs</p></div>
         <div class="bg-white p-4 rounded-2xl border border-slate-200"><span class="text-xs font-extrabold uppercase text-emerald-900">Nilai modal stok</span><p id="invTotalAsset" class="text-2xl font-extrabold mt-1.5">Rp 0</p></div>
         <div class="bg-amber-50 p-4 rounded-2xl border-2 border-amber-300"><span class="text-xs font-extrabold uppercase text-amber-900">Stok menipis &amp; habis</span><p id="invLowStockCount" class="text-2xl font-extrabold text-amber-950 mt-1.5">0 Barang</p></div>
       </section>
@@ -5928,7 +5685,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-xs font-black uppercase">Prioritas Hari Ini</span>
-            <span class="text-xs font-semibold text-emerald-100">Ringkasan tindakan cepat berdasarkan kondisi stok saat ini</span>
+            <span class="text-xs font-semibold sjs-prio-sub" style="color:#D1FAE5">Ringkasan tindakan cepat berdasarkan kondisi stok saat ini</span>
           </div>
           <span id="todayPrioTotalBadge" class="text-xs font-extrabold text-amber-300">0 item perlu perhatian</span>
         </div>
@@ -6136,6 +5893,7 @@
           <h2 id="stockCardTitle">Kartu Stok</h2>
           <form method="dialog"><button class="workspace-dialog-close" type="submit">Tutup</button></form>
         </div>
+        <p class="workspace-dialog-status" data-dialog-status role="status"></p>
         <div class="p-5 space-y-4 overflow-y-auto max-h-[76dvh]">
           <div id="stockCardSummary" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
           <div class="overflow-x-auto rounded-2xl border border-slate-200">
@@ -6352,10 +6110,10 @@
               <tr id="inventoryTableHeadRow" class="bg-slate-50 border-b border-slate-200 text-xs font-extrabold uppercase text-slate-600">
                 <th class="py-3.5 px-3"><button type="button" data-inv-sort="name" class="inv-sort-btn">Produk <i class="fa-solid fa-sort text-[11px] opacity-40" data-sort-icon aria-hidden="true"></i></button></th>
                 <th class="py-3.5 px-3"><button type="button" data-inv-sort="category" class="inv-sort-btn">Kategori <i class="fa-solid fa-sort text-[11px] opacity-40" data-sort-icon aria-hidden="true"></i></button></th>
-                <th class="py-3.5 px-3 text-right"><button type="button" data-inv-sort="cost" class="inv-sort-btn ml-auto">Harga Beli <i class="fa-solid fa-sort text-[11px] opacity-40" data-sort-icon aria-hidden="true"></i></button></th>
+                <th class="py-3.5 px-3 text-right sjs-priv-sensitive"><button type="button" data-inv-sort="cost" class="inv-sort-btn ml-auto">Harga Beli <i class="fa-solid fa-sort text-[11px] opacity-40" data-sort-icon aria-hidden="true"></i></button></th>
                 <th class="py-3.5 px-3 text-right"><button type="button" data-inv-sort="price" class="inv-sort-btn ml-auto">Harga Jual <i class="fa-solid fa-sort text-[11px] opacity-40" data-sort-icon aria-hidden="true"></i></button></th>
                 <th class="py-3.5 px-3 text-center"><button type="button" data-inv-sort="stock" class="inv-sort-btn mx-auto">Stok <span class="font-normal normal-case text-slate-400">(klik riwayat)</span> <i class="fa-solid fa-sort text-[11px] opacity-40" data-sort-icon aria-hidden="true"></i></button></th>
-                <th class="py-3.5 px-3 text-right"><button type="button" data-inv-sort="profit" class="inv-sort-btn ml-auto">Untung <i class="fa-solid fa-sort text-[11px] opacity-40" data-sort-icon aria-hidden="true"></i></button></th>
+                <th class="py-3.5 px-3 text-right sjs-priv-sensitive"><button type="button" data-inv-sort="profit" class="inv-sort-btn ml-auto">Untung <i class="fa-solid fa-sort text-[11px] opacity-40" data-sort-icon aria-hidden="true"></i></button></th>
                 <th class="py-3.5 px-3 text-center">Aksi Cepat</th>
               </tr>
             </thead>
@@ -6657,7 +6415,7 @@
     </form>
   </section>
 
-  <script type="module" src="./admin.js?v=20261203-08"></script>
+  <script type="module" src="./admin.js?v=20261204-01"></script>
   <script id="sjs-iware-xs80bt-js">
 /* =========================================================================
    SURYA JAYA SPORT — DRIVER WEB ESC/POS IWARE XS80BT (80mm / 48 Kolom)
@@ -7686,8 +7444,8 @@
           moreSpan.textContent = m[2].trim();
           el.append(mainSpan, moreSpan);
         }
-        if (!el.dataset.v12PayDone && /·\s*(Tunai|Cash|QRIS|Transfer|Kartu|Split|Bon)\s*$/i.test(txt)) {
-          const pm = /^(.*?·)\s*(Tunai|Cash|QRIS|Transfer|Kartu|Split|Bon)\s*$/i.exec(txt);
+        if (!el.dataset.v12PayDone && /·\s*(Tunai|Cash|QRIS|Transfer|Kartu|Split(?:\s*\([^)]*\))?|Bon(?:\s*\([^)]*\))?)\s*$/i.test(txt)) {
+          const pm = /^(.*?·)\s*(Tunai|Cash|QRIS|Transfer|Kartu|Split(?:\s*\([^)]*\))?|Bon(?:\s*\([^)]*\))?)\s*$/i.exec(txt);
           if (pm) {
             el.dataset.v12PayDone = "1";
             const raw = pm[2];
@@ -7695,7 +7453,9 @@
             const cls = low === "tunai" || low === "cash" ? "is-tunai"
               : low === "qris" ? "is-qris"
               : low === "transfer" ? "is-transfer"
-              : low === "kartu" ? "is-kartu" : "is-other";
+              : low === "kartu" ? "is-kartu"
+              : low.startsWith("bon") ? (low.includes("lunas") && !low.includes("belum") ? "is-tunai" : "is-bon")
+              : "is-other";
             const label = low === "cash" ? "Tunai" : raw;
             el.textContent = "";
             el.append(document.createTextNode(pm[1].replace(/\s*·$/, "") + " "));

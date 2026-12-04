@@ -32,40 +32,106 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SportingGoodsStore",
-    "name": "Surya Jaya Sport",
-    "description": "Toko perlengkapan olahraga dan alat musik di Tanjung Redeb, Berau. Menyediakan raket badminton, senar badminton termasuk jasa pasang, bola futsal, catur, senar gitar, dan aksesori olahraga lainnya.",
-    "url": "https://suryajayasport.com/",
-    "telephone": "+62-823-200-33333",
-    "image": "https://suryajayasport.com/sjs-mark-512-optimized.png",
-    "priceRange": "Rp10.000 - Rp1.250.000",
-    "paymentAccepted": "Cash, QRIS, Credit Card, Bank Transfer",
-    "currenciesAccepted": "IDR",
-    "areaServed": ["Tanjung Redeb", "Berau", "Kalimantan Timur"],
-    "foundingDate": "1984",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Jl. Ahmad Yani 37",
-      "addressLocality": "Tanjung Redeb",
-      "addressRegion": "Kalimantan Timur",
-      "postalCode": "77352",
-      "addressCountry": "ID"
-    },
-    "openingHoursSpecification": [
+    "@graph": [
       {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-        "opens": "08:00",
-        "closes": "21:00"
+        "@type": "SportingGoodsStore",
+        "@id": "https://suryajayasport.com/#store",
+        "name": "Surya Jaya Sport",
+        "alternateName": "Toko Olahraga & Musik Surya Jaya Sport Berau",
+        "description": "Toko perlengkapan olahraga dan alat musik terlengkap di Tanjung Redeb, Berau sejak 1984. Menyediakan raket badminton, senar badminton gratis jasa pasang, shuttlecock, sepatu futsal & olahraga, bola voli Mikasa, bola basket Molten, jersey, papan catur, dan senar gitar.",
+        "url": "https://suryajayasport.com/",
+        "telephone": "+62-823-200-33333",
+        "image": [
+          "https://suryajayasport.com/og-surya-jaya-sport.jpg",
+          "https://suryajayasport.com/sjs-mark-512-optimized.png"
+        ],
+        "logo": "https://suryajayasport.com/sjs-mark-512-optimized.png",
+        "priceRange": "Rp10.000 - Rp1.250.000",
+        "paymentAccepted": "Cash, QRIS, Credit Card, Debit Card, Bank Transfer",
+        "currenciesAccepted": "IDR",
+        "areaServed": ["Tanjung Redeb", "Teluk Bayur", "Sambaliung", "Gunung Tabur", "Kabupaten Berau", "Kalimantan Timur"],
+        "foundingDate": "1984",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Jl. Ahmad Yani 37",
+          "addressLocality": "Tanjung Redeb",
+          "addressRegion": "Kalimantan Timur",
+          "postalCode": "77352",
+          "addressCountry": "ID"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 2.1598127,
+          "longitude": 117.4957366
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+            "opens": "08:00",
+            "closes": "21:00"
+          }
+        ],
+        "hasMap": "https://www.google.com/maps/search/?api=1&query=Surya+Jaya+Sport&query_place_id=ChIJPwiXPaT1DTIR4E2dU8PQWpI",
+        "sameAs": [
+          "https://www.instagram.com/suryajayasport.berau/",
+          "https://www.google.com/maps/search/?api=1&query=Surya+Jaya+Sport&query_place_id=ChIJPwiXPaT1DTIR4E2dU8PQWpI"
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Katalog Olahraga & Alat Musik Surya Jaya Sport Berau",
+          "itemListElement": [
+            { "@type": "OfferCatalog", "name": "Perlengkapan Badminton & Jasa Pasang Senar", "url": "https://suryajayasport.com/toko-badminton-berau.html" },
+            { "@type": "OfferCatalog", "name": "Sepatu Futsal, Sepatu Olahraga, Bola Voli & Basket", "url": "https://suryajayasport.com/sepatu-futsal-bola-berau.html" },
+            { "@type": "OfferCatalog", "name": "Alat Musik & Senar Gitar", "url": "https://suryajayasport.com/toko-alat-musik-gitar-berau.html" },
+            { "@type": "OfferCatalog", "name": "Jersey, Papan Catur, Matras Yoga & Trofi", "url": "https://suryajayasport.com/perlengkapan-olahraga-berau.html" }
+          ]
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.4",
+          "bestRating": "5",
+          "reviewCount": "40"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Di mana lokasi toko olahraga terlengkap di Tanjung Redeb, Berau?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Surya Jaya Sport berlokasi di Jl. Ahmad Yani No. 37, Tanjung Redeb, Kabupaten Berau, Kalimantan Timur 77352. Toko fisik berdiri sejak 1984 dan buka setiap hari Senin–Minggu pukul 08.00–21.00 WITA."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Apakah beli senar raket badminton di Surya Jaya Sport Berau gratis jasa pasang?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ya, setiap pembelian senar badminton di toko Surya Jaya Sport (Yonex BG66 Ultimax, Exbolt 65, Lining, Hundred, Powermax) sudah termasuk gratis jasa pasang senar dengan tarikan lbs sesuai permintaan."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Alat olahraga dan merek apa saja yang tersedia di Surya Jaya Sport Berau?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tersedia perlengkapan badminton (Yonex, Victor, Li-Ning, Hundred, Hiqua, Indocock), sepatu futsal/bola/badminton, bola voli Mikasa, bola basket Molten, bola tenis & pingpong, setelan jersey, papan catur, matras yoga, sabuk karate, piala, hingga senar gitar D'Addario dan Elixir."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Bagaimana cara cek stok dan metode pembayaran di Surya Jaya Sport?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Anda dapat mengecek katalog harga dan ketersediaan stok langsung di suryajayasport.com atau menghubungi WhatsApp 0823-200-33333. Toko menerima pembayaran Tunai, QRIS, Kartu Debit/Kredit, dan Transfer Bank."
+            }
+          }
+        ]
       }
-    ],
-    "hasMap": "https://www.google.com/maps/search/?api=1&query=Surya+Jaya+Sport&query_place_id=ChIJPwiXPaT1DTIR4E2dU8PQWpI",
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.4",
-      "bestRating": "5",
-      "reviewCount": "40"
-    }
+    ]
   }
   </script>
   <link rel="preload" as="image" href="/assets/hero-sjs-badminton-focus.webp" fetchpriority="high">
@@ -229,7 +295,47 @@
       </div>
     </section>
 
-    <!-- 10B. LOKASI TOKO FISIK & PETA -->
+    <!-- 10B. FAQ LOKAL TOKO OLAHRAGA BERAU -->
+    <style>
+      .sjs-faq-wrap { margin-top: 1.5rem; margin-bottom: 1.5rem; }
+      .sjs-faq-box { background: #fff; border: 1px solid var(--line, #e2e8f0); border-radius: 18px; padding: 1.35rem 1.4rem; }
+      .sjs-faq-head { margin-bottom: .9rem; }
+      .sjs-faq-head h2 { margin: .2rem 0 0; font-size: clamp(1.2rem, 2.2vw, 1.5rem); color: #08265E; }
+      .sjs-faq-list { display: grid; gap: .6rem; }
+      .sjs-faq-item { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: .8rem 1rem; }
+      .sjs-faq-item summary { font-weight: 700; font-size: .94rem; color: #0f172a; cursor: pointer; }
+      .sjs-faq-item p { margin: .55rem 0 0; font-size: .9rem; line-height: 1.55; color: #475569; }
+      .sjs-faq-item a { color: #1d4ed8; font-weight: 700; text-decoration: none; }
+      .sjs-faq-item a:hover { text-decoration: underline; }
+    </style>
+    <section class="wrap sjs-faq-wrap" id="tanya-jawab" aria-labelledby="sjs-faq-title">
+      <div class="sjs-faq-box">
+        <div class="sjs-faq-head">
+          <span class="local-why-eyebrow">INFORMASI PELANGGAN</span>
+          <h2 id="sjs-faq-title">Pertanyaan Seputar Toko Olahraga &amp; Musik di Berau</h2>
+        </div>
+        <div class="sjs-faq-list">
+          <details class="sjs-faq-item">
+            <summary>Di mana alamat toko olahraga terlengkap di Tanjung Redeb, Berau?</summary>
+            <p><strong>Surya Jaya Sport</strong> beralamat di <strong>Jl. Ahmad Yani No. 37, Tanjung Redeb, Kabupaten Berau, Kalimantan Timur 77352</strong>. Melayani pelanggan di Berau sejak 1984 dan buka setiap hari (Senin–Minggu) pukul 08.00–21.00 WITA.</p>
+          </details>
+          <details class="sjs-faq-item">
+            <summary>Apakah beli senar raket badminton sudah gratis jasa pasang senar?</summary>
+            <p>Ya, setiap pembelian senar badminton di toko (seperti Yonex BG66 Ultimax, Exbolt 65, Lining, Hundred, dan Powermax) mendapatkan <strong>gratis jasa pasang senar</strong> sesuai tarikan (lbs) pilihan Anda. Lihat daftar lengkapnya di halaman <a href="/toko-badminton-berau.html">Toko Badminton Berau</a>.</p>
+          </details>
+          <details class="sjs-faq-item">
+            <summary>Perlengkapan olahraga dan merek apa saja yang ready di toko?</summary>
+            <p>Kami menyediakan raket, senar &amp; shuttlecock (<a href="/toko-badminton-berau.html">Badminton</a>), sepatu futsal, sepatu badminton, bola voli Mikasa &amp; bola basket Molten (<a href="/sepatu-futsal-bola-berau.html">Sepatu &amp; Bola</a>), baju olahraga, papan catur, matras yoga &amp; piala (<a href="/perlengkapan-olahraga-berau.html">Perlengkapan Olahraga</a>), hingga senar gitar D'Addario &amp; Elixir (<a href="/toko-alat-musik-gitar-berau.html">Alat Musik &amp; Gitar</a>).</p>
+          </details>
+          <details class="sjs-faq-item">
+            <summary>Bagaimana cara cek harga semua barang dan metode pembayarannya?</summary>
+            <p>Anda bisa memakai kolom pencarian di atas, melihat <a href="/daftar-produk.html">Indeks Lengkap 61 Produk</a>, atau chat langsung ke WhatsApp <strong>0823-200-33333</strong>. Pembayaran di toko mendukung Tunai, QRIS, Kartu Debit/Kredit, dan Transfer Bank.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10C. LOKASI TOKO FISIK & PETA -->
     <section class="wrap store-loc-wrap" id="toko" aria-labelledby="store-loc-title">
       <div class="store-loc-box">
         <div class="store-loc-info">
@@ -286,14 +392,13 @@
       </div>
 
       <div class="footer-col">
-        <h3>Kategori</h3>
+        <h3>Kategori &amp; Halaman Produk</h3>
         <nav class="footer-cat-links" aria-label="Kategori footer">
-          <a href="#katalog" data-cat="Badminton">Badminton</a>
-          <a href="#katalog" data-qcat="Bola">Bola &amp; Futsal</a>
-          <a href="#katalog" data-cat="Sepatu">Sepatu</a>
-          <a href="#katalog" data-cat="Jersey">Jersey</a>
-          <a href="#katalog" data-cat="Gitar &amp; Aksesori">Gitar &amp; Musik</a>
-          <a href="#katalog" data-qcat="Catur">Catur</a>
+          <a href="/toko-badminton-berau.html">Badminton &amp; Pasang Senar</a>
+          <a href="/sepatu-futsal-bola-berau.html">Sepatu Futsal &amp; Bola</a>
+          <a href="/toko-alat-musik-gitar-berau.html">Gitar &amp; Alat Musik</a>
+          <a href="/perlengkapan-olahraga-berau.html">Jersey, Catur &amp; Lainnya</a>
+          <a href="/daftar-produk.html">Indeks Semua Produk (61)</a>
         </nav>
         <div class="footer-links-inline" style="margin-top:.9rem">
           <a href="/kebijakan-privasi.html">Kebijakan Privasi</a>

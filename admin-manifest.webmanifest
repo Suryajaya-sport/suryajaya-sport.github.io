@@ -5,8 +5,8 @@
   "start_url": "/admin.html",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#0B1120",
-  "theme_color": "#0B1120",
+  "background_color": "#FAF7F2",
+  "theme_color": "#064E3B",
   "orientation": "any",
   "icons": [
     {
@@ -16,7 +16,7 @@
       "purpose": "any"
     },
     {
-      "src": "/sjs-mark-512.png",
+      "src": "/sjs-mark-512-optimized.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
